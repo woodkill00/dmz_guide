@@ -1,5 +1,7 @@
 import { validatePageRecovery } from "../domain/page-recovery.mjs";
 import { createGuidedEditor } from "./guided-editor.mjs";
+import { ITEM_FIELDS } from "../domain/item-update-policy.mjs";
+import { installItemAudit } from "./item-audit.mjs";
 import { installEditorExperience } from "./page-editor-experience.mjs";
 import {
   newPageId,
@@ -1003,11 +1005,65 @@ function recordFields() {
     "rarity",
     "grid",
   ]) {
-    if (typeof state.record[key] === "string")
-      field(panel, key, state.record[key], (v) => (state.record[key] = v), {
-        type: ["description", "body"].includes(key) ? "textarea" : "text",
-        max: ["description", "body"].includes(key) ? 4000 : 200,
-      });
+    if (
+      typeof state.record[key] === "string" ||
+      (state.group === "items" &&
+        ["category", "rarity", "description"].includes(key))
+    )
+      field(
+        panel,
+        key,
+        state.record[key] || "",
+        (v) => {
+          if (v === "" && ["category", "rarity"].includes(key))
+            delete state.record[key];
+          else state.record[key] = v;
+        },
+        {
+          type: ["description", "body"].includes(key) ? "textarea" : "text",
+          max: ["description", "body"].includes(key) ? 4000 : 200,
+        },
+      );
+  }
+  if (state.group === "items") {
+    const rules = node("details"),
+      summary = node("summary", "Source update rules");
+    rules.append(
+      summary,
+      node(
+        "p",
+        "Review source proposals, or keep your value. Manual locks apply to the configured item importer; they do not verify facts.",
+      ),
+    );
+    for (const key of ITEM_FIELDS) {
+      const label = node("label", key),
+        s = node("select");
+      s.setAttribute("aria-label", key + " updates");
+      for (const [v, t] of [
+        ["review", "Review source"],
+        ["manual", "Keep manual value"],
+      ]) {
+        const o = node("option", t);
+        o.value = v;
+        s.append(o);
+      }
+      s.value = state.document.fieldPolicies?.[key] || "review";
+      s.onchange = () => {
+        if (busy || blocked || loading) return;
+        mutate(
+          () => {
+            state.document.fieldPolicies = {
+              ...state.document.fieldPolicies,
+              [key]: s.value,
+            };
+          },
+          { rerender: false },
+        );
+      };
+      label.append(s);
+      rules.append(label);
+    }
+    panel.append(rules);
   }
   if (Array.isArray(state.record.steps)) {
     panel.append(node("h3", "Mission tasks"));
@@ -1592,6 +1648,18 @@ async function load() {
   );
   if (epoch !== generation) return;
   state = loaded;
+  if (state.group === "items") {
+    const audit = await api("/api/item-audit");
+    if (epoch !== generation) return;
+    const host = $("#pe-audit-cards");
+    host.innerHTML = audit.html.replace(
+      "<h1>Item audit</h1>",
+      "<h2>Item audit</h2>",
+    );
+    for (const a of host.querySelectorAll("[data-edit-item], [data-add-item]"))
+      a.href = new URL(a.href).searchParams.get("destination");
+    installItemAudit(host);
+  } else $("#pe-audit").hidden = true;
   $("#pe-title").textContent =
     `Edit ${state.record.name || state.record.title || state.target.recordId}`;
   $("#pe-identity").textContent =

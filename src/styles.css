@@ -4582,3 +4582,60 @@ html[data-theme="light"] .catalog-context summary[data-fixture="true"] {
 .blueprint-owned {
   margin-top: var(--ui-space-3);
 }
+
+/* Item audit cards share compact, wrapping boundaries in reader and editor. */
+[data-audit-category] .card-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, calc(17rem + 1vw)), 1fr)
+  );
+  gap: calc(var(--ui-space-4) + var(--ui-space-2));
+  align-items: start;
+}
+[data-audit-card] {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  gap: var(--ui-space-3);
+}
+[data-audit-card] h3,
+[data-audit-card] p {
+  margin-block: var(--ui-space-2);
+}
+[data-audit-card] dl {
+  margin-block: var(--ui-space-3);
+}
+[data-audit-card] dd {
+  margin-inline-start: var(--ui-space-5);
+  min-inline-size: 0;
+}
+[data-audit-card] ul {
+  padding-inline-start: var(--ui-space-6);
+}
+[data-audit-card] summary {
+  padding-block: var(--ui-space-3);
+}
+[data-audit-card][hidden],
+[data-audit-category][hidden] {
+  display: none;
+}
+@media (max-width: 48rem) {
+  body[data-page="item-maintenance"] main {
+    width: calc(100% - 16px);
+    max-width: none;
+    padding-inline: 0;
+    margin-inline: auto;
+  }
+  body[data-page="item-maintenance"] main > section.panel,
+  #pe-audit-cards > section.panel,
+  [data-audit-category] {
+    padding: calc(4px + 0.25vw);
+    margin-inline: 0;
+  }
+  [data-audit-card] {
+    padding: calc(6px + 0.25vw);
+  }
+  [data-audit-card] dd {
+    margin-inline-start: 0;
+  }
+}
