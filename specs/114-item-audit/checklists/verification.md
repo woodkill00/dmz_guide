@@ -31,4 +31,6 @@ Final substantive implementation/visual reassessment is recorded separately in a
 
 T006 scoped delivery review found the token/cascade repair consistent with requirements:27/27 deleted root declarations independently have retained later shadowing witnesses, and the fresh complete runtime/UI-budget receipts pass. Current rendered audit/shared-card/build and exact-head CI gates remain separately tracked execution evidence.
 
+T007 test-only selector migration independently assessed PASS: it preserves the original click/reader/editor journey and strengthens exact catalog/record checks on both audit routes. All-three-engine rerun/CI outcomes remain execution evidence; Chromium had passed at review time.
+
 Implementation repair reassessment: the reviewer independently ran6/6 policy/audit tests and closed I1/I2 plus the fixture-decoding blocker. Final public UI/visual/full-runtime execution gates remain separate and are tracked in analysis; requirements markers are unchanged.

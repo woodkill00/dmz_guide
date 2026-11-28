@@ -8,3 +8,7 @@
 ## Phase1: Convergence
 
 - [x] T006 FR05 repair the reproduced CI layout-token contract failure, preserving the narrow-screen text-width boundary; rerun `npm run ui:audit`, formatting, build and three-engine audit UI checks, then re-review. Exact-head GitHub delivery is tracked in PR47.
+
+## Phase2: Convergence
+
+- [x] T007 FR03/FR05 adapt the existing all-page edit-link integration test from the retired table to category cards, exercise both `/items/manage/` and `/items/audit/`, preserve/add exact record and catalog identity checks, and rerun the original test in all three engines before re-review.

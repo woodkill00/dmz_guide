@@ -83,25 +83,43 @@ try {
         assert.equal(readURL(page.url()).pathname, recordUrl(record));
         assert(await page.locator("[data-compose-record]").count());
       }
-      await page.goto(server.base + "/items/manage/");
-      const row = page.locator("tbody tr").first();
-      await row.locator("th a").evaluate((a) => {
-        for (let p = a.parentElement; p; p = p.parentElement)
-          if (p.tagName === "DETAILS") p.open = true;
-      });
-      const maintenanceDetail = await row.locator("th a").getAttribute("href"),
-        maintenanceEdit = readURL(
-          await row.locator("[data-edit-item]").getAttribute("href"),
+      for (const path of ["/items/manage/", "/items/audit/"]) {
+        await page.goto(server.base + path);
+        const card = page.locator("[data-audit-card]").first();
+        const detail = card.locator("h3 a");
+        await detail.evaluate((a) => {
+          for (let p = a.parentElement; p; p = p.parentElement)
+            if (p.tagName === "DETAILS") p.open = true;
+        });
+        const maintenanceDetail = await detail.getAttribute("href"),
+          maintenanceEdit = readURL(
+            await card.locator("[data-edit-item]").getAttribute("href"),
+          );
+        assert.equal(maintenanceEdit.searchParams.get("intent"), "compose");
+        assert.equal(
+          maintenanceEdit.searchParams.get("id"),
+          await card.getAttribute("data-item-id"),
         );
-      assert.equal(maintenanceEdit.searchParams.get("intent"), "compose");
-      await row.locator("th a").click();
-      assert.equal(readURL(page.url()).pathname, maintenanceDetail);
-      assert.equal(
-        readURL(
-          await page.locator("[data-compose-record]").getAttribute("href"),
-        ).searchParams.get("id"),
-        maintenanceEdit.searchParams.get("id"),
-      );
+        const entry = fixtureCatalog.entries.find(
+          (e) => e.key === maintenanceEdit.searchParams.get("packKey"),
+        );
+        assert(entry, "Audit edit target must belong to an admitted catalog");
+        assert.equal(maintenanceEdit.searchParams.get("packId"), entry.pack.id);
+        assert(
+          entry.pack.items.some(
+            (i) => i.id === maintenanceEdit.searchParams.get("id"),
+          ),
+        );
+        await detail.click();
+        assert.equal(readURL(page.url()).pathname, maintenanceDetail);
+        const editor = await revealEditing(page);
+        const publishedTarget = readURL(await editor.getAttribute("href"));
+        for (const key of ["id", "packKey", "packId", "intent"])
+          assert.equal(
+            publishedTarget.searchParams.get(key),
+            maintenanceEdit.searchParams.get(key),
+          );
+      }
       await page.goto(
         server.base + "/upgrades/?pack=official%3Amw4-dmz-starter",
       );

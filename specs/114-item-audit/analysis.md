@@ -4,6 +4,14 @@ Reviewer `/root/review_112`,2026-11-28. Active feature `114-item-audit`; inspect
 
 **Current planning gate: PASS after contract reanalysis.** All five FRs have semantic task associations. Original findings below remain as history; all three are resolved in the scoped design. This approves requirements, not implementation.
 
+## T007 edit-link selector convergence review
+
+Reviewed the test-only selector migration against HEAD `4dd123ba35771264fefee27c7d0e9278d6a3ffdd`. **Scoped requirements/implementation assessment: PASS.** The previous `tbody tr`/`th a` selection targeted the retired maintenance table; the before-repair log reproduces the exact30,000ms obsolete locator timeout. New `[data-audit-card]`/`h3 a` selectors target the shipped category-card structure and retain the existing parent-disclosure opening technique, actual reader click, reader-path assertion and published compose-link identity journey.
+
+Coverage is strengthened: both `/items/manage/` and `/items/audit/` run the journey; the card's exact item ID must equal its edit target, packKey must resolve to an admitted fixture catalog, packId must match that catalog and the item must exist in it. The published reader's editor target must retain all four parameters (`id`, `packKey`, `packId`, `intent`). Existing sampled record/private-copy/upgrade/weapon/key/camo cases and pageerror assertion remain. No app code, timeout relaxation or assertion waiver is included.
+
+At inspection, `114-delivery-edit-links-fixed.log` records Chromium PASS; Firefox/WebKit are still running. This scoped test-code review does not certify their execution or the pending exact-head PR47 CI. Leave T007's execution gate open until actual all-three-engine outcomes are recorded. No reviewer source edits made.
+
 ## T006 delivery CSS/token convergence review
 
 Reviewed the scoped working-tree delivery repair against base/HEAD `c91ec8f122bd734513ca0a40acc242242b1986b1` for draft PR47. **CSS/token/cascade code assessment: PASS; no substantive blocker found.** T006's fresh rendered audit/shared-card/build and exact-head CI gates remain execution work until their actual receipts complete.
