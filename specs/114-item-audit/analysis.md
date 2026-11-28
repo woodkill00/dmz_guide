@@ -4,6 +4,16 @@ Reviewer `/root/review_112`,2026-11-28. Active feature `114-item-audit`; inspect
 
 **Current planning gate: PASS after contract reanalysis.** All five FRs have semantic task associations. Original findings below remain as history; all three are resolved in the scoped design. This approves requirements, not implementation.
 
+## T006 delivery CSS/token convergence review
+
+Reviewed the scoped working-tree delivery repair against base/HEAD `c91ec8f122bd734513ca0a40acc242242b1986b1` for draft PR47. **CSS/token/cascade code assessment: PASS; no substantive blocker found.** T006's fresh rendered audit/shared-card/build and exact-head CI gates remain execution work until their actual receipts complete.
+
+The new shared `--ui-audit-edge-unit:4px` preserves the narrow geometry exactly: edge width subtraction16px, panel/category base4px and card base6px, with the existing viewport term unchanged. It replaces forbidden raw arithmetic literals without changing the contract/budget or introducing an exception. Generic card/detail/hidden rules replace redundant audit-only declarations; fresh layout/card execution is required to assess those reused presentation rules.
+
+Independently parsed original HEAD and current `src/styles.css` with PostCSS and compared the ignored deletion report to actual root rules. All27 reported earlier declaration removals have an actual later identical-selector/property witness, equal or stronger importance, and retained current declaration (27/27 verified). These are unconditional root rules, so the proof does not rely on an inactive media/support block. No cascade regression is supported by those removals; the local diagnostic itself was not executed because it writes production CSS.
+
+Inspected fresh integration receipts: `114-delivery-runtime.log`1,267/1,267 passes,zero failed/skipped; `114-delivery-ui-audit-fixed.log`423,709 bytes within the unchanged423,763 maximum and36 stylesheets. This fresh complete runtime pass supersedes the earlier navigation failure/targeted-only limitation. Durable delivery receipt correctly records the original CI failures and pending rendered/CI work. No policy ledger, budget or test expectation was weakened in this repair. Reviewer changed only own artifacts.
+
 ## Final substantive implementation and visual reassessment
 
 **Scoped independent standards/spec/visual review: PASS.** I1/I2 and V1 are resolved; no remaining substantive defect found in the inspected change. This is not a claim that a fresh complete runtime rerun passed: the full runtime receipt retains its one historical navigation-contract failure, while focused verification after restoring the original registry contract passes. Keep that integration history explicit.

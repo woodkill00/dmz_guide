@@ -1,6 +1,7 @@
 /* Shared dimension arithmetic for guide, editor and map chrome. */
 :root {
   --ui-space-unit: 0.25rem;
+  --ui-audit-edge-unit: 4px;
   --ui-density-factor: 1;
   --ui-space-1: calc(var(--ui-space-unit) * 0.5 * var(--ui-density-factor));
   --ui-space-2: calc(var(--ui-space-unit) * var(--ui-density-factor));

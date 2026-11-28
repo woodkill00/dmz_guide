@@ -12,3 +12,7 @@ Assessed5 functional requirements,5 owning implementation tasks, the policy cont
 Independent reviewer closed I1/I2 and narrow-layout V1, with scoped implementation/spec/visual PASS. Final build and browser rerun completed successfully. See verification.md for exact receipts and the distinction between the initial full-runtime navigation failure and successful repaired focused execution. No claim of fresh GitHub CI or a second full-runtime run.
 
 Deferred user-owned Android/TalkBack and backup/recovery exercises remain outside this feature. Captured game facts are not certified by editability or a manual lock.
+
+Delivery convergence found one additional FR05 gap: the existing UI policy check was absent from the earlier local receipt. T006 owns its repaired token/size contract, shared-card browser regression and current-head GitHub verification. The later complete runtime run passed1267/1267; delivery is not marked green until the new check and browser/CI gates pass.
+
+T006 local implementation, reproduced UI-policy check, build, three-engine audit/shared-card checks and independent review are complete. No additional implementation gap found; no new convergence task appended. Remote exact-head CI remains an external delivery gate recorded in PR47, not an invented local pass.

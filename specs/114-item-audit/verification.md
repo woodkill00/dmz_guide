@@ -16,3 +16,11 @@ Raw local logs/screenshots are in ignored `test-results/114-*`. This is local ex
 The live reader uses `/items/audit/` and legacy `/items/manage/`. Optional local repository editing uses port4174. Saved edits are checkout changes, not commits/publication. Captured source references remain evidence, and unknown game facts remain unknown. Manual locks protect the named configured TroubleChute item importer; arbitrary scripts are not an update service. Reviewed source changes to customized pages must be saved through the existing editor rather than silently rebased.
 
 Physical Android/TalkBack and final backup/recovery exercises remain deferred per the existing user task list; neither is claimed here.
+
+## Delivery follow-up —2026-11-28
+
+Fresh complete `npm test` on the completed implementation:1,267/1,267 PASS,0 skipped,0 failures (`114-delivery-runtime.log`,262749.8487ms). This supersedes the earlier full-suite navigation failure, rather than relying only on targeted retests.
+
+Initial PR47 CI reproduced a missed local policy check: `npm run ui:audit` rejected the narrow layout's literal calc dimensions; after token conversion it exposed the CSS source budget. The scoped repair uses shared `--ui-audit-edge-unit` arithmetic, reuses generic card/detail/hidden styles and removes27 earlier root declarations already shadowed by later identical selector/property declarations with equal or stronger importance. No baseline, budget, exception ledger or assertion was relaxed. Reproduction retained in ignored delivery logs; local UI audit nowPASS with423709 CSS bytes against423763 maximum. Rendered narrow-width and shared-card regression reruns and exact-head GitHub checks remain pending for this delivery commit.
+
+Post-repair delivery checks: `npm run build` PASS (2278 routes plus404); `node tests/browser/item-audit.mjs` all6 save/reload and public UI/Axe receipts PASS across Chromium/Firefox/WebKit; `npm run test:cards` all6 weapon/shared-card engine receipts PASS. Repository, format and diff checks PASS. Independent review verified all27 removed declarations have retained later witnesses and confirmed the arithmetic preserves the same narrow geometry. No local implementation or test failure remains. GitHub delivery is tracked in PR47 at the pushed head; remote checks were pending when this receipt was committed.

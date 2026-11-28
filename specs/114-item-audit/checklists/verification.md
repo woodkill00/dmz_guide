@@ -29,4 +29,6 @@ Independent data-model/research reanalysis closes P1–P3 in [analysis](../analy
 
 Final substantive implementation/visual reassessment is recorded separately in analysis.md: I1/I2/V1 closed, no remaining substantive defect found; integration receipts retain their exact full-versus-focused scope. These requirement markers are not execution task markers.
 
+T006 scoped delivery review found the token/cascade repair consistent with requirements:27/27 deleted root declarations independently have retained later shadowing witnesses, and the fresh complete runtime/UI-budget receipts pass. Current rendered audit/shared-card/build and exact-head CI gates remain separately tracked execution evidence.
+
 Implementation repair reassessment: the reviewer independently ran6/6 policy/audit tests and closed I1/I2 plus the fixture-decoding blocker. Final public UI/visual/full-runtime execution gates remain separate and are tracked in analysis; requirements markers are unchanged.
