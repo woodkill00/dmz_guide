@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtemp,mkdir,writeFile,readFile,rm,symlink,link,readdir,appendFile} from 'node:fs/promises';
+import {mkdtemp,mkdir,writeFile,readFile,rm,symlink,link,readdir,appendFile,copyFile} from 'node:fs/promises';
 import {readFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join,dirname} from 'node:path';
@@ -122,11 +122,14 @@ test('116 PowerShell launcher uses its checkout root and never reviews a failed 
  const launcher=join(scripts,'refresh-dmzhub.ps1');await writeFile(launcher,await readFile(new URL('../../../scripts/refresh-dmzhub.ps1',import.meta.url)));
  await writeFile(join(mapScripts,'capture-dmzhub-x01.mjs'),`console.log('SYNTHETIC capture fails before network');process.exitCode=7;`);
  await writeFile(join(mapScripts,'review-dmzhub-capture.mjs'),`import fs from 'node:fs';if(!process.argv.includes('--preflight'))fs.writeFileSync('review-was-called','SYNTHETIC');`);
- const fail=spawnSync('pwsh',['-NoProfile','-NonInteractive','-File',launcher],{cwd:tmpdir(),encoding:'utf8'});
+ const nodeDirs=[join(f.root,'node-first'),join(f.root,'node-second')];
+ for(const dir of nodeDirs){await mkdir(dir);await copyFile(process.execPath,join(dir,process.platform==='win32'?'node.exe':'node'));}
+ const launcherEnv={...process.env,PATH:nodeDirs.concat(process.env.PATH??'').join(process.platform==='win32'?';':':')};
+ const fail=spawnSync('pwsh',['-NoProfile','-NonInteractive','-File',launcher],{cwd:tmpdir(),encoding:'utf8',env:launcherEnv});
  assert.notEqual(fail.status,0);assert.match(fail.stderr,/capture failed/i);await assert.rejects(readFile(join(f.root,'review-was-called')),/ENOENT/);assert.equal(await f.readReceipt(),'previous-good');
- const offline=spawnSync('pwsh',['-NoProfile','-NonInteractive','-File',launcher,'-ReviewOnly'],{cwd:tmpdir(),encoding:'utf8'});
+ const offline=spawnSync('pwsh',['-NoProfile','-NonInteractive','-File',launcher,'-ReviewOnly'],{cwd:tmpdir(),encoding:'utf8',env:launcherEnv});
  assert.equal(offline.status,0,offline.stderr);assert.equal(await readFile(join(f.root,'review-was-called'),'utf8'),'SYNTHETIC');
- const conflict=spawnSync('pwsh',['-NoProfile','-NonInteractive','-File',launcher,'-ReviewOnly','-Assets'],{cwd:tmpdir(),encoding:'utf8'});
+ const conflict=spawnSync('pwsh',['-NoProfile','-NonInteractive','-File',launcher,'-ReviewOnly','-Assets'],{cwd:tmpdir(),encoding:'utf8',env:launcherEnv});
  assert.notEqual(conflict.status,0);assert.match(conflict.stderr,/cannot collect assets/i);
 });
 test('116 capture preflight rejects linked raw outputs before the legacy collector can overwrite them',async t=>{

@@ -10,7 +10,7 @@ param([switch]$ReviewOnly,[switch]$Assets)
 $ErrorActionPreference='Stop'
 if ($ReviewOnly -and $Assets) { throw '-ReviewOnly cannot collect assets. Remove -Assets for offline review.' }
 $repo=(Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
-$nodeCommand=Get-Command node -CommandType Application -ErrorAction Stop
+$nodeCommand=Get-Command node -CommandType Application -ErrorAction Stop | Select-Object -First 1
 $capture=Join-Path $repo 'tools/hajin-map/scripts/capture-dmzhub-x01.mjs'
 $review=Join-Path $repo 'tools/hajin-map/scripts/review-dmzhub-capture.mjs'
 if (-not (Test-Path -LiteralPath $capture -PathType Leaf) -or -not (Test-Path -LiteralPath $review -PathType Leaf)) { throw 'Run this launcher from a complete DMZ Guide checkout.' }
