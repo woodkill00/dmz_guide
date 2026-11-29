@@ -65,7 +65,7 @@ for (const [key, idKey] of [
         );
     },
   );
-test("new boxes have owner provenance and no invented recipes/rarities; existing recipes retained", () => {
+test("new boxes retain owner provenance and source-backed rarities without invented recipes", () => {
   const starter = loadFixturePack("official-starter"),
     observed = loadFixturePack("upgrade-observations");
   assert.equal(starter.recipes.length, 95);
@@ -82,18 +82,18 @@ test("new boxes have owner provenance and no invented recipes/rarities; existing
       const item = matches[0];
       assert.equal(
         item.rarity,
-        pack === starter
-          ? {
-              "Consumable Box": "Epic",
-              "Medical Box": "Legendary",
-              "Hazmat Box": "Legendary",
-              "Utility Box": "Ultra",
-            }[name]
-          : undefined,
+        {
+          "Consumable Box": "Epic",
+          "Medical Box": "Legendary",
+          "Hazmat Box": "Legendary",
+          "Utility Box": "Ultra",
+        }[name],
       );
       assert.equal(item.status, pack === starter ? "observed" : "unverified");
       assert(!pack.recipes.some((recipe) => recipe.output.itemId === item.id));
       assert(item.sourceIds.includes("source:owner-field-upgrades-20261109"));
+      if (pack === observed)
+        assert(item.sourceIds.includes("source:item-sources-20261128"));
     }
 });
 test("rebind preserves older quantities, blueprints and completion without spending or guessing new stock", () => {

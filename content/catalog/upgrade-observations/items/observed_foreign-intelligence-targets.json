@@ -5,9 +5,11 @@
   "id": "observed:foreign-intelligence-targets",
   "kind": "item",
   "name": "Foreign Intelligence Targets",
+  "rarity": "Epic",
   "sourceIds": [
     "source:upgrade-observation-05",
-    "source:detonated-fob-20261025"
+    "source:detonated-fob-20261025",
+    "source:item-sources-20261128"
   ],
   "stats": [],
   "status": "observed",

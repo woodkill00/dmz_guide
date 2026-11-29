@@ -5,8 +5,10 @@
   "id": "reported:2-plate-armor-vest",
   "kind": "item",
   "name": "2-Plate Armor Vest",
+  "rarity": "Rare",
   "sourceIds": [
-    "source:detonated-recipes-20261019"
+    "source:detonated-recipes-20261019",
+    "source:item-sources-20261128"
   ],
   "stats": [],
   "status": "unverified",

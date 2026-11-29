@@ -85,13 +85,13 @@ test("all376 starter items occur once in their recorded groups and keep exact pa
   assert.deepEqual(
     groups.map((g) => [g.label, g.items.length]),
     [
-      ["Common", 16],
-      ["Uncommon", 35],
-      ["Rare", 52],
-      ["Epic", 39],
-      ["Legendary", 37],
-      ["Ultra", 138],
-      ["Not recorded", 59],
+      ["Common", 20],
+      ["Uncommon", 37],
+      ["Rare", 54],
+      ["Epic", 40],
+      ["Legendary", 38],
+      ["Ultra", 139],
+      ["Not recorded", 48],
     ],
   );
   const html = renderTrackItems([p]);

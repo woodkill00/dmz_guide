@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { randomUUID } from "node:crypto";
 import { assertSafePath } from "./catalog.mjs";
 import { validateItemIconBytes } from "./item-icons.mjs";
+import { approvedURL } from "./lib/item-source-data.mjs";
 export async function fetchItemIcon(entry, { fetcher = fetch } = {}) {
   if (
     !Object.values(registry.assets).some(
@@ -13,19 +14,7 @@ export async function fetchItemIcon(entry, { fetcher = fetch } = {}) {
     )
   )
     throw Error("Unregistered item icon");
-  const url = new URL(entry.sourceURL);
-  if (
-    url.protocol !== "https:" ||
-    ![
-      "codcentral.net",
-      "www.dmztracker.gg",
-      "tools.tcno.co",
-      "dmzcodex.com",
-      "img.wzstats.gg",
-      "img.game8.co",
-    ].includes(url.hostname)
-  )
-    throw Error("Unapproved icon host");
+  approvedURL(entry.sourceURL, entry.sourceURL);
   const response = await fetcher(entry.sourceURL, {
     redirect: "error",
     signal: AbortSignal.timeout(20000),

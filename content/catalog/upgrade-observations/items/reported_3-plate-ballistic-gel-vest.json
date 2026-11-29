@@ -5,8 +5,10 @@
   "id": "reported:3-plate-ballistic-gel-vest",
   "kind": "item",
   "name": "3-Plate Ballistic Gel Vest",
+  "rarity": "Ultra",
   "sourceIds": [
-    "source:detonated-recipes-20261019"
+    "source:detonated-recipes-20261019",
+    "source:item-sources-20261128"
   ],
   "stats": [],
   "status": "unverified",

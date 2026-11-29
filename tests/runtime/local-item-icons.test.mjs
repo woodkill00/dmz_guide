@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import registry from "../../src/content/item-icons.json" with { type: "json" };
+import receipt from "../../content/references/item-sources-20261128.json" with { type: "json" };
 import {
   createItemIconReader,
   listAvailableItemIcons,
@@ -12,9 +13,9 @@ import { fetchItemIcon } from "../../scripts/collect-item-icons.mjs";
 import { imageInfo } from "../../src/content/portable.mjs";
 import { loadFixturePack } from "../helpers/catalog.mjs";
 test("local icon register matches catalog identities without duplicates or currency guesses", () => {
-  assert.equal(Object.keys(registry.assets).length, 322);
+  assert.equal(Object.keys(registry.assets).length, 1288);
   for (const [key, count] of [
-    ["official-starter", 320],
+    ["official-starter", 330],
     ["upgrade-observations", 118],
   ]) {
     const pack = loadFixturePack(key),
@@ -47,7 +48,18 @@ test("local icon register matches catalog identities without duplicates or curre
     assert.match(entry.sha256, /^[a-f0-9]{64}$/);
     assert(entry.bytes > 0 && entry.bytes <= 1024 * 1024);
     assert(entry.width <= 2048 && entry.height <= 2048);
-    assert(!/local-illustration|placeholder|generic/.test(entry.sourceURL));
+    if (/local-illustration|placeholder|generic/.test(entry.sourceURL)) {
+      const row = receipt.pictures.find((p) => p.entry.file === entry.file);
+      assert.equal(row.role, "reference");
+      assert.match(row.roleNote, /not confirmed game artwork/);
+      assert(
+        !Object.values(registry.items).some((map) =>
+          Object.values(map).some(
+            (id) => registry.assets[id].file === entry.file,
+          ),
+        ),
+      );
+    }
     assert(entry.attribution.includes("Local use"));
   }
 });

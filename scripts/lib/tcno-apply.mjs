@@ -1,8 +1,9 @@
 import { readFile, writeFile, mkdir, unlink } from "node:fs/promises";
 import { resolve, relative, sep, isAbsolute } from "node:path";
 import { withRepositorySnapshot } from "../author-store.mjs";
-import { policyItem } from "./item-import-policy.mjs";
+import { policyItem, readItemImportPolicy } from "./item-import-policy.mjs";
 import { createHash } from "node:crypto";
+import { assertSafePath, catalogJSON } from "../catalog.mjs";
 export async function applyTcnoChanges(root, changes, options = {}) {
   return withRepositorySnapshot({ root }, () =>
     applyLocked(root, changes, options),
@@ -11,6 +12,7 @@ export async function applyTcnoChanges(root, changes, options = {}) {
 async function applyLocked(root, changes, { writer = writeFile } = {}) {
   if (changes.length > 600) throw Error("Import change limit");
   const prepared = [];
+  let policySnapshot;
   for (const change of changes) {
     const path = resolve(change.file),
       rel = relative(root, path);
@@ -22,6 +24,7 @@ async function applyLocked(root, changes, { writer = writeFile } = {}) {
       resolve(root, rel) !== path
     )
       throw Error("Import path outside workspace");
+    await assertSafePath(root, rel.replaceAll("\\", "/"), { optional: true });
     let before = null;
     try {
       before = await readFile(path);
@@ -29,6 +32,12 @@ async function applyLocked(root, changes, { writer = writeFile } = {}) {
       if (e.code !== "ENOENT") throw e;
     }
     let after = Buffer.from(change.text);
+    if (
+      change.expectedBefore !== undefined &&
+      change.expectedBefore !==
+        (before ? createHash("sha256").update(before).digest("hex") : null)
+    )
+      throw Error("Import target fingerprint changed; review again");
     if (
       before &&
       /^content\/catalog\/[^/]+\/items\//.test(rel.replaceAll("\\", "/"))
@@ -42,14 +51,26 @@ async function applyLocked(root, changes, { writer = writeFile } = {}) {
         );
       const old = JSON.parse(before),
         next = JSON.parse(after);
+      policySnapshot ||= await readItemImportPolicy(root);
       after = Buffer.from(
         JSON.stringify(
-          await policyItem(root, rel.replaceAll("\\", "/"), old, next),
+          await policyItem(
+            root,
+            rel.replaceAll("\\", "/"),
+            old,
+            next,
+            policySnapshot,
+          ),
           null,
           2,
         ) + "\n",
       );
     }
+    if (
+      rel.replaceAll("\\", "/").startsWith("content/catalog/") &&
+      rel.endsWith(".json")
+    )
+      after = Buffer.from(catalogJSON(JSON.parse(after)));
     if (after.length > 2_000_000) throw Error("Import record limit");
     if (before?.equals(after)) continue;
     prepared.push({ file: path, relative: rel, before, after });
@@ -60,6 +81,10 @@ async function applyLocked(root, changes, { writer = writeFile } = {}) {
     ".local/tcno-import-backups",
     Date.now() + "-" + Math.random().toString(16).slice(2),
   );
+  await assertSafePath(root, relative(root, backup).replaceAll("\\", "/"), {
+    optional: true,
+    directory: true,
+  });
   await mkdir(backup, { recursive: true });
   await writeFile(
     resolve(backup, "before.json"),
@@ -75,6 +100,9 @@ async function applyLocked(root, changes, { writer = writeFile } = {}) {
   const attempted = [];
   try {
     for (const entry of prepared) {
+      await assertSafePath(root, entry.relative.replaceAll("\\", "/"), {
+        optional: true,
+      });
       attempted.push(entry);
       await writer(entry.file, entry.after);
     }

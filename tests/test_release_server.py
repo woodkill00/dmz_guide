@@ -122,6 +122,12 @@ class ReleaseWatchdogTests(unittest.TestCase):
         self.assertLess(time.monotonic() - started, 3)
 
     def test_packager_does_not_include_verification_helper(self):
+        self._exercise_packager()
+
+    def test_packager_tracks_item_receipt_without_publishing_private_cache(self):
+        self._exercise_packager(with_item_receipt=True)
+
+    def _exercise_packager(self, with_item_receipt=False):
         # Execute the unchanged packager in an isolated synthetic fixture. The
         # helper is present in scripts but must never enter the static ZIP.
         for name in ('package-release.py', 'release_paths.py'):
@@ -140,6 +146,17 @@ class ReleaseWatchdogTests(unittest.TestCase):
             (self.root / name).write_text('{}')
         source_paths = [self.root / name for name in ('content/site.json', 'content/weapon-intel.json', 'content/weapon-acquisition.json', 'package.json', 'package-lock.json')]
         source_paths += [path for folder in ('src', 'schemas', 'scripts') for path in (self.root / folder).rglob('*') if path.is_file() and '__pycache__' not in path.parts and path.suffix not in ('.pyc', '.pyo')]
+        if with_item_receipt:
+            reference = self.root / 'content/references/item-sources-20261128.json'
+            reference.parent.mkdir(parents=True)
+            reference.write_text('{"version":1,"label":"synthetic-0"}')
+            source_paths.append(reference)
+            private = self.root / '.local/item-icons/synthetic.png'
+            private.parent.mkdir(parents=True)
+            private.write_bytes(b'fictional private image fixture')
+            backup = self.root / '.local/private-backups/synthetic.json'
+            backup.parent.mkdir(parents=True)
+            backup.write_text('{"fixture":true}')
         identity.pop('buildId')
         identity['sourceFiles'] = {path.relative_to(self.root).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest() for path in source_paths}
         identity['buildId'] = hashlib.sha256(json.dumps(identity, ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()
@@ -151,6 +168,24 @@ class ReleaseWatchdogTests(unittest.TestCase):
         with zipfile.ZipFile(self.root / 'release/dmz-guide-static.zip') as archive:
             self.assertIn('scripts/serve.mjs', archive.namelist())
             self.assertFalse(any('server-readiness' in name for name in archive.namelist()))
+            self.assertFalse(any('.local/' in name for name in archive.namelist()))
+            self.assertNotIn('content/references/item-sources-20261128.json', archive.namelist())
+        if with_item_receipt:
+            archive_path = self.root / 'release/dmz-guide-static.zip'
+            before_archive = archive_path.read_bytes()
+            before_reference = reference.read_bytes()
+            reference.write_text('{"version":1,"label":"synthetic-1"}')
+            result = subprocess.run([sys.executable, str(self.root / 'scripts/package-release.py')], capture_output=True, text=True, timeout=5)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn('Build source changed', result.stderr)
+            self.assertEqual(archive_path.read_bytes(), before_archive)
+            reference.write_bytes(before_reference)
+            reference.unlink()
+            result = subprocess.run([sys.executable, str(self.root / 'scripts/package-release.py')], capture_output=True, text=True, timeout=5)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn('Build source inventory changed', result.stderr)
+            self.assertEqual(archive_path.read_bytes(), before_archive)
+            reference.write_bytes(before_reference)
         # Fresh payload hashing must not disguise stale or changed build output.
         target = self.root / 'dist/index.html'
         target.write_bytes(PAGE + b' tampered')

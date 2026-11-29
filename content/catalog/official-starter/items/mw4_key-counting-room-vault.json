@@ -5,9 +5,11 @@
   "id": "mw4:key-counting-room-vault",
   "kind": "item",
   "name": "Counting Room Vault",
+  "rarity": "Epic",
   "sourceIds": [
     "source:key-directory-20261122",
-    "source:key-reference-5e7a280c4b5b"
+    "source:key-reference-5e7a280c4b5b",
+    "source:item-sources-20261128"
   ],
   "stats": [],
   "status": "observed",

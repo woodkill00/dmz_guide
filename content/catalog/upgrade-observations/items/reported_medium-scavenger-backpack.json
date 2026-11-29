@@ -5,8 +5,10 @@
   "id": "reported:medium-scavenger-backpack",
   "kind": "item",
   "name": "Medium Scavenger Backpack",
+  "rarity": "Epic",
   "sourceIds": [
-    "source:detonated-recipes-20261019"
+    "source:detonated-recipes-20261019",
+    "source:item-sources-20261128"
   ],
   "stats": [],
   "status": "unverified",

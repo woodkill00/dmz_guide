@@ -5,8 +5,10 @@
   "id": "reported:consumable-box",
   "kind": "item",
   "name": "Consumable Box",
+  "rarity": "Epic",
   "sourceIds": [
-    "source:owner-field-upgrades-20261109"
+    "source:owner-field-upgrades-20261109",
+    "source:item-sources-20261128"
   ],
   "stats": [],
   "status": "unverified",

@@ -127,6 +127,8 @@ if actual_output != identity.get('outputFiles'):
 source_paths = [root / name for name in ('content/site.json', 'content/weapon-intel.json', 'content/weapon-acquisition.json', 'package.json', 'package-lock.json')]
 if (root / 'content/codmunity-stats.json').is_file():
     source_paths.append(root / 'content/codmunity-stats.json')
+if (root / 'content/references/item-sources-20261128.json').is_file():
+    source_paths.append(root / 'content/references/item-sources-20261128.json')
 for name in ('src', 'schemas', 'scripts'):
     source_paths.extend(bounded_files(root / name, caches=True))
 if len(source_paths) > 50000 or {path.relative_to(root).as_posix() for path in source_paths} != set(identity.get('sourceFiles', {})):

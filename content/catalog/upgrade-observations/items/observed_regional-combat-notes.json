@@ -5,9 +5,11 @@
   "id": "observed:regional-combat-notes",
   "kind": "item",
   "name": "Regional Combat Notes",
+  "rarity": "Uncommon",
   "sourceIds": [
     "source:upgrade-observation-04",
-    "source:detonated-fob-20261025"
+    "source:detonated-fob-20261025",
+    "source:item-sources-20261128"
   ],
   "stats": [],
   "status": "observed",

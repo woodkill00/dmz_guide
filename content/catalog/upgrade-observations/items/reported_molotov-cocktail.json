@@ -5,8 +5,10 @@
   "id": "reported:molotov-cocktail",
   "kind": "item",
   "name": "Molotov Cocktail",
+  "rarity": "Common",
   "sourceIds": [
-    "source:detonated-recipes-20261019"
+    "source:detonated-recipes-20261019",
+    "source:item-sources-20261128"
   ],
   "stats": [],
   "status": "unverified",

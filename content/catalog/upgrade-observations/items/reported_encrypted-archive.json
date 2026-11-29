@@ -5,8 +5,10 @@
   "id": "reported:encrypted-archive",
   "kind": "item",
   "name": "Encrypted Archive",
+  "rarity": "Rare",
   "sourceIds": [
-    "source:detonated-fob-20261025"
+    "source:detonated-fob-20261025",
+    "source:item-sources-20261128"
   ],
   "stats": [],
   "status": "unverified",

@@ -3,6 +3,7 @@ import icons from "../content/item-icons.json" with { type: "json" };
 async function loadAuditIcons(root) {
   // Local collected art is optional. Never read or create a player profile.
   if (!location.pathname.startsWith("/items/")) return;
+  if (!root.querySelector("[data-inventory-icon]")) return;
   try {
     const response = await fetch("/local-item-icons-available.json");
     if (!response.ok) return;
@@ -38,6 +39,17 @@ async function loadAuditIcons(root) {
 }
 export function installItemAudit(root = document) {
   void loadAuditIcons(root);
+  for (const img of root.querySelectorAll("[data-picture-preview]")) {
+    const missing = () => {
+      if (!img.parentElement) return;
+      img.hidden = true;
+      const message = document.createElement("small");
+      message.textContent = "Local picture unavailable on this machine.";
+      img.parentElement.replaceWith(message);
+    };
+    img.addEventListener("error", missing, { once: true });
+    if (img.complete && !img.naturalWidth) missing();
+  }
   for (const input of root.querySelectorAll("[data-item-audit-search]")) {
     const filter = () => {
       const q = input.value.trim().toLowerCase();

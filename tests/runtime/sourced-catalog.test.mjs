@@ -311,7 +311,11 @@ test("032 FR006/008 portable source evidence and spoiler-safe progress projectio
   const sources = pack.sources.filter(
     (s) => s.type === "community" && s.url.startsWith("https://detonated.com/"),
   );
-  assert.equal(pack.sources.filter((s) => s.type === "community").length, 4);
+  assert.equal(pack.sources.filter((s) => s.type === "community").length, 5);
+  assert.equal(
+    pack.sources.find((s) => s.id === "source:item-sources-20261128").url,
+    "https://www.dmztracker.gg/items/",
+  );
   assert.equal(
     pack.sources.find((s) => s.id === "source:gamerant-ingredients-20261028")
       .url,

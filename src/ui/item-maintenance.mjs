@@ -51,7 +51,7 @@ function value(v, lookup, depth = 0) {
 }
 export function renderItemMaintenance(entries) {
   return (
-    '<h1>Item audit</h1><p>Review item definitions, uses and evidence. Repository edits leave your inventory unchanged.</p><label>Find an item<input type="search" data-item-audit-search maxlength="200"></label><label><input type="checkbox" data-audit-gaps> Missing category, rarity or description only</label><p data-item-audit-count role="status"></p>' +
+    '<h1>Item audit</h1><p>Review item definitions, uses and evidence. Repository edits leave your inventory unchanged.</p><a class="button" href="/items/pictures/">Review collected pictures & sources</a><label>Find an item<input type="search" data-item-audit-search maxlength="200"></label><label><input type="checkbox" data-audit-gaps> Missing category, rarity or description only</label><p data-item-audit-count role="status"></p>' +
     entries
       .filter(({ pack }) => !isFixture(pack))
       .map(({ key, pack }) => {
