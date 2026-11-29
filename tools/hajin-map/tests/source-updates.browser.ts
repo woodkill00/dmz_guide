@@ -451,7 +451,9 @@ export async function runSourceUpdatesBrowser(parent, fixture) {
     );
     await openLegacyMapSection(page,"source-codmunity");
     await page.locator("#key-loaded-source-master-codmunity").waitFor();
-    assert.equal(await page.locator("[data-workspace-provider]").count(), 0);
+    const unloaded = await page.locator('[data-workspace-provider]').evaluateAll(nodes => nodes.map(node => node.dataset.workspaceProvider).sort());
+    const expectedUnloaded = Object.keys(sourcePolicies).filter(id => !ids.includes(id)).flatMap(id => [id,id]).sort();
+    assert.deepEqual(unloaded, expectedUnloaded);
     assert.equal((await read()).snapshots.length, 5);
     // A workspace transaction failure must leave both the old workspace and server activation untouched.
     contentChange = true;
