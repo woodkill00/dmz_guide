@@ -1,5 +1,6 @@
 import { assert, boundedWalk, ID, parseBounded } from "../content/limits.mjs";
 import { validateSourceEdits } from "./page-source-edits.mjs";
+import { validateFieldPolicies } from "./item-update-policy.mjs";
 export const PAGE_LIMITS = Object.freeze({
   bytes: 262144,
   sections: 32,
@@ -143,11 +144,16 @@ export function validatePageDocument(
   );
   exact(
     doc,
-    "version target revision baseFingerprint sections deletedAnchors sourceEdits",
+    "version target revision baseFingerprint sections deletedAnchors sourceEdits" +
+      (Object.hasOwn(doc, "fieldPolicies") ? " fieldPolicies" : ""),
   );
+  if (Object.hasOwn(doc, "fieldPolicies"))
+    validateFieldPolicies(doc.fieldPolicies);
   validateSourceEdits(doc.sourceEdits);
   assert(doc.version === 1, "Unsupported page document version");
   const t = validatePageTarget(doc.target);
+  if (Object.hasOwn(doc, "fieldPolicies"))
+    assert(t.adapter === "catalog", "Field policies require a catalog target");
   if (target)
     assert(
       JSON.stringify(t) === JSON.stringify(validatePageTarget(target)),

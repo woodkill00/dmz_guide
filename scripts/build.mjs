@@ -152,6 +152,14 @@ async function generate(dist) {
     title: "Add or edit items",
     body: renderItemMaintenance(catalog.entries),
     page: "item-maintenance",
+    scripts: ["/assets/src/client/item-audit.mjs"],
+  });
+  pages.push({
+    path: "/items/audit/",
+    title: "Item audit",
+    body: renderItemMaintenance(catalog.entries),
+    page: "item-maintenance",
+    scripts: ["/assets/src/client/item-audit.mjs"],
   });
   for (const record of allRecords(packs)) {
     const entry = catalog.entries.find(

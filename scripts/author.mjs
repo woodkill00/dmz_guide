@@ -2,6 +2,7 @@ import workspaceAssets from "../src/ui/site-tools-assets.json" with { type: "jso
 import { LOCAL_SERVICE_PORTS } from "../src/domain/local-services.mjs";
 import { parseSpecialTarget, registerSpecialTarget } from "./page-adapters.mjs";
 import { renderPageEditor } from "../src/ui/page-editor-page.mjs";
+import { renderItemMaintenance } from "../src/ui/item-maintenance.mjs";
 import { createPageEditorStore } from "./page-editor-store.mjs";
 import { createPageEditorTools } from "./page-editor-tools.mjs";
 import { resolvePresentation } from "../src/ui/presentation-config.mjs";
@@ -35,6 +36,9 @@ const staticFiles = new Set([
   "src/domain/key-item-links.mjs",
   "src/domain/key-item-links.json",
   "src/client/page-editor.mjs",
+  "src/client/item-audit.mjs",
+  "src/content/item-icons.json",
+  "src/domain/item-update-policy.mjs",
   "src/client/page-editor-media.mjs",
   "src/client/page-editor-experience.mjs",
   "src/domain/editor-experience.mjs",
@@ -470,6 +474,20 @@ export async function createAuthorServer({
             });
           if (url.pathname === "/api/catalog" && !url.search)
             return respond(res, 200, await store.read());
+          if (url.pathname === "/api/item-audit" && !url.search) {
+            if (
+              !tokenMatches(req.headers["x-author-token"], token) ||
+              Date.now() >= expiresAt
+            )
+              throw new AuthorError(
+                "FORBIDDEN",
+                "Current local author session required",
+                403,
+              );
+            return respond(res, 200, {
+              html: renderItemMaintenance((await store.read()).entries),
+            });
+          }
           if (url.pathname === "/api/changes" && !url.search)
             return respond(res, 200, await store.changes());
           if (url.pathname === "/api/recovery" && !url.search)

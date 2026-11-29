@@ -1,30 +1,211 @@
 import { servicePath } from "../domain/local-services.mjs";
+import { renderItemIcon } from "./item-card.mjs";
 import {
   escapeHTML as e,
   isFixture,
   displayRecord,
   recordUrl,
 } from "./render.mjs";
-import { itemCreatePath, authorPath } from "../content/author-target.mjs";
+import { authorPath, itemCreatePath } from "../content/author-target.mjs";
 import {
-  compareItems,
   itemSection,
   itemRarity,
+  compareItems,
 } from "../domain/inventory-items.mjs";
+const label = (k) =>
+  k.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/^./, (x) => x.toUpperCase());
+function value(v, lookup, depth = 0) {
+  if (depth > 5) return "More detail in editor";
+  if (v === null) return "Unknown";
+  if (Array.isArray(v))
+    return v.length
+      ? "<ul>" +
+          v
+            .map((x) => "<li>" + value(x, lookup, depth + 1) + "</li>")
+            .join("") +
+          "</ul>"
+      : "None recorded";
+  if (typeof v === "object")
+    return (
+      "<dl>" +
+      Object.entries(v)
+        .map(
+          ([k, x]) =>
+            "<dt>" +
+            e(label(k)) +
+            "</dt><dd>" +
+            value(x, lookup, depth + 1) +
+            "</dd>",
+        )
+        .join("") +
+      "</dl>"
+    );
+  const r = lookup.get(v);
+  return r
+    ? r.recordType === "asset"
+      ? e(r.title || r.id)
+      : r.recordType === "source"
+        ? '<a href="' + e(r.url) + '">' + e(r.title) + "</a>"
+        : '<a href="' + e(recordUrl(r)) + '">' + e(r.name || r.title) + "</a>"
+    : e(String(v));
+}
 export function renderItemMaintenance(entries) {
-  const catalogs = entries.filter(({ pack }) => !isFixture(pack));
-  return `<h1>Add or edit items</h1><p>Choose a catalog, then add a missing definition or edit an existing item. Quantities are recorded separately in <a href="/inventory/">Inventory</a>.</p><p><a href="/items/">All items</a> · <a href="/editor/">Private local editor</a></p><details class="panel"><summary>How saving works</summary><p>Repository changes use local Content Studio (default port 4174). Start it with <code>npm run author</code>. Add an item name, enter its category, rarity, source and other fields, change the catalog content version, validate, preview and explicitly save. Rebuild the site to display those changes. Existing player quantities remain tied to stable item IDs; review the content-rebind preview in Settings after catalog updates.</p><p>Use the private editor for your own local pack. Unrecorded rarity means unknown; no list here claims complete coverage of every game item. Links below select an exact catalog and never create or save an item automatically.</p></details>${catalogs
-    .map(({ key, pack }) => {
-      const groups = new Map();
-      for (const item of [...pack.items]
-        .filter((i) => !i.spoiler)
-        .map((i) => displayRecord({ ...i, pack }))
-        .sort(compareItems)) {
-        const category = itemSection(item);
-        if (!groups.has(category)) groups.set(category, []);
-        groups.get(category).push(item);
-      }
-      return `<section class="panel"><h2>${e(pack.title)}</h2><p>${e(pack.coverage.note)}</p><p>${pack.items.length} item definitions · ${pack.items.filter((i) => !i.rarity).length} without recorded rarity</p><p><a class="button" data-add-item href="${e(servicePath("author", itemCreatePath({ packKey: key, packId: pack.id })))}" rel="noreferrer">Add item to this catalog ↗</a> <a href="/inventory/?pack=${encodeURIComponent(pack.id)}">Open its inventory</a></p>${[...groups].map(([category, items]) => `<details><summary>${e(category)} (${items.length})</summary><div class="table-scroll"><table><thead><tr><th scope="col">Item</th><th scope="col">Rarity</th><th scope="col">Edit</th></tr></thead><tbody>${items.map((i) => `<tr><th scope="row"><a href="${e(recordUrl({ ...i, recordType: "item" }))}">${e(i.name)}</a></th><td>${e(itemRarity(i))}</td><td><a data-edit-item href="${e(servicePath("author", authorPath({ packKey: key, packId: pack.id, id: i.id, intent: "compose" })))}">Edit<span class="sr-only"> ${e(i.name)}</span></a></td></tr>`).join("")}</tbody></table></div></details>`).join("")}</section>`;
-    })
-    .join("")}`;
+  return (
+    '<h1>Item audit</h1><p>Review item definitions, uses and evidence. Repository edits leave your inventory unchanged.</p><label>Find an item<input type="search" data-item-audit-search maxlength="200"></label><label><input type="checkbox" data-audit-gaps> Missing category, rarity or description only</label><p data-item-audit-count role="status"></p>' +
+    entries
+      .filter(({ pack }) => !isFixture(pack))
+      .map(({ key, pack }) => {
+        const lookup = new Map(
+          [
+            "items",
+            "recipes",
+            "objectives",
+            "locations",
+            "guides",
+            "sources",
+            "assets",
+          ].flatMap((g) =>
+            (pack[g] || [])
+              .filter((r) => !r.spoiler)
+              .map((r) => [
+                r.id,
+                {
+                  ...r,
+                  recordType:
+                    g === "items"
+                      ? "item"
+                      : g === "objectives"
+                        ? "objective"
+                        : g.slice(0, -1),
+                },
+              ]),
+          ),
+        );
+        const groups = new Map();
+        for (const i of pack.items
+          .filter((i) => !i.spoiler)
+          .map((i) => displayRecord({ ...i, pack }))
+          .sort(compareItems)) {
+          const c = itemSection(i);
+          if (!groups.has(c)) groups.set(c, []);
+          groups.get(c).push(i);
+        }
+        return (
+          '<section class="panel"><h2>' +
+          e(pack.title) +
+          '</h2><a data-add-item href="' +
+          e(
+            servicePath(
+              "author",
+              itemCreatePath({ packKey: key, packId: pack.id }),
+            ),
+          ) +
+          '">Add item</a>' +
+          [...groups]
+            .map(
+              ([c, items]) =>
+                '<details class="panel" data-audit-category><summary>' +
+                e(c) +
+                " · " +
+                items.length +
+                '</summary><div class="card-grid">' +
+                items
+                  .map((i) => {
+                    const gaps = ["category", "rarity", "description"].filter(
+                      (k) => !i[k] || /^(unknown|unverified)$/i.test(i[k]),
+                    );
+                    const uses = ["recipes", "objectives"].flatMap((g) =>
+                      (pack[g] || [])
+                        .filter(
+                          (r) =>
+                            !r.spoiler &&
+                            (r.inputs?.some((x) => x.itemId === i.id) ||
+                              r.output?.itemId === i.id ||
+                              r.requirements?.some((x) => x.itemId === i.id)),
+                        )
+                        .map((r) => ({ r, g })),
+                    );
+                    return (
+                      '<article class="record-card" data-audit-card data-item-id="' +
+                      e(i.id) +
+                      '" data-gaps="' +
+                      gaps.length +
+                      '" data-search="' +
+                      e(
+                        (
+                          i.name +
+                          " " +
+                          (i.aliases || []).join(" ") +
+                          " " +
+                          c +
+                          " " +
+                          itemRarity(i)
+                        ).toLowerCase(),
+                      ) +
+                      '"><h3><a href="' +
+                      e(recordUrl({ ...i, recordType: "item" })) +
+                      '">' +
+                      e(i.name) +
+                      "</a></h3>" +
+                      renderItemIcon(i, { packId: pack.id, size: "compact" }) +
+                      "<p>" +
+                      e(itemRarity(i)) +
+                      (gaps.length ? " · Missing " + e(gaps.join(", ")) : "") +
+                      '</p><a data-edit-item data-record-id="' +
+                      e(i.id) +
+                      '" href="' +
+                      e(
+                        servicePath(
+                          "author",
+                          authorPath({
+                            packKey: key,
+                            packId: pack.id,
+                            id: i.id,
+                            intent: "compose",
+                          }),
+                        ),
+                      ) +
+                      '">Edit fields and update rules</a><details><summary>All information</summary><dl>' +
+                      Object.entries(i)
+                        .filter(([k]) => !["pack", "recordType"].includes(k))
+                        .map(
+                          ([k, v]) =>
+                            "<dt>" +
+                            e(label(k)) +
+                            "</dt><dd>" +
+                            value(v, lookup) +
+                            "</dd>",
+                        )
+                        .join("") +
+                      "</dl></details><details><summary>Used in · " +
+                      uses.length +
+                      "</summary>" +
+                      uses
+                        .map(
+                          ({ r, g }) =>
+                            '<p><a href="' +
+                            e(
+                              recordUrl({
+                                ...r,
+                                recordType:
+                                  g === "recipes" ? "recipe" : "objective",
+                              }),
+                            ) +
+                            '">' +
+                            e(r.name || r.title) +
+                            "</a></p>",
+                        )
+                        .join("") +
+                      "</details></article>"
+                    );
+                  })
+                  .join("") +
+                "</div></details>",
+            )
+            .join("") +
+          "</section>"
+        );
+      })
+      .join("")
+  );
 }

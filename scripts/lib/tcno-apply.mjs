@@ -1,10 +1,14 @@
 import { readFile, writeFile, mkdir, unlink } from "node:fs/promises";
 import { resolve, relative, sep, isAbsolute } from "node:path";
-export async function applyTcnoChanges(
-  root,
-  changes,
-  { writer = writeFile } = {},
-) {
+import { withRepositorySnapshot } from "../author-store.mjs";
+import { policyItem } from "./item-import-policy.mjs";
+import { createHash } from "node:crypto";
+export async function applyTcnoChanges(root, changes, options = {}) {
+  return withRepositorySnapshot({ root }, () =>
+    applyLocked(root, changes, options),
+  );
+}
+async function applyLocked(root, changes, { writer = writeFile } = {}) {
   if (changes.length > 600) throw Error("Import change limit");
   const prepared = [];
   for (const change of changes) {
@@ -24,7 +28,28 @@ export async function applyTcnoChanges(
     } catch (e) {
       if (e.code !== "ENOENT") throw e;
     }
-    const after = Buffer.from(change.text);
+    let after = Buffer.from(change.text);
+    if (
+      before &&
+      /^content\/catalog\/[^/]+\/items\//.test(rel.replaceAll("\\", "/"))
+    ) {
+      if (
+        change.expectedBefore !==
+        createHash("sha256").update(before).digest("hex")
+      )
+        throw Error(
+          "Item changed or missing expected fingerprint; review again",
+        );
+      const old = JSON.parse(before),
+        next = JSON.parse(after);
+      after = Buffer.from(
+        JSON.stringify(
+          await policyItem(root, rel.replaceAll("\\", "/"), old, next),
+          null,
+          2,
+        ) + "\n",
+      );
+    }
     if (after.length > 2_000_000) throw Error("Import record limit");
     if (before?.equals(after)) continue;
     prepared.push({ file: path, relative: rel, before, after });

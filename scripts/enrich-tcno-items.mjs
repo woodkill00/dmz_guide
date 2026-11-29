@@ -2,8 +2,9 @@ import { ensureLootTypeGuides } from "../src/domain/loot-types.mjs";
 import { applyTcnoChanges } from "./lib/tcno-apply.mjs";
 import { referenceDescription } from "./lib/tcno-data.mjs";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFile, readdir } from "node:fs/promises";
-import { resolve } from "node:path";
+import { resolve, relative } from "node:path";
 import { readCatalog, catalogJSON } from "./catalog.mjs";
 import { validatePack } from "../src/content/validate.mjs";
 const root = resolve(import.meta.dirname, ".."),
@@ -230,6 +231,15 @@ if (process.argv.includes("--apply")) {
   const stage = async (file, text) =>
     pending.push({
       file,
+      expectedBefore: catalog.files.has(
+        relative(root, file).replaceAll("\\", "/"),
+      )
+        ? createHash("sha256")
+            .update(
+              catalog.files.get(relative(root, file).replaceAll("\\", "/")),
+            )
+            .digest("hex")
+        : undefined,
       text: file.startsWith(dir)
         ? Buffer.from(catalogJSON(JSON.parse(text))).toString("utf8")
         : text,

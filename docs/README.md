@@ -1,5 +1,7 @@
 # Documentation
 
+- [Item audit workspace](item-audit.md): grouped definitions, missing facts, repository editing and manual source-update locks.
+
 - [User task lists](../user-tasks/README.md): deferred hands-on tasks and instructions, starting with Android Chrome/TalkBack testing.
 
 - [Site reliability](reliability.md): current content-gap reports, journey/layout checks, CI suite boundaries and the deferred final recovery workpackage.

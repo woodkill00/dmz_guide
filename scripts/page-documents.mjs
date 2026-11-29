@@ -137,6 +137,11 @@ export async function readPageDocuments(
       },
     );
     validateSourceEdits(document.sourceEdits);
+    if (Object.hasOwn(document, "fieldPolicies"))
+      assert(
+        resolved.group === "items",
+        "Field policies require an item record",
+      );
     if (checkBase)
       assert(
         document.baseFingerprint ===

@@ -1,0 +1,2 @@
+# Research
+Item maintenance currently only shows table/name/rarity; page editor omits absent strings, so missing rarity cannot be added. Existing compose editor handles validated saves, stale revisions, pictures and related records; use it. Store policy in optional page document metadata, not player profile or disguised source claim. TCNO writes need common-lock policy enforcement. Audit shows all known fields and links owning related definitions.
