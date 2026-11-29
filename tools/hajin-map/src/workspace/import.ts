@@ -1,7 +1,8 @@
 import { parseSnapshot } from "./validation.ts";
 import type { SourceSnapshot } from "./types.ts";
 import { requireCapability, sourcePolicies } from "./policy.ts";
-import {isQuarantinedHajinRecord} from '../map/source-scope.ts';
+import { isQuarantinedHajinRecord } from "../map/source-scope.ts";
+import { validateDMZHubCapture } from "../map/dmzhub-registration.mjs";
 export async function sha256(bytes: Uint8Array): Promise<string> {
   return [
     ...new Uint8Array(
@@ -114,6 +115,7 @@ export function adaptOfficial(
   sourceId = "official",
 ): SourceSnapshot {
   const v = raw as any;
+  if (sourceId === "dmzhub") validateDMZHubCapture(v);
   if (
     v?.schemaVersion !== 1 ||
     v.sourcePage !== sourcePolicies[sourceId]?.page ||
@@ -132,6 +134,7 @@ export function adaptOfficial(
     JSON.stringify({
       schemaVersion: 1,
       sourceId,
+      ...(sourceId === "dmzhub" ? { sourceCapture: v } : {}),
       snapshotId: `${sourceId}-${String(date).replace(/[^\w-]/g, "-")}`,
       capturedAt: date,
       sourceRevision: String(date),
@@ -154,46 +157,65 @@ export function adaptOfficial(
         id: c.id,
         path: [c.group, c.name],
       })),
-      records: v.records.map((r: any) => {
-        const reference=sourceId==='mapgenie'&&r.placement==='reference'&&r.x===null&&r.y===null&&[r.sourceX,r.sourceY].every(n=>typeof n==='number'&&Number.isFinite(n)&&n>=0&&n<=1024);
-        if (
-          r.mapId !== "hajin" ||
-          r.coordinateSpaceVersion !== applicability.coordinateVersion ||
-          !reference&&(!Number.isFinite(r.x) ||
-          !Number.isFinite(r.y) ||
-          r.x < 0 ||
-          r.y < 0 ||
-          r.x > 1 ||
-          r.y > 1)
-        )
-          throw new Error("Invalid official coordinates.");
-        return {
-          id: r.id,
-          categoryId: r.category,
-          title: r.name,
-          rawGeometry: reference?{kind:'unplaced'}:{ kind: "point", x: r.x * 4096, y: r.y * 4096 },
-          applicability: {
-            ...applicability,
-            floor:
-              typeof r.floor === "number" && Number.isFinite(r.floor)
-                ? String(r.floor)
-                : typeof r.floor === "string" &&
-                    r.floor.length > 0 &&
-                    r.floor.length <= 100
-                  ? r.floor
-                  : null,
-          },
-          activityClaim: { state: "unknown", observedAt: null },
-          upstreamRefs:
-            sourceId === "official" ? ["activision-official-guide"] : [],
-          evidence: [
-            {
-              note: `Imported owner-local ${sourcePolicies[sourceId].name} claim; not independently verified.${reference?` Reference card outside terrain; source board position ${r.sourceX}, ${r.sourceY}.`:''}${typeof r.notes === "string" ? " " + r.notes.slice(0, 3500) : ""}`,
-              url: sourcePolicies[sourceId].page,
+      records: v.records
+        .map((r: any) => {
+          const reference =
+            ["mapgenie", "dmzhub"].includes(sourceId) &&
+            r.placement === "reference" &&
+            r.x === null &&
+            r.y === null &&
+            [r.sourceX, r.sourceY].every(
+              (n) =>
+                typeof n === "number" &&
+                Number.isFinite(n) &&
+                n >= 0 &&
+                n <= (sourceId === "dmzhub" ? 4096 : 1024),
+            );
+          if (
+            r.mapId !== "hajin" ||
+            r.coordinateSpaceVersion !== applicability.coordinateVersion ||
+            (!reference &&
+              (!Number.isFinite(r.x) ||
+                !Number.isFinite(r.y) ||
+                r.x < 0 ||
+                r.y < 0 ||
+                r.x > 1 ||
+                r.y > 1))
+          )
+            throw new Error("Invalid official coordinates.");
+          return {
+            id: r.id,
+            categoryId: r.category,
+            title: r.name,
+            rawGeometry: reference
+              ? { kind: "unplaced" }
+              : { kind: "point", x: r.x * 4096, y: r.y * 4096 },
+            applicability: {
+              ...applicability,
+              floor:
+                typeof r.floor === "number" && Number.isFinite(r.floor)
+                  ? String(r.floor)
+                  : typeof r.floor === "string" &&
+                      r.floor.length > 0 &&
+                      r.floor.length <= 100
+                    ? r.floor
+                    : null,
             },
-          ],
-        };
-      }).filter((r:any)=>!isQuarantinedHajinRecord(sourceId,r.id)),
+            activityClaim: { state: "unknown", observedAt: null },
+            upstreamRefs:
+              sourceId === "official" ? ["activision-official-guide"] : [],
+            evidence: [
+              {
+                note: `Imported owner-local ${sourcePolicies[sourceId].name} claim; not independently verified.${reference ? ` ${sourceId === "dmzhub" ? "Unplaced outside reviewed raster support; source position" : "Reference card outside terrain; source board position"} ${r.sourceX}, ${r.sourceY}.` : ""}${typeof r.notes === "string" ? " " + r.notes.slice(0, 3500) : ""}`,
+                url:
+                  sourceId === "dmzhub"
+                    ? `${sourcePolicies[sourceId].page}?point=${encodeURIComponent(r.id)}`
+                    : sourcePolicies[sourceId].page,
+              },
+            ],
+          };
+        })
+        .filter((r: any) => !isQuarantinedHajinRecord(sourceId, r.id)),
     }),
     sourceId,
   );

@@ -1,7 +1,9 @@
 import { createHash } from "node:crypto";
+import {validateDMZHubCapture} from '../src/map/dmzhub-registration.mjs';
 export const canonicalDigest =
   "377393bf8bb36140ee97702e2ce3950acc7f62841f9bf66f9a9adc8a9f740acb";
 export const sites = Object.freeze({
+  dmzhub: { page: "https://dmzhub.gg/maps/hajin" },
   official: {
     page: "https://www.callofduty.com/guides/modernwarfare4/dmz-maps/hajin",
   },
@@ -58,8 +60,8 @@ const recordValue = (r) => ({
   ...r,
   notes: r.notes ?? "",
   floor: r.floor ?? null,
-  x: r.x===null?null:Math.round(r.x * 1e9) / 1e9,
-  y: r.y===null?null:Math.round(r.y * 1e9) / 1e9,
+  x: r.x === null ? null : Math.round(r.x * 1e9) / 1e9,
+  y: r.y === null ? null : Math.round(r.y * 1e9) / 1e9,
 });
 export const semantic = (capture, icons = {}) =>
   digest(
@@ -103,6 +105,7 @@ export function diffCaptures(old, next) {
   };
 }
 export function validateCapture(value, id) {
+  if(id==='dmzhub')validateDMZHubCapture(value);
   if (
     !sites[id] ||
     value?.schemaVersion !== 1 ||
@@ -138,7 +141,23 @@ export function validateCapture(value, id) {
     cats.add(c.id);
   }
   for (const r of value.records) {
-    const geometryValid=r.placement==='reference'?id==='mapgenie'&&r.x===null&&r.y===null&&[r.sourceX,r.sourceY].every(v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=1024):r.placement===undefined&&[r.x,r.y].every(v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=1);
+    const geometryValid =
+      r.placement === "reference"
+        ? ["mapgenie","dmzhub"].includes(id) &&
+          r.x === null &&
+          r.y === null &&
+          [r.sourceX, r.sourceY].every(
+            (v) =>
+              typeof v === "number" &&
+              Number.isFinite(v) &&
+              v >= 0 &&
+              v <= (id==='dmzhub'?4096:1024),
+          )
+        : r.placement === undefined &&
+          [r.x, r.y].every(
+            (v) =>
+              typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 1,
+          );
     if (
       !text(r.id, 100) ||
       !/^[\w.:-]+$/.test(r.id) ||

@@ -39,13 +39,25 @@ node scripts/capture-x01.mjs --assets
 
 The script fetches only the exact COD Central X01 page and two pinned raster URLs, validates size/type/hash, updates the source marker snapshot and writes images under `public/maps/x01/codcentral/`. Inspect the snapshot diff before committing a later refresh. If the source image hash changes, the command stops for review.
 
-The separate DMZHub snapshot contains 125 public source features: 76 on the first floor and 49 on the second. For its local-only floor tiles and category icons, run from `tools/hajin-map/` with Edge available:
+The separate DMZHub snapshot contains125 public source features:76 on the first floor and49 on the second. Live comparison on2026-11-29 found no marker/category/floor changes. Normal headed Edge can access the public feeds even when direct/headless requests receive403; no bypass, account token or personal browser profile is used.
+
+From the repository root, with Edge and map dependencies installed, run:
+
+```powershell
+.\scripts\refresh-dmzhub.ps1
+```
+
+This stages fresh metadata/markers and validates/reviews the draft. It does not automatically apply source changes or update image files. `-ReviewOnly` checks the existing draft offline; `-Assets` explicitly also runs the existing local-only tile/icon downloader. They cannot be combined. Capture preflight rejects linked or unsafe output paths; optional asset downloads use the existing collector and are not a crash-atomic asset transaction.
+
+The bounded, hash-bound last-check receipt is ignored `.local/x01-dmzhub/last-check.json`. A newer check date does not invent a changed source record: timestamp-only/order-only captures report unchanged, and the checked-in snapshot stays intact. Invalid/stale drafts preserve the previous receipt. If material changes are found, open the unified [X01 workbench](http://127.0.0.1:4173/map/x01/), expand **Review source update**, select **DMZHub**, choose `.local/x01-dmzhub/snapshot.json`, then **Review file** and **Apply reviewed update**. This applies through the existing private-workspace controls, not a repository commit. Provider frame/revision changes stop for adapter review. The provider-only viewer remains at `/map/x01-dmzhub.html`.
+
+The original collector remains available from `tools/hajin-map/`:
 
 ```text
 node scripts/capture-dmzhub-x01.mjs --assets
 ```
 
-This opens the normal DMZHub page in a headed Playwright browser, captures its public metadata and both complete floor feeds, validates the bounded point/line geometry, and downloads 32 level-2 tiles and the referenced WebP icons under ignored `public/maps/x01/dmzhub/`. It writes a review draft to ignored `.local/x01-dmzhub/snapshot.json`; compare it with the checked-in snapshot before a refresh. If the public page cannot load, the command stops. Both X01 pages keep their marker lists available when local images are absent. Their markers are shown on their own provider images; cross-provider matches are not inferred from names or grid labels. See the [COD Central assessment](../specs/074-x01-secondary-map/sources.md) and [DMZHub coverage assessment](../specs/075-x01-dmzhub-coverage/analysis.md).
+This opens the normal DMZHub page in a headed Playwright browser, captures its public metadata and both complete floor feeds, validates the bounded point/line geometry, and downloads32 level-2 tiles and the referenced WebP icons under ignored `public/maps/x01/dmzhub/`. It writes a review draft to ignored `.local/x01-dmzhub/snapshot.json`; prefer the root launcher for its additional path checks and receipt. If the public page cannot load, capture stops and existing source data remains available. The root launcher stops before reviewing an unsuccessful capture. Both X01 pages keep their marker lists available when local images are absent. Their markers are shown on their own provider images; cross-provider matches are not inferred from names or grid labels. See the [COD Central assessment](../specs/074-x01-secondary-map/sources.md), [DMZHub coverage assessment](../specs/075-x01-dmzhub-coverage/analysis.md) and [refresh workflow](../specs/116-dmzhub-refresh/spec.md).
 
 When current Hajin capture assets are installed, both X01 views reuse Hajin's active symbols and pin shape for matching Exfil, Ammo Armor Cache, Safe, Bounty, Spawn and Key types. Emergency Exfil uses the Exfil symbol while keeping its own label. Key Rooms and other X01-only types retain their source icons. If a Hajin icon is missing, the X01 view falls back to its source symbol; no Hajin workspace state is read or changed.
 
@@ -219,3 +231,12 @@ Combined map categories and every website section each have their own Show all /
 Click a marker, then choose **Edit** beside **Back** in the left panel. Edit the name, type/category, image X/Y, notes, evidence, floor/build, verification, icon and available gameplay/screenshot/geometry fields, then choose **Save changes**. Cancel leaves stored data unchanged; unsaved edits retain the existing departure guard.
 
 Imported and reviewed markers save as a linked private override in My points. Their original capture/review data remains unchanged, and the original marker is suppressed while the override exists. Re-editing updates the same point. Deleting the override through My points restores the source representation. Overrides follow the My points toggle and their original website/category (or reviewed-map) toggle. Source IDs/capture attribution are retained as provenance, not editable claim fields. Backups from this updated app retain the link and edited fields; older apps may reject the new optional origin field.
+# DMZHub comparison and source checks (feature117)
+
+Open the map's **DMZHub · source status** disclosure in map updates, or above either X01 view. **Check maps** uses a fresh normal Edge session to collect public map data. **Check references** checks the finite public catalog directories. A visible Edge window is intentional; no personal browser profile is used. Cancellation stops the owned check and retains previous successful data. Source challenges remain blocked; no challenge bypass is attempted.
+
+**Review X01 draft** on the workbench loads the existing preview; inspect it and explicitly Apply to your private workspace. It never updates a catalog or inventory automatically. Exact source-marker links are available from X01 details. **Compare reference data** opens searchable provider sections and item identity/alias matches with current-versus-provider field differences and links to existing pages/editors. A match is not factual approval. Unavailable canonical data, printer scope, ownership, incomplete pagination and directory-only content are labelled.
+
+Ignored local candidates are bounded under `.local/dmzhub117/live/`; raw research remains local. Status distinguishes captured data, attempted/blocked checks, live X01 comparison and the older offline file-review receipt. Hajin uses a separately reviewed, domain-limited raster registration:677 positions are mapped and seven full geometries remain explicitly unplaced. The whole-image registration gate is unchanged. The regular map includes DMZHub as a sixth source with its own category masks and existing name/location duplicate suppression. Status reports the active layer's validated counts. No player progress is stored here.
+
+For a source-only owner-local preview, run `node tools/hajin-map/scripts/install-dmzhub-hajin.mjs`; add `--activate` to explicitly activate that reviewed result through the existing source-update transaction. The command preserves other source heads and writes rollback copies under ignored `.local/dmzhub117/activation-backups/`. Normal **Update map sources** now includes configured DMZHub and rechecks its64tile fingerprints, reviewed evidence and full-shape support before staging. Changed frames keep the previous capture. It never changes inventory/progression or browser masks.

@@ -9,6 +9,7 @@ import {
 import { mapEntry } from "../src/domain/map-routes.mjs";
 import { referencePlugin } from "../tools/hajin-map/server/reference-plugin.mjs";
 import { sourceUpdatePlugin } from "../tools/hajin-map/server/source-update-plugin.mjs";
+import { dmzhubPlugin } from "../tools/hajin-map/server/dmzhub-plugin.mjs";
 const types = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
@@ -43,6 +44,7 @@ export function createMapHandler({
       },
     };
     referencePlugin().configureServer(adapter);
+    dmzhubPlugin({ root, enabled: updates }).configureServer(adapter);
     sourceUpdatePlugin({
       root: join(root, "tools/hajin-map"),
       enabled: updates,

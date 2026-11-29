@@ -1,6 +1,6 @@
 # User task lists
 
-Tasks here require the user's device or observations. Check off only actions actually performed. Deferred tasks are not passing tests.
+Tasks here track deferred reviews, verification and work requiring the user's device or observations. Check off only actions actually performed. Deferred tasks are not passing tests.
 
 See [today's tracking list](today.md) for the current work order and deferred tasks.
 
@@ -8,5 +8,6 @@ See [today's tracking list](today.md) for the current work order and deferred ta
 | --- | --- | --- |
 | [Android Chrome and TalkBack testing](android-testing.md) | Deferred by owner on 2026-11-28; not tested | You are ready to connect the Android phone and test the local site |
 | [Item data and picture review](item-data-review.md) | Deferred by owner on 2026-11-29; not approved | You explicitly resume item-data and picture review |
+| [Remaining reference, map, Orders/upgrade and weapon audits](today.md) | Deferred by owner on2026-11-29; not verified | You explicitly resume the relevant audit scope |
 
 Each task includes instructions and a result template. Keep account details, personal inventory, device serial numbers and private screenshots out of these repository documents. Backup/recovery remains a separate last follow-up.

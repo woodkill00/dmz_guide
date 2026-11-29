@@ -9,6 +9,7 @@ import { renderMainNavigation } from "../../src/ui/site-navigation.mjs";
 import { defineConfig, loadEnv } from "vite";
 import { fileURLToPath } from "node:url";
 import { sourceUpdatePlugin } from "./server/source-update-plugin.mjs";
+import { dmzhubPlugin } from "./server/dmzhub-plugin.mjs";
 const root = fileURLToPath(new URL(".", import.meta.url));
 const unified = process.env.DMZ_UNIFIED_SITE === "1";
 export default defineConfig(({ mode }) => ({
@@ -26,6 +27,7 @@ export default defineConfig(({ mode }) => ({
       },
     },
     referencePlugin(),
+    dmzhubPlugin({root:fileURLToPath(new URL("../../",import.meta.url)),enabled:loadEnv(mode,root,"DMZ_").DMZ_ENABLE_SOURCE_UPDATES === "1"}),
     {
       name: "shared-page-navigation",
       transformIndexHtml: {

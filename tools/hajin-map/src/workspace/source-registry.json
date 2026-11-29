@@ -227,10 +227,10 @@
         "/items",
         "/missions",
         "/orders",
-        "/recipes",
+        "/3d-printer",
         "/upgrades",
         "/weapons",
-        "/weapon-manuals",
+        "/weapons/manuals",
         "/keys"
       ]
     },

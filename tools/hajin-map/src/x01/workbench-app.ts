@@ -1,3 +1,4 @@
+import { mountDMZHubStatus } from "./dmzhub-status.ts";
 import { mapMarkup, mapURL } from '../site-paths.ts';
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -8,6 +9,8 @@ import codRaw from "./codcentral-snapshot.json";
 import {
   hubCategory,
   hubName,
+  hubFeatureURL,
+  hubContextReferences,
   validateHubSnapshot,
   type HubSnapshot,
 } from "./dmzhub-model.ts";
@@ -553,8 +556,10 @@ function renderDetails() {
     const codRow = cod.markers.find((row) => row.id === selectedId);
     if (codRow) host.append(node("p", codRow.description));
     const hubRow = hub.markers.find((row) => row.id === selectedId);
-    if (hubRow)
+    if (hubRow) {
       host.append(node("p", hubCategory(hub, hubRow.categoryId).name));
+      const sourceLink=node("a","Open exact DMZHub marker");sourceLink.href=hubFeatureURL(hub,hubRow);sourceLink.target="_blank";sourceLink.rel="noopener noreferrer";host.append(sourceLink);for(const context of hubContextReferences(hub,hubRow)){const a=node("a",context.label);a.href=context.url;a.target="_blank";a.rel="noopener noreferrer";host.append(node("p",""),a);}
+    }
   }
   const link = document.createElement("a");
   link.href = mapURL(`/x01-workspace.html?floor=${stop.floor}&marker=${encodeURIComponent(stop.id)}`);
@@ -1111,3 +1116,5 @@ loadSharedHajinIcons().then((icons) => {
   sharedIcons = icons;
   render();
 });
+
+const hubStatusParent=document.querySelector(".wb-head");if(hubStatusParent)mountDMZHubStatus(hubStatusParent);

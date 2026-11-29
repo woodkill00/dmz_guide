@@ -1,4 +1,5 @@
-import { mapURL } from '../site-paths.ts';
+import { mountDMZHubStatus } from "../x01/dmzhub-status.ts";
+import { mapURL } from "../site-paths.ts";
 import { sourceImpacts } from "./operations.ts";
 import { sourceChanges } from "./field-guide.ts";
 import { el, button, note } from "./dom.ts";
@@ -250,7 +251,7 @@ export function createSourceUpdates(
         ) ||
         !Array.isArray(p.entries) ||
         p.entries.length < 1 ||
-        p.entries.length > 5 ||
+        p.entries.length > 6 ||
         !Array.isArray(p.descriptors) ||
         p.descriptors.length !== p.entries.length ||
         p.entries.some(
@@ -352,7 +353,10 @@ export function createSourceUpdates(
         sourcePolicies[o.id].capability === "referenceOnly"
       )
         authorizeLocalCapture(o.id, "Owner-enabled local update service.");
-      const response = await fetch(mapURL(d.snapshot), { signal, cache: "no-store" });
+      const response = await fetch(mapURL(d.snapshot), {
+        signal,
+        cache: "no-store",
+      });
       const bytes = await boundedBytes(response, 2 * 1024 * 1024);
       if ((await sha256(bytes)) !== d.snapshotDigest)
         throw Error("Staged source digest changed.");
@@ -753,9 +757,11 @@ export function createSourceUpdates(
     }
   }
   void capabilities();
+  const disposeHubStatus = mountDMZHubStatus(root);
   return {
     root,
     destroy() {
+      disposeHubStatus();
       disposed = true;
       statusObserver?.disconnect();
       controller?.abort();

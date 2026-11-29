@@ -1,8 +1,9 @@
-import { mapURL } from '../site-paths.ts';
+import { mapURL } from "../site-paths.ts";
 import type { MarkerSource } from "./marker-sources";
 import { sourcePolicies, authorizeLocalCapture } from "../workspace/policy.ts";
 import { hajin } from "./hajin.ts";
 import { boundedBytes } from "./bounded-input.ts";
+import { domainVersion, reviewedDomain } from "./dmzhub-registration.mjs";
 
 /** Owner-enabled, same-origin captures only. Never requests a provider website. */
 export function localProviderSources(value: unknown): MarkerSource[] {
@@ -23,14 +24,16 @@ export function localProviderSources(value: unknown): MarkerSource[] {
     !data ||
     data.version !== 1 ||
     !Array.isArray(data.sources) ||
-    data.sources.length > 4
+    data.sources.length > 5
   )
     throw new Error("Invalid local provider manifest.");
   const ids = new Set<string>();
-  return data.sources.map((s) => {
+  return data.sources.map<MarkerSource>((s) => {
     if (
       !s ||
-      !["codmunity", "wzstats", "codcentral",'mapgenie'].includes(s.id) ||
+      !["codmunity", "wzstats", "codcentral", "mapgenie", "dmzhub"].includes(
+        s.id,
+      ) ||
       ids.has(s.id) ||
       typeof s.authorization !== "string" ||
       !s.authorization.trim() ||
@@ -52,6 +55,11 @@ export function localProviderSources(value: unknown): MarkerSource[] {
       );
     ids.add(s.id);
     const p = sourcePolicies[s.id];
+    const labelCategories: Record<string, "major" | "minor"> = {};
+    if (s.id === "dmzhub") {
+      labelCategories.poiLabel = "major";
+      labelCategories.poiLabelSecondary = "minor";
+    }
     return {
       id: s.id,
       name: p.name,
@@ -60,8 +68,14 @@ export function localProviderSources(value: unknown): MarkerSource[] {
       snapshot: `/maps/hajin/providers/${s.id}/markers.json`,
       snapshotDigest: s.snapshotDigest,
       iconDirectory: `/maps/hajin/providers/${s.id}/icons/`,
-      labelCategories: {},
-      recordLink: () => p.page,
+      labelCategories,
+      recordLink: (id) =>
+        p.id === "dmzhub" &&
+        /^f_[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(
+          id,
+        )
+          ? `${p.page}?point=${encodeURIComponent(id)}`
+          : p.page,
     };
   });
 }
@@ -103,9 +117,15 @@ export async function loadLocalProviderSources(): Promise<MarkerSource[]> {
       if (
         evidence.snapshotDigest !== source.snapshotDigest ||
         evidence.registration.canonicalDigest !== source.canonicalDigest ||
-        evidence.registrationVersion !== "reviewed-affine-v1"
+        !(
+          (evidence.registrationVersion === "reviewed-affine-v1" &&
+            source.id !== "dmzhub") ||
+          (source.id === "dmzhub" &&
+            evidence.registrationVersion === domainVersion)
+        )
       )
         throw new Error("Registration is not bound to this local capture.");
+      if (source.id === "dmzhub") reviewedDomain(evidence.registrationProof);
     }
     for (const source of data.sources)
       authorizeLocalCapture(source.id, source.authorization);

@@ -19,6 +19,7 @@ import {
   validAffine,
 } from "./source-contract.mjs";
 import { collectSource } from "./source-collectors.mjs";
+import {reviewedDomain,domainVersion} from '../src/map/dmzhub-registration.mjs';
 const absent = (e) => e?.code === "ENOENT";
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
 export class SourceUpdates {
@@ -95,7 +96,7 @@ export class SourceUpdates {
         value.version !== 1 ||
         value.canonicalDigest !== canonicalDigest ||
         !Array.isArray(value.sources) ||
-        value.sources.length > 5 ||
+        value.sources.length > 6 ||
         new Set(value.sources.map((s) => s.id)).size !== value.sources.length
       )
         throw Error("Invalid current capture pointer.");
@@ -137,10 +138,10 @@ export class SourceUpdates {
         2 * 1024 * 1024,
       );
     } catch (e) {
-      if (id !== "mapgenie" || descriptor || !absent(e)) throw e;
+      if (!["mapgenie","dmzhub"].includes(id) || descriptor || !absent(e)) throw e;
       const capture = {
         schemaVersion: 1,
-        sourcePage: sites.mapgenie.page,
+        sourcePage: sites[id].page,
         capturedAt: "1970-01-01T00:00:00.000Z",
         categories: [],
         records: [],
@@ -174,6 +175,12 @@ export class SourceUpdates {
   }
   async registration(id, authorization) {
     if (id === "official") return null;
+    if(id==='dmzhub'){
+      const file=path.join(this.root,'public/maps/hajin/providers/dmzhub/registration.local.json'),bytes=await this.bytes(file,1024*1024);
+      if(digest(bytes)!==authorization?.dmzhub?.registrationDigest)throw Error('DMZHub registration authorization changed.');
+      const receipt=JSON.parse(bytes);if(receipt.version!==domainVersion||typeof receipt.reviewedBy!=='string'||!receipt.reviewedBy.trim()||!Number.isFinite(Date.parse(receipt.reviewedAt)))throw Error('Reviewed DMZHub registration required.');
+      const domain=reviewedDomain(receipt.proof);return {...domain,proof:receipt.proof,canonicalDigest,sourceSize:[4096,4096]};
+    }
     let bytes;
     if (id === "mapgenie") {
       const expected = authorization?.mapgenie?.registrationDigest;
@@ -297,7 +304,7 @@ export class SourceUpdates {
     const jobs=[];
     for(const file of files.slice(0,64)){
       const id=file.slice(0,-5);
-      try{const j=await this.freshJob(id);jobs.push({id,state:['collecting','ready','activated','cancelled'].includes(j.state)?j.state:'unknown',createdAt:typeof j.createdAt==='string'?j.createdAt.slice(0,40):'',reserved:!!j.reserved,outcomes:(j.outcomes??[]).slice(0,5).map(o=>({id:Object.hasOwn(sites,o.id)?o.id:'unknown',status:['checking','updated','unchanged','error'].includes(o.status)?o.status:'unknown',...Object.fromEntries(['added','changed','missing'].map(key=>[key,Number.isSafeInteger(o.diff?.[key])&&o.diff[key]>=0&&o.diff[key]<=5000?o.diff[key]:null]))}))});}
+      try{const j=await this.freshJob(id);jobs.push({id,state:['collecting','ready','activated','cancelled'].includes(j.state)?j.state:'unknown',createdAt:typeof j.createdAt==='string'?j.createdAt.slice(0,40):'',reserved:!!j.reserved,outcomes:(j.outcomes??[]).slice(0,6).map(o=>({id:Object.hasOwn(sites,o.id)?o.id:'unknown',status:['checking','updated','unchanged','error'].includes(o.status)?o.status:'unknown',...Object.fromEntries(['added','changed','missing'].map(key=>[key,Number.isSafeInteger(o.diff?.[key])&&o.diff[key]>=0&&o.diff[key]<=5000?o.diff[key]:null]))}))});}
       catch{jobs.push({id,state:'unreadable',createdAt:'',reserved:false,outcomes:[]});}
     }
     jobs.sort((a,b)=>b.createdAt.localeCompare(a.createdAt)||a.id.localeCompare(b.id));

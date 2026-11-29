@@ -1670,12 +1670,17 @@ export function mountWorkspace(
     { circle: L.CircleMarker; signature: string }
   >();
   let selectionOpen = false, deferredMapRedraw = false, redrawQueued = false;
+  let selectionPopup:L.Popup|undefined;
   function renderMarkers() {
     const localEdits=markerOrigins(state);
     if(modern&&selectionOpen&&paneHost?.snapshot().pending?.id.startsWith('map-selection-')){deferredMapRedraw=true;return;}
     deferredMapRedraw = false;
-    // Explicit data/filter refresh invalidates any prior selection, including standalone search popups.
-    viewer.map.closePopup();
+    // Stable imported markers own their popup; unrelated workspace paints must not close it.
+    // Hidden/replaced source markers are removed by their own layer reconciliation.
+    const owner=(selectionPopup as (L.Popup&{_source?:L.Layer&{getElement?:()=>HTMLElement}})|undefined)?._source;
+    const ownerId=owner?.getElement?.()?.dataset.sourceId;
+    const retainedSource=!!owner&&!!ownerId&&legacy.some(source=>source.id===ownerId)&&viewer.map.hasLayer(owner);
+    if(!retainedSource)viewer.map.closePopup();
     const activeCache = new Set<string>(),
       iconCounts = new Map<L.LayerGroup, number>();
     customLayer.clearLayers();
@@ -2637,7 +2642,7 @@ export function mountWorkspace(
     hide = () => bulk(false);
   document.querySelector("#key-show-all")!.addEventListener("click", show);
   document.querySelector("#key-hide-all")!.addEventListener("click", hide);
-  const popupOpened = () => { selectionOpen = true; };
+  const popupOpened = (event:L.PopupEvent) => { selectionOpen = true; selectionPopup=event.popup; };
   const popupClosed = () => {
     selectionOpen=false;
     if(deferredLegacyFilters&&!disposed){deferredLegacyFilters=false;applyLegacyFilters();}
@@ -2693,8 +2698,8 @@ export function mountWorkspace(
       if(paneHost){document.documentElement.dataset.uiMounted='071-v1';document.documentElement.dataset.uiAdapter='map-pane';}
       findButton.disabled = false;
       notice("Private workspace ready.");
-      refresh();
       applyLegacyFilters();
+      refresh();
       void plannerUI?.loadLocalGraph();plannerUI?.initialShare();
     } catch (e) {
       openButton.disabled = false;

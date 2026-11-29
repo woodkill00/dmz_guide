@@ -1,4 +1,4 @@
-import { mapURL } from '../site-paths.ts';
+import { mapURL } from "../site-paths.ts";
 import { sourcePolicies, authorizeLocalCapture } from "../workspace/policy.ts";
 import type { MarkerSource } from "./marker-sources.ts";
 import { boundedBytes } from "./bounded-input.ts";
@@ -37,11 +37,16 @@ export function captureSource(value: CaptureDescriptor): MarkerSource {
     snapshot: value.snapshot,
     snapshotDigest: value.snapshotDigest,
     iconDirectory: value.iconDirectory,
-    labelCategories:
-      p.id === "official"
-        ? { poiLabel: "major", poiLabelSecondary: "minor" }
-        : {},
-    recordLink: () => p.page,
+    labelCategories: ["official", "dmzhub"].includes(p.id)
+      ? { poiLabel: "major", poiLabelSecondary: "minor" }
+      : {},
+    recordLink: (id) =>
+      p.id === "dmzhub" &&
+      /^f_[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(
+        id,
+      )
+        ? `${p.page}?point=${encodeURIComponent(id)}`
+        : p.page,
   };
 }
 export async function loadCurrentCaptureSelection(): Promise<{
@@ -51,10 +56,13 @@ export async function loadCurrentCaptureSelection(): Promise<{
   const controller = new AbortController(),
     timer = setTimeout(() => controller.abort(), 5000);
   try {
-    const response = await fetch(mapURL("/maps/hajin/current-captures.local.json"), {
-      signal: controller.signal,
-      cache: "no-store",
-    });
+    const response = await fetch(
+      mapURL("/maps/hajin/current-captures.local.json"),
+      {
+        signal: controller.signal,
+        cache: "no-store",
+      },
+    );
     if (response.status === 404) return { present: false, sources: [] };
     const data = JSON.parse(
       new TextDecoder("utf-8", { fatal: true }).decode(
@@ -65,7 +73,7 @@ export async function loadCurrentCaptureSelection(): Promise<{
       data.version !== 1 ||
       data.canonicalDigest !== hajin.provenance.sha256 ||
       !Array.isArray(data.sources) ||
-      data.sources.length > 5 ||
+      data.sources.length > 6 ||
       new Set(data.sources.map((s: CaptureDescriptor) => s.id)).size !==
         data.sources.length
     )

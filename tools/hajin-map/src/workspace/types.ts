@@ -43,6 +43,7 @@ export interface SourceRecord {
   evidence: Evidence[];
 }
 export interface SourceSnapshot {
+  sourceCapture?:Json;
   schemaVersion: 1;
   sourceId: string;
   snapshotId: string;

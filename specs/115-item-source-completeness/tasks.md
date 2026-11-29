@@ -25,3 +25,5 @@
 - [x] T014 Repair the repeated60-second reproducibility-build deadline failure without extending it: profile the actual build, remove measured repeated topology lookup work, preserve byte-identical graph output and all guards, and rerun the original reproducibility/related topology checks. See build-performance-repair.md.
 
 - [x] T015 Repair the reproduced browser provenance-fixture overgeneralization: owner consumption retains null capture date/unknown build, dated provider captures retain their exact catalog provenance, all source IDs/provenance must match and no source implies verified build. Preserve31 cost rows/eight definitions and rerun the original three-engine journeys. See ci-verification.md; final exact-head GitHub checks remain the publication gate.
+
+- [x] T016 Record the owner's further audit deferral in the existing tracker/index, retain all unchecked acceptance work and recovery-last order, reconcile the completed delivery status, and verify counts/links/scope through repository checks and independent documentation review. See follow-up.md.

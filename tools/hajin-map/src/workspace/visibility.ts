@@ -6,6 +6,7 @@ export const defaultVisibility = (): VisibilityState => ({
     wzstats: true,
     codcentral: true,
     mapgenie: true,
+    dmzhub: true,
   },
   categoryMask: {
     official: {},
@@ -13,6 +14,7 @@ export const defaultVisibility = (): VisibilityState => ({
     wzstats: {},
     codcentral: {},
     mapgenie: {},
+    dmzhub: {},
   },
   curatedEnabled: true,
   customEnabled: true,
