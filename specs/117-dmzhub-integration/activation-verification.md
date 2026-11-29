@@ -23,3 +23,7 @@ The new browser first reproduced an existing stale initial counter:449copies wer
 The category test initially toggled an already-open disclosure closed; it now opens actual closed ancestors through their normal summary controls. It waits for the specifically requested mask value and revision to be confirmed in the new test context before testing selection. No test assertion was skipped or weakened.
 
 Final independent review closed PASS in reviewer-owned review-activation.md after repeating both browser suites at1360px/390px,10focused tests,306map tests, formatting/diff checks and inspecting terminal1271root tests and bothbuild logs. Source status confirms the active domain layer and the unified site is ready. The separate item-pagination taskT009 remains pending a valid provider response; it is not a Hajin activation blocker.
+
+## Publication browser fixture convergence
+
+CI passed map units and builds on Node22/24, then exposed an outdated provider-browser assertion: its four-source fixture assumed MapGenie was the only unloaded provider. The assertion now compares the exact sorted controls for every registry provider absent from the fixture, including DMZHub. Eight loaded markers and independent source visibility assertions remain unchanged. Independent review passed by inspection; the owning browser suite and hosted exact-head checks must pass before merge.
