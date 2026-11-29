@@ -8,7 +8,7 @@ import {
 } from "./reviewer-disclosures.mjs";
 import { openCatalogContext } from "./open-catalog-context.mjs";
 import { installPickerFocusDiagnostics } from "./picker-focus-diagnostics.mjs";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 
 const progressTraces = new WeakMap();
@@ -541,13 +541,28 @@ export async function runIndependentUpgradeJourneys({
       assert.equal(confirmation.type, "observation");
       assert.equal(confirmation.url, null);
       assert.equal(confirmation.reviewedAt, "2026-10-26");
+      assert.equal(confirmation.provenance.captureDate, null);
+      assert.equal(confirmation.provenance.buildStatus, "unknown");
       assert(
-        actual.sources.every(
-          (s) =>
-            s.provenance.captureDate === null &&
-            s.provenance.buildStatus === "unknown",
-        ),
-        "Consumption confirmation does not invent capture date or build proof",
+        actual.sources.every((s) => s.provenance.buildStatus === "unknown"),
+        "No source invents current-build proof",
+      );
+      const sourceDirectory = "content/catalog/upgrade-observations/sources";
+      const catalogSources = await Promise.all(
+        (await readdir(sourceDirectory))
+          .filter((name) => name.endsWith(".json"))
+          .map(async (name) =>
+            JSON.parse(await readFile(`${sourceDirectory}/${name}`, "utf8")),
+          ),
+      );
+      const provenanceRows = (sources) =>
+        sources
+          .map((source) => [source.id, source.provenance])
+          .sort(([a], [b]) => a.localeCompare(b));
+      assert.deepEqual(
+        provenanceRows(actual.sources),
+        provenanceRows(catalogSources),
+        "Every source retains its exact catalog provenance, including dated web captures",
       );
       assert(
         actual.prerequisites.every((v) => v === "unknown"),

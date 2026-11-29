@@ -5,10 +5,12 @@
   "id": "mw4:key-x01-vault-drc-locker",
   "kind": "item",
   "name": "X01 Vault DRC Locker Key",
+  "rarity": "Ultra",
   "sourceIds": [
     "source:key-directory-20261122",
     "source:key-reference-0bafb867d2d1",
-    "source:key-reference-a3147e38e43b"
+    "source:key-reference-a3147e38e43b",
+    "source:item-sources-20261128"
   ],
   "stats": [],
   "status": "observed",

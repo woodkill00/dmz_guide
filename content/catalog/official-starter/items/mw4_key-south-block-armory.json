@@ -5,9 +5,11 @@
   "id": "mw4:key-south-block-armory",
   "kind": "item",
   "name": "South Block Armory",
+  "rarity": "Legendary",
   "sourceIds": [
     "source:key-directory-20261122",
-    "source:key-reference-0bafb867d2d1"
+    "source:key-reference-0bafb867d2d1",
+    "source:item-sources-20261128"
   ],
   "stats": [],
   "status": "observed",

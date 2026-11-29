@@ -5,9 +5,11 @@
   "id": "mw4:electronics",
   "kind": "resource",
   "name": "Electronics",
+  "rarity": "Common",
   "sourceIds": [
     "source:fob",
-    "source:tcno-items-20261110"
+    "source:tcno-items-20261110",
+    "source:item-sources-20261128"
   ],
   "stats": [],
   "status": "observed",

@@ -7,6 +7,7 @@ import { pageKey } from "../src/domain/page-document.mjs";
 import { quickTrackerPage } from "../src/ui/quick-tracker.mjs";
 import { authorPath } from "../src/content/author-target.mjs";
 import { renderItemMaintenance } from "../src/ui/item-maintenance.mjs";
+import { renderItemPictureReview } from "../src/ui/item-picture-review.mjs";
 import { buildSiteTopology } from "../src/domain/site-topology.mjs";
 import { buildUnifiedIndex } from "../src/content/unified-index.mjs";
 import { missionAuditHref } from "../src/domain/mission-links.mjs";
@@ -52,7 +53,12 @@ import {
   renderSiteMap,
   renderMapWorkspace,
 } from "../src/ui/navigation-page.mjs";
-import { readCatalog, bundledSources, catalogJSON } from "./catalog.mjs";
+import {
+  readCatalog,
+  readCatalogFile,
+  bundledSources,
+  catalogJSON,
+} from "./catalog.mjs";
 import { validateKeyInventory } from "../src/content/key-reference.mjs";
 import { prepareBundledAssets, writeBundledAssets } from "./bundled-assets.mjs";
 import { readWeaponAcquisition } from "../src/content/weapon-acquisition.mjs";
@@ -82,9 +88,8 @@ async function generate(dist) {
   const schema = JSON.parse(
     await readFile(join(root, "schemas/pack.schema.json"), "utf8"),
   );
-  const { catalog, bundled, pageDocuments } = await withRepositorySnapshot(
-    { root },
-    async () => {
+  const { catalog, bundled, pageDocuments, itemPictureReceipt } =
+    await withRepositorySnapshot({ root }, async () => {
       const catalog = await readCatalog({ root, schema });
       const keyPack = catalog.entries.find(
         (e) => e.pack.id === "official:mw4-dmz-starter",
@@ -100,9 +105,43 @@ async function generate(dist) {
       const pageDocuments = await readPageDocuments(root, catalog);
       for (const [path, bytes] of pageDocuments.files)
         if (bytes) catalog.files.set(path, bytes);
-      return { catalog, bundled, pageDocuments };
-    },
-  );
+      let itemPictureReceipt;
+      try {
+        const path = "content/references/item-sources-20261128.json",
+          bytes = await readCatalogFile(root, path, 2_000_000);
+        itemPictureReceipt = JSON.parse(Buffer.from(bytes));
+        catalog.files.set(path, bytes);
+      } catch (error) {
+        if (
+          error.code !== "ENOENT" ||
+          !catalog.packs.every(
+            (p) => p.game.id === "fictional-training" || isFixture(p),
+          )
+        )
+          throw error;
+        itemPictureReceipt = {
+          version: 1,
+          capturedAt: "Fictional fixture",
+          sources: [],
+          facts: [],
+          details: [],
+          pictures: [],
+          items: catalog.entries.flatMap(({ pack }) =>
+            pack.items.map((i) => ({
+              packId: pack.id,
+              itemId: i.id,
+              sourcePages: [],
+            })),
+          ),
+          totals: {
+            items: catalog.packs.reduce((n, p) => n + p.items.length, 0),
+            discoveredPictures: 0,
+            outcomes: {},
+          },
+        };
+      }
+      return { catalog, bundled, pageDocuments, itemPictureReceipt };
+    });
   const packs = catalog.packs;
   const weaponIds = (await readWeaponAcquisition()).weapons.map((w) => w.id);
   const chapterIntel = await chapterOverrides(root);
@@ -160,6 +199,16 @@ async function generate(dist) {
     body: renderItemMaintenance(catalog.entries),
     page: "item-maintenance",
     scripts: ["/assets/src/client/item-audit.mjs"],
+  });
+  pages.push({
+    path: "/items/pictures/",
+    title: "Item pictures & source review",
+    body: renderItemPictureReview(catalog.entries, itemPictureReceipt),
+    page: "item-maintenance",
+    scripts: [
+      "/assets/src/client/item-audit.mjs",
+      "/assets/src/client/item-picture-review.mjs",
+    ],
   });
   for (const record of allRecords(packs)) {
     const entry = catalog.entries.find(
@@ -381,6 +430,15 @@ async function generate(dist) {
     });
   }
   await mkdir(join(dist, "assets/content/packs"), { recursive: true });
+  await emit(
+    join(dist, "assets/content/item-picture-review.json"),
+    JSON.stringify({
+      version: 1,
+      items: itemPictureReceipt.items,
+      pictures: itemPictureReceipt.pictures,
+      details: itemPictureReceipt.details,
+    }),
+  );
   const dashboardWeapons = (await readWeaponAcquisition()).weapons.map(
     ({ id, name, category }) => ({ id, name, category }),
   );

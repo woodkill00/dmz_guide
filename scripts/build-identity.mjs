@@ -83,6 +83,12 @@ export async function captureBuildSources(root) {
   } catch (error) {
     if (error.code !== "ENOENT") throw error;
   }
+  try {
+    await lstat(join(root, "content/references/item-sources-20261128.json"));
+    await walk("content/references/item-sources-20261128.json");
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+  }
   return sortedHashes(files);
 }
 export async function describeGit(root) {

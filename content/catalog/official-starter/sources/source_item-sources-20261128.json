@@ -1,0 +1,16 @@
+{
+  "id": "source:item-sources-20261128",
+  "provenance": {
+    "buildStatus": "unknown",
+    "captureDate": "2026-11-28",
+    "kind": "web",
+    "lineageKey": "dmztracker-items",
+    "observationKey": "items-20261128"
+  },
+  "publishedAt": "Not stated",
+  "reviewedAt": "2026-11-28",
+  "supports": "Exact-name rarity labels reported in the captured item directories; provider reports can be pre-release or outdated. See content/references/item-sources-20261128.json for per-item evidence and conflicts. Not gameplay verification.",
+  "title": "DMZTracker and DMZ Codex item-directory capture",
+  "type": "community",
+  "url": "https://www.dmztracker.gg/items/"
+}

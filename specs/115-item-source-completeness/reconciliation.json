@@ -1,0 +1,2768 @@
+{
+  "version": 1,
+  "baseline": {
+    "feature": "114",
+    "revision": "568f182d0dcae4bcbe2b4759605ad217f187805a",
+    "scopedFindings": 198,
+    "rarity": 143,
+    "picture": 55,
+    "overallFindings": 948,
+    "queueSHA256": "8ec86466df9bc42e09de7ef9429bc71feabfd6c82bee596c48732a06e23bdf69"
+  },
+  "current": {
+    "scopedFindings": 110,
+    "rarity": 65,
+    "picture": 45,
+    "overallFindings": 860,
+    "auditSHA256": "ebdb1c2803c5b8ff3040ffdd9a289312155f5ccebba629fda75966076c1c9a97"
+  },
+  "summary": {
+    "cleared": 88,
+    "clearedRarity": 78,
+    "clearedPicture": 10,
+    "remaining": 110,
+    "unrelatedFindingCount": 750,
+    "rawAdditionalFills": 3
+  },
+  "scopeNote": "Every cleared rarity/picture finding has its original stable identity and binding plus current correction evidence. All other finding categories retain their prior counts (750 total). Three additional raw-catalog fills are outside the quality-audit baseline scope; they are not counted as cleared findings.",
+  "rawAdditionalFills": [
+    {
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-mirae-electrical-room",
+      "name": "Mirae Electrical Room",
+      "field": "rarity",
+      "evidence": [
+        {
+          "page": "https://dmzcodex.com/items/mirae-electrical-room/",
+          "rarity": "rare",
+          "detailSHA256": "0d7d8fcb48b7470d678234bff567820417c9f8d52e2e8330f57a48265053f3e9"
+        }
+      ],
+      "value": "Rare",
+      "outcome": "applied"
+    },
+    {
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-counting-room-vault",
+      "name": "Counting Room Vault",
+      "field": "rarity",
+      "evidence": [
+        {
+          "page": "https://dmzcodex.com/items/counting-room-vault/",
+          "rarity": "epic",
+          "detailSHA256": "9f39c6ef6ea139e924ddeaaf4630596a59fbea7103bc69fbf1da7c70f398d631"
+        }
+      ],
+      "value": "Epic",
+      "outcome": "applied"
+    },
+    {
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-coin-mining-den",
+      "name": "Coin Mining Den",
+      "field": "rarity",
+      "evidence": [
+        {
+          "page": "https://dmzcodex.com/items/coin-mining-center/",
+          "rarity": "rare",
+          "detailSHA256": "34870dabc57129981e481c8734d6a01be176a3cc415c57f265478aa2dfb93d36"
+        }
+      ],
+      "value": "Rare",
+      "outcome": "applied"
+    }
+  ],
+  "dispositions": [
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Achemicals~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:chemicals",
+      "field": "rarity",
+      "baselineBinding": "15b6a993060f217aea6f1ea6bcf6343c44633fb6ac620bdb46d24358f45add7e",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Common",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/chemicals/",
+            "rarity": "common"
+          }
+        ]
+      }
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Asynthetics~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:synthetics",
+      "field": "rarity",
+      "baselineBinding": "acb7be2a86eef1a099ecfb1dbe9bf89525cacd8c65fb434e056558c1675d355e",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Common",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/synthetics/",
+            "rarity": "common"
+          }
+        ]
+      }
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Ametals~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:metals",
+      "field": "rarity",
+      "baselineBinding": "81c5ff2dcacf47005a045d2597c916eb9d541b41ee5e5f6b3573d10b671817f5",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Common",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/metals/",
+            "rarity": "common"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~observed%3Acash~picture",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "observed:cash",
+      "field": "picture",
+      "baselineBinding": "d813982df7d76e3b0c936795b65e505f14b30c31666fd294b442c9ad1bb51439",
+      "outcome": "remains-open",
+      "currentBinding": "d813982df7d76e3b0c936795b65e505f14b30c31666fd294b442c9ad1bb51439"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~observed%3Acash~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "observed:cash",
+      "field": "rarity",
+      "baselineBinding": "920dadde278bfa9663a27dec26818134c61ca61ae7e15818052596cb60d4d7ab",
+      "outcome": "remains-open",
+      "currentBinding": "920dadde278bfa9663a27dec26818134c61ca61ae7e15818052596cb60d4d7ab"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Admz-cash~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:dmz-cash",
+      "field": "rarity",
+      "baselineBinding": "9009978beca54037262028d62abd254f42f3a24e5a16d7093ec96fc1893f394e",
+      "outcome": "remains-open",
+      "currentBinding": "9009978beca54037262028d62abd254f42f3a24e5a16d7093ec96fc1893f394e"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Aelectronics~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:electronics",
+      "field": "rarity",
+      "baselineBinding": "13fd79135cdf3b2da5a85ad5c90074dc38488df761c39f09bde82f9ef95ca4b8",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Common",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/electronics/",
+            "rarity": "common"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Adegraded-execution-footage~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:degraded-execution-footage",
+      "field": "rarity",
+      "baselineBinding": "b39662eb1d08b501005a748b6d72dbf848570eb746278763ebdbf42a229865fa",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Rare",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://dmzcodex.com/items/degraded-execution-footage/",
+            "rarity": "rare",
+            "detailSHA256": "5d7e0bae8610f14e03be7110b1509117e57157ef47f9b0116792b349b4dbf6ea"
+          },
+          {
+            "page": "https://tools.tcno.co/dmz/fob",
+            "rarity": "rare",
+            "providerId": "7b5ea97f03abb18d",
+            "detailSHA256": "2f65dcbe9de9ca354b2064c9d810ef7c9e97eaad8ea551b89586a94d3947d064"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Anuclear-program-files~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:nuclear-program-files",
+      "field": "rarity",
+      "baselineBinding": "0567b7241fe3960e25bb3eae8ac2b9014f75c819529b0a82ad0d369d791fcad5",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Rare",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/nuclear-program-files/",
+            "rarity": "rare"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~observed%3Aregional-combat-notes~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "observed:regional-combat-notes",
+      "field": "rarity",
+      "baselineBinding": "0439cec4cc590e5770a2ecf064db4ef183967cc62ab24346d9e226a564ec9cd8",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Uncommon",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/regional-combat-notes/",
+            "rarity": "uncommon"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~observed%3Awmd-manifest~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "observed:wmd-manifest",
+      "field": "rarity",
+      "baselineBinding": "33c5f96afc5b428a41f86aa6edd423a9dde191bc2dbb440a977fd06c66e1732e",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Epic",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/wmd-manifest/",
+            "rarity": "epic"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~observed%3Aballistic-flight-logs~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "observed:ballistic-flight-logs",
+      "field": "rarity",
+      "baselineBinding": "0f9bca6dde42139bd1b66da03b9999c28e1b0182c5c449bc8fe38dc2a5949c7c",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Uncommon",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/ballistic-flight-logs/",
+            "rarity": "uncommon"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Aencrypted-archive~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:encrypted-archive",
+      "field": "rarity",
+      "baselineBinding": "e4cc5e7f615f822b9a14fb6554e791cd107fa71a61051f4fe80aa9d13c087a65",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Rare",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/encrypted-archive/",
+            "rarity": "rare"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~observed%3Aforeign-intelligence-targets~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "observed:foreign-intelligence-targets",
+      "field": "rarity",
+      "baselineBinding": "df8e61d350308f578dfebfcdb13b15a95f4281d345769796111b265daad29b60",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Epic",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://dmzcodex.com/items/foreign-intelligence-targets/",
+            "rarity": "epic",
+            "detailSHA256": "6cb05b58fe65d67f104fd3dee72603ab543a6e177b816eb275bb474be2e440f1"
+          },
+          {
+            "page": "https://tools.tcno.co/dmz/fob",
+            "rarity": "epic",
+            "providerId": "309eed58196431e2",
+            "detailSHA256": "2f65dcbe9de9ca354b2064c9d810ef7c9e97eaad8ea551b89586a94d3947d064"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Ainfantry-invasion-plans~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:infantry-invasion-plans",
+      "field": "rarity",
+      "baselineBinding": "76ba96e5b97731541a7ff036b047fd3383bc0ad6bb35ba40198395ed430511e6",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Uncommon",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/infantry-invasion-plans/",
+            "rarity": "uncommon"
+          }
+        ]
+      }
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3A50-gs~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:50-gs",
+      "field": "rarity",
+      "baselineBinding": "bd5385097b9f17be71bb60ed346ebf8dc58425e043e532551bc2ed30f03b191f",
+      "outcome": "remains-open",
+      "currentBinding": "bd5385097b9f17be71bb60ed346ebf8dc58425e043e532551bc2ed30f03b191f"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3A1-plate-armor-vest~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:1-plate-armor-vest",
+      "field": "rarity",
+      "baselineBinding": "7ea21eb7f4265aac94236712bd8136b7369d9a894eecda04ff1e0939eeabb986",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Uncommon",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/1-plate-armor-vest/",
+            "rarity": "uncommon"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3A2-plate-armor-vest~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:2-plate-armor-vest",
+      "field": "rarity",
+      "baselineBinding": "d67a9ecf86a56d624cca2e8ef7665a007bcc51a0a83330a6eb6da1b8a5ed9b01",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Rare",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/2-plate-armor-vest/",
+            "rarity": "rare"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3A2-plate-ballistic-gel-vest~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:2-plate-ballistic-gel-vest",
+      "field": "rarity",
+      "baselineBinding": "54c291ffd59ac3e3908b648ca7b1a2ec6ec004aa027523bea3740492f74063fd",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Epic",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/2-plate-ballistic-gel-vest/",
+            "rarity": "epic"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3A2-plate-helmet-armor-vest~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:2-plate-helmet-armor-vest",
+      "field": "rarity",
+      "baselineBinding": "4d602f07f23b5052fde0fbd7e6d9028c0de6cc880d4c35130200ea02b191edad",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Epic",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/2-plate-helmet-armor-vest/",
+            "rarity": "epic"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3A3-plate-armor-vest~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:3-plate-armor-vest",
+      "field": "rarity",
+      "baselineBinding": "821315ccf3a06b8bb56b1806ad34b279a707d59321a35bf9669a9b1ca7c3315c",
+      "outcome": "remains-open",
+      "currentBinding": "821315ccf3a06b8bb56b1806ad34b279a707d59321a35bf9669a9b1ca7c3315c"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3A3-plate-ballistic-gel-vest~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:3-plate-ballistic-gel-vest",
+      "field": "rarity",
+      "baselineBinding": "45dd26afe8b608c40a28a4c7b3412ad20455c6f5cc36661b296348281ca54dd9",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Ultra",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/3-plate-ballistic-gel-vest/",
+            "rarity": "ultra"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3A3-plate-helmet-armor-vest~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:3-plate-helmet-armor-vest",
+      "field": "rarity",
+      "baselineBinding": "68f96c213f4cf7179266ae2ff4a123e9669b3a8d47785a8b5d75f6906ad7d0c3",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Ultra",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/3-plate-helmet-armor-vest/",
+            "rarity": "ultra"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Aadvanced-uav~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:advanced-uav",
+      "field": "rarity",
+      "baselineBinding": "e7b6aa93505ac31ab7ec98b312856a073d6bd5eab8fcff6a93f086e8ff615290",
+      "outcome": "remains-open",
+      "currentBinding": "e7b6aa93505ac31ab7ec98b312856a073d6bd5eab8fcff6a93f086e8ff615290"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-air-base-access-card-multi-use~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-air-base-access-card-multi-use",
+      "field": "picture",
+      "baselineBinding": "e5ccf19ae798110d72e0cc5cc98c8dd5eaee0224ea6b4f2cf252bda6b89684fe",
+      "outcome": "remains-open",
+      "currentBinding": "e5ccf19ae798110d72e0cc5cc98c8dd5eaee0224ea6b4f2cf252bda6b89684fe"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-air-base-armory-card-single-use~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-air-base-armory-card-single-use",
+      "field": "picture",
+      "baselineBinding": "8680f5577d2cb3da777551e6e223bac6571808d8536b97db1c40b72161801699",
+      "outcome": "remains-open",
+      "currentBinding": "8680f5577d2cb3da777551e6e223bac6571808d8536b97db1c40b72161801699"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Aammo-box~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:ammo-box",
+      "field": "rarity",
+      "baselineBinding": "0b4861677f311a6309cee8357c0d258e10c424f8a8a2e0cd250126a2999d1ae4",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Uncommon",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://dmzcodex.com/items/ammo-box/",
+            "rarity": "uncommon",
+            "detailSHA256": "daebcd629093cb27a954edc17d13b118b96a13205d462eb02bdfe173d01c8a62"
+          }
+        ]
+      }
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Aapoc-338~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:apoc-338",
+      "field": "rarity",
+      "baselineBinding": "98fbca9170b669087cee13d1f8d85e243e25dc6186717ea7cea815194b457682",
+      "outcome": "remains-open",
+      "currentBinding": "98fbca9170b669087cee13d1f8d85e243e25dc6186717ea7cea815194b457682"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-x01-archive-closet~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-x01-archive-closet",
+      "field": "picture",
+      "baselineBinding": "5bd6fb95edaf5fade37025b244edc01dec7095fc0dad962270533e4dc7ea96c9",
+      "outcome": "cleared",
+      "proof": {
+        "assetId": "source-653b86baf2ed2513d5f8e4b8",
+        "file": "source-653b86baf2ed2513d5f8e4b8.png",
+        "sha256": "2c01889edc113cc95018184f337d530a322068daef89785b9a3629b124009bce",
+        "bytes": 188342,
+        "width": 512,
+        "height": 512,
+        "sourceURL": "https://dmzcodex.com/images/publish-ready-2026-11-09/items--archive-closet.png",
+        "sourcePage": "https://dmzcodex.com/items/archive-closet/",
+        "role": "item-art"
+      }
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-x01-archive-closet~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-x01-archive-closet",
+      "field": "rarity",
+      "baselineBinding": "610512698d1aa67d118aa485efca00e6368f25447a9129c369823495d26a64d9",
+      "outcome": "remains-open",
+      "currentBinding": "610512698d1aa67d118aa485efca00e6368f25447a9129c369823495d26a64d9"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Aarmor-box~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:armor-box",
+      "field": "rarity",
+      "baselineBinding": "e1a0f1a268a965a7f63c28da3bbe33970ba738374fc8d26ee263cbae28b4d323",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Rare",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/armor-box/",
+            "rarity": "rare"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Aartillery-beacon~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:artillery-beacon",
+      "field": "rarity",
+      "baselineBinding": "a4a3f647f64b21407490be7194ffc8247b4859fd1808b44435c8eb266dadf08a",
+      "outcome": "remains-open",
+      "currentBinding": "a4a3f647f64b21407490be7194ffc8247b4859fd1808b44435c8eb266dadf08a"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Aastaroth-57~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:astaroth-57",
+      "field": "rarity",
+      "baselineBinding": "e9592a309c9e6cb3bd222d0ca17fca1ad54e60760bdd837be8f8450c4ce85dcc",
+      "outcome": "remains-open",
+      "currentBinding": "e9592a309c9e6cb3bd222d0ca17fca1ad54e60760bdd837be8f8450c4ce85dcc"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Atcno-item-0b62efb247f433af~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:tcno-item-0b62efb247f433af",
+      "field": "rarity",
+      "baselineBinding": "257cd35c114f4cf94b81412223d2a0ca9e4386e505a706fe15d2bfef3876dc53",
+      "outcome": "remains-open",
+      "currentBinding": "257cd35c114f4cf94b81412223d2a0ca9e4386e505a706fe15d2bfef3876dc53"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-x01-audit-room~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-x01-audit-room",
+      "field": "picture",
+      "baselineBinding": "381f1e58630d9330549a5153778c8f06d9e540f3981cb8c8b42ed890cd9e9453",
+      "outcome": "cleared",
+      "proof": {
+        "assetId": "source-c6c1326ae2e7c2674cd7cd85",
+        "file": "source-c6c1326ae2e7c2674cd7cd85.png",
+        "sha256": "d3f8253c7dbf0c8a89b7a6aa8cb1ab2bb3c326707ccdbc9708d62dd8ec52d697",
+        "bytes": 184202,
+        "width": 512,
+        "height": 512,
+        "sourceURL": "https://dmzcodex.com/images/publish-ready-2026-11-09/items--audit-room.png",
+        "sourcePage": "https://dmzcodex.com/items/audit-room/",
+        "role": "item-art"
+      }
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Aaxion~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:axion",
+      "field": "rarity",
+      "baselineBinding": "88b0b655fae23abfb903b83348827c0a51fa3f8921badfa1b937fef261c39ad2",
+      "outcome": "remains-open",
+      "currentBinding": "88b0b655fae23abfb903b83348827c0a51fa3f8921badfa1b937fef261c39ad2"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Abandage~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:bandage",
+      "field": "rarity",
+      "baselineBinding": "6035bf533abb720ba063d850705cf07269ceb6679dd82e2d2d278adb8da22dfc",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Uncommon",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/bandage/",
+            "rarity": "uncommon"
+          }
+        ]
+      }
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-bank-branch-vault-access~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-bank-branch-vault-access",
+      "field": "picture",
+      "baselineBinding": "1dad4cc743dd760c214df45ed65a7667c53e1318b3f8346d6a4545366da27d4a",
+      "outcome": "remains-open",
+      "currentBinding": "1dad4cc743dd760c214df45ed65a7667c53e1318b3f8346d6a4545366da27d4a"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Abomb-glider~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:bomb-glider",
+      "field": "rarity",
+      "baselineBinding": "c63480a0f4daabfa880da524a2af69129059b7185aaae7bae4ae266dcf58a191",
+      "outcome": "remains-open",
+      "currentBinding": "c63480a0f4daabfa880da524a2af69129059b7185aaae7bae4ae266dcf58a191"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Abombing-run~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:bombing-run",
+      "field": "rarity",
+      "baselineBinding": "8ba6beb0ac4ba518bc976a692a46794705b889b805f4d3e43da8831ddf4aadd7",
+      "outcome": "remains-open",
+      "currentBinding": "8ba6beb0ac4ba518bc976a692a46794705b889b805f4d3e43da8831ddf4aadd7"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Ac4~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:c4",
+      "field": "rarity",
+      "baselineBinding": "3687eb363dbf55c744f43dc71e781427367b0cc81de9fdc69ceaee9523c047aa",
+      "outcome": "remains-open",
+      "currentBinding": "3687eb363dbf55c744f43dc71e781427367b0cc81de9fdc69ceaee9523c047aa"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Acare-package~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:care-package",
+      "field": "rarity",
+      "baselineBinding": "7fd6a096abf84c867056c8bf909229450fafb176ef8f90958ce85951a19d8698",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Rare",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/care-package/",
+            "rarity": "rare"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Aclaymore~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:claymore",
+      "field": "rarity",
+      "baselineBinding": "f284a417316b6efa2ecba227750c4b8714121f5f29a19f39e7c06517dc8c77a7",
+      "outcome": "remains-open",
+      "currentBinding": "f284a417316b6efa2ecba227750c4b8714121f5f29a19f39e7c06517dc8c77a7"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Acombat-drone~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:combat-drone",
+      "field": "rarity",
+      "baselineBinding": "5c737d0d5ecef8c6c9d8136dcf908507553fdc6d3e79681dc01441bb13325426",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Epic",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/combat-drone/",
+            "rarity": "epic"
+          }
+        ]
+      }
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-commandant-office~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-commandant-office",
+      "field": "picture",
+      "baselineBinding": "e1e1ea30cbb3ed43f59bf903003de0c10ef31a425dd96dc394fa5f53757250c4",
+      "outcome": "remains-open",
+      "currentBinding": "e1e1ea30cbb3ed43f59bf903003de0c10ef31a425dd96dc394fa5f53757250c4"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Aconcussion-grenade~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:concussion-grenade",
+      "field": "rarity",
+      "baselineBinding": "11633f761e92ee4ce0114c74577c208fc0ec211d2472c6a92be16299a11e6386",
+      "outcome": "remains-open",
+      "currentBinding": "11633f761e92ee4ce0114c74577c208fc0ec211d2472c6a92be16299a11e6386"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Aconsumable-box~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:consumable-box",
+      "field": "rarity",
+      "baselineBinding": "ac688a66e1997cc1c0dbe5b38a53d1f9dd6eb2188aeb598f116ceeabf4ebea21",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Epic",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/consumable-box/",
+            "rarity": "epic"
+          }
+        ]
+      }
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Acronen-squall~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:cronen-squall",
+      "field": "rarity",
+      "baselineBinding": "515cd015827d9dcb65d4974a3914896646e9f60d387b41c8fe8437891c59852c",
+      "outcome": "remains-open",
+      "currentBinding": "515cd015827d9dcb65d4974a3914896646e9f60d387b41c8fe8437891c59852c"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Acrossfire~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:crossfire",
+      "field": "rarity",
+      "baselineBinding": "373c54f2b96d55a190000c0eded7ee3b9053f30161098376b92606d8cbc017cb",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Ultra",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://dmzcodex.com/items/crossfire/",
+            "rarity": "ultra",
+            "detailSHA256": "d5624bccb3c102285f7e0b3c18b58195f4e189c989feff7b1e796ecf29ab4b5a"
+          },
+          {
+            "page": "https://tools.tcno.co/dmz/fob",
+            "rarity": "ultra",
+            "providerId": "19ab1e9c32406803",
+            "detailSHA256": "2f65dcbe9de9ca354b2064c9d810ef7c9e97eaad8ea551b89586a94d3947d064"
+          },
+          {
+            "page": "https://tools.tcno.co/dmz/fob",
+            "rarity": "ultra",
+            "providerId": "5b6d2ac15fe3ff37",
+            "detailSHA256": "2f65dcbe9de9ca354b2064c9d810ef7c9e97eaad8ea551b89586a94d3947d064"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Addos~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:ddos",
+      "field": "rarity",
+      "baselineBinding": "7614747f054d7ff80a5b19708af064a1a94111bdffbb17373c595470204db0f7",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Rare",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/ddos/",
+            "rarity": "rare"
+          }
+        ]
+      }
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-x01-deep-vault-106~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-x01-deep-vault-106",
+      "field": "picture",
+      "baselineBinding": "48c472c7d40ed27101fa64ca15514c4993313bf44f51ed0e8078ead394d498c1",
+      "outcome": "cleared",
+      "proof": {
+        "assetId": "source-69e33e750ec7fd20f703f3bc",
+        "file": "source-69e33e750ec7fd20f703f3bc.png",
+        "sha256": "23e8de498226e72a3f3267a8d305ac872525074bccea83fcff91d16c3f0f0143",
+        "bytes": 202863,
+        "width": 512,
+        "height": 512,
+        "sourceURL": "https://dmzcodex.com/images/publish-ready-2026-11-09/items--deep-vault-106.png",
+        "sourcePage": "https://dmzcodex.com/items/deep-vault-106/",
+        "role": "item-art"
+      }
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-x01-deep-vault-301~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-x01-deep-vault-301",
+      "field": "picture",
+      "baselineBinding": "f82979101cfe9eea9cb3dfe0e894b426fb64fe21082d17a006c420257287b59c",
+      "outcome": "cleared",
+      "proof": {
+        "assetId": "source-ba09012ac3a912550403bfe8",
+        "file": "source-ba09012ac3a912550403bfe8.png",
+        "sha256": "4fd1e951f3d31523915922fefba98cb468d32b0e2556ee128242f59d7db9136e",
+        "bytes": 190069,
+        "width": 512,
+        "height": 512,
+        "sourceURL": "https://dmzcodex.com/images/publish-ready-2026-11-09/items--deep-vault-301.png",
+        "sourcePage": "https://dmzcodex.com/items/deep-vault-301/",
+        "role": "item-art"
+      }
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-x01-deep-vault-406~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-x01-deep-vault-406",
+      "field": "picture",
+      "baselineBinding": "ef06a1a84d4f2e6b4690c5f152ad65c0decfc280e70fdeb18877c30dced7856c",
+      "outcome": "cleared",
+      "proof": {
+        "assetId": "source-c66e076c8e95a7373ca8b8b3",
+        "file": "source-c66e076c8e95a7373ca8b8b3.png",
+        "sha256": "87892fabce82c12a2341a4fc5c90900e6f8c4e7224d6082c64ffb87ff7abc117",
+        "bytes": 205308,
+        "width": 512,
+        "height": 512,
+        "sourceURL": "https://dmzcodex.com/images/publish-ready-2026-11-09/items--deep-vault-406.png",
+        "sourcePage": "https://dmzcodex.com/items/deep-vault-406/",
+        "role": "item-art"
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Adefibrillator~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:defibrillator",
+      "field": "rarity",
+      "baselineBinding": "df6336df72742c1498c05e39b78012a01ad5fa577c291db70f83b5a512413dfb",
+      "outcome": "remains-open",
+      "currentBinding": "df6336df72742c1498c05e39b78012a01ad5fa577c291db70f83b5a512413dfb"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Adisposable-parachute~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:disposable-parachute",
+      "field": "rarity",
+      "baselineBinding": "7dab00e546e105ba6085f1a14b1573dfb9d57cb076035fc9f6800d6edb523765",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Rare",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/parachute/",
+            "rarity": "rare"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Adoor-breacher-charge~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:door-breacher-charge",
+      "field": "rarity",
+      "baselineBinding": "52c8a185e58659d4659b3d9bd4ae991d6aa3c0ecb9623bc40bcce406aa97146c",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Ultra",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/door-breacher-charge/",
+            "rarity": "ultra"
+          }
+        ]
+      }
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-downtown-branch-lobby-main~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-downtown-branch-lobby-main",
+      "field": "picture",
+      "baselineBinding": "f26aaad61dbe5034889ae20e27867f8740b0f4cae6d2d06a36ce1b67bd572bd6",
+      "outcome": "remains-open",
+      "currentBinding": "f26aaad61dbe5034889ae20e27867f8740b0f4cae6d2d06a36ce1b67bd572bd6"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Adrill-charge~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:drill-charge",
+      "field": "rarity",
+      "baselineBinding": "515f8e240d256286a122a3112a384e54b386b8be4274a07850572bdca7e959bd",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Uncommon",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/drill-charge/",
+            "rarity": "uncommon"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Adurable-gas-mask~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:durable-gas-mask",
+      "field": "rarity",
+      "baselineBinding": "8ebcfa7750dfeb52ba58e1025b7d95a9d107f09bc79b0cd40690ed6a24c05736",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Epic",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/durable-gas-mask/",
+            "rarity": "epic"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Aelite-night-vision-goggles~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:elite-night-vision-goggles",
+      "field": "rarity",
+      "baselineBinding": "640a6ccfe97cde0d8958a1156cc836e569b7535422739d1eec0a2502c9b89837",
+      "outcome": "remains-open",
+      "currentBinding": "640a6ccfe97cde0d8958a1156cc836e569b7535422739d1eec0a2502c9b89837"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Afinn-lmg~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:finn-lmg",
+      "field": "rarity",
+      "baselineBinding": "0ed7e6264e418900a29bc94dddf5fcc0c1453eb86b4848783adf2bd7e0249bec",
+      "outcome": "remains-open",
+      "currentBinding": "0ed7e6264e418900a29bc94dddf5fcc0c1453eb86b4848783adf2bd7e0249bec"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-fire-station-storage~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-fire-station-storage",
+      "field": "picture",
+      "baselineBinding": "65450a0edf9f9385f17ad1cac79bb02c3602e09d27a76332e1399ed03fec177e",
+      "outcome": "remains-open",
+      "currentBinding": "65450a0edf9f9385f17ad1cac79bb02c3602e09d27a76332e1399ed03fec177e"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Aflash-grenade~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:flash-grenade",
+      "field": "rarity",
+      "baselineBinding": "743623515cecc9ad20eb5b6fa01d44dcf4dccb2a9479b60c6b8f1d5f33c75eaa",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Common",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/flash-grenade/",
+            "rarity": "common"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Afrag-grenade~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:frag-grenade",
+      "field": "rarity",
+      "baselineBinding": "c3a287088d5ffdf2e35e7c02764f7b1d9b9ae0132711859fcab168c5837c7ed7",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Common",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://dmzcodex.com/items/frag-grenade/",
+            "rarity": "common",
+            "detailSHA256": "f738d2f637804839523a7fbcad20945b7c8ec5732057b5a77cada769ab474eb3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Afss-carbon-edge-1095~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:fss-carbon-edge-1095",
+      "field": "rarity",
+      "baselineBinding": "5fc50d3955e3c2a0b2bb356bbbc1cc568f9de3d331ec3e3c5ed01e0b7e6c1f8e",
+      "outcome": "remains-open",
+      "currentBinding": "5fc50d3955e3c2a0b2bb356bbbc1cc568f9de3d331ec3e3c5ed01e0b7e6c1f8e"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Afulton-drop-marker~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:fulton-drop-marker",
+      "field": "rarity",
+      "baselineBinding": "f8f8e5d41698ac6bcae44ead751730d4b385fc8ce9bb5ec974ab828a8e7e5f71",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Ultra",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://dmzcodex.com/items/fulton-drop-marker/",
+            "rarity": "ultra",
+            "detailSHA256": "8e07fac7480100d00008c91adf02518077902500e8e4244c75fdc2ab32a63bc7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-gangbyeon-apartment-a~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-gangbyeon-apartment-a",
+      "field": "picture",
+      "baselineBinding": "42d10c23b50ba244acfd12305e180d798f5a8ed97384f175259fb34425a59fa0",
+      "outcome": "remains-open",
+      "currentBinding": "42d10c23b50ba244acfd12305e180d798f5a8ed97384f175259fb34425a59fa0"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-gangbyeon-apartment-a~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-gangbyeon-apartment-a",
+      "field": "rarity",
+      "baselineBinding": "2b007bc311e2ae3e6392534b7d1b1367c6e214a98ee8e29dc51e02fedc192aeb",
+      "outcome": "remains-open",
+      "currentBinding": "2b007bc311e2ae3e6392534b7d1b1367c6e214a98ee8e29dc51e02fedc192aeb"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Agas-mask~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:gas-mask",
+      "field": "rarity",
+      "baselineBinding": "9a01cdbc99c65291281abc9b83ec5ce3a85381605a6ebac00bdbbfc37e7af40b",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Rare",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/gas-mask/",
+            "rarity": "rare"
+          }
+        ]
+      }
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-gas-station-electrical-room~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-gas-station-electrical-room",
+      "field": "picture",
+      "baselineBinding": "1721d4c7f3422c7fced61ad9ec1df417b4bde45053e6b267072402a27a0353b4",
+      "outcome": "remains-open",
+      "currentBinding": "1721d4c7f3422c7fced61ad9ec1df417b4bde45053e6b267072402a27a0353b4"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-gorani-s-scout-overlook~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-gorani-s-scout-overlook",
+      "field": "picture",
+      "baselineBinding": "4bf9a29d07a7661ce29ef96ce6ac4c68966f9e939418658480d6fcd7fa8523bc",
+      "outcome": "cleared",
+      "proof": {
+        "assetId": "source-2ccc7bd071f291a3d63e1687",
+        "file": "source-2ccc7bd071f291a3d63e1687.png",
+        "sha256": "68fc944f8736db7cb53e9d3d220668ed3e7145a34b64cb06e3a8487789fe9d81",
+        "bytes": 14483,
+        "width": 128,
+        "height": 128,
+        "sourceURL": "https://dmzcodex.com/images/keys/goranis-scout-overlook.png",
+        "sourcePage": "https://dmzcodex.com/items/goranis-scout-overlook/",
+        "role": "item-art"
+      }
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-haejeok-radio-station~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-haejeok-radio-station",
+      "field": "picture",
+      "baselineBinding": "26906b48ab517859e7c895aecdf2a469b9b62772a483744c4152fab07d869c7d",
+      "outcome": "remains-open",
+      "currentBinding": "26906b48ab517859e7c895aecdf2a469b9b62772a483744c4152fab07d869c7d"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-hajin-art-center~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-hajin-art-center",
+      "field": "picture",
+      "baselineBinding": "89deb3066a2a8768db3b2a0d7c4fcbd640f51ac626d459c859fb496ae0c1b20d",
+      "outcome": "remains-open",
+      "currentBinding": "89deb3066a2a8768db3b2a0d7c4fcbd640f51ac626d459c859fb496ae0c1b20d"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-hajin-art-center~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-hajin-art-center",
+      "field": "rarity",
+      "baselineBinding": "1574b8d83e64ed4b831cc79798c29f842d4b045128ee149d6efbef880b5bf43c",
+      "outcome": "remains-open",
+      "currentBinding": "1574b8d83e64ed4b831cc79798c29f842d4b045128ee149d6efbef880b5bf43c"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-haksan-school-armory~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-haksan-school-armory",
+      "field": "picture",
+      "baselineBinding": "835a3cec4b5b9bb0e61bc82fb5b3189394ec17c55a1190a5bd979d95ae3e3cb9",
+      "outcome": "cleared",
+      "proof": {
+        "assetId": "source-4deec29d9e88052ea9ae32c6",
+        "file": "source-4deec29d9e88052ea9ae32c6.png",
+        "sha256": "4fae9c8a430fb1d763db9fba1e06be32bceef663fbfaee0c94f9d814c0aae347",
+        "bytes": 10190,
+        "width": 128,
+        "height": 128,
+        "sourceURL": "https://dmzcodex.com/images/items/haksan-school-armory--game-icon.png",
+        "sourcePage": "https://dmzcodex.com/items/haksan-school-armory/",
+        "role": "item-art"
+      }
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Ahan-86~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:han-86",
+      "field": "rarity",
+      "baselineBinding": "09e2d4085b6c3c3b6120170ee22f8005bb55469cf0b1095d83d2dc597bb8d061",
+      "outcome": "remains-open",
+      "currentBinding": "09e2d4085b6c3c3b6120170ee22f8005bb55469cf0b1095d83d2dc597bb8d061"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-hanex-guard-station~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-hanex-guard-station",
+      "field": "picture",
+      "baselineBinding": "319e0e22721073d07501edfcb912543698243b4e58dd62f0b6cefd9cb6d050e2",
+      "outcome": "remains-open",
+      "currentBinding": "319e0e22721073d07501edfcb912543698243b4e58dd62f0b6cefd9cb6d050e2"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-hanwoori-art-records-room~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-hanwoori-art-records-room",
+      "field": "picture",
+      "baselineBinding": "8ddfa080a497d3941f818a695873655cebbf80c8361f282b66cdc0c352350dee",
+      "outcome": "remains-open",
+      "currentBinding": "8ddfa080a497d3941f818a695873655cebbf80c8361f282b66cdc0c352350dee"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-hazard-storehouse~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-hazard-storehouse",
+      "field": "picture",
+      "baselineBinding": "d97599f41da4a6e0d064119f9e13556cd55a46e1c14c52ad5fafa24b8d92b819",
+      "outcome": "remains-open",
+      "currentBinding": "d97599f41da4a6e0d064119f9e13556cd55a46e1c14c52ad5fafa24b8d92b819"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Ahazmat-box~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:hazmat-box",
+      "field": "rarity",
+      "baselineBinding": "bf0c72452a8a70f209084f1a930548540279e0eff2c392b8d0ec8662160a9bb3",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Legendary",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/hazmat-box/",
+            "rarity": "legendary"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Aheartbeat-sensor~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:heartbeat-sensor",
+      "field": "rarity",
+      "baselineBinding": "a91a452658036b461a2ce2aec7c2181ac9895de8d9fca4d766059a78aa132326",
+      "outcome": "remains-open",
+      "currentBinding": "a91a452658036b461a2ce2aec7c2181ac9895de8d9fca4d766059a78aa132326"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-helicopter-key~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-helicopter-key",
+      "field": "picture",
+      "baselineBinding": "047cbbd4f2759fcb383bdc4f4c09bd0a00ef684e49c60ba566a8e862890f6366",
+      "outcome": "remains-open",
+      "currentBinding": "047cbbd4f2759fcb383bdc4f4c09bd0a00ef684e49c60ba566a8e862890f6366"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-helicopter-key~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-helicopter-key",
+      "field": "rarity",
+      "baselineBinding": "d97f1d79caa2a95e04e4d8a826841c27ddd26fb2ed4e75e8f7d2a4ad1773738a",
+      "outcome": "remains-open",
+      "currentBinding": "d97f1d79caa2a95e04e4d8a826841c27ddd26fb2ed4e75e8f7d2a4ad1773738a"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-hoesik-supply-room~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-hoesik-supply-room",
+      "field": "picture",
+      "baselineBinding": "bfb6e7ed1164f75c14db06dc624a960f90384a55577a873554fc7fb2d416123a",
+      "outcome": "remains-open",
+      "currentBinding": "bfb6e7ed1164f75c14db06dc624a960f90384a55577a873554fc7fb2d416123a"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-hospital-chemical-lab~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-hospital-chemical-lab",
+      "field": "picture",
+      "baselineBinding": "7721986e479ecb572aabcbe93762b0702ba114fcf80bbbdbcc56e75ce9db241f",
+      "outcome": "remains-open",
+      "currentBinding": "7721986e479ecb572aabcbe93762b0702ba114fcf80bbbdbcc56e75ce9db241f"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-hospital-chemical-lockers~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-hospital-chemical-lockers",
+      "field": "picture",
+      "baselineBinding": "e6f5cbef52ca30d9e4f5cc461166f12844486d3cf8acc1434649f954c1e7d3ed",
+      "outcome": "remains-open",
+      "currentBinding": "e6f5cbef52ca30d9e4f5cc461166f12844486d3cf8acc1434649f954c1e7d3ed"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-hotel-lucera-lobby~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-hotel-lucera-lobby",
+      "field": "picture",
+      "baselineBinding": "8307186a0c920deaf1dec402fbde393339bbdb0808b6f8c8030eab193ec2c1d3",
+      "outcome": "remains-open",
+      "currentBinding": "8307186a0c920deaf1dec402fbde393339bbdb0808b6f8c8030eab193ec2c1d3"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-hotel-lucera-lobby~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-hotel-lucera-lobby",
+      "field": "rarity",
+      "baselineBinding": "f9006301ac208eb428451ec4887db28f22fee011041a55731aad7f0484464d34",
+      "outcome": "remains-open",
+      "currentBinding": "f9006301ac208eb428451ec4887db28f22fee011041a55731aad7f0484464d34"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Ahyeon-burst~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:hyeon-burst",
+      "field": "rarity",
+      "baselineBinding": "fec07be8a6b641f8504c3253a3c98f3464ee85be79678b8ede91337a91945d9f",
+      "outcome": "remains-open",
+      "currentBinding": "fec07be8a6b641f8504c3253a3c98f3464ee85be79678b8ede91337a91945d9f"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Aimpact-warhead~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:impact-warhead",
+      "field": "rarity",
+      "baselineBinding": "1b02b6b7de3d992c2437e7d71abf971cbde76f0ce0ee95da5924df3c63c089b0",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Legendary",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://dmzcodex.com/items/impact-warhead/",
+            "rarity": "legendary",
+            "detailSHA256": "a59f99824d38d5073d46358e12c34c623a1ff9871c5c9b4239a3fa7225e38dbd"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Ainflatable-decoy~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:inflatable-decoy",
+      "field": "rarity",
+      "baselineBinding": "9773a2eaaf88770a01507b9d5a159e328a12cb1d3995e4e2ec8b741be17a17da",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Uncommon",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://dmzcodex.com/items/inflatable-decoy/",
+            "rarity": "uncommon",
+            "detailSHA256": "fa6da92f7702fbf748481bbd1025113eb679f5c2891876a1837c3aa5263fe7d6"
+          },
+          {
+            "page": "https://tools.tcno.co/dmz/fob",
+            "rarity": "uncommon",
+            "providerId": "642e9c35c4a04197",
+            "detailSHA256": "2f65dcbe9de9ca354b2064c9d810ef7c9e97eaad8ea551b89586a94d3947d064"
+          }
+        ]
+      }
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-iskra-s-control-room~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-iskra-s-control-room",
+      "field": "picture",
+      "baselineBinding": "3b645d8d104e25a0a1c88109324dbb6b2fbb2e03903ddbba5196198845b19776",
+      "outcome": "remains-open",
+      "currentBinding": "3b645d8d104e25a0a1c88109324dbb6b2fbb2e03903ddbba5196198845b19776"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Aiso-nightshade~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:iso-nightshade",
+      "field": "rarity",
+      "baselineBinding": "ec71a86a01da50076b7731ee390cd96706abdbbd413482230fc4ad4591af8a95",
+      "outcome": "remains-open",
+      "currentBinding": "ec71a86a01da50076b7731ee390cd96706abdbbd413482230fc4ad4591af8a95"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-jang-ui-s-converted-power-room~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-jang-ui-s-converted-power-room",
+      "field": "picture",
+      "baselineBinding": "aeb3ea28fee41c149c42d3412dc2531c64de782782bf5eb6f92d78590e9c2c00",
+      "outcome": "remains-open",
+      "currentBinding": "aeb3ea28fee41c149c42d3412dc2531c64de782782bf5eb6f92d78590e9c2c00"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-jin-tae-s-private-lounge~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-jin-tae-s-private-lounge",
+      "field": "picture",
+      "baselineBinding": "5664c3f73e85aa5ff771432d24632fa06489731a0ee332d489f1fac2c0b9d8c8",
+      "outcome": "remains-open",
+      "currentBinding": "5664c3f73e85aa5ff771432d24632fa06489731a0ee332d489f1fac2c0b9d8c8"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Ajokr~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:jokr",
+      "field": "rarity",
+      "baselineBinding": "63d7009ad1cee382545255839d45188cf285a0234626c632213072fa7fe7d59b",
+      "outcome": "remains-open",
+      "currentBinding": "63d7009ad1cee382545255839d45188cf285a0234626c632213072fa7fe7d59b"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-kang-s-arms-incinerator~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-kang-s-arms-incinerator",
+      "field": "picture",
+      "baselineBinding": "1995065b4ead885a678c124cfc3cb175a0aff00085e7e57047c70d39b2a04644",
+      "outcome": "remains-open",
+      "currentBinding": "1995065b4ead885a678c124cfc3cb175a0aff00085e7e57047c70d39b2a04644"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akastov-762~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:kastov-762",
+      "field": "rarity",
+      "baselineBinding": "b52ae0d9c327d73750f2e3751cd47d877afa3c4a546c9a38f52281263ca1ba12",
+      "outcome": "remains-open",
+      "currentBinding": "b52ae0d9c327d73750f2e3751cd47d877afa3c4a546c9a38f52281263ca1ba12"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akg-7-vulcan~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:kg-7-vulcan",
+      "field": "rarity",
+      "baselineBinding": "0414589a77eb88e5a8fd3442072d66d90d5281928e0dc615bcc7add885abafe6",
+      "outcome": "remains-open",
+      "currentBinding": "0414589a77eb88e5a8fd3442072d66d90d5281928e0dc615bcc7add885abafe6"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akrait-p68~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:krait-p68",
+      "field": "rarity",
+      "baselineBinding": "17b0b057de304df746acc4077b590e2cdd69765ff52f40d1e6c4e84b84f1ea25",
+      "outcome": "remains-open",
+      "currentBinding": "17b0b057de304df746acc4077b590e2cdd69765ff52f40d1e6c4e84b84f1ea25"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Alarge-backpack~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:large-backpack",
+      "field": "rarity",
+      "baselineBinding": "6d98b0d41e7e3098b1107c1c27d61bb8b70b6265b36d9138dd5c621eedf07797",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Legendary",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/large-backpack/",
+            "rarity": "legendary"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Alarge-scavenger-backpack~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:large-scavenger-backpack",
+      "field": "rarity",
+      "baselineBinding": "ce588460d6575bed45fbfefc74f8b91ac8002370a48ece255862a15e638ecb0e",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Legendary",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/large-scavenger-backpack/",
+            "rarity": "legendary"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Alarge-secure-backpack~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:large-secure-backpack",
+      "field": "rarity",
+      "baselineBinding": "d15ad3199d33ed8681a1a0c22a025d82e1167abdfd8926f5fc552c276e072edd",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Ultra",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/large-secure-backpack/",
+            "rarity": "ultra"
+          }
+        ]
+      }
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-x01-chol-min-stash-room~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-x01-chol-min-stash-room",
+      "field": "picture",
+      "baselineBinding": "922b9d61dcda8d4bd72f66821b20184f605380755e2a4dd69b7d9c2bfc7ed68a",
+      "outcome": "remains-open",
+      "currentBinding": "922b9d61dcda8d4bd72f66821b20184f605380755e2a4dd69b7d9c2bfc7ed68a"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-lucera-suite-703-bedroom~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-lucera-suite-703-bedroom",
+      "field": "picture",
+      "baselineBinding": "b29a6ecc587ad4a6ec5fc9029bdcdb18f6d1ccad0972db0139e7e5211a44db01",
+      "outcome": "remains-open",
+      "currentBinding": "b29a6ecc587ad4a6ec5fc9029bdcdb18f6d1ccad0972db0139e7e5211a44db01"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Am4~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:m4",
+      "field": "rarity",
+      "baselineBinding": "6313218e5410cfac9e034a44a030cd5549ffe16d050ad0d8fb95241f097d2b88",
+      "outcome": "remains-open",
+      "currentBinding": "6313218e5410cfac9e034a44a030cd5549ffe16d050ad0d8fb95241f097d2b88"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Amar-9~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:mar-9",
+      "field": "rarity",
+      "baselineBinding": "f01b111ae3e1994928b4a3f4adac13313e40b3b0c46a1f4700bc37f29940de21",
+      "outcome": "remains-open",
+      "currentBinding": "f01b111ae3e1994928b4a3f4adac13313e40b3b0c46a1f4700bc37f29940de21"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-mechanic-s-shack~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-mechanic-s-shack",
+      "field": "picture",
+      "baselineBinding": "83e2995a7447e9f45a97ca066c8b204d560b3880b1453215ccbdea1cb2b64915",
+      "outcome": "remains-open",
+      "currentBinding": "83e2995a7447e9f45a97ca066c8b204d560b3880b1453215ccbdea1cb2b64915"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Amedical-box~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:medical-box",
+      "field": "rarity",
+      "baselineBinding": "0e57924a19fde0a7c52f8faaa0be0a9e8a92baf38473cce3279ff1f39bf0de1e",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Legendary",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/medical-box/",
+            "rarity": "legendary"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Amedium-backpack~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:medium-backpack",
+      "field": "rarity",
+      "baselineBinding": "e3a1ba257fe83e99da5dd61a6794a857e14fe3635405a3e3ecc52016baba1b44",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Rare",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/medium-backpack/",
+            "rarity": "rare"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Amedium-scavenger-backpack~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:medium-scavenger-backpack",
+      "field": "rarity",
+      "baselineBinding": "b919f2a4aca6906f32dc4b6e4fb7fb7f99cdabbe15fb53bdb45ad7bc9b027e52",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Epic",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/medium-scavenger-backpack/",
+            "rarity": "epic"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Amedium-secure-backpack~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:medium-secure-backpack",
+      "field": "rarity",
+      "baselineBinding": "32eba005c85da33fc603e6878ebd389e0b088ead253d32a7793845054405da34",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Legendary",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://dmzcodex.com/items/medium-secure-backpack/",
+            "rarity": "legendary",
+            "detailSHA256": "7d38ccf5f3b234b465a0cfed8f2dc0cf60e59b149da29f0fda42c002a6e62a4b"
+          },
+          {
+            "page": "https://tools.tcno.co/dmz/fob",
+            "rarity": "legendary",
+            "providerId": "1c959cd30634cbd6",
+            "detailSHA256": "2f65dcbe9de9ca354b2064c9d810ef7c9e97eaad8ea551b89586a94d3947d064"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Amedium-weapon-backpack~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:medium-weapon-backpack",
+      "field": "rarity",
+      "baselineBinding": "7fce298b78784eae18e44aba48abaed22bb6b549f9b8f9912ea42dfa19ac26be",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Epic",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/weapon-backpack/",
+            "rarity": "epic"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Amedkit~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:medkit",
+      "field": "rarity",
+      "baselineBinding": "ff1bca5731fbcd86b819e7776449105385fcf3bb7e5d6d64f48b631eadd051df",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Epic",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/medkit/",
+            "rarity": "epic"
+          }
+        ]
+      }
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-militia-arms-depot~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-militia-arms-depot",
+      "field": "picture",
+      "baselineBinding": "d823a573bd995162a95ce9dabb58306fdaef850e32f1c7fe3361086030b1978f",
+      "outcome": "remains-open",
+      "currentBinding": "d823a573bd995162a95ce9dabb58306fdaef850e32f1c7fe3361086030b1978f"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-mill-explosives-lab~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-mill-explosives-lab",
+      "field": "picture",
+      "baselineBinding": "c6a31368b97925f91ea018c8cb8b204c5473888462a8de86c1c6271e751b4733",
+      "outcome": "remains-open",
+      "currentBinding": "c6a31368b97925f91ea018c8cb8b204c5473888462a8de86c1c6271e751b4733"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Amojave-357~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:mojave-357",
+      "field": "rarity",
+      "baselineBinding": "0a2ad45d025772ee0ebed9fe691e879d75eb872768adc6d8bc57fdf4eee51c40",
+      "outcome": "remains-open",
+      "currentBinding": "0a2ad45d025772ee0ebed9fe691e879d75eb872768adc6d8bc57fdf4eee51c40"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Amolotov-cocktail~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:molotov-cocktail",
+      "field": "rarity",
+      "baselineBinding": "7b1899075d3df07edcf9f1ead9a14dbe9cb6eeedf84eb2dfeeb928b75c798c6c",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Common",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://dmzcodex.com/items/molotov-cocktail/",
+            "rarity": "common",
+            "detailSHA256": "487f0c088554a281cc9bacf611cd1b58b73b24b932258fa29fb05f52796a3dcd"
+          }
+        ]
+      }
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Amosin-nagant~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:mosin-nagant",
+      "field": "rarity",
+      "baselineBinding": "ded92eb179aa742888c51817b985f0523533609b4b1e88bd5a3d26d38bff0ad8",
+      "outcome": "remains-open",
+      "currentBinding": "ded92eb179aa742888c51817b985f0523533609b4b1e88bd5a3d26d38bff0ad8"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-netshin-it-room~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-netshin-it-room",
+      "field": "picture",
+      "baselineBinding": "3be89da2a20cf1034fe25c5542fb39391fc99482cdf29b7b38af2c5c8a30ec59",
+      "outcome": "remains-open",
+      "currentBinding": "3be89da2a20cf1034fe25c5542fb39391fc99482cdf29b7b38af2c5c8a30ec59"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-netshin-security-office~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-netshin-security-office",
+      "field": "picture",
+      "baselineBinding": "d68b02a4361057c95939c94f3b7eeec5d4dc3e5538738f83271c844965275a49",
+      "outcome": "remains-open",
+      "currentBinding": "d68b02a4361057c95939c94f3b7eeec5d4dc3e5538738f83271c844965275a49"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Anight-vision-goggles~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:night-vision-goggles",
+      "field": "rarity",
+      "baselineBinding": "e5ce94865dd0e165a684fca51d631f279158f59818caf0d35dd0ced4e5e01bc2",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Rare",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/night-vision-goggles/",
+            "rarity": "rare"
+          }
+        ]
+      }
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Aoden~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:oden",
+      "field": "rarity",
+      "baselineBinding": "d396ebb101a2289a3c8c9269e3b65b3df28de95eb4e0c774b6b4daa0de35317f",
+      "outcome": "remains-open",
+      "currentBinding": "d396ebb101a2289a3c8c9269e3b65b3df28de95eb4e0c774b6b4daa0de35317f"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Aoris-8-6~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:oris-8-6",
+      "field": "rarity",
+      "baselineBinding": "1b466e581db25dacc4a9e7bc1c60fac763d8970ff0d109f6c1aacfd1eee4ac9a",
+      "outcome": "remains-open",
+      "currentBinding": "1b466e581db25dacc4a9e7bc1c60fac763d8970ff0d109f6c1aacfd1eee4ac9a"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Apain-killers~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:pain-killers",
+      "field": "rarity",
+      "baselineBinding": "438f0e9aeb8b5b6b0bbbd1bff769b09c2f6253a786b2ff0074f298a4a18e59b0",
+      "outcome": "remains-open",
+      "currentBinding": "438f0e9aeb8b5b6b0bbbd1bff769b09c2f6253a786b2ff0074f298a4a18e59b0"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Aparachute~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:parachute",
+      "field": "rarity",
+      "baselineBinding": "c2d786e28b208a4915581bde0218aa9b4d5a62cc1241e729fb90d31ec713981e",
+      "outcome": "remains-open",
+      "currentBinding": "c2d786e28b208a4915581bde0218aa9b4d5a62cc1241e729fb90d31ec713981e"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Apatriot-xmr~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:patriot-xmr",
+      "field": "rarity",
+      "baselineBinding": "56c8d4133bfa072dddedbc8d8df4c0a976859bad277a649d12e26cdd0ccb0965",
+      "outcome": "remains-open",
+      "currentBinding": "56c8d4133bfa072dddedbc8d8df4c0a976859bad277a649d12e26cdd0ccb0965"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Apila~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:pila",
+      "field": "rarity",
+      "baselineBinding": "e4c29de31056ff14f83c34f076d8a61fc801f9893193cfb1d8c7fd5fd0d84116",
+      "outcome": "remains-open",
+      "currentBinding": "e4c29de31056ff14f83c34f076d8a61fc801f9893193cfb1d8c7fd5fd0d84116"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Apm-40-anvil~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:pm-40-anvil",
+      "field": "rarity",
+      "baselineBinding": "6e9b4aa10b50290148359e7de7d6a7e321c2355dca7b07131596f5408607eb36",
+      "outcome": "remains-open",
+      "currentBinding": "6e9b4aa10b50290148359e7de7d6a7e321c2355dca7b07131596f5408607eb36"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-police-weapon-depository~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-police-weapon-depository",
+      "field": "picture",
+      "baselineBinding": "42bb6360598097ea5af21c7cdf6e550c1542c8977b50a3e9dbdbd671b4bdbab2",
+      "outcome": "remains-open",
+      "currentBinding": "42bb6360598097ea5af21c7cdf6e550c1542c8977b50a3e9dbdbd671b4bdbab2"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Aportable-radar~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:portable-radar",
+      "field": "rarity",
+      "baselineBinding": "9ac422db69516fa3f4debc6e964578f73b024ad40a32b1b5cd4b986537330d95",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Uncommon",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://dmzcodex.com/items/portable-radar/",
+            "rarity": "uncommon",
+            "detailSHA256": "7ef83d457502637a3defb163da288db3ddd133cbf30c15135486378c44508189"
+          },
+          {
+            "page": "https://tools.tcno.co/dmz/fob",
+            "rarity": "uncommon",
+            "providerId": "00bc91399504ac16",
+            "detailSHA256": "2f65dcbe9de9ca354b2064c9d810ef7c9e97eaad8ea551b89586a94d3947d064"
+          }
+        ]
+      }
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Appsh-41~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:ppsh-41",
+      "field": "rarity",
+      "baselineBinding": "2ca3ee904e7671893c76a940251ebbc352deb2eb0c00d168eab69ae3ad76a114",
+      "outcome": "remains-open",
+      "currentBinding": "2ca3ee904e7671893c76a940251ebbc352deb2eb0c00d168eab69ae3ad76a114"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-prison-encampment-storage~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-prison-encampment-storage",
+      "field": "picture",
+      "baselineBinding": "de6569a152065e6cecc23f009a45d50ab339f3a99ededb065241fca5b2bf977f",
+      "outcome": "remains-open",
+      "currentBinding": "de6569a152065e6cecc23f009a45d50ab339f3a99ededb065241fca5b2bf977f"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Aproximity-mine~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:proximity-mine",
+      "field": "rarity",
+      "baselineBinding": "6185deb8a95fcab5c69ddbe1150cc395ef614e36665b6b431dc19a54267adc5d",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Common",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://dmzcodex.com/items/proximity-mine/",
+            "rarity": "common",
+            "detailSHA256": "74de02ba4cfbe481b6a20848400f5ecc3650ab17cb2e74eb7ce220fa0ed144e6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Aradiation-blockers~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:radiation-blockers",
+      "field": "rarity",
+      "baselineBinding": "fc6d2cfbb3a0656f46d4c63f7da9ef3d6150c5e4a008fcea54f27d6ada329160",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Rare",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/radiation-blockers/",
+            "rarity": "rare"
+          }
+        ]
+      }
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-rail-depot-storage~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-rail-depot-storage",
+      "field": "picture",
+      "baselineBinding": "7e2ba750c3499989cb4deca6c16b1d39f79d252b263864fb3e20a88e119a935f",
+      "outcome": "remains-open",
+      "currentBinding": "7e2ba750c3499989cb4deca6c16b1d39f79d252b263864fb3e20a88e119a935f"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Arailgun-sentry~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:railgun-sentry",
+      "field": "rarity",
+      "baselineBinding": "c6b1f5969f045b4121ce9122b82a3b9874a166a72e69b731b53905a299561356",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Legendary",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://dmzcodex.com/items/railgun-sentry/",
+            "rarity": "legendary",
+            "detailSHA256": "5d69365ed0fd301cb5708c507ab12275a47a3fc788771184f5cad567f969d6ef"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Arazor-wire-trap~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:razor-wire-trap",
+      "field": "rarity",
+      "baselineBinding": "12cf29a4c96702841f6ed15034cdd9518c4a46812601376a22853edc0ab7c93b",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Uncommon",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://dmzcodex.com/items/razor-wire-trap/",
+            "rarity": "uncommon",
+            "detailSHA256": "d2620dfb3a6e382a8b57906182a4db5f86e7d2db5ff98412186f216882a3d565"
+          },
+          {
+            "page": "https://tools.tcno.co/dmz/fob",
+            "rarity": "uncommon",
+            "providerId": "2b73ee2b4a3929f2",
+            "detailSHA256": "2f65dcbe9de9ca354b2064c9d810ef7c9e97eaad8ea551b89586a94d3947d064"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Arebreather~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:rebreather",
+      "field": "rarity",
+      "baselineBinding": "d7911b3e78e42ae5354766842511d610d4e494ce2ed359b1640dd274cef64298",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Uncommon",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://dmzcodex.com/items/rebreather/",
+            "rarity": "uncommon",
+            "detailSHA256": "8e618cf2c229521187f75c69600da13c9c031c726ff2be2eabff8d36304d4fda"
+          },
+          {
+            "page": "https://tools.tcno.co/dmz/fob",
+            "rarity": "uncommon",
+            "providerId": "3abfb5e0ab44f18f",
+            "detailSHA256": "2f65dcbe9de9ca354b2064c9d810ef7c9e97eaad8ea551b89586a94d3947d064"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Arecon-drone~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:recon-drone",
+      "field": "rarity",
+      "baselineBinding": "56c7f99483226ddf790e932c98ef07b1951ee3da24f95a65976dfc9e6e88fbf6",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Rare",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/recon-drone/",
+            "rarity": "rare"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Arevive-pistol~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:revive-pistol",
+      "field": "rarity",
+      "baselineBinding": "92ddf52470de170b5345b4059f23c8e4eabf0f21fcc38c50fb229273a0afae1f",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Legendary",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://dmzcodex.com/items/revive-pistol/",
+            "rarity": "legendary",
+            "detailSHA256": "ee9ab9bb10e75b335d81a81ee4c20041b74156999b3f6d89dd62d456383fa84c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Arezi-12~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:rezi-12",
+      "field": "rarity",
+      "baselineBinding": "5be4dd94a95643b70d8e90fc12d7f3773fc1a099f19c074ea0cd2ea10a07e52f",
+      "outcome": "remains-open",
+      "currentBinding": "5be4dd94a95643b70d8e90fc12d7f3773fc1a099f19c074ea0cd2ea10a07e52f"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-rice-mill-bunker~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-rice-mill-bunker",
+      "field": "picture",
+      "baselineBinding": "93323bc18c20a8e7c8c0779920d7424357852413db0e5e61d91e26f294dcde97",
+      "outcome": "remains-open",
+      "currentBinding": "93323bc18c20a8e7c8c0779920d7424357852413db0e5e61d91e26f294dcde97"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-rice-mill-bunker~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-rice-mill-bunker",
+      "field": "rarity",
+      "baselineBinding": "16af2db4f2b4c90fa3c1aa106a9e9f79cb4c9d6cdeac8819717a01f5ec969e59",
+      "outcome": "remains-open",
+      "currentBinding": "16af2db4f2b4c90fa3c1aa106a9e9f79cb4c9d6cdeac8819717a01f5ec969e59"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Ariot-shield~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:riot-shield",
+      "field": "rarity",
+      "baselineBinding": "7ac75ad80cd3dca4b673f57bcba7a50632726410b5d07078d305b7761a252f60",
+      "outcome": "remains-open",
+      "currentBinding": "7ac75ad80cd3dca4b673f57bcba7a50632726410b5d07078d305b7761a252f60"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Arpg-8~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:rpg-8",
+      "field": "rarity",
+      "baselineBinding": "f96c49c27bc279ca164efce6e62c519fa867812409fcf36aa5ebc47ee6373551",
+      "outcome": "remains-open",
+      "currentBinding": "f96c49c27bc279ca164efce6e62c519fa867812409fcf36aa5ebc47ee6373551"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Asam-airburst-turret~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:sam-airburst-turret",
+      "field": "rarity",
+      "baselineBinding": "070acf01d9973d0a136c7ec2491075ce22eb0d0817466ea21f5f04a5192eebe6",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Rare",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://dmzcodex.com/items/sam-airburst-turret/",
+            "rarity": "rare",
+            "detailSHA256": "bc7c036b99134363e8cf9d058c8b6089b747ffc3cba431b3404fce3b5bbf73a8"
+          },
+          {
+            "page": "https://tools.tcno.co/dmz/fob",
+            "rarity": "rare",
+            "providerId": "5aa0af4aee74e679",
+            "detailSHA256": "2f65dcbe9de9ca354b2064c9d810ef7c9e97eaad8ea551b89586a94d3947d064"
+          }
+        ]
+      }
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Asang-9mm~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:sang-9mm",
+      "field": "rarity",
+      "baselineBinding": "898bd38558ee1a6497cff708b33275739afe7d6ab9735c5be6a22dc0eb34d33e",
+      "outcome": "remains-open",
+      "currentBinding": "898bd38558ee1a6497cff708b33275739afe7d6ab9735c5be6a22dc0eb34d33e"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Ascreamer-mine~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:screamer-mine",
+      "field": "rarity",
+      "baselineBinding": "e5c81023a6ee01316db60d4b0b5e6f6a8469142d922fb46e317d202bae3500cc",
+      "outcome": "remains-open",
+      "currentBinding": "e5c81023a6ee01316db60d4b0b5e6f6a8469142d922fb46e317d202bae3500cc"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Asecure-scavenger-backpack~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:secure-scavenger-backpack",
+      "field": "rarity",
+      "baselineBinding": "d10054e2486f2665cb743b5a62d6d5300a0bf8c9e125958ad5d25f34765af93d",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Ultra",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/secure-scavenger-backpack/",
+            "rarity": "ultra"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Asedative-inhaler~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:sedative-inhaler",
+      "field": "rarity",
+      "baselineBinding": "29a62e1f82ef5d904e6a3dcd5308d147ee44e86f315570710d5c4a4dc4f30bb4",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Uncommon",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/sedative-inhaler/",
+            "rarity": "uncommon"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Aseeker-drone~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:seeker-drone",
+      "field": "rarity",
+      "baselineBinding": "ab6ae4fecd943e5b6f47d1a1e222d665a6b9da46107367eaa1c3b504ace583bf",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Uncommon",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/seeker-drone/",
+            "rarity": "uncommon"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Aself-revive-kit~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:self-revive-kit",
+      "field": "rarity",
+      "baselineBinding": "5164b24fc0516ef23f209a394054d7cf4b86a3965aac959331c225425027e1c2",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Legendary",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/self-revive/",
+            "rarity": "legendary"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Ashock-stick~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:shock-stick",
+      "field": "rarity",
+      "baselineBinding": "e247cbe2be55a6c5b9b43f064634cb1b400ec5909b3bee19310dffb3418a6f42",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Common",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://dmzcodex.com/items/shock-stick/",
+            "rarity": "common",
+            "detailSHA256": "9b197f90901a7b16e742fc9cbf804fc99295042ba7d7e390ab6dc4c20313c6dc"
+          }
+        ]
+      }
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Asignal-50~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:signal-50",
+      "field": "rarity",
+      "baselineBinding": "5aaba1d89ca052f126458774b9a2fe890978545bcd13bf906ed103b902891c12",
+      "outcome": "remains-open",
+      "currentBinding": "5aaba1d89ca052f126458774b9a2fe890978545bcd13bf906ed103b902891c12"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Asmall-backpack~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:small-backpack",
+      "field": "rarity",
+      "baselineBinding": "ddc1f78a2b5c24dae9538b58afe26a977aed9ac7a3f2f2f7cf6e587539e8d63e",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Uncommon",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/small-backpack/",
+            "rarity": "uncommon"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Asmall-secure-backpack~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:small-secure-backpack",
+      "field": "rarity",
+      "baselineBinding": "2f94eb02dfe2ced2389c67d758583752c7ed0bdbfa2d3aabbdabfcb78d136172",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Epic",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/small-secure-backpack/",
+            "rarity": "epic"
+          }
+        ]
+      }
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-x01-small-test-chamber~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-x01-small-test-chamber",
+      "field": "picture",
+      "baselineBinding": "1665b96644f52c7ae3c135d6a091df10f5b61f21309f94f9f78ebe9434c3dd78",
+      "outcome": "cleared",
+      "proof": {
+        "assetId": "source-8a64c66806c3ef2557575c2b",
+        "file": "source-8a64c66806c3ef2557575c2b.png",
+        "sha256": "e2f38243ea50e97272246be080efa00fba6de90e61bb043dd4d0d7c74b42a0e0",
+        "bytes": 510823,
+        "width": 1656,
+        "height": 950,
+        "sourceURL": "https://dmzcodex.com/images/items/confirmed/small-test-chamber.png",
+        "sourcePage": "https://dmzcodex.com/items/small-test-chamber/",
+        "role": "item-art"
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Asmoke-grenade~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:smoke-grenade",
+      "field": "rarity",
+      "baselineBinding": "16f9b0c4725422c53130084e704f7609769a1d17708bd8df8ab1485fb05b60a7",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Common",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://dmzcodex.com/items/smoke-grenade/",
+            "rarity": "common",
+            "detailSHA256": "fc7ee5a03886bfcf963f0d9c98c00b01bcc52cbba1b82755a4b5243ecdbc9d00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Asmoke-wall~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:smoke-wall",
+      "field": "rarity",
+      "baselineBinding": "9b8ea223394121eff86c13e7c439db0b35d9cc68a02093ce74a2a6809ccd7f58",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Uncommon",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://dmzcodex.com/items/smoke-wall/",
+            "rarity": "uncommon",
+            "detailSHA256": "b4ea77a002393e2b3dcbbd3dc7841c632547ec5764d3aad93097abba5008c0d2"
+          },
+          {
+            "page": "https://tools.tcno.co/dmz/fob",
+            "rarity": "uncommon",
+            "providerId": "78b6dd9f910e6d0f",
+            "detailSHA256": "2f65dcbe9de9ca354b2064c9d810ef7c9e97eaad8ea551b89586a94d3947d064"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Asnapshot-grenade~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:snapshot-grenade",
+      "field": "rarity",
+      "baselineBinding": "3781e295311efcfd566883c6456e3115af0f4cb15ea8d9d53721bd9f4e50b162",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Common",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://dmzcodex.com/items/snapshot-grenade/",
+            "rarity": "common",
+            "detailSHA256": "fc2ed821a867b7610446840e85fdef6c10cf1e054bdf4284050a237d736749a6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-south-block-armory~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-south-block-armory",
+      "field": "picture",
+      "baselineBinding": "c6addd328b3cbd7791e977250a7ab2c7c4df26eb616e73175f6d6f6e93f18f7b",
+      "outcome": "remains-open",
+      "currentBinding": "8a3cda2beb3728faa1af5a9bfe7c7f2d4e756a3c205cfee514b40fd20dcf8a8e"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-south-block-armory~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-south-block-armory",
+      "field": "rarity",
+      "baselineBinding": "3ddaf73346b46e628a3d267dbafcce93af462693eb2e6bf6c6ba29f2b29d83df",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Legendary",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://dmzcodex.com/items/south-block-armory/",
+            "rarity": "legendary",
+            "detailSHA256": "124a4b53606599389f0f3116dee96431b1fb5be5fb434933026151b7c3c69b95"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Aspotter-scope~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:spotter-scope",
+      "field": "rarity",
+      "baselineBinding": "5eed2cd528e37f26ba2b156645a9b93607919de580f9d6db6fc30d85c33956d6",
+      "outcome": "remains-open",
+      "currentBinding": "5eed2cd528e37f26ba2b156645a9b93607919de580f9d6db6fc30d85c33956d6"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Asticky-grenade~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:sticky-grenade",
+      "field": "rarity",
+      "baselineBinding": "8823f522c6dedaa64eea144ddd9d5791c1cc166bf0d0be20128cc3bfa558efd6",
+      "outcome": "remains-open",
+      "currentBinding": "8823f522c6dedaa64eea144ddd9d5791c1cc166bf0d0be20128cc3bfa558efd6"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Astim~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:stim",
+      "field": "rarity",
+      "baselineBinding": "57c55a31dd9bbf4c7900cdf0b616da3b92fa17b6c334f6e1682883582cac1948",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Uncommon",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://dmzcodex.com/items/stim/",
+            "rarity": "uncommon",
+            "detailSHA256": "c5cf7f5d14e57ca8afa9af92b21b651ee00ddac32a4d19d9c2c38e31a0e06c0d"
+          }
+        ]
+      }
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-x01-super-user-data-access-keycard~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-x01-super-user-data-access-keycard",
+      "field": "picture",
+      "baselineBinding": "dec63f23359de4eee4fd6b0e0aaef560e579cf04e6c69c13d508de0db1779756",
+      "outcome": "cleared",
+      "proof": {
+        "assetId": "source-9389c134f32e47a0d4804623",
+        "file": "source-9389c134f32e47a0d4804623.png",
+        "sha256": "1aa4cbf86ef448c40dd0dea24b951831abda7f8c18ee3285e727e56c323e3ea8",
+        "bytes": 149997,
+        "width": 512,
+        "height": 512,
+        "sourceURL": "https://dmzcodex.com/images/missing-only-2026-11-09/super-user-data-access-keycard--1aa4cbf86ef4.png",
+        "sourcePage": "https://dmzcodex.com/items/super-user-data-access-keycard/",
+        "role": "item-art"
+      }
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-x01-super-user-data-access-keycard~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-x01-super-user-data-access-keycard",
+      "field": "rarity",
+      "baselineBinding": "a81369eacd10c2914694776d2fca2ac50b5f705b45e7da827a215491ed565027",
+      "outcome": "remains-open",
+      "currentBinding": "a81369eacd10c2914694776d2fca2ac50b5f705b45e7da827a215491ed565027"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-x01-superintendent-office~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-x01-superintendent-office",
+      "field": "picture",
+      "baselineBinding": "525ff0e0e67db3a813f070e707ddd80c83847d6b64d2d7fb80a6f9f314d182b7",
+      "outcome": "cleared",
+      "proof": {
+        "assetId": "source-440822aa223600944837b6c8",
+        "file": "source-440822aa223600944837b6c8.png",
+        "sha256": "a6ce55c444305b928a7e7d19588ec2714692aac2b21d7fa757e5685ce72897c4",
+        "bytes": 660627,
+        "width": 1579,
+        "height": 996,
+        "sourceURL": "https://dmzcodex.com/images/items/confirmed/superintendents-office.png",
+        "sourcePage": "https://dmzcodex.com/items/superintendents-office/",
+        "role": "item-art"
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Asurvivor-box~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:survivor-box",
+      "field": "rarity",
+      "baselineBinding": "a92724d18df0910907ae92a98fe0cc424644a910e659cb69a0207881a1aaf767",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Ultra",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://dmzcodex.com/items/survivor-box/",
+            "rarity": "ultra",
+            "detailSHA256": "79afb8e6d52f56be637da5f848b7d97fee7fb7cbb44fea676f6e089dca3431b3"
+          },
+          {
+            "page": "https://tools.tcno.co/dmz/fob",
+            "rarity": "ultra",
+            "providerId": "65f16cbde3312e4d",
+            "detailSHA256": "2f65dcbe9de9ca354b2064c9d810ef7c9e97eaad8ea551b89586a94d3947d064"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Atempered-armor-vest~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:tempered-armor-vest",
+      "field": "rarity",
+      "baselineBinding": "fde35bb76a1d41cb914c5a073f652cf873c529c8f0b0e713f4e2fa4203397a1e",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Ultra",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/tempered-armor-vest/",
+            "rarity": "ultra"
+          }
+        ]
+      }
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-the-chemist-s-secure-armory~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-the-chemist-s-secure-armory",
+      "field": "picture",
+      "baselineBinding": "2c5e8cb38f75d6a050ca67b9dc0612d54b726f62f4255ffc3e6c0f828ab6cd7d",
+      "outcome": "remains-open",
+      "currentBinding": "2c5e8cb38f75d6a050ca67b9dc0612d54b726f62f4255ffc3e6c0f828ab6cd7d"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-the-citadel-main-control-room~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-the-citadel-main-control-room",
+      "field": "picture",
+      "baselineBinding": "f772a6e7e9cb29cd3ae2fae1743f1aed8ed1dd9048e08b4ef56f3886e1665f4f",
+      "outcome": "remains-open",
+      "currentBinding": "2a49e4cc0184ca4619770172a795a4179a5722c0b635c924b177e48d2a76a5f8"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-the-citadel-main-control-room~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-the-citadel-main-control-room",
+      "field": "rarity",
+      "baselineBinding": "b0ff55317a9fb28e0c7e7fa5b281bb6794055a498191b28aa2e95b794f7ac000",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Uncommon",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://dmzcodex.com/items/the-citadel-main-control-room/",
+            "rarity": "uncommon",
+            "detailSHA256": "870b30d208d2f7171a573ad886bb60e1beee73f1b955a2fcd5c8b1d7587e0d09"
+          }
+        ]
+      }
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-the-citadel-secondary-control-room~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-the-citadel-secondary-control-room",
+      "field": "picture",
+      "baselineBinding": "951fbfed287f3034b6e8fc199e71b1538fcabdefc80fca735dea3fa077ca745e",
+      "outcome": "remains-open",
+      "currentBinding": "60ffe30c37b4751a4d537fb985ada6a2e071db7eb07a5289fd50fb7ebaf05066"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-the-citadel-secondary-control-room~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-the-citadel-secondary-control-room",
+      "field": "rarity",
+      "baselineBinding": "a604ef98cd79e25749db0eb2acff953869d32f4e0676fd97fb3a57377b0a2b11",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Uncommon",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://dmzcodex.com/items/the-citadel-secondary-control-room/",
+            "rarity": "uncommon",
+            "detailSHA256": "707c341d38e99136f0008ba9dd72b0b833c21c709617a280cebe0063f6decc62"
+          }
+        ]
+      }
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-the-citadel-side-access~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-the-citadel-side-access",
+      "field": "rarity",
+      "baselineBinding": "bd5dd83dfb10851fe2070e532e273c84f7350491b97f0da73454853c59c52ee1",
+      "outcome": "remains-open",
+      "currentBinding": "bd5dd83dfb10851fe2070e532e273c84f7350491b97f0da73454853c59c52ee1"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-the-citadel-south-wing~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-the-citadel-south-wing",
+      "field": "picture",
+      "baselineBinding": "752897c067d1210afb285a2233ed71cac8cd76374e714e6d196f0876d2d40ed1",
+      "outcome": "remains-open",
+      "currentBinding": "752897c067d1210afb285a2233ed71cac8cd76374e714e6d196f0876d2d40ed1"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-the-doctor-s-command-office~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-the-doctor-s-command-office",
+      "field": "picture",
+      "baselineBinding": "cca569981525de6044ecb71b6a6e7bea6a6e0c33a0da3b3eb2b67d22be53284d",
+      "outcome": "remains-open",
+      "currentBinding": "cca569981525de6044ecb71b6a6e7bea6a6e0c33a0da3b3eb2b67d22be53284d"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Athermite~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:thermite",
+      "field": "rarity",
+      "baselineBinding": "d07f01622e5fbe460c47c24576f6cd1c2eb6eec6e0682f2dc8695b73f21788ba",
+      "outcome": "remains-open",
+      "currentBinding": "d07f01622e5fbe460c47c24576f6cd1c2eb6eec6e0682f2dc8695b73f21788ba"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Athrowing-knife~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:throwing-knife",
+      "field": "rarity",
+      "baselineBinding": "069925a505508ee0ef264b5ff75e58fe5fc9fb3cb308855d6cc8776c622d56a1",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Uncommon",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/throwing-knife/",
+            "rarity": "uncommon"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Atrip-wire~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:trip-wire",
+      "field": "rarity",
+      "baselineBinding": "efbd3817c8ab093d4808d344222286c954a627abc60f3fec3ece4f65164a6391",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Uncommon",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://dmzcodex.com/items/trip-wire/",
+            "rarity": "uncommon",
+            "detailSHA256": "e858c0fd444eecf05f0fbba131e7a4f3d6929e125d810df191680e573dee58b3"
+          },
+          {
+            "page": "https://tools.tcno.co/dmz/fob",
+            "rarity": "uncommon",
+            "providerId": "737fe2e4a4b05b6d",
+            "detailSHA256": "2f65dcbe9de9ca354b2064c9d810ef7c9e97eaad8ea551b89586a94d3947d064"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Atrophy-system~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:trophy-system",
+      "field": "rarity",
+      "baselineBinding": "c1b40eab76c87383449f54417369203fafe987394882ff870bb542624714109e",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Rare",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://dmzcodex.com/items/trophy-system/",
+            "rarity": "rare",
+            "detailSHA256": "ac8f22b74dd61d43bd9759a4759220c2aee2f6599de3685d32539bc8459ee284"
+          }
+        ]
+      }
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Atype-73~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:type-73",
+      "field": "rarity",
+      "baselineBinding": "90231463a8f7ea749ea60afb23cf444a80c4be858941017c601a61bfd875573b",
+      "outcome": "remains-open",
+      "currentBinding": "90231463a8f7ea749ea60afb23cf444a80c4be858941017c601a61bfd875573b"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Auav~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:uav",
+      "field": "rarity",
+      "baselineBinding": "ceea099f0cf277577f6f6cf92c754b730b0296500de2013f64b500ef930c7b27",
+      "outcome": "remains-open",
+      "currentBinding": "ceea099f0cf277577f6f6cf92c754b730b0296500de2013f64b500ef930c7b27"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-underground-equipment-storage~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-underground-equipment-storage",
+      "field": "picture",
+      "baselineBinding": "9532cf39221a2ec3d2ab13cd5511001a5ec23b7f6970a717c3780f0fa8a59254",
+      "outcome": "remains-open",
+      "currentBinding": "9532cf39221a2ec3d2ab13cd5511001a5ec23b7f6970a717c3780f0fa8a59254"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-underground-equipment-storage~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-underground-equipment-storage",
+      "field": "rarity",
+      "baselineBinding": "ee26f7b62e10ce6de03fb15874847df04261ea1dce56dcdbbe912ba8fe6ca9a6",
+      "outcome": "remains-open",
+      "currentBinding": "ee26f7b62e10ce6de03fb15874847df04261ea1dce56dcdbbe912ba8fe6ca9a6"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-underground-propaganda-store-room~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-underground-propaganda-store-room",
+      "field": "picture",
+      "baselineBinding": "c2d3d5210caba2ee84dbd4950a81af0092a1f00578c8ba08aae9fa7822dccd50",
+      "outcome": "remains-open",
+      "currentBinding": "c2d3d5210caba2ee84dbd4950a81af0092a1f00578c8ba08aae9fa7822dccd50"
+    },
+    {
+      "id": "observed%3Aupgrade-review-20261026~reported%3Autility-box~rarity",
+      "packId": "observed:upgrade-review-20261026",
+      "itemId": "reported:utility-box",
+      "field": "rarity",
+      "baselineBinding": "de3f53b2964823ad6292c06d862c922be585b49009440015640ad5406ff19c39",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Ultra",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://www.dmztracker.gg/items/utility-box/",
+            "rarity": "ultra"
+          }
+        ]
+      }
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-utility-maintenance-storage~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-utility-maintenance-storage",
+      "field": "picture",
+      "baselineBinding": "977b18f37acc2abfad95818913c5876276fe0f94e4215e4f4ae508f76ba996a5",
+      "outcome": "remains-open",
+      "currentBinding": "977b18f37acc2abfad95818913c5876276fe0f94e4215e4f4ae508f76ba996a5"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Avel-46~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:vel-46",
+      "field": "rarity",
+      "baselineBinding": "debb832c93be206d180e6b4a3c3de30af8c2cddfc10a1dc922bf8054dfb5f83c",
+      "outcome": "remains-open",
+      "currentBinding": "debb832c93be206d180e6b4a3c3de30af8c2cddfc10a1dc922bf8054dfb5f83c"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Awarlord~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:warlord",
+      "field": "rarity",
+      "baselineBinding": "6e342237964cd8fb2969c9df61096463b2ffa1913573f91551334cbc336282df",
+      "outcome": "remains-open",
+      "currentBinding": "6e342237964cd8fb2969c9df61096463b2ffa1913573f91551334cbc336282df"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-weapons-mod-workshop~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-weapons-mod-workshop",
+      "field": "picture",
+      "baselineBinding": "3bf2d7acb2da0f074b12b44b36317bb196aa3f6645b7dde718081e9b66d482b9",
+      "outcome": "remains-open",
+      "currentBinding": "3bf2d7acb2da0f074b12b44b36317bb196aa3f6645b7dde718081e9b66d482b9"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Atcno-item-4573ad5fdfa28a38~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:tcno-item-4573ad5fdfa28a38",
+      "field": "rarity",
+      "baselineBinding": "7f03a7073defbf412a7abdc128ce6d366b0a6e1fba7f4b78885ae123152deeb9",
+      "outcome": "remains-open",
+      "currentBinding": "7f03a7073defbf412a7abdc128ce6d366b0a6e1fba7f4b78885ae123152deeb9"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Awz-55-striga~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:wz-55-striga",
+      "field": "rarity",
+      "baselineBinding": "dfce51f03171f5814572faab3582c62aff19f4ff9b0b7c0a9b3d94a871bf9ff8",
+      "outcome": "remains-open",
+      "currentBinding": "dfce51f03171f5814572faab3582c62aff19f4ff9b0b7c0a9b3d94a871bf9ff8"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Ax-58-nyx~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:x-58-nyx",
+      "field": "rarity",
+      "baselineBinding": "6da0c5bf34e9ceb5d6866cbe91773156df331a0ea9aa3da4e693945220fa4fbf",
+      "outcome": "remains-open",
+      "currentBinding": "6da0c5bf34e9ceb5d6866cbe91773156df331a0ea9aa3da4e693945220fa4fbf"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-x01-vault-drc-locker~picture",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-x01-vault-drc-locker",
+      "field": "picture",
+      "baselineBinding": "f748955feee9e219a98937bb15223271c4970f3af1843857f1fdf681ff4eb5ff",
+      "outcome": "remains-open",
+      "currentBinding": "f4603af45100e02c514dfd853d4c2d25543a583f519ac470e0eb6da006c428a9"
+    },
+    {
+      "id": "official%3Amw4-dmz-starter~mw4%3Akey-x01-vault-drc-locker~rarity",
+      "packId": "official:mw4-dmz-starter",
+      "itemId": "mw4:key-x01-vault-drc-locker",
+      "field": "rarity",
+      "baselineBinding": "8c7fbb561b4204a9831ba86746478c7867262230c033d8d4e13f821a4f210c3d",
+      "outcome": "cleared",
+      "proof": {
+        "value": "Ultra",
+        "sourceId": "source:item-sources-20261128",
+        "evidence": [
+          {
+            "page": "https://dmzcodex.com/items/x01-vault-drc-locker-key/",
+            "rarity": "ultra",
+            "detailSHA256": "ee1d034fae5c1a4e18fdb316a96d43bb26ccfbb08abfc021933ccc8dfe154993"
+          }
+        ]
+      }
+    }
+  ]
+}

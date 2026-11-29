@@ -5,8 +5,10 @@
   "id": "reported:medical-box",
   "kind": "item",
   "name": "Medical Box",
+  "rarity": "Legendary",
   "sourceIds": [
-    "source:owner-field-upgrades-20261109"
+    "source:owner-field-upgrades-20261109",
+    "source:item-sources-20261128"
   ],
   "stats": [],
   "status": "unverified",

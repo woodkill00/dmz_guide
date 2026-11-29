@@ -5,8 +5,10 @@
   "id": "reported:self-revive-kit",
   "kind": "item",
   "name": "Self-Revive Kit",
+  "rarity": "Legendary",
   "sourceIds": [
-    "source:detonated-recipes-20261019"
+    "source:detonated-recipes-20261019",
+    "source:item-sources-20261128"
   ],
   "stats": [],
   "status": "unverified",

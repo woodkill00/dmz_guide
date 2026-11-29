@@ -5,8 +5,10 @@
   "id": "reported:trip-wire",
   "kind": "item",
   "name": "Trip Wire",
+  "rarity": "Uncommon",
   "sourceIds": [
-    "source:detonated-recipes-20261019"
+    "source:detonated-recipes-20261019",
+    "source:item-sources-20261128"
   ],
   "stats": [],
   "status": "unverified",

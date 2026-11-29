@@ -5,9 +5,11 @@
   "id": "mw4:chemicals",
   "kind": "resource",
   "name": "Chemicals",
+  "rarity": "Common",
   "sourceIds": [
     "source:fob",
-    "source:tcno-items-20261110"
+    "source:tcno-items-20261110",
+    "source:item-sources-20261128"
   ],
   "stats": [],
   "status": "observed",

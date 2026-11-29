@@ -5,8 +5,10 @@
   "id": "reported:durable-gas-mask",
   "kind": "item",
   "name": "Durable Gas Mask",
+  "rarity": "Epic",
   "sourceIds": [
-    "source:detonated-recipes-20261019"
+    "source:detonated-recipes-20261019",
+    "source:item-sources-20261128"
   ],
   "stats": [],
   "status": "unverified",

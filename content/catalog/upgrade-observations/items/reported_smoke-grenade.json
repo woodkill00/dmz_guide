@@ -5,8 +5,10 @@
   "id": "reported:smoke-grenade",
   "kind": "item",
   "name": "Smoke Grenade",
+  "rarity": "Common",
   "sourceIds": [
-    "source:detonated-recipes-20261019"
+    "source:detonated-recipes-20261019",
+    "source:item-sources-20261128"
   ],
   "stats": [],
   "status": "unverified",

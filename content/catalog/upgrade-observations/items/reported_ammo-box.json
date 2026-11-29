@@ -5,8 +5,10 @@
   "id": "reported:ammo-box",
   "kind": "item",
   "name": "Ammo Box",
+  "rarity": "Uncommon",
   "sourceIds": [
-    "source:detonated-recipes-20261019"
+    "source:detonated-recipes-20261019",
+    "source:item-sources-20261128"
   ],
   "stats": [],
   "status": "unverified",

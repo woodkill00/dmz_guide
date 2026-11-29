@@ -258,6 +258,25 @@ export function buildSiteTopology(pages, renderedPages) {
   };
   nodes.push(runtimeReport);
   byPath.set(runtimeReport.href, runtimeReport);
+  // Nodes are fixed before resolving links. Preserve find()'s first-match order
+  // while parsing companion destinations once rather than for every anchor.
+  const companionByHref = new Map(),
+    companionByOriginPath = new Map(),
+    companionByPath = new Map(),
+    mapByPath = new Map();
+  const first = (index, key, node) => {
+    if (!index.has(key)) index.set(key, node);
+  };
+  for (const node of nodes) {
+    if (node.kind !== "companion" && node.family !== "map") continue;
+    const u = new URL(node.href, guideOrigin);
+    if (node.kind === "companion") {
+      first(companionByHref, u.href, node);
+      first(companionByPath, u.pathname, node);
+      if (!u.search) first(companionByOriginPath, u.origin + u.pathname, node);
+    }
+    if (node.family === "map" && !u.search) first(mapByPath, u.pathname, node);
+  }
   const resolve = (from, link, kind) => {
     let u;
     try {
@@ -270,20 +289,12 @@ export function buildSiteTopology(pages, renderedPages) {
     if (u.origin !== guideOrigin) {
       if (companionOrigins.has(u.origin)) {
         const target =
-          nodes.find(
-            (n) =>
-              n.kind === "companion" &&
-              new URL(n.href, guideOrigin).href === u.href,
-          ) ||
-          nodes.find(
-            (n) =>
-              n.kind === "companion" &&
-              new URL(n.href, guideOrigin).origin === u.origin &&
-              new URL(n.href, guideOrigin).pathname === u.pathname &&
-              !new URL(n.href, guideOrigin).search,
-          );
-        if (target) edge(from.id, target.id, kind, link.href, link.label);
-        else
+          companionByHref.get(u.href) ||
+          companionByOriginPath.get(u.origin + u.pathname);
+        if (target) {
+          if (kind !== "shell")
+            edge(from.id, target.id, kind, link.href, link.label);
+        } else
           externals.set(u.href, {
             href: u.href,
             kind: "local-service",
@@ -299,26 +310,13 @@ export function buildSiteTopology(pages, renderedPages) {
     }
     const directoryTarget =
       /^\/local-services\/(author|manager|guide|legacyMap)\/$/.test(u.pathname)
-        ? nodes.find(
-            (n) =>
-              n.kind === "companion" &&
-              new URL(n.href, guideOrigin).pathname === u.pathname,
-          )
+        ? companionByPath.get(u.pathname)
         : null;
     const target =
       directoryTarget ||
       byPath.get(u.pathname) ||
-      nodes.find(
-        (n) =>
-          n.kind === "companion" &&
-          new URL(n.href, guideOrigin).href === u.href,
-      ) ||
-      nodes.find(
-        (n) =>
-          n.family === "map" &&
-          new URL(n.href, guideOrigin).pathname === u.pathname &&
-          !new URL(n.href, guideOrigin).search,
-      );
+      companionByHref.get(u.href) ||
+      mapByPath.get(u.pathname);
     if (!target) {
       if (!/\.[a-z0-9]+$/i.test(u.pathname))
         issues.push({ kind: "missing-route", from: from.id, href: link.href });
@@ -344,7 +342,7 @@ export function buildSiteTopology(pages, renderedPages) {
           href: link.href,
         });
     }
-    edge(from.id, target.id, kind, link.href, link.label);
+    if (kind !== "shell") edge(from.id, target.id, kind, link.href, link.label);
   };
   for (const page of pages) {
     const html = renderedPages.get(page.path);

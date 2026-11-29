@@ -7,9 +7,11 @@
   "id": "observed:wmd-manifest",
   "kind": "item",
   "name": "W.M.D. Manifest",
+  "rarity": "Epic",
   "sourceIds": [
     "source:upgrade-observation-05",
-    "source:detonated-fob-20261025"
+    "source:detonated-fob-20261025",
+    "source:item-sources-20261128"
   ],
   "stats": [],
   "status": "observed",

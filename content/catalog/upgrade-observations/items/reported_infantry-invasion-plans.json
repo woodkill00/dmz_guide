@@ -5,8 +5,10 @@
   "id": "reported:infantry-invasion-plans",
   "kind": "item",
   "name": "Infantry Invasion Plans",
+  "rarity": "Uncommon",
   "sourceIds": [
-    "source:detonated-fob-20261025"
+    "source:detonated-fob-20261025",
+    "source:item-sources-20261128"
   ],
   "stats": [],
   "status": "unverified",
