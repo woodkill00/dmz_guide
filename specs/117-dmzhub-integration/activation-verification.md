@@ -27,3 +27,5 @@ Final independent review closed PASS in reviewer-owned review-activation.md afte
 ## Publication browser fixture convergence
 
 CI passed map units and builds on Node22/24, then exposed an outdated provider-browser assertion: its four-source fixture assumed MapGenie was the only unloaded provider. The assertion now compares the exact sorted controls for every registry provider absent from the fixture, including DMZHub. Eight loaded markers and independent source visibility assertions remain unchanged. Independent review passed by inspection; the owning browser suite and hosted exact-head checks must pass before merge.
+
+The complete map browser suite passed after both unloaded-provider fixture assertions were corrected: runtimeErrors and externalRequests empty. Hosted root runtime then detected that the derived key roster had hashed a CRLF working copy rather than the LF bytes committed under .gitattributes. The roster now records the committed snapshot SHA256; the working snapshot is also LF so the unchanged raw-byte assertion checks the same evidence locally and on both hosted operating systems.
