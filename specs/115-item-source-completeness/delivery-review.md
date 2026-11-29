@@ -1,5 +1,17 @@
 # Independent delivery-preparation review — 2026-11-29
 
+## Publication CI fixture repair review — T015
+
+Independent focused review: PASS, no supported remaining finding in the provenance-fixture repair. The current review base/committed HEAD is PR48's `0ba247906fa9473001b85bde7f1bc5635fb0fcb3`; the reviewed diff is the uncommitted change to `tests/browser/independent-upgrade-journeys.mjs`, SHA256 `53c32d38c9b6479c9d592b4be9bdecd48739ec2fe9950431f3218c9295e41a2b`. Earlier local-delivery observations below precede the owner's subsequent explicit commit/push/merge authorization and are historical scope records.
+
+Standards findings: none. The failure was reproduced at the original blanket all-sources-null-capture-date assertion. The item-reference source truthfully declares its 2026-11-28 web capture while retaining unknown build applicability. The repair changes only test expectations: it explicitly preserves the owner confirmation's null capture date and unknown build, preserves unknown build for every source, and compares complete sorted source-ID/provenance pairs with the owning catalog source records. Missing, extra or rewritten provenance still fails. No source facts, production behavior, deadlines or previous reviewer checklists changed.
+
+Spec findings: none. All original eight upgrade definitions/31 requirement rows, separately attributed amount/consumption evidence, unknown prerequisites and private-state/spending guards remain in the journey. A dated provider capture is no longer incorrectly treated as an invented owner-observation date. Comparing exact catalog provenance makes this stronger than simply exempting the new source from date checks.
+
+Inspected completed `upgrade-provenance-green.log`: three completed full-journey markers. Independently read the isolated `delivery115-chromium`, `delivery115-firefox` and `delivery115-webkit` journey receipts: each PASS with six scenarios and source HEAD `0ba247906fa9473001b85bde7f1bc5635fb0fcb3`, executed with this uncommitted fixture repair. The original failed attempt remains recorded in `upgrade-provenance-red.log`; no unrelated broad suite was rerun by this reviewer.
+
+The unchanged local full map-browser and focused Firefox held-worker marker reproduction logs also report successful completion; those scoped local results do not erase the initial CI failures or establish an infrastructure cause. New committed-head GitHub checks, any unchanged map retry result and post-merge checks remain pending at this review. No green-CI or completed merge claim follows from local journey success. Owner item/picture review and Android/TalkBack remain deferred; personal backup/recovery remains last.
+
 Reviewer: `/root/delivery_review_115`, using `dmz-review`. Scope is repository delivery preparation, not a new source/game-data or owner picture approval pass. No production files or previous reviewer checklists were edited; no files were staged, committed, pushed or published.
 
 ## Fixed review scope
