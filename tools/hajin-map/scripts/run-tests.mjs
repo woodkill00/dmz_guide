@@ -2,7 +2,7 @@
 import { readdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 const files = readdirSync(new URL("../tests/", import.meta.url))
-  .filter((name) => name.endsWith(".test.ts"))
+  .filter((name) => /\.test\.(ts|mjs)$/.test(name))
   .sort()
   .map((name) => `tests/${name}`);
 if (!files.length) throw new Error("No map unit tests discovered.");

@@ -1,7 +1,8 @@
 import { toPixels, type MapPosition } from "./coordinates.ts";
 import { hajin } from "./hajin.ts";
 import type { MarkerSource } from "./marker-sources.ts";
-import {isQuarantinedHajinRecord} from './source-scope.ts';
+import { isQuarantinedHajinRecord } from "./source-scope.ts";
+import { validateDMZHubCapture } from "./dmzhub-registration.mjs";
 export interface Category {
   id: string;
   name: string;
@@ -29,6 +30,7 @@ export interface Snapshot {
 }
 
 export function parseSnapshot(value: unknown, source: MarkerSource): Snapshot {
+  if (source.id === "dmzhub") validateDMZHubCapture(value);
   const data = value as Snapshot;
   const text = (value: unknown, max: number) =>
     typeof value === "string" && value.length > 0 && value.length <= max;
@@ -71,12 +73,15 @@ export function parseSnapshot(value: unknown, source: MarkerSource): Snapshot {
       throw new Error("Invalid source marker.");
     if (record.placement === "reference") {
       if (
-        source.id !== "mapgenie" ||
+        !["mapgenie", "dmzhub"].includes(source.id) ||
         record.x !== null ||
         record.y !== null ||
         ![record.sourceX, record.sourceY].every(
           (n) =>
-            typeof n === "number" && Number.isFinite(n) && n >= 0 && n <= 1024,
+            typeof n === "number" &&
+            Number.isFinite(n) &&
+            n >= 0 &&
+            n <= (source.id === "dmzhub" ? 4096 : 1024),
         )
       )
         throw new Error("Invalid reference entry.");
@@ -102,5 +107,10 @@ export function parseSnapshot(value: unknown, source: MarkerSource): Snapshot {
     )
       throw new Error("Invalid source floor.");
   }
-  return {...data, records:data.records.filter(r=>!isQuarantinedHajinRecord(source.id,r.id))};
+  return {
+    ...data,
+    records: data.records.filter(
+      (r) => !isQuarantinedHajinRecord(source.id, r.id),
+    ),
+  };
 }

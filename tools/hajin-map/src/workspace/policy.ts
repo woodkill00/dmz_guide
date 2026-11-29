@@ -9,6 +9,7 @@ export interface SourcePolicy {
   localBasemap: boolean;
 }
 const definitions: SourcePolicy[] = [
+  {id:"dmzhub",name:"DMZHub",page:"https://dmzhub.gg/maps/hajin",capability:"referenceOnly",revision:"dmzhub-local-117-v1",reason:"Owner-authorized collection; Hajin positions require a reviewed raster support domain.",privateExport:false,localBasemap:false},
   {
     id: "official",
     name: "Call of Duty",

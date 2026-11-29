@@ -31,7 +31,7 @@ async function readJson(path:string,limit:number,fetcher:typeof fetch):Promise<a
 export async function loadSharedHajinIcons(fetcher:typeof fetch=fetch):Promise<SharedIcons>{
   try{
     const pointer=await readJson('/maps/hajin/current-captures.local.json',32768,fetcher);
-    if(pointer?.version!==1||!Array.isArray(pointer.sources)||pointer.sources.length>5)return {};
+    if(pointer?.version!==1||!Array.isArray(pointer.sources)||pointer.sources.length>6)return {};
     const result:SharedIcons={};
     for(const id of ['official','codcentral','mapgenie']){
       const source=validCapture(pointer.sources.find((row:Capture)=>row?.id===id),id);

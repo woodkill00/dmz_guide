@@ -4,11 +4,12 @@ import type {
   SourceRecord,
   SourceSnapshot,
 } from "./types.ts";
+import { validateDMZHubCapture } from "../map/dmzhub-registration.mjs";
 
 export const LIMITS = Object.freeze({
   snapshotBytes: 2 * 1024 * 1024,
   backupBytes: 20 * 1024 * 1024,
-  sources: 5,
+  sources: 6,
   categories: 100,
   recordsPerSource: 5000,
   recordsTotal: 20000,
@@ -253,6 +254,7 @@ export function parseSnapshot(
     "applicability",
     "categories",
     "records",
+    ...(expectedSourceId === "dmzhub" ? ["sourceCapture"] : []),
   ]);
   if (v.schemaVersion !== 1 || id(v.sourceId) !== expectedSourceId)
     fail("Unsupported schema or source mismatch.");
@@ -288,9 +290,14 @@ export function parseSnapshot(
       if (recordIds.has(key) || !categoryIds.has(categoryId))
         fail("Duplicate record or missing category.");
       recordIds.add(key);
-      const unplaced=expectedSourceId==='mapgenie'&&(r.rawGeometry as ObjectValue)?.kind==='unplaced';
-      const point = object(r.rawGeometry, unplaced?["kind"]:["kind", "x", "y"]);
-      if (point.kind !== "point"&&!unplaced) fail("Unsupported geometry.");
+      const unplaced =
+        ["mapgenie", "dmzhub"].includes(expectedSourceId) &&
+        (r.rawGeometry as ObjectValue)?.kind === "unplaced";
+      const point = object(
+        r.rawGeometry,
+        unplaced ? ["kind"] : ["kind", "x", "y"],
+      );
+      if (point.kind !== "point" && !unplaced) fail("Unsupported geometry.");
       const app = applicability(r.applicability);
       if (
         app.mapId !== a.mapId ||
@@ -329,11 +336,13 @@ export function parseSnapshot(
         id: key,
         categoryId,
         title: text(r.title, LIMITS.title),
-        rawGeometry: unplaced?{kind:'unplaced' as const}:{
-          kind: "point",
-          x: finite(point.x, 0, f.width ?? 1e9),
-          y: finite(point.y, 0, f.height ?? 1e9),
-        },
+        rawGeometry: unplaced
+          ? { kind: "unplaced" as const }
+          : {
+              kind: "point",
+              x: finite(point.x, 0, f.width ?? 1e9),
+              y: finite(point.y, 0, f.height ?? 1e9),
+            },
         applicability: app,
         activityClaim: { state, observedAt },
         upstreamRefs: array(r.upstreamRefs, 32).map(id),
@@ -341,9 +350,56 @@ export function parseSnapshot(
       };
     },
   );
+  if (expectedSourceId === "dmzhub") {
+    validateDMZHubCapture(v.sourceCapture);
+    const capture = v.sourceCapture as any;
+    if (
+      capture.records.length !== records.length ||
+      f.id !== "hajin-official-v1-4096" ||
+      f.mapId !== "hajin" ||
+      f.coordinateVersion !== "hajin-official-v1-4096" ||
+      f.width !== 4096 ||
+      f.height !== 4096 ||
+      f.units !== "pixels" ||
+      f.origin !== "top-left" ||
+      f.xAxis !== "right" ||
+      f.yAxis !== "down" ||
+      f.crop !== null ||
+      f.imageDigest !==
+        "377393bf8bb36140ee97702e2ce3950acc7f62841f9bf66f9a9adc8a9f740acb" ||
+      a.mapId !== "hajin" ||
+      a.coordinateVersion !== f.coordinateVersion ||
+      a.floor !== null ||
+      a.gameBuild !== null ||
+      v.capturedAt !== capture.capturedAt
+    )
+      fail("DMZHub derived frame or applicability mismatch.");
+    const original = new Map<string, any>(
+      capture.records.map((r: any) => [r.id, r]),
+    );
+    for (const row of records) {
+      const raw = original.get(row.id);
+      if (
+        !raw ||
+        row.title !== raw.name ||
+        row.categoryId !== raw.category ||
+        row.applicability.floor !== null ||
+        row.applicability.gameBuild !== null ||
+        (raw.placement === "reference"
+          ? row.rawGeometry.kind !== "unplaced"
+          : row.rawGeometry.kind !== "point" ||
+            Math.abs(row.rawGeometry.x - raw.x * 4096) > 1e-7 ||
+            Math.abs(row.rawGeometry.y - raw.y * 4096) > 1e-7)
+      )
+        fail("DMZHub derived coordinates lost registration proof.");
+    }
+  }
   return deepFreeze({
     schemaVersion: 1,
     sourceId: expectedSourceId,
+    ...(expectedSourceId === "dmzhub"
+      ? { sourceCapture: v.sourceCapture as any }
+      : {}),
     snapshotId: id(v.snapshotId),
     capturedAt: timestamp(v.capturedAt),
     sourceRevision: text(v.sourceRevision, LIMITS.id),

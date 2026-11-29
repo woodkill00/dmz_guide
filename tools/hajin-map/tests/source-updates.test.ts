@@ -473,7 +473,7 @@ async function fixture(t, opts = {}) {
     JSON.stringify({
       version: 1,
       canonicalDigest,
-      authorizedSources: Object.keys(sites),
+      authorizedSources: Object.keys(sites).filter(id=>id!=="dmzhub"),
     }),
   );
   const collect = async (id, { old, iconDirectory }) => {
@@ -537,11 +537,11 @@ test("022 staged partial update preserves failures, atomically activates and sur
 test("022 repeated checks reuse semantic captures; same-ID edits are changed records", async (t) => {
   const { service: s } = await fixture(t, { unchanged: true });
   const p = await ready(s);
-  assert.ok(p.outcomes.every((o) => o.status === "unchanged"));
+  assert.ok(p.outcomes.filter(o=>o.id!=="dmzhub").every((o) => o.status === "unchanged"));
   await s.reserve(p.id);
   await s.activate(p.id);
   const q = await ready(s);
-  assert.ok(q.outcomes.every((o) => o.status === "unchanged"));
+  assert.ok(q.outcomes.filter(o=>o.id!=="dmzhub").every((o) => o.status === "unchanged"));
   assert.equal((await s.current()).value.sources.length, 0);
 });
 test("022 cancellation, competing pointer CAS, lock and rename failure keep current pointer valid", async (t) => {

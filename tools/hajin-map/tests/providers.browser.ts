@@ -116,8 +116,10 @@ export async function runProviderBrowser(parent) {
     await page.waitForFunction(
       () => document.querySelectorAll("[data-source-marker-id]").length === 8,
     );
-    assert.equal(await page.locator('[data-workspace-provider]:not([data-workspace-provider="mapgenie"])').count(), 0);
-    assert.equal(await page.locator('[data-workspace-provider="mapgenie"]').count(),2);
+    // Only providers absent from this fixture get unloaded-provider controls.
+    const unloaded = await page.locator('[data-workspace-provider]').evaluateAll(nodes => nodes.map(node => node.dataset.workspaceProvider).sort());
+    const expectedUnloaded = Object.keys(sourcePolicies).filter(id => id !== 'custom' && !ids.includes(id)).flatMap(id => [id,id]).sort();
+    assert.deepEqual(unloaded, expectedUnloaded);
     //067 source groups are native disclosures. Open this owner before using its control.
     await openLegacyMapSection(page,"source-codcentral");
     await page.locator("#key-loaded-source-master-codcentral").uncheck();

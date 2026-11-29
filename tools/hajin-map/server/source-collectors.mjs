@@ -567,6 +567,13 @@ export async function collectSource(
       ) !== canonicalDigest
     )
       throw Error("Canonical background changed; alignment review required.");
+    if(id==='dmzhub'){
+      const {collectDMZHub}=await import('./dmzhub-capture.mjs'),{collectedHajin,reuseSharedHajinIcons}=await import('./dmzhub-hajin.mjs');
+      if(!registration?.proof)throw Error('Reviewed DMZHub domain registration required.');
+      const result=await collectDMZHub('maps',{signal,hajinArtifacts:true}),capture=result.sections.hajin;
+      if(capture?.status!=='complete'||!result.artifacts||result.artifacts.proof!==registration.proof)throw Error('DMZHub capture/frame verification failed; previous data retained.');
+      return reuseSharedHajinIcons(root,collectedHajin(capture,result.artifacts,iconDirectory));
+    }
     const html = text(await get(sites[id].page));
     return await withInertParser(async (page) => {
       const parsed = await parsePage(page, id, html);

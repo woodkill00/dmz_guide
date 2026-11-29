@@ -1,14 +1,25 @@
 // Synthetic fixtures only; no MapGenie POIs/artwork or remote requests.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import {mapgenieHasSprite} from '../server/mapgenie.mjs';
-test('112 absent optional MapGenie artwork may reuse local icons, partial/unsafe declarations cannot',()=>{
-  assert.equal(mapgenieHasSprite({mapData:{}}),false);
-  const full={MARKER_IMAGES_URL:'https://media.mapgenie.io/v2/assets/prod/games/call-of-duty-modern-warfare-4/markers/v1/markers@2x.png',MARKER_IMAGES_WIDTH:256,MARKER_IMAGES_HEIGHT:256,MARKER_SPRITE_POSITIONS_V3:{}};
-  assert.equal(mapgenieHasSprite(full),true);
+import { mapgenieHasSprite } from "../server/mapgenie.mjs";
+test("112 absent optional MapGenie artwork may reuse local icons, partial/unsafe declarations cannot", () => {
+  assert.equal(mapgenieHasSprite({ mapData: {} }), false);
+  const full = {
+    MARKER_IMAGES_URL:
+      "https://media.mapgenie.io/v2/assets/prod/games/call-of-duty-modern-warfare-4/markers/v1/markers@2x.png",
+    MARKER_IMAGES_WIDTH: 256,
+    MARKER_IMAGES_HEIGHT: 256,
+    MARKER_SPRITE_POSITIONS_V3: {},
+  };
+  assert.equal(mapgenieHasSprite(full), true);
   // URL acceptance is deliberately owned by the existing fixed-game allowlist.
-  for(const key of Object.keys(full))assert.throws(()=>mapgenieHasSprite({...full,[key]:undefined}));
-  assert.throws(()=>mapgenieHasSprite({MARKER_IMAGES_URL:'https://example.invalid/sprite.png'}));
+  for (const key of Object.keys(full))
+    assert.throws(() => mapgenieHasSprite({ ...full, [key]: undefined }));
+  assert.throws(() =>
+    mapgenieHasSprite({
+      MARKER_IMAGES_URL: "https://example.invalid/sprite.png",
+    }),
+  );
 });
 import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
 import path from "node:path";
@@ -416,7 +427,9 @@ async function temporary(t) {
 }
 test("024 old four-source authorization stays valid and unauthorized MapGenie triggers no acquisition", async (t) => {
   const root = await temporary(t),
-    ids = Object.keys(sites).filter((id) => id !== "mapgenie"),
+    ids = Object.keys(sites).filter(
+      (id) => !["mapgenie", "dmzhub"].includes(id),
+    ),
     auth = { version: 1, canonicalDigest, authorizedSources: ids };
   await writeFile(
     path.join(root, "public/maps/hajin/update-authorization.local.json"),
@@ -441,7 +454,11 @@ test("024 old four-source authorization stays valid and unauthorized MapGenie tr
     result.outcomes.find((o) => o.id === "mapgenie").message,
     /not authorized/,
   );
-  assert.equal(result.outcomes.length, 5);
+  assert.match(
+    result.outcomes.find((o) => o.id === "dmzhub").message,
+    /not authorized/,
+  );
+  assert.equal(result.outcomes.length, 6);
 });
 test("024 authorized reviewed MapGenie bootstraps without disturbing old baseline and repeats as a no-op", async (t) => {
   const root = await temporary(t),
@@ -574,16 +591,112 @@ test("024 sprite decode extent/deadline and unsupported PNG chunks fail and disp
 });
 
 // Reference cards are captured identities, never fabricated world positions.
-test("024 decimal API coordinates and off-terrain reference entries survive repeat capture without pins",async()=>{
- const m=metadata();m.mapData.categories[28403]={id:28403,group_id:1,title:'SYNTHETIC mission',premium:false};m.MARKER_SPRITE_POSITIONS_V3[28403]={x:0,y:0,width:16,height:16,pixelRatio:2};
- const meta=validateMapgenieMetadata(m),p=geographic(900,900);
- const {rows}=mapgenieRows({locations:[{...location(),category_id:28403,latitude:String(p.latitude),longitude:String(p.longitude)}]},meta);
- const options={id:'mapgenie',rows,registration:{...registration(),matrix:[[6,0,-1000],[0,6,-1400]]},iconDirectory:'/maps/hajin/providers/mapgenie/icons/',declaredCategories:meta.categories,readCurrentIcon:async()=>({name:'a'.repeat(20)+'.png',bytes:Buffer.from('SYNTHETIC'),digest:digest(Buffer.from('SYNTHETIC'))})};
- const first=await normalizedCapture(options),second=await normalizedCapture(options);
- assert.equal(first.capture.records.length,1);assert.equal(first.capture.records[0].placement,'reference');assert.equal(first.capture.records[0].x,null);assert.equal(semantic(first.capture,{}),semantic(second.capture,{}));
- const {adaptOfficial}=await import('../src/workspace/import.ts');const converted=adaptOfficial(first.capture,'mapgenie');assert.deepEqual(converted.records[0].rawGeometry,{kind:'unplaced'});
- const {emptyWorkspace}=await import('../src/workspace/model.ts');const {explorerRecords,coverage}=await import('../src/workspace/explorer-index.ts');const w=emptyWorkspace();
- const found=explorerRecords(w,[{id:'mapgenie',getSnapshot:()=>first.capture,getSnapshotDigest:()=>digest(Buffer.from('SYNTHETIC'))}]);assert.equal(found.length,1);assert.equal(found[0].x,null);assert.equal(found[0].visible,false);assert.match(found[0].status,/Reference/);const official={...found[0],key:'official',sourceId:'official',placement:undefined,x:100,y:100};const check=coverage([official,...found],[]);assert.equal(check.available,true);assert.equal(check.rows.length,0);const {asDisplay}=await import('../src/workspace/explorer-index.ts');assert.equal(asDisplay(found[0]),null);
- const {validateCapture}=await import('../server/source-contract.mjs');for(const sourceX of [undefined,Infinity])assert.throws(()=>validateCapture({...first.capture,records:[{...first.capture.records[0],sourceX}]},'mapgenie'));assert.throws(()=>adaptOfficial({...first.capture,sourcePage:sites.codcentral.page},'codcentral'));
- const facility=mapgenieRows({locations:[{...location(),...p}]},meta).rows;await assert.rejects(normalizedCapture({...options,rows:facility}));
+test("024 decimal API coordinates and off-terrain reference entries survive repeat capture without pins", async () => {
+  const m = metadata();
+  m.mapData.categories[28403] = {
+    id: 28403,
+    group_id: 1,
+    title: "SYNTHETIC mission",
+    premium: false,
+  };
+  m.MARKER_SPRITE_POSITIONS_V3[28403] = {
+    x: 0,
+    y: 0,
+    width: 16,
+    height: 16,
+    pixelRatio: 2,
+  };
+  const meta = validateMapgenieMetadata(m),
+    p = geographic(900, 900);
+  const { rows } = mapgenieRows(
+    {
+      locations: [
+        {
+          ...location(),
+          category_id: 28403,
+          latitude: String(p.latitude),
+          longitude: String(p.longitude),
+        },
+      ],
+    },
+    meta,
+  );
+  const options = {
+    id: "mapgenie",
+    rows,
+    registration: {
+      ...registration(),
+      matrix: [
+        [6, 0, -1000],
+        [0, 6, -1400],
+      ],
+    },
+    iconDirectory: "/maps/hajin/providers/mapgenie/icons/",
+    declaredCategories: meta.categories,
+    readCurrentIcon: async () => ({
+      name: "a".repeat(20) + ".png",
+      bytes: Buffer.from("SYNTHETIC"),
+      digest: digest(Buffer.from("SYNTHETIC")),
+    }),
+  };
+  const first = await normalizedCapture(options),
+    second = await normalizedCapture(options);
+  assert.equal(first.capture.records.length, 1);
+  assert.equal(first.capture.records[0].placement, "reference");
+  assert.equal(first.capture.records[0].x, null);
+  assert.equal(semantic(first.capture, {}), semantic(second.capture, {}));
+  const { adaptOfficial } = await import("../src/workspace/import.ts");
+  const converted = adaptOfficial(first.capture, "mapgenie");
+  assert.deepEqual(converted.records[0].rawGeometry, { kind: "unplaced" });
+  const { emptyWorkspace } = await import("../src/workspace/model.ts");
+  const { explorerRecords, coverage } = await import(
+    "../src/workspace/explorer-index.ts"
+  );
+  const w = emptyWorkspace();
+  const found = explorerRecords(w, [
+    {
+      id: "mapgenie",
+      getSnapshot: () => first.capture,
+      getSnapshotDigest: () => digest(Buffer.from("SYNTHETIC")),
+    },
+  ]);
+  assert.equal(found.length, 1);
+  assert.equal(found[0].x, null);
+  assert.equal(found[0].visible, false);
+  assert.match(found[0].status, /Reference/);
+  const official = {
+    ...found[0],
+    key: "official",
+    sourceId: "official",
+    placement: undefined,
+    x: 100,
+    y: 100,
+  };
+  const check = coverage([official, ...found], []);
+  assert.equal(check.available, true);
+  assert.equal(check.rows.length, 0);
+  const { asDisplay } = await import("../src/workspace/explorer-index.ts");
+  assert.equal(asDisplay(found[0]), null);
+  const { validateCapture } = await import("../server/source-contract.mjs");
+  for (const sourceX of [undefined, Infinity])
+    assert.throws(() =>
+      validateCapture(
+        {
+          ...first.capture,
+          records: [{ ...first.capture.records[0], sourceX }],
+        },
+        "mapgenie",
+      ),
+    );
+  assert.throws(() =>
+    adaptOfficial(
+      { ...first.capture, sourcePage: sites.codcentral.page },
+      "codcentral",
+    ),
+  );
+  const facility = mapgenieRows(
+    { locations: [{ ...location(), ...p }] },
+    meta,
+  ).rows;
+  await assert.rejects(normalizedCapture({ ...options, rows: facility }));
 });
