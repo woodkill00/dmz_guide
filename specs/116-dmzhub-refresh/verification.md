@@ -28,6 +28,6 @@ Fresh provider parity does not certify gameplay positions, item/weapon facts or 
 
 Final independent implementation/evidence review PASS after I1 repair; focused25/25 tests were independently executed with0 skips. The offline CLI message explicitly describes draft/installed-snapshot equality, not a fresh network check. No unfinished task remains in this bounded local setup; future commit/push/CI are not claimed by these local results.
 
-## Publication repair — multiple Node installations
+## Publication repair - multiple Node installations
 
 GitHub Ubuntu Node22/24 exposed a launcher defect: Get-Command returned several installed Node executables and invocation concatenated their paths. A regression now supplies two real Node executables through PATH on every available PowerShell platform, reproducing the capture-failure assertion before repair. Select the first application using normal PATH precedence; preserve preflight/failure/offline checks and all existing deadlines. Local regression passes after repair; hosted verification is recorded on PR49.
