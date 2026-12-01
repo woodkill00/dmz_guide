@@ -10,6 +10,8 @@ import { captureDocumentEvidence } from "./page-edit.mjs";
 const project = fileURLToPath(new URL("../../", import.meta.url));
 const excluded = new Set([
   ".git",
+  ".local",
+  ".playwright-mcp",
   "node_modules",
   "dist",
   "release",

@@ -456,3 +456,28 @@ test("095 Studio serves every shared navigation dependency with its correct MIME
     assert.match(response.headers.get("content-type"), new RegExp(type));
   }
 });
+
+test("121 companion serves exact sidebar dependencies while denying arbitrary repository files", async (t) => {
+  const { app } = await fixture(t);
+  for (const path of [
+    "src/client/sidebar-navigation.mjs",
+    "src/domain/sidebar-navigation.mjs",
+    "src/ui/sidebar-config.mjs",
+    "src/ui/sidebar-navigation.css",
+  ]) {
+    const response = await fetch(app.url + "/assets/" + path);
+    assert.equal(response.status, 200, path);
+    assert.match(
+      response.headers.get("content-type"),
+      path.endsWith(".css") ? /text\/css/ : /javascript/,
+    );
+    assert((await response.text()).length > 0);
+  }
+  for (const path of [
+    "AGENTS.md",
+    "scripts/author.mjs",
+    ".local/private.json",
+  ]) {
+    assert.equal((await fetch(app.url + "/assets/" + path)).status, 404, path);
+  }
+});

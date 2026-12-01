@@ -100,6 +100,8 @@ export function mountSidebar(
   const oldControls = toggle.parentElement;
   const launcher = root.createElement("div");
   launcher.className = "sidebar-launcher";
+  launcher.setAttribute("role", "region");
+  launcher.setAttribute("aria-label", "Navigation controls");
   nav.before(launcher);
   launcher.append(toggle);
   const launcherLabel = root.createElement("span");
@@ -405,7 +407,10 @@ export function mountSidebar(
     try {
       const link = nav.querySelector('[data-feature-id="missions"]');
       const base = new URL(link.href, win.location.href);
-      if (base.origin !== win.location.origin) {
+      if (
+        base.origin !== win.location.origin ||
+        base.pathname === "/local-services/guide/"
+      ) {
         orders.textContent = "Order page lists are available in All Orders.";
         return;
       }

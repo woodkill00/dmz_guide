@@ -207,6 +207,11 @@ export async function runArmoryWorkbenchTests({
     const captured = await backup(page);
     assert.equal(captured.observations.length, 2);
     await tab(page, "compare");
+    // Comparison choices are page-local; selecting a weapon opens a new reader.
+    for (const input of await page.locator("#comparison-weapons input").all())
+      await input.setChecked(
+        ["han-86", "m4"].includes(await input.inputValue()),
+      );
     await page.locator("#compare-mode").selectOption("dmz");
     await page.locator("#compare-metric").selectOption("ads");
     await page

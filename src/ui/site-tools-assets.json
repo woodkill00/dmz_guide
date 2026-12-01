@@ -15,5 +15,9 @@
   "src/domain/local-services.mjs",
   "src/domain/local-services.json",
   "src/ui/navigation-config.mjs",
-  "src/ui/crafting-preview.css"
+  "src/ui/crafting-preview.css",
+  "src/client/sidebar-navigation.mjs",
+  "src/domain/sidebar-navigation.mjs",
+  "src/ui/sidebar-config.mjs",
+  "src/ui/sidebar-navigation.css"
 ]

@@ -362,7 +362,7 @@ export async function runNavigationDirectoryTests({
     assert.equal(
       await page
         .locator(".site-nav")
-        .getByRole("link", { name: "Map", exact: true })
+        .getByRole("link", { name: "Map", exact: true, includeHidden: true })
         .getAttribute("href"),
       MAP_BASE,
     );
