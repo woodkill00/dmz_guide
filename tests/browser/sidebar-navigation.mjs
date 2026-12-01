@@ -477,6 +477,7 @@ export async function runSidebarTests({
     await touch.close();
   }
   const blocked = await browser.newContext();
+  const blockedMedia = await installSidebarMapFixture(blocked, base);
   await blocked.addInitScript(() => {
     Storage.prototype.setItem = () => {
       throw Error("Synthetic quota");
@@ -489,6 +490,11 @@ export async function runSidebarTests({
     await p.getByRole("button", { name: "Collapse menu", exact: true }).click();
     await p.getByRole("button", { name: "Expand menu", exact: true }).click();
     assert(await p.locator("[data-sidebar-notice]").count());
+    assert(
+      blockedMedia.mediaCoverage.camoRequests > 0,
+      "The storage-failure home page exercises its synthetic camo images",
+    );
+    assert.deepEqual(blockedMedia.unhandledAssets, []);
   } finally {
     await blocked.close();
   }

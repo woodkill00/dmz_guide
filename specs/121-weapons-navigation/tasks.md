@@ -25,3 +25,5 @@
 - [x] T17 R7 fixture convergence: await actual native drawer opening after the real Enter key before retaining existing open/focus/geometry assertions; preserve legacy paths and timeout failures. Verify all three Connected54 and Reflow14 journeys. Fresh publication remains T9.
 
 - [x] T18 R7 popup keyboard contract: target the actual focusable popup details with real End; assert focus, key delivery and unprevented default, retaining original scrolling, fixed-header/footer, wheel, bounds and hit-target checks. Add bounded failure diagnostics; verify three repeated journeys per engine. Exact-head CI remains T9.
+
+- [x] T19 R7 secondary-origin fixture completeness: reproduce the four missing camo requests in the storage-failure home context, reuse the exact accepted-catalog image fixture there and assert positive use plus zero escaped assets. Preserve quota notice, no-JS and global health checks. Final fresh-head publication remains T9.
