@@ -99,13 +99,10 @@ try {
         page = await context.newPage();
       await page.goto(base);
       await page.waitForLoadState("networkidle");
-      await page.locator(".nav-more > summary").focus();
+      const mapLink = page.locator('.site-nav [data-feature-id="maps"]');
+      await revealNavigationTarget(page, mapLink);
+      await mapLink.focus();
       await page.keyboard.press("Enter");
-      assert(await page.locator(".nav-more").evaluate((n) => n.open));
-      await page
-        .locator(".nav-more")
-        .getByRole("link", { name: "Maps", exact: true })
-        .click();
       await page.waitForSelector("#location-list button");
       assert.match(
         await page.locator("#location-count").textContent(),
@@ -164,3 +161,4 @@ try {
 }
 for (const message of passed) console.log(message);
 import { runWeaponsDirectoryTests } from "./weapons-directory.mjs";
+import { revealNavigationTarget } from "./workspace-controls.mjs";

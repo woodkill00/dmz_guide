@@ -1,6 +1,7 @@
 import { sidebarModel, sidebarSection } from "../domain/sidebar-navigation.mjs";
 import { features, featureForPage } from "./feature-registry.mjs";
 import { renderWorkspaceTools } from "./site-tools.mjs";
+import { resolvePresentation } from "./presentation-config.mjs";
 const e = (value) =>
   String(value ?? "").replace(
     /[&<>"']/g,
@@ -46,7 +47,12 @@ export function renderSidebar({
     icon = "",
   ) => {
     const url = href(f),
-      external = /^(https?:|\/local-services\/)/.test(url);
+      external =
+        /^(https?:|\/local-services\/)/.test(url) ||
+        (f.id === "boss-checklist" &&
+          ["map", "help"].includes(surface) &&
+          resolvePresentation(page === "safe-runs" ? "safe-runs" : "map")
+            .variant === "legacy");
     return `<a data-feature-id="${e(f.id)}" href="${e(url)}"${f.id === current?.id ? ' aria-current="page"' : ""}${icon ? ` title="${e(label)}"` : ""}${external ? ' target="_blank" rel="noopener noreferrer"' : ""}>${icon ? `<span class="sidebar-icon" aria-hidden="true">${e(icon)}</span><span class="sidebar-root-label">${e(label)}</span>` : e(label)}</a>`;
   };
   const groups = (section) =>

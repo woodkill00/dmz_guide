@@ -10,3 +10,4 @@
 - [x] T8 R3: register restored weapon-camos page under weapons UI-audit family; rerun unchanged audit limits and rebuild identity.
 - [ ] T9 Delivery: run full runtime/browser/Python checks, add missing map-install/build prerequisites to CI jobs exercising the sidebar, inspect staged public files, commit/push PR, require green checks, merge and refresh local main/service. Do not include local diagnostics/backups.
 - [x] T10 R7: repair reproduced immediate mobile inset (WebKit224px instead of0) with CSS-owned media sizing; preserve collapse/storage owner,12kCSSlimit and matched map performance. Verify both collapsedstates/100–200% without waiting for JS viewport events.
+- [ ] T11 R7: repair already-open Orders hydration on chapter pages, preserve standalone map Boss checklist window target, and verify current native disclosure/real chapter journeys in the full acceptance suites.

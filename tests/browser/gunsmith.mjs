@@ -223,6 +223,9 @@ export async function runGunsmithTests({
           await p.locator(".weapon-picker > summary").click();
       await p.locator('[data-weapon-context="m4"]').click();
       assert.equal(new URL(p.url()).pathname, "/armory/m4/");
+      await p
+        .locator('[data-focus-slot="optic"]')
+        .waitFor({ state: "attached" });
       assert(await p.locator('[data-focus-slot="optic"]').count());
     } finally {
       await native.close();

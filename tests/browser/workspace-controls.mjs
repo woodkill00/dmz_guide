@@ -1,5 +1,42 @@
 // Exercise the real Workspace disclosure/mobile drawer around relocated controls.
 // Legacy headers retain their original path. No force clicks or storage writes.
+export async function revealNavigationTarget(
+  page,
+  target,
+  { native = false } = {},
+) {
+  const sidebar = await page
+    .locator('.site-nav[data-navigation-presentation="sidebar"]')
+    .count();
+  if (sidebar && !native) {
+    await page.waitForSelector('html[data-sidebar="ready"]', {
+      state: "attached",
+    });
+    await page.waitForFunction(
+      () =>
+        document.documentElement.dataset.sidebarMobile ===
+        String(matchMedia("(max-width:56rem)").matches),
+    );
+    if (
+      (await page.locator("html").getAttribute("data-sidebar-mobile")) ===
+      "true"
+    ) {
+      if (!(await page.locator(".sidebar-dialog").evaluate((n) => n.open)))
+        await page.getByRole("button", { name: "Menu", exact: true }).click();
+    } else if (
+      (await page.locator("html").getAttribute("data-sidebar-collapsed")) ===
+      "true"
+    )
+      await page
+        .getByRole("button", { name: "Expand menu", exact: true })
+        .click();
+  }
+  await target.waitFor({ state: "attached" });
+  for (const detail of await target.locator("xpath=ancestor::details").all())
+    if (!(await detail.evaluate((n) => n.open)))
+      await detail.locator(":scope > summary").click();
+  return target;
+}
 export async function withWorkspaceControl(page, selector, operation) {
   if (
     await page

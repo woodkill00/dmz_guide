@@ -30,6 +30,11 @@ test("121 R2/R7 menu has direct real Camos, no repeated or maintenance destinati
   assert(crumbs.includes('href="/armory/">Weapons</a>'));
   assert(!crumbs.includes(">Reference</a>"));
 });
+test("121 delivery preserves the map boss window and its unsaved parent workspace", () => {
+  const nav = renderMainNavigation({ surface: "map", page: "hajin-map" });
+  const boss = nav.match(/<a[^>]*data-feature-id="boss-checklist"[^>]*>/)?.[0];
+  assert(boss?.includes('target="_blank"'));
+});
 test("121 R3/R7 overview is never migrated away; legacy weapon camo links retain context", () => {
   const root = "/armory/camos/?pack=official%3Amw4-dmz-starter";
   assert.equal(canonicalWeaponHref(root, ["m4"]), root);

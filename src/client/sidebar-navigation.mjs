@@ -524,6 +524,9 @@ export function mountSidebar(
   apply(true);
   paintLabels();
   html.dataset.sidebar = "ready";
+  // Server-rendered current sections may already be open before listeners mount.
+  if (nav.querySelector('[data-sidebar-branch="orders"]')?.open)
+    void loadOrders();
   const dispose = () => {
     ordersEpoch++;
     catalogObserver.disconnect();

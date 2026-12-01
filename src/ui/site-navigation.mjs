@@ -84,9 +84,10 @@ export function renderMainNavigation({
   if (!current) current = additional.find((f) => f.id === page);
   const rolloutSurface =
     page === "safe-runs" ? "safe-runs" : surface === "help" ? "map" : surface;
+  const overrides = typeof process !== "undefined" ? process.env : {};
   if (
-    process.env.DMZ_NAVIGATION_VARIANT !== "legacy" &&
-    process.env.DMZ_UI_VARIANT !== "legacy"
+    overrides.DMZ_NAVIGATION_VARIANT !== "legacy" &&
+    overrides.DMZ_UI_VARIANT !== "legacy"
   )
     return renderSidebar({
       navigation,

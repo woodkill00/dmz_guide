@@ -1,4 +1,7 @@
-import { withWorkspaceControl } from "./workspace-controls.mjs";
+import {
+  withWorkspaceControl,
+  revealNavigationTarget,
+} from "./workspace-controls.mjs";
 import assert from "node:assert/strict";
 export async function runCompactUITests({ browser, base }) {
   const context = await browser.newContext();
@@ -256,16 +259,11 @@ export async function runCompactUITests({ browser, base }) {
   try {
     const page = await fallback.newPage();
     await page.goto(`${base}/items/`);
-    await page.locator(".nav-more > summary").click();
-    const modern =
-      (await page.locator("html").getAttribute("data-ui-variant")) === "modern";
-    await page
-      .locator(
-        modern
-          ? '.nav-more a[data-feature-id="settings"]'
-          : '.site-nav > a[data-feature-id="settings"]',
-      )
-      .click();
+    const settings = page
+      .locator('.site-nav [data-feature-id="settings"]')
+      .first();
+    await revealNavigationTarget(page, settings, { native: true });
+    await settings.click();
     assert.equal(
       new URL(page.url()).pathname,
       "/settings/",

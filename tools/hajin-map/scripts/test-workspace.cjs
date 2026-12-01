@@ -31,6 +31,14 @@ const checks = [];
     ],
     records: Array.from({ length: 6 }, (_, i) => ({ id: `synthetic-${i}`, name: `Synthetic location ${i}`, category: i === 0 ? 'poiLabel' : i < 4 ? 'dmz_ammoCache' : 'dmz_gasStation', mapId: 'hajin', coordinateSpaceVersion: 'hajin-official-v1-4096', x: .2 + i * .1, y: .3 + i * .05 })),
   };
+  if(process.argv.includes('--navigation-only')) {
+    const parent=await browser.newPage();
+    const {runNavigationBrowser}=require('./navigation.browser.cjs');
+    checks.push(...await runNavigationBrowser(parent,base,{image,snapshot}));
+    await parent.close();
+    console.log(JSON.stringify({synthetic:true,scope:'navigation-only',checks},null,2));
+    return;
+  }
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
   const errors = [], external = [];
   let mode = 'valid', background = true;

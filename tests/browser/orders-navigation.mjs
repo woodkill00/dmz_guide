@@ -2,6 +2,91 @@ import assert from "node:assert/strict";
 import { chromium, firefox, webkit } from "playwright";
 import { pathToFileURL } from "node:url";
 import { openCatalogContext } from "./open-catalog-context.mjs";
+import { revealNavigationTarget } from "./workspace-controls.mjs";
+import { chapterReaderPath } from "../../src/domain/mission-chapter.mjs";
+
+async function sidebarOrders(page, base) {
+  const nav = page.locator(".site-nav");
+  await page.goto(base + "/missions/?pack=official%3Amw4-dmz-starter");
+  await page.waitForSelector('main[aria-busy="false"]');
+  const hajin = nav.locator('[data-sidebar-branch="orders.hajin"]');
+  const x01 = nav.locator('[data-sidebar-branch="orders.x01"]');
+  await hajin.waitFor({ state: "attached" });
+  assert.equal(await hajin.locator("a").count(), 24);
+  assert.equal(await x01.locator("a").count(), 5);
+  const page6 = hajin.getByRole("link", {
+    name: /^Hajin page 6(?: ·|$)/,
+    includeHidden: true,
+  });
+  await revealNavigationTarget(page, page6);
+  await page6.click();
+  await page.waitForURL((url) => url.pathname === chapterReaderPath("hajin-6"));
+  assert.match(await page.locator("main h1").innerText(), /page 6/i);
+  const page3 = nav.getByRole("link", {
+    name: "X01 page 3",
+    exact: true,
+    includeHidden: true,
+  });
+  await revealNavigationTarget(page, page3);
+  await page3.click();
+  await page.waitForURL((url) => url.pathname === chapterReaderPath("x01-3"));
+  assert.match(await page.locator("main h1").innerText(), /page 3/i);
+  await page.goto(base + "/missions/?pack=official%3Amw4-dmz-starter");
+  await page.waitForSelector('main[aria-busy="false"]');
+  await openCatalogContext(page);
+  await page.locator("#pack-select").selectOption("demo:training-pack");
+  await page.waitForFunction(
+    () =>
+      new URL(
+        document.querySelector('.site-nav [data-feature-id="missions"]').href,
+      ).searchParams.get("pack") === "demo:training-pack" &&
+      !document.querySelector("[data-sidebar-orders] a"),
+  );
+  assert.equal(
+    await nav.locator("[data-sidebar-orders] a").count(),
+    0,
+    "No invented chapters for the fictional catalog",
+  );
+  await page.locator("#pack-select").selectOption("official:mw4-dmz-starter");
+  await hajin.waitFor({ state: "attached" });
+  await nav.locator("[data-sidebar-filter]").fill("Hajin page 6");
+  assert(await page6.isVisible());
+  assert(
+    !(await hajin
+      .getByRole("link", { name: /^Hajin page 7(?: ·|$)/ })
+      .isVisible()),
+  );
+  await nav.locator("[data-sidebar-filter]").fill("");
+  await page.setViewportSize({ width: 390, height: 844 });
+  const page2 = nav.getByRole("link", {
+    name: "X01 page 2",
+    exact: true,
+    includeHidden: true,
+  });
+  await revealNavigationTarget(page, page2);
+  await page2.click();
+  await page.waitForURL((url) => url.pathname === chapterReaderPath("x01-2"));
+  assert.match(await page.locator("main h1").innerText(), /page 2/i);
+  const companion = await page.evaluate(async () => {
+    const { renderMainNavigation } = await import(
+      "/assets/src/ui/site-navigation.mjs"
+    );
+    const doc = new DOMParser().parseFromString(
+      renderMainNavigation({ surface: "map", mapBase: "/" }),
+      "text/html",
+    );
+    const link = doc.querySelector('[data-feature-id="missions"]');
+    return { href: link.getAttribute("href"), target: link.target };
+  });
+  assert.equal(companion.target, "_blank");
+  assert.equal(
+    new URL(companion.href, base).searchParams.get("destination"),
+    "/missions/",
+  );
+  console.log(
+    `${page.context().browser().browserType().name()} Orders sidebar:24Hajin/5X01 real chapter pages, accepted catalog/filter/mobile/native companion links PASS`,
+  );
+}
 
 export async function runOrdersNavigationTests({ browser, base }) {
   const context = await browser.newContext({
@@ -10,6 +95,14 @@ export async function runOrdersNavigationTests({ browser, base }) {
   const page = await context.newPage();
   try {
     await page.goto(`${base}/`);
+    if (
+      await page
+        .locator('.site-nav[data-navigation-presentation="sidebar"]')
+        .count()
+    ) {
+      await sidebarOrders(page, base);
+      return;
+    }
     const entry = page
       .locator('.site-nav [data-feature-id="missions"]')
       .first();
