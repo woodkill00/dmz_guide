@@ -167,3 +167,6 @@ PR51 C26: standalone map CI Node22/24 caught a previously unexecuted mobile no-J
 
 
 C27 focused verification: pr51-map-full-browser.log retains original Help targetset failure. pr51-help-green2.log exits0 on full original Help browser (all45tooldeep-links, retained unsaved draft, no updates/domainchanges, failedstorage/missingterrain/invalidtargets, nativeNoJS/360pxkeyboard). pr51-help-runtime.log:5passed,0failed. New Help directory is collapsed/authored inmain, never a globalmenu dump. Exact-head GitHub/fullmap reruns pending at this commit.
+
+
+C26/C27 convergence: pr51-map-full-browser2.log exits0, no runtimeerrors/externalrequests, all original navigation/Help/POI/boss/route/X01 suites retained. Capacity first encountered stale local production output; fresh standalone build followed by pr51-map-capacity-fresh.log exits0 with original budgets. Exact1b5cfdf remote mapNode22/24 andengine/accessibility jobs pass. C28 original pr51-entry-red.log reproduces55!=120 after cleanup; pr51-entry-green.log exits0 across3engines/9labelled desktop/mobile/native paths with added real-content scroll-range assertion. New C28 exact-head remoteCI pending; feature merge still gated.

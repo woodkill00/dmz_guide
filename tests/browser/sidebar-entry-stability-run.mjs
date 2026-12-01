@@ -25,7 +25,9 @@ try {
             "dmz-navigation-tree-v1",
             JSON.stringify({
               version: 1,
-              openSections: ["track", "track.collection", "weapons"],
+              // Manage adds real content below the measured Weapons link, so
+              // the slim menu has enough scroll range on every platform.
+              openSections: ["track", "track.collection", "weapons", "manage"],
             }),
           );
           sessionStorage.setItem("nav-fixture", "1");
@@ -189,6 +191,12 @@ try {
         await page.goto(server.base + "/inventory/");
         await page.waitForSelector('html[data-sidebar="ready"]');
         await page.getByRole("button", { name: "Menu", exact: true }).click();
+        assert(
+          await page
+            .locator(".sidebar-scroll")
+            .evaluate((e) => e.scrollHeight - e.clientHeight >= 180),
+          "Fixture must provide the full saved-scroll range",
+        );
         assert.equal(
           await page.locator(".sidebar-scroll").evaluate((e) => e.scrollTop),
           120,
