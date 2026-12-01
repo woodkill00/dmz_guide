@@ -361,3 +361,13 @@ test("079 priority stops are visited first and a short run does not mutate candi
   assert.deepEqual(solveRun({ ...input, maxStops: 2 }).order, ["safe:near", "clinic:mid"]);
   assert.equal(stops.length, 3);
 });
+
+test("121 Safe and Loot Runs accept all six configured provider captures but reject an oversized set", () => {
+  const captures = ["official", "codmunity", "wzstats", "codcentral", "mapgenie", "dmzhub"].map(id => ({source: source(id), snapshot: parseSnapshot(snapshot(), source())}));
+  for (const clinics of [false, true]) {
+    const result = extractStops(captures, [], clinics);
+    assert.equal(result.safes.length, 1);
+    assert.equal(result.safes[0].matches.length, 5);
+    assert.throws(() => extractStops([...captures, captures[0]], [], clinics), /Too many sources/);
+  }
+});

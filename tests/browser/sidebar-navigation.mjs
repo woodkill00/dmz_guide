@@ -47,7 +47,39 @@ export async function runSidebarTests({
     const r = await page.goto(base + path);
     assert(r.ok(), path);
     await page.waitForSelector('html[data-sidebar="ready"]');
-    await page.waitForLoadState("networkidle");
+    if (path.startsWith("/map/")) {
+      await page
+        .locator(".leaflet-container")
+        .first()
+        .waitFor({ state: "visible" });
+      const mapPath = new URL(page.url()).pathname;
+      if (mapPath === "/map/")
+        await page.waitForFunction(
+          () =>
+            document.querySelector("#workspace-dialog")?.dataset.ready ===
+              "true" &&
+            [...document.querySelectorAll("[data-source-slot]")].every(
+              (slot) => !slot.textContent.startsWith("Loading "),
+            ),
+        );
+      else if (mapPath === "/map/safes/" || mapPath === "/map/loot/")
+        await page.waitForFunction(
+          () =>
+            /positioned/.test(
+              document.querySelector("#data-status")?.textContent || "",
+            ) && !document.querySelector("#reload-data")?.disabled,
+        );
+      else if (mapPath === "/map/x01/")
+        await page.waitForFunction(
+          () => !!document.querySelector("#wb-count")?.textContent.trim(),
+        );
+    }
+    await page.evaluate(
+      () =>
+        new Promise((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(resolve)),
+        ),
+    );
   };
   const overflow = async () => {
     const d = await page.evaluate(() => ({
@@ -205,6 +237,9 @@ export async function runSidebarTests({
           "Reverse Tab stays inside the modal drawer",
         );
         await page.keyboard.press("Escape");
+        await page.waitForFunction(
+          () => document.querySelector(".sidebar-dialog")?.open === false,
+        );
         assert(
           !(await page.locator(".sidebar-dialog").evaluate((e) => e.open)),
         );
@@ -316,7 +351,6 @@ export async function runSidebarTests({
       "/map/loot/",
     ]) {
       await navigate(path);
-      await page.waitForLoadState("networkidle");
       if (new URL(page.url()).pathname === "/map/")
         await page.waitForFunction(
           () =>

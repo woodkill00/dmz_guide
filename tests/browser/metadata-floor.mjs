@@ -330,9 +330,24 @@ export async function runMetadataFloorTests({
             await page.setViewportSize({ width, height: 900 });
             await page.evaluate(() => document.fonts.ready);
             const evidence = await inspectMetadata(page, [
-              ...common,
+              common[0],
               ...surface.targets,
             ]);
+            const navigationEvidence = await withWorkspaceControl(
+              page,
+              "#theme-toggle",
+              async () => {
+                const result = await inspectMetadata(page, common.slice(1));
+                if (screenshots)
+                  await captureDocumentEvidence(
+                    page,
+                    `test-results/${engine}-metadata-${mode}-${surface.name}-${width}-${theme}-${enlarged ? "200" : "normal"}-navigation.png`,
+                  );
+                return result;
+              },
+            );
+            evidence.entries.splice(1, 0, ...navigationEvidence.entries);
+            evidence.controls.push(...navigationEvidence.controls);
             const label = `${engine}-metadata-${mode}-${surface.name}-${width}-${theme}-${enlarged ? "200" : "normal"}`;
             const record = {
               mode,

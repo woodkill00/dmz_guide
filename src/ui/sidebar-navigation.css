@@ -392,3 +392,33 @@ html[data-sidebar="ready"] .site-nav[data-navigation-presentation="sidebar"] {
     font-size: var(--ui-type-label);
   }
 }
+
+/* Tracker rows respond to space left by the sidebar, including text zoom. */
+html[data-sidebar="ready"] main.quick-tracker {
+  container: tracker / inline-size;
+}
+@container tracker (max-width: 50rem) {
+  html[data-sidebar="ready"] .quick-tracker .filter-bar:has(#inventory-query) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html[data-sidebar="ready"] .quick-tracker .filter-bar :is(label, select) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  html[data-sidebar="ready"]
+    .quick-tracker
+    #inventory-fields
+    .inventory-entry
+    > .inventory-row {
+    grid-template-columns: minmax(0, 1fr) 2.75rem;
+    grid-template-areas: "name icon" "owned owned" "blueprint blueprint" "need need" "build build" "actions actions";
+  }
+}
+
+html[data-sidebar="ready"] .quick-tracker .fob-material {
+  grid-template-columns: 2rem minmax(0, 1fr);
+}
+html[data-sidebar="ready"] .quick-tracker .fob-stock-controls {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 2.75rem), 1fr));
+  grid-column: 1 / -1;
+}

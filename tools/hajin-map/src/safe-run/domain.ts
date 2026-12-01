@@ -1,3 +1,4 @@
+import { sourcePolicies } from "../workspace/policy.ts";
 import { displayDuplicates } from "../map/display-duplicates.ts";
 import { mapCategoryType } from "../map/category-groups.ts";
 import { toPixels } from "../map/coordinates.ts";
@@ -60,7 +61,7 @@ export function extractStops(
   keyCatalog: readonly KeyIdentity[] = [],
   includeClinics = false,
 ): Dataset {
-  requireValue(captures.length <= 5, "Too many sources.");
+  requireValue(captures.length <= Object.keys(sourcePolicies).length, "Too many sources.");
   const safes: Stop[] = [],
     clinics: Stop[] = [],
     spawns: Stop[] = [];

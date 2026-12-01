@@ -68,6 +68,10 @@ export async function runCompactUITests({ browser, base }) {
               assert(box.height >= 43.9, "menu action target remains usable");
               if (mobile) {
                 await page.keyboard.press("Escape");
+                await page.waitForFunction(
+                  () =>
+                    document.querySelector(".sidebar-dialog")?.open === false,
+                );
                 assert(
                   !(await page
                     .locator(".sidebar-dialog")
