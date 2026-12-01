@@ -29,7 +29,10 @@ export async function runWeaponCamoTests({ browser, base, name = "chromium" }) {
     return route.continue();
   });
   try {
-    await page.goto(base + "/armory/#camos");
+    await page.goto(base + "/armory/");
+    await page.waitForSelector(
+      'main[data-armory-ready="true"][data-armory-busy="false"]',
+    );
     assert.equal(await page.locator("[data-weapon-context]").count(), 35);
     await page.locator("#weapon-context-search").fill("osprey");
     await page.waitForFunction(
@@ -260,10 +263,33 @@ export async function runWeaponCamoTests({ browser, base, name = "chromium" }) {
     await page.locator('.weapon-workspace-tabs a[href="#camos"]').click();
     await page.goto(base + "/armory/cronen-osprey/#camos");
     assert.equal(await page.locator("[data-camo-row]").count(), 25);
-    assert.match(
-      await page.locator("#reference").textContent(),
-      /not been catalogued/,
+    const weaponContext = JSON.parse(
+      await page.locator("#unified-weapon-context").textContent(),
     );
+    assert.equal(weaponContext.weapon, "cronen-osprey");
+    const combatCatalog = JSON.parse(
+      await readFile(
+        new URL("../../content/weapon-intel.json", import.meta.url),
+        "utf8",
+      ),
+    );
+    assert.equal(
+      weaponContext.combat,
+      combatCatalog.weapons.some((weapon) => weapon.id === "cronen-osprey"),
+    );
+    if (weaponContext.combat)
+      assert.equal(
+        await page
+          .locator('#reference .gs-detail[aria-label="Cronen Osprey Gunsmith"]')
+          .count(),
+        1,
+        "Recorded combat reference must use the selected weapon",
+      );
+    else
+      assert.match(
+        await page.locator("#reference").textContent(),
+        /not been catalogued/,
+      );
     const after = await page.evaluate(async () => {
       const { readArmory } = await import(
         "/assets/src/storage/armory-store.mjs"

@@ -156,16 +156,47 @@ export async function runTieredUpgradeTests({ browser, base }) {
       .locator(`[data-field="inventory"][data-id="${item}"]`)
       .first();
     await stock.scrollIntoViewIfNeeded();
+    await stock.evaluate((node) =>
+      node.scrollIntoView({
+        block: "center",
+        inline: "nearest",
+        behavior: "instant",
+      }),
+    );
     await stock.focus();
-    await page.evaluate(() => new Promise(requestAnimationFrame));
+    await page.evaluate(
+      () =>
+        new Promise((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(resolve)),
+        ),
+    );
     const before = await stock.boundingBox();
+    const layoutBefore = await stock.evaluate((node) => ({
+      scrollY,
+      rowTop:
+        node.closest(".inventory-row").getBoundingClientRect().top + scrollY,
+      rowHeight: node.closest(".inventory-row").getBoundingClientRect().height,
+      font: getComputedStyle(node).font,
+    }));
     await stock.fill("100");
     await values("next", 7, 0);
     await values("all", 41, 0);
     assert.deepEqual(
       await stock.boundingBox(),
       before,
-      "valid quantity edits preserve input geometry",
+      "valid quantity edits preserve input geometry " +
+        JSON.stringify({
+          before: layoutBefore,
+          after: await stock.evaluate((node) => ({
+            scrollY,
+            rowTop:
+              node.closest(".inventory-row").getBoundingClientRect().top +
+              scrollY,
+            rowHeight: node.closest(".inventory-row").getBoundingClientRect()
+              .height,
+            font: getComputedStyle(node).font,
+          })),
+        }),
     );
     const savedRevision = await page.evaluate(
       async () =>
