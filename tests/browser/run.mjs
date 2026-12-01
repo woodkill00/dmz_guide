@@ -313,7 +313,13 @@ try {
   );
   assert(
     await page
-      .locator(".brand-mark")
+      .locator(
+        (await page
+          .locator('.site-nav[data-navigation-presentation="sidebar"]')
+          .count())
+          ? ".sidebar-brand"
+          : ".brand-mark",
+      )
       .evaluate(
         (n) =>
           n.getBoundingClientRect().height >=

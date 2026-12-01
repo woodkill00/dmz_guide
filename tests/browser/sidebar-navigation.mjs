@@ -1,3 +1,4 @@
+import { installSidebarMapFixture } from "./sidebar-map-fixture.mjs";
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { startOwnedServer } from "../../scripts/server-readiness.mjs";
@@ -40,6 +41,7 @@ export async function runSidebarTests({
   const context = await browser.newContext({
     viewport: { width: 1440, height: 1000 },
   });
+  const mapFixture = await installSidebarMapFixture(context, base);
   const page = await context.newPage(),
     errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
@@ -360,6 +362,19 @@ export async function runSidebarTests({
               (slot) => !slot.textContent.startsWith("Loading "),
             ),
         );
+      if (path === "/map/")
+        assert.equal(
+          await page.locator('[data-source-id="official"]').count(),
+          mapFixture.locations,
+          "Loaded synthetic marker payload",
+        );
+      if (path === "/map/safes/" || path === "/map/loot/")
+        assert.match(
+          await page.locator("#data-status").textContent(),
+          new RegExp(
+            `^${path === "/map/safes/" ? mapFixture.safes : mapFixture.safes + mapFixture.clinics} positioned`,
+          ),
+        );
       await overflow();
       if (path.startsWith("/map/")) {
         if (path === "/map/")
@@ -372,7 +387,10 @@ export async function runSidebarTests({
             }),
             "Legacy map-key selector resolves its own heading, not the global navigation",
           );
-        mapPerformance.push(await measureMapSidebar(page));
+        mapPerformance.push({
+          ...(await measureMapSidebar(page)),
+          fixture: mapFixture,
+        });
         geometry.push({
           path,
           ...(await page.evaluate(() => ({
@@ -408,6 +426,11 @@ export async function runSidebarTests({
     await writeFile(
       `.local/navigation120/${name}-geometry.json`,
       JSON.stringify({ geometry, expandedNodes, mapPerformance }, null, 2),
+    );
+    assert.deepEqual(
+      mapFixture.unhandledAssets,
+      [],
+      "No owner-local map assets escape the synthetic fixture",
     );
     assert.deepEqual(errors, []);
     console.log(
