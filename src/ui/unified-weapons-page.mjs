@@ -104,23 +104,38 @@ export async function unifiedWeaponsPages(packs) {
     const panels = `<section id="camos" data-workbench-panel><h2>Camo challenges · ${e(weapon.name)}</h2><p class="weapon-small-note">${e(camos.provider.date)} source snapshot · <a href="#backups">Save recovery & backups</a></p>${camoGrid}${guidance}</section><section id="reference" data-workbench-panel>${reference}</section>`;
     const context = {
       weapon: weapon.id,
+      directory: !requested,
       combat,
       known,
       sources: catalog.sources,
     };
-    const picker = renderWeaponPicker(catalog, weapon.id, !requested);
-    const header = `<header class="weapon-workspace-heading"><div><p class="eyebrow"><a href="/armory/">WEAPONS</a> / ${e(className(weapon.category))}</p><h1>${requested ? e(weapon.name) : "Weapons"}</h1><p>${requested ? "Acquisition, camos, attachments and builds." : `Selected: ${e(weapon.name)} · All your weapon tools in one place.`}</p></div><div class="weapon-context-art">${weaponFigure(weapon, { small: true, figures })}</div></header>`;
+    const picker = renderWeaponPicker(
+      catalog,
+      requested?.id || null,
+      !requested,
+    );
+    const header = requested
+      ? `<header class="weapon-workspace-heading"><div><p class="eyebrow"><a href="/armory/">WEAPONS</a> / ${e(className(weapon.category))}</p><h1>${e(weapon.name)}</h1><p>Acquisition, camos, attachments and builds.</p></div><div class="weapon-context-art">${weaponFigure(weapon, { small: true, figures })}</div></header>`
+      : '<header class="weapon-workspace-heading"><div><h1>Weapons</h1><p>Find a weapon, track manuals and follow your camo progress.</p><a href="/armory/camos/">Browse all camos</a></div></header>';
+    const workspaceSections = requested
+      ? weaponSections
+      : Object.fromEntries(
+          Object.entries(weaponSections).filter(([id]) =>
+            ["builder", "compare", "evidence", "backups"].includes(id),
+          ),
+        );
+    const content = body + ownedAttachments + panels;
     return {
       path: requested ? `/armory/${weapon.id}/` : "/armory/",
       title: requested ? `${weapon.name} · Weapons` : "Weapons",
       page: "armory-workbench",
-      body: `<div class="weapon-workspace" data-selected-weapon="${weapon.id}">${header}${picker}<nav class="armory-tabs weapon-workspace-tabs" aria-label="Weapon workspace">${Object.entries(
-        weaponSections,
+      body: `<div class="weapon-workspace" ${requested ? `data-selected-weapon="${weapon.id}"` : "data-weapon-directory"}>${header}${picker}<nav class="armory-tabs weapon-workspace-tabs" aria-label="Weapon workspace">${Object.entries(
+        workspaceSections,
       )
         .map(([id, label]) => `<a href="#${id}">${label}</a>`)
         .join(
           "",
-        )}</nav><div class="weapon-save-line"><p id="armory-status" role="status">Opening private storage…</p><a href="/armory/updates/">Source updates</a></div><p id="armory-error" role="alert" hidden></p><noscript><p>Tracking requires JavaScript. The weapon's sourced reference and camo requirements remain readable below.</p></noscript>${body}${ownedAttachments}${panels}<script type="application/json" id="unified-weapon-context">${JSON.stringify(context).replaceAll("<", "\\u003c")}</script></div>`,
+        )}</nav><div class="weapon-save-line"><p id="armory-status" role="status">Opening private storage…</p></div><p id="armory-error" role="alert" hidden></p><noscript><p>${requested ? "Tracking requires JavaScript. The weapon's sourced reference and camo requirements remain readable below." : "Open a weapon for its reference and camo requirements. JavaScript enables tracking and build tools."}</p></noscript>${requested ? content : content.replaceAll("data-workbench-panel", "data-workbench-panel hidden")}<script type="application/json" id="unified-weapon-context">${JSON.stringify(context).replaceAll("<", "\\u003c")}</script></div>`,
       scripts: [
         "/assets/src/client/armory-workbench.mjs",
         "/assets/src/client/armory.mjs",

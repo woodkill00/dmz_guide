@@ -28,10 +28,8 @@ test("033 coverage repair: every layout type has one shared navigation landmark"
     assert.equal((html.match(/aria-label="Main navigation"/g) || []).length, 1);
     assert.match(html, /href="\/items\/\?pack=community%3Asynthetic"/);
     assert.match(html, /href="\/collection\/\?pack=community%3Asynthetic"/);
-    assert.match(
-      html,
-      /href="\/map\/"[^>]*target="_blank"[^>]*rel="noopener noreferrer"/,
-    );
+    assert.match(html, /href="\/map\/"/);
+    assert.doesNotMatch(html, /href="\/map\/"[^>]*target="_blank"/);
     assert.doesNotMatch(html, /5175\/[^" ]*\?pack=/);
   }
 });

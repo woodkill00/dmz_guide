@@ -37,6 +37,12 @@ export async function runUnifiedWeaponsTests({
     await ready(page);
     assert.equal(await page.locator("[data-weapon-context]").count(), 35);
     assert.equal(
+      await page.locator("[data-workbench-panel]:visible").count(),
+      0,
+    );
+    await page.locator('[data-weapon-context="han-86"]').click();
+    await ready(page);
+    assert.equal(
       await page.locator("[data-workbench-panel]:visible").getAttribute("id"),
       "acquisition",
     );
@@ -238,7 +244,10 @@ export async function runUnifiedWeaponsTests({
       ["/armory/camos/m4/#divergence", "/armory/m4/", "camos"],
       ["/armory/camos/m4/#helio", "/armory/m4/", "camos"],
     ]) {
-      await page.goto(base + route);
+      await page.goto(base + route, { waitUntil: "commit" });
+      await page.waitForURL((url) => url.pathname === pathname, {
+        waitUntil: "load",
+      });
       await ready(page);
       assert.equal(new URL(page.url()).pathname, pathname);
       assert(await page.locator("#" + section).isVisible());
@@ -257,7 +266,12 @@ export async function runUnifiedWeaponsTests({
     await tab(page, "reference");
     assert.match(await page.locator("#reference").innerText(), /Cronen Osprey/);
 
-    await page.goto(base + "/armory/?weapon=m4#acquisition");
+    await page.goto(base + "/armory/?weapon=m4#acquisition", {
+      waitUntil: "commit",
+    });
+    await page.waitForURL((url) => url.pathname === "/armory/m4/", {
+      waitUntil: "load",
+    });
     await ready(page);
     assert.equal(new URL(page.url()).pathname, "/armory/m4/");
     await page.goto(base + "/armory/m4/?weapon=unknown#acquisition");

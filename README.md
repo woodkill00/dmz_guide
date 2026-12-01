@@ -59,7 +59,7 @@ This is an independent community project, not an official game service. No affil
 
 ## Local home dashboard and navigation
 
-Home is the progress dashboard. Current primary navigation uses Home, Map, Track, Orders, Reference, Manage and Search; labels and destinations live in `src/ui/feature-registry.mjs`. Tracker tabs connect Inventory, Items, Weapons, Upgrades, Needed, Quick collect and Field desk. See [Home and navigation](docs/home-navigation.md) for supporting behavior and [unified local routes](docs/unified-local-site.md) for current map destinations.
+Home is the progress dashboard. The shared collapsible sidebar uses Home, Maps, Track, Orders, Weapons, Reference and Manage, with Search always available. Labels, destinations and hierarchy live in `src/ui/feature-registry.mjs` and `src/ui/sidebar-config.mjs`. Weapons opens the directory; Camos opens its own all-weapons overview. Tracker tabs connect Inventory, Items, Weapons, Upgrades, Needed, Quick collect and Field desk. See [sidebar navigation](docs/sidebar-navigation.md), [Home and navigation](docs/home-navigation.md) and [unified local routes](docs/unified-local-site.md).
 
 The [visual site map and link audit](docs/site-map.md) now provide a generated inventory of every built page and companion destination, with searchable branches, connection inspection, named controls and reproducible local menu/tab checks.
 

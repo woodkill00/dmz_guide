@@ -4,7 +4,10 @@ import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { features, featureURL } from "../src/ui/feature-registry.mjs";
 import { MAP_ENTRIES } from "../src/domain/map-routes.mjs";
-import { unapprovedLayoutDeclarations } from "./ui-layout-policy.mjs";
+import {
+  unapprovedLayoutDeclarations,
+  assertStylesheetBudgets,
+} from "./ui-layout-policy.mjs";
 const require = createRequire(
   new URL("../tools/hajin-map/package.json", import.meta.url),
 );
@@ -90,6 +93,7 @@ const familyOwners = {
   quality: "audits",
   armory: "weapons",
   "armory-workbench": "weapons",
+  "weapon-camos": "weapons",
   "weapon-updates": "management",
   keys: "keys",
   items: "reference-details",
@@ -115,6 +119,7 @@ const familyOwners = {
   needed: "needed-quick-collect",
   collection: "needed-quick-collect",
   "x01-printer": "needed-quick-collect",
+  "x01-printer-run": "needed-quick-collect",
   map: "hajin-map",
   "map-workspace": "map-management",
   progression: "fob-upgrades",
@@ -212,8 +217,28 @@ else {
       "utf8",
     ),
   );
-  if (summary.cssBytes > budgets.cssSourceBytesMaximum)
-    throw Error("CSS source byte budget exceeded");
+  const additions = JSON.parse(
+    await fs.readFile(
+      path.join(root, "specs/119-x01-printer-runs/css-budgets.json"),
+      "utf8",
+    ),
+  );
+  summary.cssBudget = assertStylesheetBudgets(
+    sheets,
+    budgets.cssSourceBytesMaximum,
+    {
+      ...additions,
+      ...JSON.parse(
+        await fs.readFile(
+          path.join(
+            root,
+            "specs/120-collapsible-site-navigation/css-budgets.json",
+          ),
+          "utf8",
+        ),
+      ),
+    },
+  );
   const baseline = JSON.parse(
     await fs.readFile(
       path.join(

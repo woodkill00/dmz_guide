@@ -1,4 +1,6 @@
+import { runSidebarTests } from "./sidebar-navigation.mjs";
 import { runDashboardTests } from "./dashboard.mjs";
+import { runX01RunTests } from "./x01-run-planner.mjs";
 import { runWeaponAcquisitionTests } from "./weapon-acquisition.mjs";
 import { runHomeWorkflowTests } from "./home-workflows.mjs";
 import { runKeyWorkspaceTests } from "./key-workspace.mjs";
@@ -37,9 +39,16 @@ try {
     });
     try {
       await runArmoryTests({ browser, base });
+      await runWeaponsDirectoryTests({ browser, base, name });
       await runGunsmithTests({ browser, base });
       await runCodmunityTests({ browser, base });
       await runHomeWorkflowTests({ browser, base });
+      await runX01RunTests({ browser, base, name });
+      await runSidebarTests({
+        browser,
+        base,
+        name: name,
+      });
       await runDashboardTests({
         browser,
         base,
@@ -62,6 +71,7 @@ try {
         captureScreenshots: name !== "webkit",
       });
       await runTieredUpgradeTests({ browser, base });
+      await runTieredUpgradeTests({ browser, base, fontFamily: "Verdana" });
       await runCollectionTests({ browser, base });
       await runWorkbenchTests({ browser, base });
       await runCompactUITests({ browser, base });
@@ -90,13 +100,10 @@ try {
         page = await context.newPage();
       await page.goto(base);
       await page.waitForLoadState("networkidle");
-      await page.locator(".nav-more > summary").focus();
+      const mapLink = page.locator('.site-nav [data-feature-id="maps"]');
+      await revealNavigationTarget(page, mapLink);
+      await mapLink.focus();
       await page.keyboard.press("Enter");
-      assert(await page.locator(".nav-more").evaluate((n) => n.open));
-      await page
-        .locator(".nav-more")
-        .getByRole("link", { name: "Maps", exact: true })
-        .click();
       await page.waitForSelector("#location-list button");
       assert.match(
         await page.locator("#location-count").textContent(),
@@ -154,3 +161,5 @@ try {
   await server.stop(failure);
 }
 for (const message of passed) console.log(message);
+import { runWeaponsDirectoryTests } from "./weapons-directory.mjs";
+import { revealNavigationTarget } from "./workspace-controls.mjs";

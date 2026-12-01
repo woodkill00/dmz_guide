@@ -2,10 +2,14 @@ const assert=require('node:assert/strict');
 async function isolated(parent,base,fixture){
  const context=await parent.context().browser().newContext({viewport:{width:1440,height:1000}}),errors=[],external=[];
  await context.route('**/*',route=>{const u=new URL(route.request().url());if(u.origin!==base){external.push(u.href);return route.abort();}if(u.pathname.endsWith('/official/markers.json'))return route.fulfill({json:fixture.snapshot});if(u.pathname.endsWith('/background.webp')||u.pathname.startsWith('/maps/hajin/official/icons/'))return route.fulfill({body:fixture.image,contentType:'image/png'});if(u.pathname.startsWith('/maps/'))return route.fulfill({status:404,body:'Synthetic only'});return route.continue();});
- const page=await context.newPage();page.setDefaultTimeout(12000);page.on('pageerror',e=>errors.push(e.message));
- const read=()=>page.evaluate(async()=>{const {openWorkspace}=await import('/src/workspace/store.ts');const db=await openWorkspace();try{return(await db.read()).current?.data;}finally{db.close();}});
- const ready=async(tool='points')=>{await page.goto(base+'/?tool='+tool);await page.locator('#workspace-open:enabled').waitFor();};
- return{context,page,read,ready,verify:()=>{assert.deepEqual(errors,[]);assert.deepEqual(external,[]);}};
+ let phase='starting';const scriptFailures=[],pageErrorDetails=[];
+ context.on('requestfailed',request=>{if(['script','worker'].includes(request.resourceType())&&scriptFailures.length<20)scriptFailures.push({phase,url:request.url(),error:request.failure()?.errorText});});
+ context.on('response',response=>{if(response.status()>=400&&['script','worker'].includes(response.request().resourceType())&&scriptFailures.length<20)scriptFailures.push({phase,url:response.url(),status:response.status()});});
+ const page=await context.newPage();page.setDefaultTimeout(12000);page.on('pageerror',e=>{errors.push(e.message);pageErrorDetails.push({phase,url:page.url(),message:e.message,stack:e.stack});});
+ const navigationReady=async()=>{phase='waiting for navigation';try{await page.waitForFunction(()=>document.documentElement.dataset.uiVariant!=='modern'||document.querySelector('#theme-toggle')?.getAttribute('aria-label')?.endsWith('switch theme'));}catch(error){console.error('Synthetic navigation readiness diagnostic',JSON.stringify({phase,url:page.url(),scriptFailures,pageErrorDetails}));throw error;}};
+ const read=async()=>{await navigationReady();phase='reading workspace';return page.evaluate(async()=>{const {openWorkspace}=await import('/src/workspace/store.ts');const db=await openWorkspace();try{return(await db.read()).current?.data;}finally{db.close();}});};
+ const ready=async(tool='points')=>{phase='navigating:'+tool;await page.goto(base+'/?tool='+tool);await page.locator('#workspace-open:enabled').waitFor();await navigationReady();phase='ready:'+tool;};
+ return{context,page,read,ready,verify:()=>{assert.deepEqual(errors,[],JSON.stringify({phase,scriptFailures,pageErrorDetails}));assert.deepEqual(external,[]);}};
 }
 exports.isolated=isolated;
 exports.runSearchBrowser=async function(parent,base,fixture){const t=await isolated(parent,base,fixture),{page,read,ready}=t;try{
@@ -65,7 +69,12 @@ exports.runPopupBrowser=async function(parent,base,fixture){
   assert.ok((await body.textContent()).includes(long));assert.equal(await popup.locator('img').count(),0);assert.equal(await page.evaluate(()=>window.__popupBad),undefined);
   await page.waitForFunction(()=>{const b=document.querySelector('.map-marker-popup')?.getBoundingClientRect();return b&&b.x>=0&&b.y>=0&&b.right<=innerWidth&&b.bottom<=innerHeight;});await page.waitForFunction(()=>!document.querySelector('.leaflet-pan-anim'));const bounds=await popup.boundingBox(),size=page.viewportSize();assert.ok(bounds&&bounds.x>=0&&bounds.y>=0&&bounds.x+bounds.width<=size.width&&bounds.y+bounds.height<=size.height,label+' fits viewport');
   assert.equal(await body.evaluate(e=>e.scrollHeight>e.clientHeight),true);assert.equal(await body.getAttribute('tabindex'),'0');assert.ok(await body.getAttribute('aria-label'));
-  const top=await title.boundingBox(),footer=await actions.boundingBox();await body.focus();await page.keyboard.press('End');await page.waitForFunction(()=>document.querySelector('.marker-popup-details').scrollTop>0);
+  const top=await title.boundingBox(),footer=await actions.boundingBox();
+  await body.evaluate(element=>{delete element.__endKeyProbe;element.addEventListener('keydown',event=>{if(event.key!=='End')return;const probe={target:event.target===element,defaultPrevented:event.defaultPrevented};queueMicrotask(()=>{probe.defaultPrevented=event.defaultPrevented;element.__endKeyProbe=probe;});},{once:true});});
+  await body.focus();assert.equal(await body.evaluate(element=>document.activeElement===element),true,'Popup details receive keyboard focus');
+  await body.press('End');
+  await page.waitForFunction(()=>document.querySelector('.marker-popup-details').scrollTop>0).catch(async error=>{console.error('Synthetic popup keyboard diagnostic',JSON.stringify(await page.evaluate(label=>{const element=document.querySelector('.marker-popup-details'),active=document.activeElement;return{label,active:{tag:active?.tagName,id:active?.id,className:active?.className},dialogOpen:document.querySelector('#workspace-dialog')?.open,scrollTop:element?.scrollTop,scrollHeight:element?.scrollHeight,clientHeight:element?.clientHeight,overflowY:element?getComputedStyle(element).overflowY:null,details:element?.getBoundingClientRect().toJSON(),popup:element?.closest('.map-marker-popup')?.getBoundingClientRect().toJSON(),endKey:element?.__endKeyProbe};},label)));throw error;});
+  assert.deepEqual(await body.evaluate(element=>element.__endKeyProbe),{target:true,defaultPrevented:false},'Real End reaches the focused details without being prevented');
   assert.deepEqual(await title.boundingBox(),top);assert.deepEqual(await actions.boundingBox(),footer);
   await body.evaluate(e=>e.scrollTop=0);await body.hover();await page.mouse.wheel(0,200);await page.waitForFunction(()=>document.querySelector('.marker-popup-details').scrollTop>0);
   assert.deepEqual(await popup.boundingBox(),bounds,'Scrolling must not move map/popup');assert.equal(await actions.getByRole('button',{name:'Copy coordinates',exact:true}).isVisible(),true);

@@ -89,7 +89,7 @@ test("Wave2 closed secondary nav identifies section", () => {
   setNavigation([{ path: "/maps/", title: "Maps", page: "maps" }]);
   assert.match(
     renderLayout({ title: "Maps", page: "maps", body: "" }),
-    /<summary>More[^<]*Maps/,
+    /data-sidebar-section="reference" data-sidebar-active="true"/,
   );
 });
 test("Wave2 zero-goal result is actionable without empty panels", () => {

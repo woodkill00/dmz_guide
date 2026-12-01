@@ -206,6 +206,15 @@ try {
         for (const width of [320, 768, 1100]) {
           await page.setViewportSize({ width, height: 900 });
           for (const font of ["100%", "200%"]) {
+            await page.evaluate((font) => {
+              document.documentElement.style.fontSize = font;
+            }, font);
+            await page.evaluate(
+              () =>
+                new Promise((resolve) =>
+                  requestAnimationFrame(() => requestAnimationFrame(resolve)),
+                ),
+            );
             const actual = await page.evaluate(
               ({ selector, font }) => {
                 document.documentElement.style.fontSize = font;

@@ -30,7 +30,8 @@ export async function runGunsmithTests({
     await page.locator("#weapon-context-search").fill("han 86");
     await page.locator('[data-weapon-context="han-86"]').focus();
     await page.keyboard.press("Enter");
-    await page.waitForURL("**/armory/han-86/#reference");
+    await page.waitForURL("**/armory/han-86/#acquisition");
+    await page.locator('.weapon-workspace-tabs a[href="#reference"]').click();
     assert.equal(new URL(page.url()).pathname, "/armory/han-86/");
     await page.waitForSelector('[data-armory-filter][data-enhanced="true"]');
     const expected = db.attachments.filter(
@@ -101,7 +102,16 @@ export async function runGunsmithTests({
       "/armory/fss-carbon-edge-1095/",
     ]) {
       await page.goto(base + route + "#reference");
-      await page.waitForSelector('[data-armory-filter][data-enhanced="true"]');
+      if (route === "/armory/") {
+        await page.waitForSelector('main[data-armory-ready="true"]');
+        assert.equal(
+          await page.locator("[data-workbench-panel]:visible").count(),
+          0,
+        );
+      } else
+        await page.waitForSelector(
+          '[data-armory-filter][data-enhanced="true"]',
+        );
       for (const width of [320, 390, 768, 1440])
         for (const theme of ["dark", "light"])
           for (const zoom of [false, true]) {
@@ -145,9 +155,12 @@ export async function runGunsmithTests({
         for (const width of [390, 1440]) {
           await page.setViewportSize({ width, height: 1050 });
           await page.goto(base + route + "#reference");
-          await page.waitForSelector(
-            '[data-armory-filter][data-enhanced="true"]',
-          );
+          if (route === "/armory/")
+            await page.waitForSelector('main[data-armory-ready="true"]');
+          else
+            await page.waitForSelector(
+              '[data-armory-filter][data-enhanced="true"]',
+            );
           await page.screenshot({
             path: `test-results/gunsmith050-${route === "/armory/" ? "roster" : "detail"}-${width}.png`,
           });
@@ -172,7 +185,7 @@ export async function runGunsmithTests({
         body: "invalid synthetic image",
       }),
     );
-    for (const route of ["/armory/han-86/", "/armory/"]) {
+    for (const route of ["/armory/han-86/", "/armory/m4/"]) {
       let release;
       const held = new Promise((resolve) => {
         release = resolve;
@@ -210,6 +223,9 @@ export async function runGunsmithTests({
           await p.locator(".weapon-picker > summary").click();
       await p.locator('[data-weapon-context="m4"]').click();
       assert.equal(new URL(p.url()).pathname, "/armory/m4/");
+      await p
+        .locator('[data-focus-slot="optic"]')
+        .waitFor({ state: "attached" });
       assert(await p.locator('[data-focus-slot="optic"]').count());
     } finally {
       await native.close();

@@ -1,3 +1,4 @@
+import { withWorkspaceControl } from "./workspace-controls.mjs";
 import { runDirectoryRemovalTests } from "./navigation-directory.mjs";
 import { STUDIO_API_FUNCTIONAL_DEADLINE_MS } from "./studio-functional-deadline.mjs";
 import { runUpgradeStudioRoundtrip } from "./upgrades-studio.mjs";
@@ -192,8 +193,10 @@ export async function checkStudioThemes(page, { prefix, captureScreenshots }) {
     null,
     "Fresh Studio defaults dark without a stored preference",
   );
-  await page.locator("#theme-toggle").focus();
-  await page.keyboard.press("Enter");
+  await withWorkspaceControl(page, "#theme-toggle", async () => {
+    await page.locator("#theme-toggle").focus();
+    await page.keyboard.press("Enter");
+  });
   const light = await assertTheme("light");
   assert.notEqual(
     light.rootBackground,
@@ -223,8 +226,10 @@ export async function checkStudioThemes(page, { prefix, captureScreenshots }) {
       });
     }
   }
-  await page.locator("#theme-toggle").focus();
-  await page.keyboard.press("Enter");
+  await withWorkspaceControl(page, "#theme-toggle", async () => {
+    await page.locator("#theme-toggle").focus();
+    await page.keyboard.press("Enter");
+  });
   await assertTheme("dark");
   await page.reload();
   await page.waitForSelector('[data-path="contentVersion"]');
@@ -353,8 +358,10 @@ async function captureLayout(page, { base, prefix, captureScreenshots }) {
       `Studio reflow at ${width} ${suffix}; see overflow diagnostics`,
     );
 
-    // The skip link immediately precedes the theme control in keyboard order.
-    await page.locator("#theme-toggle").focus();
+    // The launcher follows the skip link; theme now lives in Workspace.
+    const firstControl = page.locator(".sidebar-launcher button");
+    if (await firstControl.count()) await firstControl.focus();
+    else await page.locator("#theme-toggle").focus();
     await page.keyboard.press("Shift+Tab");
     const focusedSkip = await page.locator(".skip-link").evaluate((element) => {
       const { left, right, top, bottom } = element.getBoundingClientRect();

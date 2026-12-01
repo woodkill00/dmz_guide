@@ -21,6 +21,7 @@ export async function runArmoryTests({
     await page.locator('[data-weapon-context="han-86"]').click();
     await page.waitForSelector('main[data-armory-ready="true"]');
     assert.equal(new URL(page.url()).pathname, "/armory/han-86/");
+    await page.locator('.weapon-workspace-tabs a[href="#reference"]').click();
     assert.match(
       await page.locator("#reference").innerText(),
       /uncertain mode/,
@@ -50,14 +51,14 @@ export async function runArmoryTests({
     for (const route of [
       "/armory/#reference",
       "/armory/han-86/#reference",
-      "/armory/updates/",
+      "/armory/camos/",
     ])
       for (const width of [320, 390, 768, 1440])
         for (const zoom of [false, true])
           for (const theme of ["dark", "light"]) {
             await page.setViewportSize({ width, height: 900 });
             await page.goto(base + route);
-            if (!route.includes("updates"))
+            if (!route.includes("/camos/"))
               await page.waitForSelector('main[data-armory-ready="true"]');
             await page.evaluate(
               ({ theme, zoom }) => {
@@ -82,7 +83,7 @@ export async function runArmoryTests({
             } else
               assert.match(
                 await page.locator("main").innerText(),
-                /npm run weapons:check/,
+                /Weapons|Camo challenges/,
               );
             layouts++;
           }
@@ -107,6 +108,7 @@ export async function runArmoryTests({
           await p.locator(".weapon-picker > summary").click();
       await p.locator('[data-weapon-context="han-86"]').click();
       assert.equal(new URL(p.url()).pathname, "/armory/han-86/");
+      await p.locator("#weapon-intel").scrollIntoViewIfNeeded();
       assert.match(
         await p.locator("#reference").innerText(),
         /Official launch sheet/,

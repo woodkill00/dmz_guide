@@ -19,7 +19,7 @@ export async function runDashboardTests({
       .querySelector("#hub-progress")
       ?.textContent.includes("No saved profile"),
   );
-  assert.equal(await page.locator("[data-dashboard-section]").count(), 6);
+  assert.equal(await page.locator("[data-dashboard-section]").count(), 7);
   assert.equal(await page.locator("[data-dash-item]").count(), 0);
   const databases = await page.evaluate(async () =>
     typeof indexedDB.databases === "function"

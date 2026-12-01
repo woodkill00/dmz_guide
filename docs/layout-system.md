@@ -4,7 +4,7 @@ The guide, map companions, content Studio and weapon manager share `src/ui/layou
 
 ## Using the layout controls
 
-- **Hide menu / Show menu** collapses the shared navigation. Its reopen control stays visible, including on the map. The choice is remembered locally.
+- **Collapse menu / Expand menu** switches the shared sidebar and desktop icon rail; **Menu** opens the mobile drawer. The old renderer retains Hide menu / Show menu labels when explicitly selected as a build fallback. The choice is remembered locally. See [sidebar controls](sidebar-navigation.md).
 - **Reset layout** restores navigation and the existing map-menu position/side-pane width preferences. It does not reset inventory or progression.
 - **Reset dashboard** resets the dashboard arrangement through its existing owner. This separate label distinguishes it from the shared menu reset.
 - **Compact density** remains under the existing workspace controls; the same saved density drives the shared spacing factor. Compact density preserves usable action targets.

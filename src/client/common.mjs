@@ -459,34 +459,37 @@ export async function init(
         if (
           !opaqueContext &&
           target.origin === location.origin &&
-          [
-            "/",
-            "/missions/",
-            "/dmz-guide/",
-            "/dmz-fob/",
-            "/dmz-weapons/",
-            "/features/",
-            "/search/",
-            "/keys/",
-            "/armory/",
-            "/catalog/",
-            "/items/",
-            "/weapons/",
-            "/recipes/",
-            "/guides/",
-            "/sitemap/",
-            "/map-workspace/",
-            "/planner/",
-            "/inventory/",
-            "/collection/",
-            "/settings/",
-            "/editor/",
-            "/maps/",
-            "/progression/",
-            "/upgrades/",
-            "/community/",
-            "/local/",
-          ].includes(target.pathname)
+          ((anchor.closest(".site-nav") &&
+            !target.pathname.startsWith("/map/") &&
+            !target.pathname.startsWith("/local-services/")) ||
+            [
+              "/",
+              "/missions/",
+              "/dmz-guide/",
+              "/dmz-fob/",
+              "/dmz-weapons/",
+              "/features/",
+              "/search/",
+              "/keys/",
+              "/armory/",
+              "/catalog/",
+              "/items/",
+              "/weapons/",
+              "/recipes/",
+              "/guides/",
+              "/sitemap/",
+              "/map-workspace/",
+              "/planner/",
+              "/inventory/",
+              "/collection/",
+              "/settings/",
+              "/editor/",
+              "/maps/",
+              "/progression/",
+              "/upgrades/",
+              "/community/",
+              "/local/",
+            ].includes(target.pathname))
         ) {
           target.searchParams.set("pack", pack.id);
           anchor.href = target.href;

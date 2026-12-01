@@ -144,3 +144,27 @@ test("059 control labels omit values/defaults while retaining field names", () =
 });
 test("059 HTML admission measures UTF8 bytes rather than character count", () =>
   assert.throws(() => scanPublicHTML("界".repeat(1500000)), /limit/));
+
+test("120 topology inventories shared sidebar controls once without dropping local controls or shell audits", () => {
+  const { pages, html } = fixture();
+  const sidebar =
+    '<nav data-navigation-presentation="sidebar"><details><summary>Shared branch</summary><a href="/missing-from-shell/">Missing shell</a></details></nav>';
+  for (const p of pages) html.set(p.path, sidebar + html.get(p.path));
+  const graph = buildSiteTopology(pages, html);
+  assert.equal(
+    graph.nodes
+      .flatMap((n) => n.controls)
+      .filter((c) => c.label === "Shared branch").length,
+    1,
+  );
+  assert(
+    graph.nodes
+      .find((n) => n.href === "/items/")
+      .controls.some((c) => c.label === "Clear filters"),
+  );
+  assert(
+    graph.issues.some(
+      (i) => i.kind === "missing-route" && i.href === "/missing-from-shell/",
+    ),
+  );
+});

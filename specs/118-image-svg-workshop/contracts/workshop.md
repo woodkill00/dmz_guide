@@ -1,0 +1,41 @@
+# Proposed Contracts and Admission Budgets
+
+Limits/targets are proposed acceptance constraints, not measured results. Failed admission requires a recorded design revision, never silent test relaxation.
+
+## Inputs and Restricted Vectors
+
+- Raster: PNG/JPEG/WebP<=8MiB,<=16million decoded pixels, each dimension<=8192. Validate signature/header before bounded decode; refuse animated/malformed inputs. Trace working image<=1024x1024.
+- SVG import<=2MiB; inert parser refuses DTD/entities. Final vector<=128KiB,<=256drawable elements,<=8192path commands, depth<=16. Finite bounded coordinates/transforms and transformed extents validation. Ordinary target<=32KiB/64paths/2048commands; larger results show a complexity warning.
+- Numeric/expansion limits: all raw coordinate magnitudes<=1,000,000; source viewBox dimensions positive and<=8192; each transform matrix coefficient magnitude<=10,000 (translations<=1,000,000). Compose and validate transforms before use, rejecting singular/nonfinite results and transformed magnitudes>1,000,000. Normalized64x64 output extents must stay within[-64,128] on each axis; out-of-viewBox content is flagged for crop review. Stroke width0..64 and opacity0..1. Global expanded geometry<=8192segments/commands and32,768scalar coordinates, including polygon/polyline points and equivalent primitive/arc segments; per path<=2048commands. No unbounded curve tessellation. XML tree<=2048elements. Reject budget excess before expanding geometry or rendering.
+- Allow svg/g/path/rect/circle/ellipse/line/polyline/polygon and generated title/desc. Explicitly typed geometry/viewBox/solid fill/stroke/opacity/winding/line-cap/join/supported finite transforms only. Parse to a typed document and regenerate; no raw engine/import innerHTML.
+- Refuse scripts/handlers/style/animation/foreignObject/images/use/href/xlink/URLs/filters/fonts/unknown namespaces/metadata. Gradients/text unsupported in this first editing format: report clearly; do not silently remove meaningful content. Validate before preview, before/after optimization, on edit/export/save/restore.
+
+## Jobs, Limits and Rendering
+
+Raster fidelity contract: hash original bytes unchanged; decode/orient explicitly into a native-resolution reference with color-profile/orientation metadata accounted for in comparison. Save the native-coordinate alpha mask and transparent PNG; default masking changes alpha only, not retained foreground RGB. Black/white/checkerboard previews reveal halos and missing details. Low-resolution preview masks must be transformed back deterministically and refined at native scale; never silently claim a small mask/export is the original resolution. Native raster/mask outputs obey existing8MiB input/export and16MiB project limits, with preflight of final encoded sizes. Oversize work stays a draft or exports a smaller selection with explicit omitted-source dependencies; never downsample silently or enlarge storage caps. Non-alpha color cleanup creates a separately labelled variant. Existing256px PNG normalization applies only to the map compatibility derivative.
+
+A single encoded native cutout exceeding its8MiB export cap cannot be approved for that capped export or saved as an oversized project payload; selecting fewer assets does not solve a single-file excess. Preserve the unsaved draft/source and explain the limit. Offer an explicitly labelled reduced-size additional derivative or manual source handoff, never substitute it for the native-resolution deliverable or claim successful native export. External-original dependencies require explicit re-selection when unavailable; do not promise automatic filesystem access on reload.
+
+States: prepare -> trace -> validate -> compare -> save variant -> preview bindings -> apply. Worker messages bind job ID, source/prepared hashes, settings revision and finite options. Workers cannot write storage. Stale responses cannot become drafts or save.
+
+One active worker; debounce settings250ms; hard deadline20s; cancellation-release target250ms. Terminate worker and release bitmaps/canvas/blob URLs. No unbounded main-thread tracing fallback. Queue<=50inputs, serial, exact visible row outcomes; resume creates a new job ID.
+
+Private project<=100variants/16MiB encoded data; project import/export<=8MiB. Measure final encoded bytes before commit; oversize export offers smaller selection. Old map32icons/8MiB cap remains separate. Quota/failure preserves approved content and draft.
+
+Normalize derivative viewBox to64x64 with aspect-preserving adjustable padding/anchor; retain source geometry. Compatibility PNG<=256x256 through existing sanitizer. Status/rarity borders are UI, not baked into artwork. Inspect16/24/32/48/64px holes, halos, clipping and palette. No automatic fidelity approval.
+
+Freeze benchmark sources/hashes and annotated critical features before T002. Four binary criteria apply: (1) silhouette/parts/holes preserve every annotated defining feature; (2) intended color groups remain distinct and correct, without accidental region merges; (3) transparency/background has no visible halo, lost foreground or unwanted panel at32/64px on light/dark/checkerboard; (4) subject is recognizable without enlargement at its declared16/24/32/48/64px use sizes. All four require a named visual reviewer and notes for an individual result to count as acceptable. Engine admission requires10/10simple plus>=8/10limited-color acceptable results; all30cases receive dispositions. Textured/difficult cases may remain raster and do not inflate the success denominator. Failed thresholds stop integration rather than changing fixtures. Benchmark acceptance never auto-approves catalog derivatives.
+
+Timing protocol: freeze the20eligible simple/limited-color inputs at<=512px, settings and pixel hashes before timing. Record one cold worker/engine load, then one untimed warmup per input and five measured runs per input in round-robin order (100samples). The p95 is the nearest-rank95th sorted elapsed value; include failed/timed-out runs as20s rather than dropping them. Measure dispatch of prepared pixels to validated draft, with decode/preparation/optimization and cold load reported separately. Report hardware/OS/browser/engine/versions, all raw timings, cancellation trials and observed memory limitations. Qualitative acceptance cannot hide slow/failing samples. Budgets are not relaxed to pass a candidate.
+
+Serve pinned lazy engine assets under existing CSP; no CDN/unsafe-eval change. Report cold/warm engine load bytes/memory. Ordinary reader/map startup includes no engine bytes. Render100/500markers: p95 no more than10%above current raster baseline on documented hardware. If SVG display fails, keep PNG for that consumer while retaining editable vector source.
+
+## Writes and Updates
+
+Private/repository save are visibly distinct. Repository writes reuse existing author owner/origin/token checks and registered IDs, expected digests, path/symlink protections. Stage immutable bytes and publish binding pointers with journaled crash recovery; multi-file writes are not presumed atomic. Concurrent edits reject stale writes; repeated identical apply is a no-op. Missing variant falls back to original.
+
+Provider updates never overwrite owner bindings or create approvals. Preserve source distribution class/attribution and exclude local-only derivatives from public output. Quality review and distribution eligibility are independent states.
+
+## Faithful SVG Preferred Display
+
+The completed subject bundle retains original, faithful genuine SVG and transparent raster. Preferred display resolves only an approved faithful-svg role; no embedded bitmap, alternate monochrome symbol or background-free variant can satisfy that role. Match the whole original, including background when present. Side-by-side and difference overlay at native and intended display sizes retain reported residual differences. A visually recognizable result is not automatically faithful. Recompute comparison/approval after optimization. Fixed geometry limits may prevent faithful conversion of detailed artwork; then mark Needs vector work and keep the disclosed original fallback, never claim a perfect SVG or increase caps silently.

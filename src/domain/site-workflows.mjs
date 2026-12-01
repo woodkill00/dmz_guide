@@ -102,11 +102,10 @@ export const siteTopics = [
   {
     id: "sources",
     title: "Review source and patch updates",
-    text: "Each update stays with its owner. Catalog review shows old/proposed claims and plan impact; map updates stage source changes before review/apply; the weapon update dashboard separates source modes and patch proposals. Check dates and conflicts and preserve local corrections. Opening these links does not fetch or apply source data automatically.",
+    text: "Catalog review shows old/proposed claims and plan impact; map updates stage source changes before review/apply. Check dates and conflicts and preserve local corrections. Opening these links does not fetch or apply source data automatically.",
     links: [
       ["data-review", "Catalog change review"],
       ["tool-updates", "Staged map updates"],
-      ["weapon-updates", "Weapon/patch updates"],
       ["mission-audit", "Mission follow-up"],
     ],
   },

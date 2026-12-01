@@ -67,7 +67,7 @@ export function featurePages() {
           "crafting",
           "Crafting and preparation",
           "Review recipes and plan what to collect before you deploy.",
-          ["recipes", "x01-printer", "planner"],
+          ["recipes", "x01-printer", "x01-printer-run", "planner"],
         ),
     },
     {
@@ -92,12 +92,6 @@ export function featurePages() {
           "Loadouts and tracking",
           "Build, compare and track your loadout in the existing workbench.",
           ["weapon-acquisition", "armory-workbench"],
-        ) +
-        section(
-          "updates",
-          "Weapon updates",
-          "Checks and data application remain explicit operations in the existing update workflow.",
-          ["weapon-updates"],
         ),
     },
   ];

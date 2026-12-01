@@ -281,6 +281,7 @@ async function generate(dist) {
     "track-items-page",
     "site-experience-page",
     "x01-printer-page",
+    "x01-run-page",
     "features",
     "editor-page",
     "local-page",

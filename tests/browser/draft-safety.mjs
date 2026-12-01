@@ -1,3 +1,7 @@
+import {
+  withWorkspaceControl,
+  revealNavigationTarget,
+} from "./workspace-controls.mjs";
 import assert from "node:assert/strict";
 import { readFile, writeFile } from "node:fs/promises";
 import { captureDocumentEvidence } from "./page-edit.mjs";
@@ -239,8 +243,7 @@ async function extendedJourneys({ browser, base, captureScreenshots, prefix }) {
       "",
       "Self-link regression targets a full navigation, not skip-to-content",
     );
-    if (!(await page.locator(".nav-more").evaluate((n) => n.open)))
-      await page.locator(".nav-more > summary").click();
+    await revealNavigationTarget(page, selfLink);
     await selfLink.click();
     await page.waitForSelector("#draft-navigation:visible");
     await page.click("#draft-stay");
@@ -278,7 +281,10 @@ async function extendedJourneys({ browser, base, captureScreenshots, prefix }) {
       await page.waitForSelector("#draft-navigation:visible");
       await page.click("#draft-stay");
     }
-    if (await page.locator(".nav-more").evaluate((n) => n.open))
+    if (
+      (await page.locator(".nav-more").count()) &&
+      (await page.locator(".nav-more").evaluate((n) => n.open))
+    )
       await page.keyboard.press("Escape");
     // Export does not save the draft or clear departure protection.
     const backup = await exportBackup(page, "#export-current-profile");
@@ -380,7 +386,9 @@ async function visualJourneys({ page, base, prefix }) {
         );
         await ready(page);
         if ((await page.locator("html").getAttribute("data-theme")) !== theme)
-          await page.click("#theme-toggle");
+          await withWorkspaceControl(page, "#theme-toggle", async () => {
+            await page.click("#theme-toggle");
+          });
         await page.waitForFunction(
           (value) => document.documentElement.dataset.theme === value,
           theme,

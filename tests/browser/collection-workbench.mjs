@@ -299,8 +299,10 @@ export async function runWorkbenchTests({ browser, base }) {
       "qa045:workbench",
     );
     const url = page.url();
-    if (!(await page.locator(".nav-more").evaluate((n) => n.open)))
-      await page.locator(".nav-more > summary").click();
+    await revealNavigationTarget(
+      page,
+      page.locator('.site-nav [data-feature-id="inventory"]'),
+    );
     await page.locator('.site-nav [data-feature-id="inventory"]').click();
     assert.equal(page.url(), url);
     assert(await page.locator("#craft-recovery").isVisible());
@@ -632,3 +634,4 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
       await browser.close();
     }
   }
+import { revealNavigationTarget } from "./workspace-controls.mjs";

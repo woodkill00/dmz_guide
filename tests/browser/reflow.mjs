@@ -1,3 +1,4 @@
+import { revealNavigationTarget } from "./workspace-controls.mjs";
 import assert from "node:assert/strict";
 import { writeFile } from "node:fs/promises";
 export async function runReflowTests({ browser, base }) {
@@ -42,27 +43,65 @@ export async function runReflowTests({ browser, base }) {
         bodyBefore * 2,
         "Actual body text doubles",
       );
-      await page.locator(".nav-more > summary").focus();
-      await page.keyboard.press("Enter");
-      assert(await page.locator(".nav-more").evaluate((n) => n.open));
-      assert(
+      const sidebar = await page
+        .locator('.site-nav[data-navigation-presentation="sidebar"]')
+        .count();
+      if (sidebar) {
+        await page.waitForSelector('html[data-sidebar="ready"]');
+        await page.waitForFunction(
+          () => document.documentElement.dataset.sidebarMobile === "true",
+        );
+        await page.getByRole("button", { name: "Menu", exact: true }).focus();
+        await page.keyboard.press("Enter");
+        await page.waitForFunction(
+          () => document.querySelector(".sidebar-dialog")?.open === true,
+        );
+        assert(await page.locator(".sidebar-dialog").evaluate((n) => n.open));
+        const settings = page.locator('.site-nav [data-feature-id="settings"]');
+        const inventory = page.locator(
+          '.site-nav [data-feature-id="inventory"]',
+        );
+        await revealNavigationTarget(page, settings);
+        await revealNavigationTarget(page, inventory);
+        assert(await settings.isVisible());
+        assert(await inventory.isVisible());
+        assert(
+          await page.locator(".sidebar-dialog .site-nav").evaluate((n) => {
+            const r = n.getBoundingClientRect();
+            return r.left >= 0 && r.right <= innerWidth + 1;
+          }),
+          "Open menu fits enlarged narrow viewport",
+        );
         await page
-          .locator('.site-nav > a[data-feature-id="settings"]')
-          .isVisible(),
-      );
-      assert(
-        await page
-          .locator('.nav-more a[data-feature-id="inventory"]')
-          .isVisible(),
-      );
-      assert(
-        await page.locator(".nav-more>div").evaluate((n) => {
-          const r = n.getBoundingClientRect();
-          return r.left >= 0 && r.right <= innerWidth + 1;
-        }),
-        "Open menu fits enlarged narrow viewport",
-      );
-      await page.keyboard.press("Enter");
+          .getByRole("button", { name: "Close menu", exact: true })
+          .focus();
+        await page.keyboard.press("Enter");
+        await page.waitForFunction(
+          () => document.querySelector(".sidebar-dialog")?.open === false,
+        );
+      } else {
+        await page.locator(".nav-more > summary").focus();
+        await page.keyboard.press("Enter");
+        assert(await page.locator(".nav-more").evaluate((n) => n.open));
+        assert(
+          await page
+            .locator('.site-nav > a[data-feature-id="settings"]')
+            .isVisible(),
+        );
+        assert(
+          await page
+            .locator('.nav-more a[data-feature-id="inventory"]')
+            .isVisible(),
+        );
+        assert(
+          await page.locator(".nav-more>div").evaluate((n) => {
+            const r = n.getBoundingClientRect();
+            return r.left >= 0 && r.right <= innerWidth + 1;
+          }),
+          "Open menu fits enlarged narrow viewport",
+        );
+        await page.keyboard.press("Enter");
+      }
       await page.screenshot({
         path: `test-results/${route}-${width}-text200.png`,
         fullPage: true,
@@ -134,7 +173,15 @@ export async function runReflowTests({ browser, base }) {
     }
   await page.setViewportSize({ width: 844, height: 390 });
   await page.goto(base + "/maps/");
-  await page.locator(".nav-more > summary").click();
+  if (
+    await page
+      .locator('.site-nav[data-navigation-presentation="sidebar"]')
+      .count()
+  ) {
+    await page.waitForSelector('html[data-sidebar="ready"]');
+    await page.getByRole("button", { name: "Menu", exact: true }).click();
+    assert(await page.locator(".sidebar-dialog").evaluate((n) => n.open));
+  } else await page.locator(".nav-more > summary").click();
   await page.screenshot({
     path: "test-results/maps-landscape-nav.png",
     fullPage: true,

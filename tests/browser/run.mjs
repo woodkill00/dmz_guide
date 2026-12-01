@@ -1,4 +1,7 @@
+import { withWorkspaceControl } from "./workspace-controls.mjs";
+import { runSidebarTests } from "./sidebar-navigation.mjs";
 import { runHomeWorkflowTests } from "./home-workflows.mjs";
+import { runX01RunTests } from "./x01-run-planner.mjs";
 import { runOrdersNavigationTests } from "./orders-navigation.mjs";
 import { runKeyWorkspaceTests } from "./key-workspace.mjs";
 import { runKeysTests } from "./keys.mjs";
@@ -42,9 +45,16 @@ try {
   });
   await mkdir("test-results", { recursive: true });
   await runArmoryTests({ browser, base });
+  await runWeaponsDirectoryTests({ browser, base, name: "chromium" });
   await runGunsmithTests({ browser, base });
   await runCodmunityTests({ browser, base });
   await runHomeWorkflowTests({ browser, base });
+  await runX01RunTests({ browser, base });
+  await runSidebarTests({
+    browser,
+    base,
+    name: "chromium",
+  });
   await runOrdersNavigationTests({ browser, base });
   await runKeysTests({ browser, base });
   await runKeyWorkspaceTests({ browser, base });
@@ -52,6 +62,7 @@ try {
   await runWeaponManagerTests({ browser, base });
   await runNavigationDirectoryTests({ browser, base });
   await runTieredUpgradeTests({ browser, base });
+  await runTieredUpgradeTests({ browser, base, fontFamily: "Verdana" });
   await runCollectionTests({ browser, base });
   await runWorkbenchTests({ browser, base });
   await runCompactUITests({ browser, base });
@@ -253,7 +264,9 @@ try {
     path: "test-results/inventory-desktop.png",
     fullPage: true,
   });
-  await page.click("#theme-toggle");
+  await withWorkspaceControl(page, "#theme-toggle", async () => {
+    await page.click("#theme-toggle");
+  });
   await page.reload();
   assert.equal(await page.locator("html").getAttribute("data-theme"), "light");
   const boundaryContrast = await page
@@ -301,7 +314,13 @@ try {
   );
   assert(
     await page
-      .locator(".brand-mark")
+      .locator(
+        (await page
+          .locator('.site-nav[data-navigation-presentation="sidebar"]')
+          .count())
+          ? ".sidebar-brand"
+          : ".brand-mark",
+      )
       .evaluate(
         (n) =>
           n.getBoundingClientRect().height >=
@@ -491,3 +510,4 @@ for (const script of [
   "run-review.mjs",
 ])
   await import(`./${script}`);
+import { runWeaponsDirectoryTests } from "./weapons-directory.mjs";

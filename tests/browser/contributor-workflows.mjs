@@ -1,3 +1,4 @@
+import { withWorkspaceControl } from "./workspace-controls.mjs";
 import assert from "node:assert/strict";
 import { mkdtemp, cp, rm, mkdir, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -9,6 +10,8 @@ import { captureDocumentEvidence } from "./page-edit.mjs";
 const project = fileURLToPath(new URL("../../", import.meta.url));
 const excluded = new Set([
   ".git",
+  ".local",
+  ".playwright-mcp",
   "node_modules",
   "dist",
   "release",
@@ -422,14 +425,16 @@ export async function runContributorWorkflows({
         await page.setViewportSize({ width, height: 900 });
         const themeToggle = page.locator("#theme-toggle");
         if ((await page.locator("html").getAttribute("data-theme")) !== theme) {
-          await themeToggle.focus();
-          assert(
-            await themeToggle.evaluate(
-              (node) => node === document.activeElement,
-            ),
-            "The actual theme control owns keyboard focus",
-          );
-          await page.keyboard.press("Enter");
+          await withWorkspaceControl(page, "#theme-toggle", async () => {
+            await themeToggle.focus();
+            assert(
+              await themeToggle.evaluate(
+                (node) => node === document.activeElement,
+              ),
+              "The actual theme control owns keyboard focus",
+            );
+            await page.keyboard.press("Enter");
+          });
         }
         await page.waitForFunction(
           (value) => document.documentElement.dataset.theme === value,

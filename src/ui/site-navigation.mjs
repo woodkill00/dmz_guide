@@ -1,4 +1,5 @@
 import { renderWorkspaceTools } from "./site-tools.mjs";
+import { renderSidebar } from "./sidebar-navigation-view.mjs";
 import {
   navigationConfig,
   navigationGroup,
@@ -83,6 +84,19 @@ export function renderMainNavigation({
   if (!current) current = additional.find((f) => f.id === page);
   const rolloutSurface =
     page === "safe-runs" ? "safe-runs" : surface === "help" ? "map" : surface;
+  const overrides = typeof process !== "undefined" ? process.env : {};
+  if (
+    overrides.DMZ_NAVIGATION_VARIANT !== "legacy" &&
+    overrides.DMZ_UI_VARIANT !== "legacy"
+  )
+    return renderSidebar({
+      navigation,
+      page,
+      surface,
+      mapBase,
+      extra,
+      href: (f) => navigationHref(f, { surface, mapBase, packId }),
+    });
   if (resolvePresentation(rolloutSurface).variant === "modern") {
     const activeHub =
         surface === "manager" ? "DMZ Weapons" : featureHub(current),
@@ -156,6 +170,20 @@ export function renderBreadcrumbs(
   navigation = navigationConfig,
 ) {
   const f = featureForPage(page);
+  if (
+    [
+      "armory",
+      "armory-workbench",
+      "weapon-camos",
+      "weapon-acquisition",
+      "weapons",
+    ].includes(f?.id)
+  ) {
+    const home = featureURL(features.find((f) => f.id === "home"));
+    const weapons = featureURL(features.find((f) => f.id === "armory"));
+    const label = f.id === "weapon-camos" ? "Camos" : title || "Weapons";
+    return `<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="${e(home)}">Home</a><span aria-hidden="true">/</span>${label === "Weapons" ? '<span aria-current="page">Weapons</span>' : `<a href="${e(weapons)}">Weapons</a><span aria-hidden="true">/</span><span aria-current="page">${e(label)}</span>`}</nav>`;
+  }
   return page === "home"
     ? ""
     : page === "run-plan"

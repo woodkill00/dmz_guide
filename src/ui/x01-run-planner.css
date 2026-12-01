@@ -1,0 +1,259 @@
+.x01-run-planner {
+  min-width: 0;
+  --x01-gap: calc(var(--ui-space-unit) * 1.8 + 0.12vw);
+}
+.x01-run-planner :is(input, select, button) {
+  max-width: 100%;
+  min-width: 0;
+}
+.x01-run-bag {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--x01-gap);
+  padding: calc(var(--ui-space-unit) * 2.4 + 0.1vw);
+  margin: 0;
+  border: 1px solid var(--border, #465047);
+  border-radius: calc(var(--ui-space-unit) * 1.6 + 0.1vw);
+}
+.x01-run-bag label {
+  display: grid;
+  gap: calc(var(--ui-space-unit) * 0.6 + 0.05vw);
+  flex: 1 1 calc(var(--ui-space-unit) * 32 + 1vw);
+  font-size: var(--ui-type-meta);
+}
+.x01-run-bag :is(input, select) {
+  width: 100%;
+  box-sizing: border-box;
+}
+.x01-run-bag button {
+  flex: 0 1 auto;
+}
+.x01-run-meta {
+  font-size: var(--ui-type-meta);
+  margin-block: calc(var(--ui-space-unit) * 1.4 + 0.1vw);
+  overflow-wrap: anywhere;
+}
+.x01-run-cards {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, calc(var(--ui-space-unit) * 56 + 1vw)), 1fr)
+  );
+  gap: var(--x01-gap);
+}
+.x01-run-card {
+  min-width: 0;
+  border: 1px solid var(--border, #465047);
+  border-radius: calc(var(--ui-space-unit) * 1.6 + 0.1vw);
+  padding: calc(var(--ui-space-unit) * 2 + 0.1vw);
+  display: grid;
+  gap: calc(var(--ui-space-unit) * 0.8 + 0.05vw);
+  align-content: start;
+}
+.x01-run-card > button {
+  justify-self: start;
+}
+.x01-run-identity {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--x01-gap);
+  min-width: 0;
+  text-decoration: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+.x01-run-identity .item-card__heading {
+  min-width: 0;
+}
+.x01-run-identity .item-card__name {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.x01-run-count {
+  display: grid;
+  justify-items: end;
+  text-align: end;
+  font-size: var(--ui-type-meta);
+  max-width: calc(var(--ui-space-unit) * 24 + 1vw);
+}
+.x01-run-count strong,
+.x01-run-total {
+  font-size: calc(var(--ui-space-unit) * 4.2 + 0.2vw);
+  color: var(--accent, #d6c580);
+}
+.x01-run-picker {
+  display: grid;
+  gap: var(--x01-gap);
+  margin-block: calc(var(--ui-space-unit) * 3.2 + 0.15vw);
+}
+.x01-run-detail {
+  min-width: 0;
+  border: 1px solid var(--border, #465047);
+  padding: calc(var(--ui-space-unit) * 2.4 + 0.25vw);
+  border-radius: calc(var(--ui-space-unit) * 1.6 + 0.1vw);
+  margin-block: calc(var(--ui-space-unit) * 3.2 + 0.15vw);
+}
+.x01-run-detail-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--x01-gap);
+}
+.x01-run-detail-heading h2 {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.x01-run-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--x01-gap);
+  padding-block: calc(var(--ui-space-unit) * 1.6 + 0.1vw);
+  font-size: var(--ui-type-meta);
+}
+.x01-run-stats > span {
+  border: 1px solid var(--border, #465047);
+  padding: calc(var(--ui-space-unit) * 1 + 0.05vw);
+  border-radius: calc(var(--ui-space-unit) * 1 + 0.05vw);
+}
+.x01-run-materials {
+  display: grid;
+  gap: var(--x01-gap);
+  padding: 0;
+  list-style: none;
+}
+.x01-run-materials li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: var(--x01-gap);
+  align-items: center;
+  min-width: 0;
+}
+.x01-run-materials .item-card__heading {
+  min-width: 0;
+}
+.x01-run-materials .item-card__name {
+  overflow-wrap: anywhere;
+}
+.x01-run-materials a {
+  font-size: var(--ui-type-meta);
+}
+.x01-run-layouts {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, calc(var(--ui-space-unit) * 64 + 1vw)), 1fr)
+  );
+  gap: var(--x01-gap);
+}
+.x01-run-slots {
+  display: grid;
+  gap: calc(var(--ui-space-unit) * 1 + 0.05vw);
+  list-style: none;
+  padding: 0;
+}
+.x01-run-slots li {
+  display: flex;
+  gap: var(--x01-gap);
+  align-items: center;
+  border: 1px solid var(--border, #465047);
+  padding: calc(var(--ui-space-unit) * 1.6 + 0.08vw);
+  border-radius: calc(var(--ui-space-unit) * 1 + 0.05vw);
+}
+.x01-run-slots li > span:not(.x01-slot-number) {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.x01-slot-number {
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--border, #465047);
+  width: calc(var(--ui-space-unit) * 6 + 0.1vw);
+  min-width: calc(var(--ui-space-unit) * 6 + 0.1vw);
+  border-radius: 50%;
+}
+.x01-run-steps {
+  padding-inline-start: calc(var(--ui-space-unit) * 4.8 + 0.1vw);
+}
+.x01-run-steps li {
+  padding-block: calc(var(--ui-space-unit) * 1.4 + 0.08vw);
+}
+.x01-run-steps span {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: var(--ui-type-meta);
+}
+.x01-run-advanced {
+  margin-block-start: calc(var(--ui-space-unit) * 2.6 + 0.1vw);
+}
+.x01-run-limit-list {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, calc(var(--ui-space-unit) * 56 + 1vw)), 1fr)
+  );
+  gap: var(--x01-gap);
+}
+.x01-run-limit-list > div {
+  min-width: 0;
+  border: 1px solid var(--border, #465047);
+  padding: calc(var(--ui-space-unit) * 1.6 + 0.1vw);
+}
+.x01-run-limit-list label:not(.x01-run-check) {
+  display: grid;
+  gap: var(--x01-gap);
+}
+.x01-run-check {
+  display: flex;
+  gap: var(--x01-gap);
+  align-items: center;
+  font-size: var(--ui-type-meta);
+  margin-block-start: calc(var(--ui-space-unit) * 1.4 + 0.1vw);
+}
+.x01-run-planner [aria-invalid="true"] {
+  outline: 2px solid #e47f7f;
+  outline-offset: 2px;
+}
+@media (max-width: 480px) {
+  .x01-run-materials li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .x01-run-materials li > a {
+    grid-column: 1/-1;
+    justify-self: start;
+  }
+}
+
+.x01-card-materials {
+  display: grid;
+  gap: var(--ui-space-2);
+  padding: 0;
+  margin: var(--ui-space-2) 0;
+  list-style: none;
+}
+.x01-card-materials li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: var(--ui-space-3);
+  align-items: center;
+}
+.x01-card-materials a {
+  min-width: 0;
+  font-size: var(--ui-type-meta);
+  text-decoration: none;
+}
+.x01-card-materials a:hover,
+.x01-card-materials a:focus-visible {
+  text-decoration: underline;
+}
+.x01-card-materials .item-card__name {
+  overflow-wrap: anywhere;
+}
+.x01-card-materials strong {
+  font-variant-numeric: tabular-nums;
+}

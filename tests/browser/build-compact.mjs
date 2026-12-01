@@ -1,3 +1,4 @@
+import { withWorkspaceControl } from "./workspace-controls.mjs";
 import assert from "node:assert/strict";
 import { chromium, firefox, webkit } from "playwright";
 import { mkdir } from "node:fs/promises";
@@ -293,7 +294,9 @@ try {
     }
   }
   await p.setViewportSize({ width: 1440, height: 1000 });
-  await p.locator("#theme-toggle").click();
+  await withWorkspaceControl(p, "#theme-toggle", async () => {
+    await p.locator("#theme-toggle").click();
+  });
   await p.setViewportSize({ width: 320, height: 1000 });
   assert(
     await p.evaluate(

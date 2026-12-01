@@ -292,15 +292,31 @@ export async function runNavigationDirectoryTests({
     for (const width of [390, 320]) {
       await page.setViewportSize({ width, height: 844 });
       await page.addStyleTag({ url: base + "/__test-text-zoom.css" });
-      await page.locator(".nav-more > summary").focus();
-      await page.keyboard.press("Enter");
-      assert(await page.locator(".nav-more").evaluate((n) => n.open));
+      const sidebar = await page
+        .locator('.site-nav[data-navigation-presentation="sidebar"]')
+        .count();
+      if (sidebar) {
+        await page.waitForFunction(
+          () => document.documentElement.dataset.sidebarMobile === "true",
+        );
+        await page.getByRole("button", { name: "Menu", exact: true }).focus();
+        await page.keyboard.press("Enter");
+        assert(await page.locator(".sidebar-dialog").evaluate((n) => n.open));
+      } else {
+        await page.locator(".nav-more > summary").focus();
+        await page.keyboard.press("Enter");
+        assert(await page.locator(".nav-more").evaluate((n) => n.open));
+      }
       assert(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth + 1,
         ),
       );
-      await page.locator(".nav-more > summary").press("Enter");
+      if (sidebar)
+        await page
+          .getByRole("button", { name: "Close menu", exact: true })
+          .press("Enter");
+      else await page.locator(".nav-more > summary").press("Enter");
       if (captureScreenshots)
         await page.screenshot({
           path: `test-results/${browser.browserType().name()}-items-${width}.png`,
@@ -346,7 +362,8 @@ export async function runNavigationDirectoryTests({
     assert.equal(
       await page
         .locator(".site-nav")
-        .getByRole("link", { name: "Map", exact: true })
+        .locator('[data-feature-id="hajin-map"]')
+        .first()
         .getAttribute("href"),
       MAP_BASE,
     );

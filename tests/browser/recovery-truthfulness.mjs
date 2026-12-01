@@ -1,3 +1,4 @@
+import { withWorkspaceControl } from "./workspace-controls.mjs";
 import assert from "node:assert/strict";
 import { writeFile } from "node:fs/promises";
 import { captureDocumentEvidence } from "./page-edit.mjs";
@@ -594,7 +595,9 @@ async function fixedJourneys({ browser, base, captureScreenshots }) {
             if (
               (await page.locator("html").getAttribute("data-theme")) !== theme
             )
-              await page.click("#theme-toggle");
+              await withWorkspaceControl(page, "#theme-toggle", async () => {
+                await page.click("#theme-toggle");
+              });
             const font = await page
               .locator("body")
               .evaluate((n) => parseFloat(getComputedStyle(n).fontSize));

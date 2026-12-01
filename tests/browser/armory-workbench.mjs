@@ -63,6 +63,10 @@ export async function runArmoryWorkbenchTests({
         ["han-86", "m4"].includes(await input.inputValue()),
       );
     assert.match(await page.locator("#comparison-result").innerText(), /740/);
+    // The hub owns generic comparison; per-weapon acquisition/attachments live
+    // in the dedicated workspace. Enter it before creating any private drafts.
+    await page.locator('[data-weapon-context="han-86"]').click();
+    await page.waitForSelector('main[data-armory-ready="true"]');
     await tab(page, "builder");
     await page.locator("#build-weapon").selectOption("han-86");
     assert.match(
@@ -203,6 +207,11 @@ export async function runArmoryWorkbenchTests({
     const captured = await backup(page);
     assert.equal(captured.observations.length, 2);
     await tab(page, "compare");
+    // Comparison choices are page-local; selecting a weapon opens a new reader.
+    for (const input of await page.locator("#comparison-weapons input").all())
+      await input.setChecked(
+        ["han-86", "m4"].includes(await input.inputValue()),
+      );
     await page.locator("#compare-mode").selectOption("dmz");
     await page.locator("#compare-metric").selectOption("ads");
     await page

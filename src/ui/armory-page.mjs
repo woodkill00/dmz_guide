@@ -1,4 +1,5 @@
-import { servicePath } from "../domain/local-services.mjs";
+import { weaponAlias } from "./weapon-alias.mjs";
+import { weaponURL } from "../domain/weapon-routes.mjs";
 import { readCodmunity } from "../content/codmunity.mjs";
 import { renderCodmunity } from "./codmunity-view.mjs";
 import {
@@ -34,7 +35,7 @@ export function renderArmory(
   const weapon = weaponId ? db.weapons.find((w) => w.id === weaponId) : null;
   const count = db.attachments.filter((a) => a.kind === "standard").length;
   const header = embedded ? "" : gunsmithHeader(weapon);
-  const intro = `<div class="armory-links"><a href="${weapon ? `/armory/camos/${weapon.id}/` : "/armory/camos/"}">Camo challenges</a><a href="/armory/">All weapons</a><a href="/armory/#attachments">Attachment directory</a><a href="/armory/#patch-history">Official patch history</a><a href="/weapons/">Catalog records</a><a href="/armory/updates/">Check for updates</a><a href="/armory/workbench/">Compare / build / track</a></div>${disclosure}`;
+  const intro = `<div class="armory-links"><a href="${weapon ? weaponURL(weapon.id, "camos") : "/armory/camos/"}">Camo challenges</a><a href="/armory/">All weapons</a>${weapon ? `<a href="${weaponURL(weapon.id, "reference").replace("#reference", "#attachments")}">Compatible attachments</a><a href="${weaponURL(weapon.id, "reference").replace("#reference", "#patch-history")}">Patch history</a>` : ""}<a href="/armory/#compare">Compare weapons</a></div>${disclosure}`;
   const metrics = new Map(db.metrics.map((m) => [m.id, m]));
   const patches = db.patches
     .filter((p) => !weapon || p.weapon === weapon.id)
@@ -172,7 +173,7 @@ export function renderArmory(
 export async function unifiedFeaturePages(packs = []) {
   const { unifiedWeaponsPages } = await import("./unified-weapons-page.mjs");
   const pages = await unifiedWeaponsPages(packs);
-  // Keep the separately gated, read-only source-update startup instructions.
+  // Retain old update bookmarks; maintenance instructions belong in repository docs.
   return [
     ...pages,
     ...(await featurePages(packs)).filter((p) => p.path === "/armory/updates/"),
@@ -204,14 +205,12 @@ export async function featurePages(packs = []) {
     scripts: ["/assets/src/client/armory.mjs"],
     styles: ["/assets/src/ui/gunsmith.css"],
   }));
-  pages.push({
-    path: "/armory/updates/",
-    title: "Weapon database updates",
-    page: "weapon-updates",
-    body: `${pageHeading("LOCAL DATABASE", "Check official weapon updates", "Run a check when needed. Review source changes before applying them.")}<p><a href="/armory/">Open weapon database</a> · ${link("https://www.callofduty.com/patchnotes", "Official patch notes")}</p><section class="panel"><h2>Local update dashboard</h2><p>Start the loopback tool with <code>npm run weapons:manage</code>, then <a href="${servicePath("manager", "/")}" target="_blank" rel="noopener noreferrer">open the update dashboard</a>. It shows last check, exact proposals, explicit apply, backup rollback and reader rebuild. Private builds/evidence stay in the reader browser.</p><h2>1. Check from the command line</h2><p>In the project folder, run:</p><pre><code>npm run weapons:check</code></pre><p>This reads the official patch index and supported MW4 notes, then stages a local proposal at <code>.local/weapon-patch-proposal.json</code>. The database is unchanged. Review its source links, mode, date, raw values, counts and warnings.</p><h2>2. Apply the reviewed proposal</h2><pre><code>npm run weapons:apply
-npm run build</code></pre><p>Apply retains original base measurements and adds or corrects the patch history. Repeat updates do not duplicate records. Build refreshes these static pages; reload after it finishes. If the database changed after checking, run a fresh check and review again.</p><h2>Check automation</h2><pre><code>npm run weapons:check -- --fail-on-new
-npm run weapons:validate
-npm run test:weapons</code></pre><p>Check-only exit codes: 0 means no new or corrected reports, 2 means reports need review, and 1 means an error. Warnings still require review. Routine builds/tests do not contact providers, and nothing runs on a schedule.</p><h2>Recovery</h2><p>The previous database is retained at <code>.local/weapon-updates/backup.json</code>. A leftover writer lock blocks new applies. Confirm no update process is running before inspecting the lock or restoring a backup; do not overwrite a newer database without reviewing it.</p></section>${disclosure}`,
-  });
+  pages.push(
+    weaponAlias(
+      "/armory/updates/",
+      db.weapons.map((w) => w.id),
+      { section: "" },
+    ),
+  );
   return pages;
 }

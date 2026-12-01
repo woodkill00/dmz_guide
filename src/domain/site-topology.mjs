@@ -166,6 +166,7 @@ export function buildSiteTopology(pages, renderedPages) {
     featureNodes = new Map(),
     scans = new Map(),
     edgeKeys = new Set();
+  const sharedSidebarControls = new Map();
   const edge = (from, to, kind, href, label) => {
     const key = JSON.stringify([from, to, kind, href]);
     if (edgeKeys.has(key)) return;
@@ -351,7 +352,16 @@ export function buildSiteTopology(pages, renderedPages) {
     const scan = scanPublicHTML(html);
     scans.set(page.path, scan);
     const node = byPath.get(page.path);
-    node.controls = scan.controls;
+    // Inventory repeated sidebar controls once, while auditing every shell link.
+    // Page-local controls and section inventories remain complete on each route.
+    const sidebar = html.match(
+      /<nav\b[^>]*data-navigation-presentation="sidebar"[^>]*>[^]*?<\/nav>/,
+    );
+    if (sidebar) {
+      for (const control of scanPublicHTML(sidebar[0]).controls)
+        sharedSidebarControls.set(JSON.stringify(control), control);
+      node.controls = scanPublicHTML(html.replace(sidebar[0], "")).controls;
+    } else node.controls = scan.controls;
     node.sections = scan.sections;
   }
   // Contextual links exclude the shared shell by scanning the owning body only.
@@ -367,6 +377,8 @@ export function buildSiteTopology(pages, renderedPages) {
       );
   }
   const home = byPath.get("/");
+  const sharedOwner = home || byPath.values().next().value;
+  if (sharedOwner) sharedOwner.controls.push(...sharedSidebarControls.values());
   if (home)
     for (const node of new Set(featureNodes.values()))
       edge(

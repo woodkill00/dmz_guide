@@ -47,7 +47,7 @@ test("Current static registry admission matches its captured inventory; browser 
   assert.equal(new Set(features.map((f) => f.id)).size, features.length);
   assert.equal(
     features.length,
-    92,
+    93,
     "Rebaseline the owning registry contract deliberately",
   );
   assert.equal(
@@ -62,6 +62,11 @@ test("Current static registry admission matches its captured inventory; browser 
       "105 workflow destinations are explicit registry additions",
     );
   assert.equal(snapshot.count, 83, "Keep the 071 historical baseline intact");
+  assert.equal(
+    features.find((f) => f.id === "x01-printer-run")?.path,
+    "/recipes/x01/run/",
+    "119 owns the explicit X01 printer run route",
+  );
   for (const prior of snapshot.features) {
     const current = features.find((feature) => feature.id === prior.id);
     assert(current, `071 baseline feature missing: ${prior.id}`);
@@ -131,8 +136,10 @@ test("071 canonical hub and ambiguous feature labels preserve distinct owners", 
 });
 
 test("071/108 modern SSR navigation retains destinations with one consolidated weapon entry and safe companion links", () => {
+  const previousNav = process.env.DMZ_NAVIGATION_VARIANT;
   const previous = process.env.DMZ_UI_VARIANT;
   try {
+    process.env.DMZ_NAVIGATION_VARIANT = "legacy";
     process.env.DMZ_UI_VARIANT = "modern";
     const html = renderMainNavigation({ page: "inventory", surface: "guide" });
     assert.match(html, /data-ui-navigation="modern"/);
@@ -165,6 +172,8 @@ test("071/108 modern SSR navigation retains destinations with one consolidated w
       /data-ui-navigation="modern"/,
     );
   } finally {
+    if (previousNav === undefined) delete process.env.DMZ_NAVIGATION_VARIANT;
+    else process.env.DMZ_NAVIGATION_VARIANT = previousNav;
     if (previous === undefined) delete process.env.DMZ_UI_VARIANT;
     else process.env.DMZ_UI_VARIANT = previous;
   }

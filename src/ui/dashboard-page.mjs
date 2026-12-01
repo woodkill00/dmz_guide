@@ -6,6 +6,7 @@ import {
 import { taskWorkflows, workflowLink } from "../domain/site-workflows.mjs";
 import { weaponURL } from "../domain/weapon-routes.mjs";
 import { renderCraftPreview } from "./crafting-preview.mjs";
+import { runPlannerShell, x01RunURL } from "./x01-run-planner.mjs";
 import {
   dashboardSections,
   dashboardTitles,
@@ -24,7 +25,9 @@ const e = dashboardEscape;
 const dashboardHeading = (id) =>
   id === "weapons"
     ? `<a href="${weaponURL()}">Weapons</a>`
-    : e(dashboardTitles[id]);
+    : id === "x01"
+      ? `<a href="${x01RunURL()}">${e(dashboardTitles[id])}</a>`
+      : e(dashboardTitles[id]);
 export const dashboardNumber = (value) =>
   value == null ? "Review" : Number(value).toLocaleString("en-US");
 export const dashboardDestinations = {
@@ -34,6 +37,7 @@ export const dashboardDestinations = {
   orders: "/missions/",
   weapons: weaponURL(),
   recipes: "/inventory/",
+  x01: x01RunURL(),
 };
 export function dashboardFacts(row) {
   return `Owned <b>${row.held == null ? "Not entered (assumed 0 for estimate)" : dashboardNumber(row.held)}</b> · Required <b>${dashboardNumber(row.required)}</b> · Missing <b data-dash-panel-missing>${row.minimum && row.remaining != null ? "At least " : ""}${dashboardNumber(row.remaining)}</b>`;
@@ -42,7 +46,7 @@ export function dashboardQualifiers(row) {
   return `${row.alternative ? "Crafting alternative. " : ""}${row.minimum ? "Incomplete scope; this is a minimum estimate. " : ""}${row.assumedZero ? "Missing quantity estimates assume 0 owned. " : ""}`;
 }
 export function dashboardShell() {
-  return `<nav class="site-task-launchpad" aria-label="Start a task">${taskWorkflows.map(([id, label]) => `<a href="${workflowLink(id)}">${e(label)}</a>`).join("")}</nav><section id="dashboard" aria-label="Your progress dashboard"><div class="dash-toolbar"><label>Catalog<select id="hub-pack" aria-label="Dashboard catalog"><option>Loading catalogs…</option></select></label><button id="hub-refresh" type="button">Refresh</button><button id="dashboard-reset" type="button">Reset dashboard</button><a href="/settings/">Backups & recovery</a></div><p id="hub-progress" role="status">Reading existing local records…</p><p id="dashboard-action-status" role="status" aria-live="polite"></p><div id="dashboard-summary" class="dash-summary" role="group" aria-label="At a glance"></div><nav class="dash-section-links" aria-label="Dashboard sections">${dashboardSections.map((id) => `<a href="#dashboard-${id}">${e(dashboardTitles[id])}</a>`).join("")}</nav><div id="dashboard-grid" class="dash-grid">${dashboardSections.map((id) => `<section id="dashboard-${id}" class="dash-section" data-dashboard-section="${id}"><header><h2>${dashboardHeading(id)}</h2><button type="button" data-dash-collapse="${id}" aria-expanded="true" aria-controls="dash-body-${id}">Collapse</button></header><div id="dash-body-${id}">${id === "recipes" ? '<div id="dashboard-blueprint-feedback" class="dash-upgrade-feedback" role="status" tabindex="-1" hidden></div>' : ""}${id === "orders" ? '<div id="dashboard-order-feedback" class="dash-upgrade-feedback" role="status" tabindex="-1" hidden></div>' : ""}${id === "upgrades" ? '<div id="dashboard-upgrade-feedback" class="dash-upgrade-feedback" role="status" tabindex="-1" hidden></div>' : ""}<div data-dash-content="${id}"><p>Loading…</p></div><div id="dash-detail-${id}" data-dash-detail="${id}" class="dash-detail" hidden></div><div class="dash-section-footer"><a data-dash-view-all="${id}" href="${dashboardDestinations[id]}">View all</a><details><summary>Section options</summary><button type="button" data-dash-move="${id}" data-direction="-1" aria-label="Move up: ${e(dashboardTitles[id])}">Move up</button><button type="button" data-dash-move="${id}" data-direction="1" aria-label="Move down: ${e(dashboardTitles[id])}">Move down</button></details></div></div></section>`).join("")}</div><noscript><p>Dashboard summaries need JavaScript. <a href="/features/">Browse all features</a>.</p></noscript></section>`;
+  return `<nav class="site-task-launchpad" aria-label="Start a task">${taskWorkflows.map(([id, label]) => `<a href="${workflowLink(id)}">${e(label)}</a>`).join("")}</nav><section id="dashboard" aria-label="Your progress dashboard"><div class="dash-toolbar"><label>Catalog<select id="hub-pack" aria-label="Dashboard catalog"><option>Loading catalogs…</option></select></label><button id="hub-refresh" type="button">Refresh</button><button id="dashboard-reset" type="button">Reset dashboard</button><a href="/settings/">Backups & recovery</a></div><p id="hub-progress" role="status">Reading existing local records…</p><p id="dashboard-action-status" role="status" aria-live="polite"></p><div id="dashboard-summary" class="dash-summary" role="group" aria-label="At a glance"></div><nav class="dash-section-links" aria-label="Dashboard sections">${dashboardSections.map((id) => `<a href="#dashboard-${id}">${e(dashboardTitles[id])}</a>`).join("")}</nav><div id="dashboard-grid" class="dash-grid">${dashboardSections.map((id) => `<section id="dashboard-${id}" class="dash-section" data-dashboard-section="${id}"><header><h2>${dashboardHeading(id)}</h2><button type="button" data-dash-collapse="${id}" aria-expanded="true" aria-controls="dash-body-${id}">Collapse</button></header><div id="dash-body-${id}">${id === "recipes" ? '<div id="dashboard-blueprint-feedback" class="dash-upgrade-feedback" role="status" tabindex="-1" hidden></div>' : ""}${id === "orders" ? '<div id="dashboard-order-feedback" class="dash-upgrade-feedback" role="status" tabindex="-1" hidden></div>' : ""}${id === "upgrades" ? '<div id="dashboard-upgrade-feedback" class="dash-upgrade-feedback" role="status" tabindex="-1" hidden></div>' : ""}<div data-dash-content="${id}">${id === "x01" ? runPlannerShell({ compact: true }) : "<p>Loading...</p>"}</div><div id="dash-detail-${id}" data-dash-detail="${id}" class="dash-detail" hidden></div><div class="dash-section-footer"><a data-dash-view-all="${id}" href="${dashboardDestinations[id]}">View all</a><details><summary>Section options</summary><button type="button" data-dash-move="${id}" data-direction="-1" aria-label="Move up: ${e(dashboardTitles[id])}">Move up</button><button type="button" data-dash-move="${id}" data-direction="1" aria-label="Move down: ${e(dashboardTitles[id])}">Move down</button></details></div></div></section>`).join("")}</div><noscript><p>Dashboard summaries need JavaScript. <a href="/features/">Browse all features</a>.</p></noscript></section>`;
 }
 export function dashboardTile(row, pack, section, key) {
   const item = pack.items.find((i) => i.id === row.id),

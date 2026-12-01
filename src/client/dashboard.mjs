@@ -1,4 +1,5 @@
 import { dashboardBlueprintCards } from "../ui/blueprint-cards.mjs";
+import "./x01-run-planner.mjs";
 import { createOrderDisclosures } from "./order-disclosures.mjs";
 import { activeOrderPageKeys } from "../domain/order-progress.mjs";
 import { dashboardOrderCards } from "../ui/order-cards.mjs";
@@ -145,7 +146,9 @@ export async function mountDashboard() {
     }
   }
   const contextHref = (id) =>
-    dashboardLink(dashboardDestinations[id], $("#hub-pack").value);
+    id === "x01"
+      ? dashboardDestinations[id]
+      : dashboardLink(dashboardDestinations[id], $("#hub-pack").value);
   const panelFor = (id) => $(`[data-dash-detail="${id}"]`);
   function clearPanels() {
     for (const id of dashboardSections) {
@@ -180,7 +183,9 @@ export async function mountDashboard() {
     for (const id of dashboardSections)
       $(`[data-dash-view-all="${id}"]`).href = contextHref(id);
     const state = model?.status;
-    for (const id of dashboardSections.filter((id) => id !== "weapons")) {
+    for (const id of dashboardSections.filter(
+      (id) => !["weapons", "x01"].includes(id),
+    )) {
       const content = $(`[data-dash-content="${id}"]`);
       if (state !== "ready") {
         content.innerHTML = `<p>${state === "absent" ? "No saved profile yet." : state === "stale" ? "Saved catalog needs review." : state === "unavailable" ? "Saved records unavailable." : "Reading your records…"}</p><a href="${e(state === "absent" ? dashboardLink("/inventory/", $("#hub-pack").value) : "/settings/")}">${state === "absent" ? "Set up tracking" : "Review saved records"}</a>`;
@@ -890,7 +895,7 @@ export async function mountDashboard() {
       const id = b.dataset.dashMove,
         i = prefs.order.indexOf(id),
         to = i + Number(b.dataset.direction);
-      if (to < 0 || to >= 6) return;
+      if (to < 0 || to >= prefs.order.length) return;
       [prefs.order[i], prefs.order[to]] = [prefs.order[to], prefs.order[i]];
       savePrefs();
       layout();

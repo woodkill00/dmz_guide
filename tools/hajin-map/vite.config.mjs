@@ -46,6 +46,7 @@ export default defineConfig(({ mode }) => ({
             '<html lang="en">',
             `<html lang="en" ${presentationAttributes(surface)}>`,
           );
+          html = html.replace("</head>", '<link rel="stylesheet" href="/@fs/' + fileURLToPath(new URL("../../src/ui/sidebar-navigation.css", import.meta.url)).replaceAll("\\", "/") + '"></head>');
           if (ui.variant === "modern")
             html = html.replace(
               "</head>",

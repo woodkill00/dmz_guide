@@ -1,3 +1,4 @@
+import { withWorkspaceControl } from "./workspace-controls.mjs";
 import assert from "node:assert/strict";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { validatePack } from "../../src/content/validate.mjs";
@@ -309,8 +310,10 @@ export async function runMetadataFloorTests({
       assert.equal(normalRoot, 16, "Unmodified baseline root font");
       for (const theme of ["dark", "light"]) {
         if ((await page.locator("html").getAttribute("data-theme")) !== theme) {
-          await page.locator("#theme-toggle").focus();
-          await page.keyboard.press("Enter");
+          await withWorkspaceControl(page, "#theme-toggle", async () => {
+            await page.locator("#theme-toggle").focus();
+            await page.keyboard.press("Enter");
+          });
         }
         await page.waitForFunction(
           (theme) => document.documentElement.dataset.theme === theme,
@@ -327,9 +330,32 @@ export async function runMetadataFloorTests({
             await page.setViewportSize({ width, height: 900 });
             await page.evaluate(() => document.fonts.ready);
             const evidence = await inspectMetadata(page, [
-              ...common,
+              common[0],
               ...surface.targets,
             ]);
+            const navigationEvidence = await withWorkspaceControl(
+              page,
+              "#theme-toggle",
+              async () => {
+                await page.evaluate(
+                  () =>
+                    new Promise((resolve) =>
+                      requestAnimationFrame(() =>
+                        requestAnimationFrame(resolve),
+                      ),
+                    ),
+                );
+                const result = await inspectMetadata(page, common.slice(1));
+                if (screenshots)
+                  await captureDocumentEvidence(
+                    page,
+                    `test-results/${engine}-metadata-${mode}-${surface.name}-${width}-${theme}-${enlarged ? "200" : "normal"}-navigation.png`,
+                  );
+                return result;
+              },
+            );
+            evidence.entries.splice(1, 0, ...navigationEvidence.entries);
+            evidence.controls.push(...navigationEvidence.controls);
             const label = `${engine}-metadata-${mode}-${surface.name}-${width}-${theme}-${enlarged ? "200" : "normal"}`;
             const record = {
               mode,

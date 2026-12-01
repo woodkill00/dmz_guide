@@ -1,3 +1,4 @@
+import { withWorkspaceControl } from "./workspace-controls.mjs";
 // Independent reviewer-owned purchase/spending UI acceptance.
 // Every quantity, identity and mechanic in the fixture is fictional QA data.
 import assert from "node:assert/strict";
@@ -1836,7 +1837,9 @@ export async function runIndependentUpgradeSpending({
             if (
               (await page.locator("html").getAttribute("data-theme")) !== theme
             )
-              await page.click("#theme-toggle");
+              await withWorkspaceControl(page, "#theme-toggle", async () => {
+                await page.click("#theme-toggle");
+              });
             await page.evaluate((zoom) => {
               document.documentElement.style.fontSize = `${zoom}%`;
             }, zoom);

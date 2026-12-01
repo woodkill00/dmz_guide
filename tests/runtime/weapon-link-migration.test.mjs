@@ -153,6 +153,7 @@ test("108 R7 every emitted HTML anchor bypasses redundant weapon pages; legacy f
       const target = new URL(href, "https://guide.invalid/" + file);
       if (
         target.origin === "https://guide.invalid" &&
+        target.pathname !== "/armory/camos/" &&
         legacyPath.test(target.pathname)
       )
         stale.push({ file, href });
@@ -164,7 +165,6 @@ test("108 R7 every emitted HTML anchor bypasses redundant weapon pages; legacy f
     "dmz-weapons",
     "armory/workbench",
     "armory/acquisition",
-    "armory/camos",
     ...ids.map((id) => "armory/camos/" + id),
   ]) {
     const html = await readFile(`dist/${path}/index.html`, "utf8");
@@ -176,6 +176,9 @@ test("108 R7 every emitted HTML anchor bypasses redundant weapon pages; legacy f
       path + " must not host source editors",
     );
   }
+  const overview = await readFile("dist/armory/camos/index.html", "utf8");
+  assert(overview.includes('id="camo-overview"'));
+  assert(!overview.includes('id="weapon-alias"'));
   const weapon = await readFile("dist/armory/m4/index.html", "utf8");
   assert(weapon.includes('data-compose-source="weapon-acquisition"'));
   assert(weapon.includes('data-compose-source="weapon-camos"'));

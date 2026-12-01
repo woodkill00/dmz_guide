@@ -1,3 +1,4 @@
+import { mountSidebar } from "./sidebar-navigation.mjs";
 const mounted = new WeakMap();
 const key = "dmz-layout-109";
 export function mountLayoutSystem(root = document) {
@@ -29,6 +30,7 @@ export function mountLayoutSystem(root = document) {
   }
   const nav = root.querySelector(".site-nav"),
     header = root.querySelector(".site-header") || nav?.parentElement;
+  const sidebar = nav?.dataset.navigationPresentation === "sidebar";
   const transferNotice = root.querySelector(".local-transfer-notice");
   if (nav && transferNotice) nav.append(transferNotice);
   const controls = root.createElement("span");
@@ -60,7 +62,9 @@ export function mountLayoutSystem(root = document) {
         !controls.contains(root.activeElement)
       )
         toggle.focus({ preventScroll: true });
-      if (nav.contains(controls)) {
+      if (sidebar) {
+        nav.hidden = false;
+      } else if (nav.contains(controls)) {
         nav.dataset.uiNavigationState = preference.navigationCollapsed
           ? "collapsed"
           : "expanded";
@@ -92,8 +96,15 @@ export function mountLayoutSystem(root = document) {
     );
     let offset = 0;
     for (const n of root.querySelectorAll(
-      ".site-header,.site-nav,.quick-tracker-tabs",
+      ".site-header,.site-nav,.quick-tracker-tabs,.sidebar-launcher",
     )) {
+      if (sidebar && n === nav) continue;
+      if (
+        sidebar &&
+        n.matches(".sidebar-launcher") &&
+        html.dataset.sidebarMobile !== "true"
+      )
+        continue;
       const style = win.getComputedStyle(n);
       if (
         ["fixed", "sticky"].includes(style.position) &&
@@ -115,17 +126,18 @@ export function mountLayoutSystem(root = document) {
   const schedule = () => {
     if (!frame) frame = win.requestAnimationFrame(measure);
   };
-  toggle.addEventListener(
-    "click",
-    () => {
-      toggle.focus({ preventScroll: true });
-      preference.navigationCollapsed = !preference.navigationCollapsed;
-      paint();
-      save();
-      schedule();
-    },
-    { signal },
-  );
+  if (!sidebar)
+    toggle.addEventListener(
+      "click",
+      () => {
+        toggle.focus({ preventScroll: true });
+        preference.navigationCollapsed = !preference.navigationCollapsed;
+        paint();
+        save();
+        schedule();
+      },
+      { signal },
+    );
   reset.addEventListener(
     "click",
     () => {
@@ -150,7 +162,24 @@ export function mountLayoutSystem(root = document) {
   win.addEventListener("pageshow", schedule, { signal });
   paint();
   schedule();
+  const disposeSidebar = sidebar
+    ? mountSidebar(root, {
+        toggle,
+        reset,
+        getCollapsed: () => preference.navigationCollapsed,
+        setCollapsed: (value) => {
+          preference.navigationCollapsed = value;
+          paint();
+          save();
+          schedule();
+        },
+        schedule,
+      })
+    : () => {};
+  const launcher = root.querySelector(".sidebar-launcher");
+  if (launcher) observer.observe(launcher);
   const dispose = () => {
+    disposeSidebar();
     abort.abort();
     observer.disconnect();
     win.cancelAnimationFrame(frame);

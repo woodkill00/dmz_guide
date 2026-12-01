@@ -47,7 +47,16 @@ export async function runCodmunityTests({ browser, base }) {
     let layouts = 0;
     for (const route of ["/armory/", "/armory/han-86/", "/armory/pila/"]) {
       await page.goto(base + route + "#reference");
-      await page.waitForSelector('[data-armory-filter][data-enhanced="true"]');
+      if (route === "/armory/") {
+        await page.waitForSelector('main[data-armory-ready="true"]');
+        assert.equal(
+          await page.locator("[data-workbench-panel]:visible").count(),
+          0,
+        );
+      } else
+        await page.waitForSelector(
+          '[data-armory-filter][data-enhanced="true"]',
+        );
       for (const width of [320, 390, 768, 1440])
         for (const zoom of [false, true]) {
           await page.setViewportSize({ width, height: 1000 });

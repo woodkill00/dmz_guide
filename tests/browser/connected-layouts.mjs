@@ -38,7 +38,9 @@ export async function runConnectedLayouts({ browser, base }) {
           scrollWidth: document.documentElement.scrollWidth,
           viewport: innerWidth,
           heading: !!document.querySelector("main h1"),
-          menu: !!document.querySelector(".nav-more > summary"),
+          menu: !!document.querySelector(
+            ".nav-more > summary, .site-nav[data-navigation-presentation=sidebar]",
+          ),
         }));
         assert(state.heading, `${route}/${width} has a primary heading`);
         assert(state.menu, `${route}/${width} has shared navigation`);
@@ -48,7 +50,16 @@ export async function runConnectedLayouts({ browser, base }) {
         );
       }
       await page.emulateMedia({ reducedMotion: "reduce" });
-      const summary = page.locator(".nav-more > summary");
+      const sidebar = await page
+        .locator(".site-nav[data-navigation-presentation=sidebar]")
+        .count();
+      if (sidebar)
+        await page.waitForFunction(
+          () => document.documentElement.dataset.sidebarMobile === "true",
+        );
+      const summary = sidebar
+        ? page.getByRole("button", { name: "Menu", exact: true })
+        : page.locator(".nav-more > summary");
       await summary.focus();
       assert.equal(
         await summary.evaluate((node) => document.activeElement === node),
@@ -61,9 +72,28 @@ export async function runConnectedLayouts({ browser, base }) {
         "0s",
       );
       await page.keyboard.press("Enter");
-      assert.equal(await page.locator(".nav-more").getAttribute("open"), "");
+      if (sidebar)
+        await page.waitForFunction(
+          () => document.querySelector(".sidebar-dialog")?.open === true,
+        );
+      if (sidebar)
+        assert(await page.locator(".sidebar-dialog").evaluate((n) => n.open));
+      else
+        assert.equal(await page.locator(".nav-more").getAttribute("open"), "");
       await page.keyboard.press("Escape");
-      assert.equal(await page.locator(".nav-more").getAttribute("open"), null);
+      if (sidebar)
+        await page.waitForFunction(
+          () => document.querySelector(".sidebar-dialog")?.open === false,
+        );
+      if (sidebar)
+        assert(
+          !(await page.locator(".sidebar-dialog").evaluate((n) => n.open)),
+        );
+      else
+        assert.equal(
+          await page.locator(".nav-more").getAttribute("open"),
+          null,
+        );
       await page.emulateMedia({ reducedMotion: "no-preference" });
     }
     assert.deepEqual(errors, []);
