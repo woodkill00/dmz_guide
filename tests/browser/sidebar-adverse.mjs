@@ -152,8 +152,8 @@ export async function runSidebarAdverse({ browser, base, name }) {
           .locator('.site-nav [data-feature-id="weapon-camos"]')
           .getAttribute("href"),
         base,
-      ).hash,
-      "#camos",
+      ).pathname,
+      "/armory/camos/",
     );
     assert(
       !new URL(

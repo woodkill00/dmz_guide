@@ -1,3 +1,4 @@
+import { withWorkspaceControl } from "./workspace-controls.mjs";
 import assert from "node:assert/strict";
 import { chromium, firefox, webkit } from "playwright";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
@@ -18,6 +19,23 @@ async function readyQuality(page) {
   );
 }
 async function menu(page) {
+  if (
+    await page
+      .locator('.site-nav[data-navigation-presentation="sidebar"]')
+      .count()
+  ) {
+    await page.waitForFunction(
+      () =>
+        document.documentElement.dataset.sidebarMobile ===
+        String(matchMedia("(max-width:56rem)").matches),
+    );
+    if (
+      (await page.locator("html").getAttribute("data-sidebar-mobile")) ===
+        "true" &&
+      !(await page.locator(".sidebar-dialog").evaluate((n) => n.open))
+    )
+      await page.getByRole("button", { name: "Menu", exact: true }).click();
+  }
   const d = page.locator("[data-workspace-tools]").first();
   if (!(await d.evaluate((n) => n.open)))
     await d.locator(":scope > summary").click();
@@ -94,7 +112,9 @@ for (const [engine, type] of Object.entries({
         document.documentElement.dataset.workspaceDensity === density,
       density,
     );
-    await page.locator("#theme-toggle").click();
+    await withWorkspaceControl(page, "#theme-toggle", async () => {
+      await page.locator("#theme-toggle").click();
+    });
     await page.evaluate(
       () => (document.documentElement.style.fontSize = "200%"),
     );

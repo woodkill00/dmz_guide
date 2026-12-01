@@ -1,3 +1,4 @@
+import { withWorkspaceControl } from "./workspace-controls.mjs";
 import { runSidebarTests } from "./sidebar-navigation.mjs";
 import { runHomeWorkflowTests } from "./home-workflows.mjs";
 import { runX01RunTests } from "./x01-run-planner.mjs";
@@ -262,7 +263,9 @@ try {
     path: "test-results/inventory-desktop.png",
     fullPage: true,
   });
-  await page.click("#theme-toggle");
+  await withWorkspaceControl(page, "#theme-toggle", async () => {
+    await page.click("#theme-toggle");
+  });
   await page.reload();
   assert.equal(await page.locator("html").getAttribute("data-theme"), "light");
   const boundaryContrast = await page

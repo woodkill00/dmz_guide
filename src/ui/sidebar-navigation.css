@@ -7,9 +7,13 @@ html[data-sidebar="ready"] {
     calc(var(--ui-space-unit) * 72)
   );
   --sidebar-rail: calc(var(--ui-space-unit) * 16);
+  --sidebar-content-inset: var(--sidebar-width);
   --sidebar-surface: var(--surface, #18201b);
   --sidebar-line: var(--border, #465047);
   --sidebar-ink: var(--text, #eff3e5);
+}
+html[data-sidebar="ready"][data-sidebar-collapsed="true"] {
+  --sidebar-content-inset: var(--sidebar-rail);
 }
 /* Collapse selectors stay on navigation, not ancestors of the map DOM. */
 .site-nav[data-navigation-presentation="sidebar"][data-sidebar-collapsed="true"][data-sidebar-mobile="false"] {
@@ -25,7 +29,7 @@ html[data-sidebar="ready"] {
 }
 html[data-sidebar="ready"] body {
   box-sizing: border-box;
-  padding-inline-start: var(--sidebar-width);
+  padding-inline-start: var(--sidebar-content-inset);
   min-inline-size: 0;
 }
 html[data-sidebar="ready"] :is(main, #app, .site-header, .site-footer) {
@@ -281,6 +285,9 @@ html[data-sidebar="ready"] .site-nav[data-navigation-presentation="sidebar"] {
   margin-inline-start: auto;
 }
 @media (max-width: 56rem) {
+  html[data-sidebar="ready"][data-sidebar-collapsed] {
+    --sidebar-content-inset: 0px;
+  }
   html[data-sidebar="ready"] body {
     padding-inline-start: 0;
     padding-block-start: var(--sidebar-rail);

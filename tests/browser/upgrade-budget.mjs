@@ -1,3 +1,4 @@
+import { withWorkspaceControl } from "./workspace-controls.mjs";
 import { revealTrackerControl } from "./tracker-controls.mjs";
 import assert from "node:assert/strict";
 import { chromium, firefox, webkit } from "playwright";
@@ -204,7 +205,9 @@ try {
     await green.evaluate((n) => getComputedStyle(n).color),
     "rgb(188, 245, 204)",
   );
-  await page.locator("#theme-toggle").click();
+  await withWorkspaceControl(page, "#theme-toggle", async () => {
+    await page.locator("#theme-toggle").click();
+  });
   assert.equal(
     await green.evaluate((n) => getComputedStyle(n).color),
     "rgb(20, 84, 44)",
@@ -213,7 +216,9 @@ try {
     await red.evaluate((n) => getComputedStyle(n).color),
     "rgb(133, 22, 36)",
   );
-  await page.locator("#theme-toggle").click();
+  await withWorkspaceControl(page, "#theme-toggle", async () => {
+    await page.locator("#theme-toggle").click();
+  });
   await page.locator("#needed-query").fill("Comms Module");
   assert.equal(await cell(ids.comms, "printable"), 0);
   await complete(ids.epic);

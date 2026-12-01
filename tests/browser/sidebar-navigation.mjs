@@ -3,13 +3,18 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { startOwnedServer } from "../../scripts/server-readiness.mjs";
 import { runSidebarAdverse } from "./sidebar-adverse.mjs";
 import { measureMapSidebar } from "./sidebar-map-performance.mjs";
+import { runSidebarInset } from "./sidebar-inset.mjs";
 export async function runSidebarTests({
   browser,
   base,
   name = "chromium",
   unifiedOwned = false,
 }) {
-  const status = await (await fetch(base + "/local-site/status.json")).json();
+  const response = await fetch(base + "/local-site/status.json");
+  // The guide-only acceptance server intentionally has no unified-service API.
+  const status =
+    response.status === 404 ? { maps: false } : await response.json();
+  if (response.status === 404) await response.body?.cancel();
   if (!status.maps) {
     assert(!unifiedOwned, "Unified map bundle must be built and fresh");
     const server = await startOwnedServer({
@@ -30,6 +35,7 @@ export async function runSidebarTests({
       await server.stop(failure);
     }
   }
+  await runSidebarInset({ browser, base, name });
   await runSidebarAdverse({ browser, base, name });
   const context = await browser.newContext({
     viewport: { width: 1440, height: 1000 },
@@ -228,7 +234,7 @@ export async function runSidebarTests({
       await nav
         .locator('[aria-current="page"]')
         .getAttribute("data-feature-id"),
-      "weapon-acquisition",
+      "armory",
     );
     await page.evaluate(() => {
       location.hash = "camos";

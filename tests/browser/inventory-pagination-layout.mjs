@@ -1,3 +1,4 @@
+import { withWorkspaceControl } from "./workspace-controls.mjs";
 import { revealTrackerControl } from "./tracker-controls.mjs";
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
@@ -117,13 +118,15 @@ export async function runInventoryPaginationLayout(
     );
     for (const theme of ["dark", "light"]) {
       if ((await page.locator("html").getAttribute("data-theme")) !== theme) {
-        await page.locator("#theme-toggle").focus();
-        assert(
-          await page
-            .locator("#theme-toggle")
-            .evaluate((node) => node === document.activeElement),
-        );
-        await page.keyboard.press("Enter");
+        await withWorkspaceControl(page, "#theme-toggle", async () => {
+          await page.locator("#theme-toggle").focus();
+          assert(
+            await page
+              .locator("#theme-toggle")
+              .evaluate((node) => node === document.activeElement),
+          );
+          await page.keyboard.press("Enter");
+        });
       }
       await page.waitForFunction(
         (theme) => document.documentElement.dataset.theme === theme,

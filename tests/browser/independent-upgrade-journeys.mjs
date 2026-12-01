@@ -1,3 +1,4 @@
+import { withWorkspaceControl } from "./workspace-controls.mjs";
 // Independent reviewer-owned feature023 browser journeys.
 // All holdings below are deliberately synthetic, never values from observations.
 // Integration owner may copy this file into tests/browser/ and import its export.
@@ -1092,7 +1093,9 @@ export async function runIndependentUpgradeJourneys({
             if (
               (await page.locator("html").getAttribute("data-theme")) !== theme
             )
-              await page.click("#theme-toggle");
+              await withWorkspaceControl(page, "#theme-toggle", async () => {
+                await page.click("#theme-toggle");
+              });
             for (const zoom of [100, 200]) {
               await page.evaluate((zoom) => {
                 document.documentElement.style.fontSize = `${zoom}%`;

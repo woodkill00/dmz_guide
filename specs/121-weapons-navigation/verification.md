@@ -19,3 +19,11 @@ Weapons is directory-first, with existing class-grouped cards and tracking. Sele
 ## Limits and review
 
 Review decisions belong to review.md. This is executed local/browser evidence, not GitHub CI or physical Android/assistive-technology certification. Existing deferred device tasks remain. Uses existing captured data/artwork; complete game-wide camo coverage or live account synchronization is not asserted. There is no new storage schema/key or inventory mutation. Missing artwork keeps current placeholders.
+
+## Authorized delivery follow-up
+
+Owner subsequently authorized commit/push/merge. Initial commit377e583 and draft PR50 contain reviewed119/120/121 work and explicitly deferred118 planning. No private paths/binaries were staged; .playwright-mcp and .local remain local. Historical receipts above describe the initial121 checkpoint.
+
+Full root runtime1294/1294passed and Python85tests passed (.local/delivery121/runtime.log,python.log). Broader fixtures now follow the actual Workspace theme disclosure/mobile drawer and dedicated weapon pages rather than removed More-menu/default-weapon assumptions; original state/focus/geometry assertions remain. Full browser completion and exact-head remote acceptance remain separate gates.
+
+Delivery additionally repairs responsive body spacing: CSS controls mobile inset and the existing JS owner controls collapse/storage. Actual WebKitred224px versus0 is retained in inset-red.log; the three-engine sidebar suite now passes immediate CSS-layout inset/reflow at390px,100/200% and both collapse states, all12route geometries, and unchanged matched map-performance admissions (sidebar.log). Geometry read commits WebKit's computed CSS viewport before sampling; it does not wait for JS media handlers or wait for padding to become zero. CSS sheet12010816<=12000, historical423747unchanged, total440723; no budget raised. Guide/maps build, format/audit passed. Reusable cards passed all three engines with existing overflow checks after layout settlement. Independent delivery review is delivery-review.md. No final merge/CI claim is made by this checkpoint.

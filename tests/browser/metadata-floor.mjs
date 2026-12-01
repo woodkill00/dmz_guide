@@ -1,3 +1,4 @@
+import { withWorkspaceControl } from "./workspace-controls.mjs";
 import assert from "node:assert/strict";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { validatePack } from "../../src/content/validate.mjs";
@@ -309,8 +310,10 @@ export async function runMetadataFloorTests({
       assert.equal(normalRoot, 16, "Unmodified baseline root font");
       for (const theme of ["dark", "light"]) {
         if ((await page.locator("html").getAttribute("data-theme")) !== theme) {
-          await page.locator("#theme-toggle").focus();
-          await page.keyboard.press("Enter");
+          await withWorkspaceControl(page, "#theme-toggle", async () => {
+            await page.locator("#theme-toggle").focus();
+            await page.keyboard.press("Enter");
+          });
         }
         await page.waitForFunction(
           (theme) => document.documentElement.dataset.theme === theme,

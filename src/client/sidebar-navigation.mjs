@@ -142,11 +142,7 @@ export function mountSidebar(
     html.dataset.sidebarCollapsed = String(getCollapsed());
     nav.dataset.sidebarCollapsed = String(getCollapsed());
     nav.dataset.sidebarMobile = String(mobile.matches);
-    const padding = mobile.matches
-      ? "0px"
-      : getCollapsed()
-        ? "var(--sidebar-rail)"
-        : "var(--sidebar-width)";
+    const padding = "var(--sidebar-content-inset)";
     if (root.body.style.paddingInlineStart !== padding)
       root.body.style.paddingInlineStart = padding;
     html.dataset.sidebarMobile = String(mobile.matches);

@@ -15,17 +15,29 @@ export async function runAuthoringBrowser(parent, base) {
   await page.goto(base);
   await page.locator("#workspace-open:enabled").waitFor();
   await page.locator("#zoom-in:enabled").waitFor();
-  const bounds = await page
+  await page.locator('html[data-sidebar="ready"]').waitFor();
+  // Control screen-to-map precision rather than widening the coordinate check.
+  // A 1600px image bounds full-pixel mouse rounding below three map units.
+  for (let step=0;step<8;step++) {
+    const image=await page.locator('.leaflet-image-layer').first().boundingBox();
+    if(image && image.width>=1600) break;
+    await page.locator('#zoom-in').click();
+    await page.waitForFunction(()=>!document.querySelector('.leaflet-zoom-anim'));
+  }
+  assert.ok((await page.locator('.leaflet-image-layer').first().boundingBox()).width>=1600);
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  const rightClick = async () => {
+    const bounds = await page
     .locator(".leaflet-image-layer")
     .first()
     .boundingBox();
-  assert.ok(bounds);
-  const rightClick = () =>
-    page.mouse.click(
+    assert.ok(bounds);
+    return page.mouse.click(
       bounds.x + bounds.width / 2,
       bounds.y + bounds.height / 2,
       { button: "right" },
     );
+  };
   await rightClick();
   await page.getByRole("button",{name:"Add owned POI here",exact:true}).click();
   assert.equal(
@@ -34,9 +46,11 @@ export async function runAuthoringBrowser(parent, base) {
   );
   assert.ok(
     Math.abs(Number(await page.locator("#point-x").inputValue()) - 2048) < 3,
+    'Expected map image centre X=2048; actual='+await page.locator('#point-x').inputValue(),
   );
   assert.ok(
     Math.abs(Number(await page.locator("#point-y").inputValue()) - 2048) < 3,
+    'Expected map image centre Y=2048; actual='+await page.locator('#point-y').inputValue(),
   );
   assert.equal(await page.locator("#point-kind").inputValue(), "POI");
   assert.equal((await read())?.annotations.length ?? 0, 0);

@@ -1,3 +1,4 @@
+import { withWorkspaceControl } from "./workspace-controls.mjs";
 import assert from "node:assert/strict";
 import { readFile, writeFile } from "node:fs/promises";
 import { captureDocumentEvidence } from "./page-edit.mjs";
@@ -380,7 +381,9 @@ async function visualJourneys({ page, base, prefix }) {
         );
         await ready(page);
         if ((await page.locator("html").getAttribute("data-theme")) !== theme)
-          await page.click("#theme-toggle");
+          await withWorkspaceControl(page, "#theme-toggle", async () => {
+            await page.click("#theme-toggle");
+          });
         await page.waitForFunction(
           (value) => document.documentElement.dataset.theme === value,
           theme,

@@ -1,3 +1,4 @@
+import { withWorkspaceControl } from "./workspace-controls.mjs";
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { captureDocumentEvidence } from "./page-edit.mjs";
@@ -531,7 +532,11 @@ export async function runReaderFlowTests({
       "0 0 100 100",
     );
     assert.match(
-      await page.locator(".nav-more > summary").textContent(),
+      (await page
+        .locator('.site-nav[data-navigation-presentation="sidebar"]')
+        .count())
+        ? await page.locator('.site-nav [aria-current="page"]').textContent()
+        : await page.locator(".nav-more > summary").textContent(),
       /Maps/,
     );
     await page.goto(`${base}/catalog/`);
@@ -556,14 +561,16 @@ export async function runReaderFlowTests({
           if (
             (await page.locator("html").getAttribute("data-theme")) !== theme
           ) {
-            await themeToggle.focus();
-            assert(
-              await themeToggle.evaluate(
-                (node) => node === document.activeElement,
-              ),
-              "The actual theme control owns keyboard focus",
-            );
-            await page.keyboard.press("Enter");
+            await withWorkspaceControl(page, "#theme-toggle", async () => {
+              await themeToggle.focus();
+              assert(
+                await themeToggle.evaluate(
+                  (node) => node === document.activeElement,
+                ),
+                "The actual theme control owns keyboard focus",
+              );
+              await page.keyboard.press("Enter");
+            });
           }
           await page.waitForFunction(
             (value) => document.documentElement.dataset.theme === value,

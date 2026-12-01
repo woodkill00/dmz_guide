@@ -16,6 +16,6 @@ Preferences reuse dmz-layout-109 for desktop collapse and dmz-navigation-v1 for 
 For deployment rollback, set DMZ_NAVIGATION_VARIANT=legacy when building the guide and map bundles together. The existing DMZ_UI_VARIANT=legacy override also retains its old renderer. Rebuild both bundles through the normal commands; this is not a browser query parameter. The content presentation flags were not switched as part of this feature.
 
 Browser emulation and screenshots are not physical Android or assistive-technology certification. Existing deferred device checks remain separate user tasks.
-# Weapons destinations
+## Weapons destinations
 
 Weapons opens the class-grouped directory. Its Camos child opens the all-weapons camo overview. Weapon names open their dedicated workspaces; individual pages retain acquisition, camos, attachments, builds and statistics. Source-update instructions are maintained in [weapon database documentation](weapon-database.md), outside the reader menu. Old bookmarks retain compatibility destinations.
