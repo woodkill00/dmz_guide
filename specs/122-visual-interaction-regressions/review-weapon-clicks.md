@@ -78,7 +78,3 @@ Reviewed the test-only readiness addition in `tests/browser/sidebar-navigation.m
 The inspected owner-timing diagnostic records the concrete mismatch: sidebar-ready Inventory was still busy with465nodes, while owner-ready Inventory was no longer busy with8566nodes; loaded toggles measured130–164ms with4–5ms synchronous work. Earlier guide/map timing failures remain failed diagnostics. Inspected the closed `.local/visual122/click-final-sidebar.log`: Chromium, Firefox and WebKit all pass the existing sidebar suite, including its guide466ms and map1.2/2000ms gates. Integration owner confirmed process23300 exited0. The earlier timing failures remain retained; no numeric performance assertion was relaxed. Full runtime, six focused browser combinations and existing Weapons compatibility receipts also exited0 as confirmed by the integration owner. The bounded follow-up C7 independent review gate is clear: no supported standards/spec blocker remains. This clears only the reviewed local repair, not every device, all compositor flashes, remote CI, publication or the deferred owner-profile work.
 
 No browser was launched by this reviewer; no owner profile was opened. Only this review artifact was written. This review grants no publication, merge or remote-CI approval. Sampled DOM geometry does not certify every compositor flash or physical device.
-
-
-
-
