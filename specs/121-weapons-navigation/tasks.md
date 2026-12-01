@@ -19,3 +19,5 @@
 - [x] T14 R7 clean-checkout acceptance: use explicitly synthetic, context-only populated map inputs rather than absent ignored captures; verify all931markers/141safes/160lootstops, digest-valid parser,4096pxbackground, zero escaped owner-local map assets, unchanged loaded/performance/health gates and legacy/new visible-brand sizing. Final publication gates remain T9.
 
 - [x] T15 R7: reproduce the cross-font quantity shift, stabilize catalog-disclosure flex sizing without hiding draft text, retain exact viewport/document-row geometry, run original plus Verdana regression in browser/engine CI, and retain strict map module-error gates with complete-entry readiness/diagnostics. Final exact-head publication remains T9.
+
+- [x] T16 R7: isolate secondary-server navigation media using exact accepted-catalog synthetic image responses; preserve real missing-artwork checks and strict health. Reproduce/fix duplicate canonical replacements with warm storage/delayed document, retain actual destination readiness and all state assertions, and follow existing WebKit CSP-safe capture policy. Final fresh-head publication remains T9.

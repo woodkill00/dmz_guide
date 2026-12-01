@@ -95,6 +95,38 @@ export async function runWeaponsDirectoryTests({
       await dash.locator("[data-weapon-context-progress]").innerText(),
       /1\s*\/\s*3/,
     );
+    // A warm store can finish boot while the canonical document is in flight.
+    await page.goto(base + "/armory/m4/");
+    await ready(page);
+    let canonicalRequests = 0;
+    const canonicalURL = base + "/armory/m4/";
+    const countCanonical = (request) => {
+      if (request.isNavigationRequest() && request.url() === canonicalURL)
+        canonicalRequests++;
+    };
+    const delayedCanonical = async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 200));
+      await route.continue();
+    };
+    page.on("request", countCanonical);
+    await context.route(canonicalURL, delayedCanonical);
+    try {
+      await page.goto(base + "/armory/?weapon=m4#acquisition", {
+        waitUntil: "commit",
+      });
+      await page.waitForURL((url) => url.pathname === "/armory/m4/", {
+        waitUntil: "load",
+      });
+      await ready(page);
+      assert.equal(
+        canonicalRequests,
+        1,
+        "One canonical replacement per document",
+      );
+    } finally {
+      page.off("request", countCanonical);
+      await context.unroute(canonicalURL, delayedCanonical);
+    }
     for (const [old, expected] of [
       ["/armory/#camos", "/armory/camos/"],
       ["/armory/camos/?weapon=m4", "/armory/m4/"],
@@ -114,6 +146,7 @@ export async function runWeaponsDirectoryTests({
           state: "attached",
         });
       else await ready(page);
+      await page.waitForLoadState("load");
     }
     await page.goto(base + "/armory/camos/?weapon=unknown");
     await page.waitForSelector("[data-overview-camo]:not([disabled])", {
@@ -172,10 +205,12 @@ export async function runWeaponsDirectoryTests({
       state: "attached",
     });
     await page.locator("[data-camo-query]").fill("m4");
-    await page.screenshot({
-      path: `.local/weapons121/${name}-camos.png`,
-      fullPage: true,
-    });
+    // Keep WebKit's screenshot stylesheet outside strict CSP acceptance.
+    if (browser.browserType().name() !== "webkit")
+      await page.screenshot({
+        path: `.local/weapons121/${name}-camos.png`,
+        fullPage: true,
+      });
     assert.deepEqual(errors, []);
   } finally {
     await context.close();

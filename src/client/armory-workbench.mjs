@@ -68,6 +68,12 @@ const contextElement = document.querySelector("#unified-weapon-context");
 const weaponContext = contextElement
   ? JSON.parse(contextElement.textContent)
   : null;
+let replacingWeaponEntry = false;
+function replaceWeaponEntry(href) {
+  if (replacingWeaponEntry) return;
+  replacingWeaponEntry = true;
+  location.replace(href);
+}
 const picker = weaponPicker(
   document.querySelector("#weapon-picker"),
   camoCatalog,
@@ -1411,7 +1417,7 @@ function tabs() {
       acquisitionWeapons.map((w) => w.id),
     );
     if (entry.weapon || entry.href.startsWith("/armory/camos/")) {
-      location.replace(entry.href);
+      replaceWeaponEntry(entry.href);
       return;
     }
   }
@@ -1506,7 +1512,7 @@ load()
         )
       : null;
     if (entry?.weapon && entry.weapon !== weaponContext.weapon) {
-      location.replace(entry.href);
+      replaceWeaponEntry(entry.href);
       return;
     }
     document.querySelector("main").dataset.armoryReady = "true";

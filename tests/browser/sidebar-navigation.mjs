@@ -256,7 +256,10 @@ export async function runSidebarTests({
     await page.setViewportSize({ width: 390, height: 844 });
     await page.getByRole("button", { name: "Menu", exact: true }).click();
     await mkdir(".local/navigation120", { recursive: true });
-    await page.screenshot({ path: `.local/navigation120/${name}-drawer.png` });
+    if (name !== "webkit")
+      await page.screenshot({
+        path: `.local/navigation120/${name}-drawer.png`,
+      });
     await page.getByRole("button", { name: "Close menu", exact: true }).click();
     assert.equal(
       await page.evaluate(() =>
@@ -265,7 +268,10 @@ export async function runSidebarTests({
       before,
     );
     await page.setViewportSize({ width: 1440, height: 1000 });
-    await page.screenshot({ path: `.local/navigation120/${name}-desktop.png` });
+    if (name !== "webkit")
+      await page.screenshot({
+        path: `.local/navigation120/${name}-desktop.png`,
+      });
     await navigate("/armory/#acquisition");
     assert.equal(
       await nav
@@ -276,6 +282,13 @@ export async function runSidebarTests({
     await page.evaluate(() => {
       location.hash = "camos";
     });
+    await page.waitForURL((url) => url.pathname === "/armory/camos/", {
+      waitUntil: "load",
+    });
+    await page
+      .locator("[data-overview-camo]:not([disabled])")
+      .first()
+      .waitFor({ state: "attached" });
     await page.waitForFunction(
       () =>
         document.querySelector('.site-nav [aria-current="page"]')?.dataset
@@ -328,9 +341,10 @@ export async function runSidebarTests({
     );
     await overflow();
     await page.getByRole("button", { name: "Menu", exact: true }).click();
-    await page.screenshot({
-      path: `.local/navigation120/${name}-text-zoom.png`,
-    });
+    if (name !== "webkit")
+      await page.screenshot({
+        path: `.local/navigation120/${name}-text-zoom.png`,
+      });
     await page.getByRole("button", { name: "Close menu", exact: true }).click();
     await page.evaluate(() =>
       document.querySelector("#sidebar-test-zoom").remove(),
@@ -427,10 +441,14 @@ export async function runSidebarTests({
       `.local/navigation120/${name}-geometry.json`,
       JSON.stringify({ geometry, expandedNodes, mapPerformance }, null, 2),
     );
+    assert(
+      mapFixture.mediaCoverage.camoRequests > 0,
+      "The secondary guide camo fixture must be exercised",
+    );
     assert.deepEqual(
       mapFixture.unhandledAssets,
       [],
-      "No owner-local map assets escape the synthetic fixture",
+      "No owner-local media assets escape the synthetic fixture",
     );
     assert.deepEqual(errors, []);
     console.log(

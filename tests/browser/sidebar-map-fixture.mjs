@@ -1,3 +1,5 @@
+import { readWeaponCamos } from "../../src/content/weapon-camos.mjs";
+import { camoImagePath } from "../../src/domain/weapon-camos.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
@@ -29,6 +31,9 @@ export async function installSidebarMapFixture(context, base) {
       canvas.width = canvas.height = 128;
       ctx.fillStyle = "#d5e4b8";
       ctx.fillRect(16, 16, 96, 96);
+      ctx.fillStyle = "#172015";
+      ctx.font = "20px sans-serif";
+      ctx.fillText("TEST", 36, 70);
       return {
         background,
         tile,
@@ -109,6 +114,30 @@ export async function installSidebarMapFixture(context, base) {
     ],
   ]);
   const unhandledAssets = [];
+  const mediaCoverage = { camoRequests: 0 };
+  const camoCatalog = await readWeaponCamos();
+  const camoURLs = new Set(
+    camoCatalog.weapons.flatMap((weapon) =>
+      weapon.rows.map(
+        (row) => new URL(camoImagePath(weapon.id, row.id), base).href,
+      ),
+    ),
+  );
+  await context.route(base + "/local-camo-images/**", (route) => {
+    if (
+      camoURLs.has(route.request().url()) &&
+      route.request().method() === "GET" &&
+      route.request().resourceType() === "image"
+    ) {
+      mediaCoverage.camoRequests++;
+      return route.fulfill({
+        contentType: "image/png",
+        body: Buffer.from(artwork.icon, "base64"),
+      });
+    }
+    unhandledAssets.push(route.request().url());
+    return route.continue();
+  });
   await context.route(base + "/map/maps/**", async (route) => {
     const path = new URL(route.request().url()).pathname;
     if (json.has(path))
@@ -147,6 +176,8 @@ export async function installSidebarMapFixture(context, base) {
     clinics: 19,
     spawns: 11,
     backgroundPixels: 4096,
+    camoPictures: camoURLs.size,
+    mediaCoverage,
     unhandledAssets,
   };
 }
