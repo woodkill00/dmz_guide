@@ -60,3 +60,7 @@
 - [x] C23 N1-N6: independently review the plan, repair gaps, implement sidebar visibility/core grouping/admin hub/footer cleanup.
 - [x] C24 N2,N5: canonical all-feature discovery and compact map-local tool selector retain every authored tool/legacy route.
 - [x] C25 N1-N6: affected runtime/map/build/browser/visual checks, repair findings, independent final review and local availability.
+
+## Merge verification follow-up
+
+- [ ] C26 R4,R7,N5: reproduce CI standalone-map no-JS mobile navigation assertion; exercise native Menu activation before role visibility without weakening static DOM/accessibility/draft/health checks; rerun focused/full map browser and exact-head CI before merge.

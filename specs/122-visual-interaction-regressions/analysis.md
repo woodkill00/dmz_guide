@@ -76,3 +76,6 @@ Earlier failed receipts remain in ignored .local/visual122. The initial full run
 
 
 C22–C25 final convergence:1320root runtime +308map unit tests pass; all targeted browser matrices and original3engine sidebar/draft/timing gates pass,93non-service routes return200on live4173, final builds/format/UIaudit/repository validation pass. Independent CI artifact finding repaired with explicit generated-path hidden-file opt-in. No remaining supported blocker; optional service launch, remoteCI and physical-device testing remain outside this scoped verification.
+
+
+C26 merge verification: PR51 exact head eac38c3 map Node22/24 CI fails standalone navigation no-JS320px role visibility before opening the intentional native Menu. Local focused RED reproduces exact navigation.browser.cjs:28 count0. Native CSS correctly keeps menu closed; fixture now asserts one static DOM navigation, visible native Menu, actual label click, checked native toggle, one accessible navigation and visible Help on both map/help pages. All previous draft/profile/privacy/keyboard/200%-text/axe checks retained. Focused GREEN exits0; full owning browser and exact-head CI remain required before merge. Independent reviewer confirms no oracle weakening.
