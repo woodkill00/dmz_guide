@@ -21,3 +21,5 @@
 - [x] T15 R7: reproduce the cross-font quantity shift, stabilize catalog-disclosure flex sizing without hiding draft text, retain exact viewport/document-row geometry, run original plus Verdana regression in browser/engine CI, and retain strict map module-error gates with complete-entry readiness/diagnostics. Final exact-head publication remains T9.
 
 - [x] T16 R7: isolate secondary-server navigation media using exact accepted-catalog synthetic image responses; preserve real missing-artwork checks and strict health. Reproduce/fix duplicate canonical replacements with warm storage/delayed document, retain actual destination readiness and all state assertions, and follow existing WebKit CSP-safe capture policy. Final fresh-head publication remains T9.
+
+- [x] T17 R7 fixture convergence: await actual native drawer opening after the real Enter key before retaining existing open/focus/geometry assertions; preserve legacy paths and timeout failures. Verify all three Connected54 and Reflow14 journeys. Fresh publication remains T9.

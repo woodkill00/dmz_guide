@@ -73,6 +73,10 @@ export async function runConnectedLayouts({ browser, base }) {
       );
       await page.keyboard.press("Enter");
       if (sidebar)
+        await page.waitForFunction(
+          () => document.querySelector(".sidebar-dialog")?.open === true,
+        );
+      if (sidebar)
         assert(await page.locator(".sidebar-dialog").evaluate((n) => n.open));
       else
         assert.equal(await page.locator(".nav-more").getAttribute("open"), "");

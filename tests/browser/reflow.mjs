@@ -53,6 +53,9 @@ export async function runReflowTests({ browser, base }) {
         );
         await page.getByRole("button", { name: "Menu", exact: true }).focus();
         await page.keyboard.press("Enter");
+        await page.waitForFunction(
+          () => document.querySelector(".sidebar-dialog")?.open === true,
+        );
         assert(await page.locator(".sidebar-dialog").evaluate((n) => n.open));
         const settings = page.locator('.site-nav [data-feature-id="settings"]');
         const inventory = page.locator(
