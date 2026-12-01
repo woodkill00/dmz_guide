@@ -27,3 +27,5 @@
 - [x] T18 R7 popup keyboard contract: target the actual focusable popup details with real End; assert focus, key delivery and unprevented default, retaining original scrolling, fixed-header/footer, wheel, bounds and hit-target checks. Add bounded failure diagnostics; verify three repeated journeys per engine. Exact-head CI remains T9.
 
 - [x] T19 R7 secondary-origin fixture completeness: reproduce the four missing camo requests in the storage-failure home context, reuse the exact accepted-catalog image fixture there and assert positive use plus zero escaped assets. Preserve quota notice, no-JS and global health checks. Final fresh-head publication remains T9.
+
+- [x] T20 R7 fixture readiness: explicitly reveal a real lazy Home camo image and await its exact successful secondary-origin GET/image response before asserting fixture use. Preserve menu/quota/health and existing deadlines; verify all three full sidebar journeys. Final complete CI remains T9.

@@ -485,11 +485,23 @@ export async function runSidebarTests({
   });
   try {
     const p = await blocked.newPage();
+    const artworkReady = p.waitForResponse(
+      (response) =>
+        response.url().startsWith(base + "/local-camo-images/") &&
+        response.request().method() === "GET" &&
+        response.request().resourceType() === "image" &&
+        response.status() === 200,
+    );
     await p.goto(base + "/");
     await p.waitForSelector('html[data-sidebar="ready"]');
     await p.getByRole("button", { name: "Collapse menu", exact: true }).click();
     await p.getByRole("button", { name: "Expand menu", exact: true }).click();
     assert(await p.locator("[data-sidebar-notice]").count());
+    await p
+      .locator('img[src^="/local-camo-images/"]')
+      .first()
+      .scrollIntoViewIfNeeded();
+    await artworkReady;
     assert(
       blockedMedia.mediaCoverage.camoRequests > 0,
       "The storage-failure home page exercises its synthetic camo images",
