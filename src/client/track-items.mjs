@@ -1,4 +1,5 @@
 import "./quick-tracker.mjs";
+import { applyNavigationPack } from "./navigation.mjs";
 import { hydrateInventoryIcons } from "./inventory-icons.mjs";
 import {
   createCatalogLoader,
@@ -14,6 +15,7 @@ if (root) {
     priorSearch = false;
   const openBeforeSearch = new Map();
   function filter(write = true) {
+    applyNavigationPack(select.value);
     const tokens = query.value
       .toLowerCase()
       .trim()

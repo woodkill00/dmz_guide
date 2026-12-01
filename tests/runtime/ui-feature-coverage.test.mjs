@@ -1,3 +1,4 @@
+import { isSidebarFeature } from "../../src/domain/sidebar-navigation.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -47,8 +48,13 @@ test("Current static registry admission matches its captured inventory; browser 
   assert.equal(new Set(features.map((f) => f.id)).size, features.length);
   assert.equal(
     features.length,
-    93,
+    94,
     "Rebaseline the owning registry contract deliberately",
+  );
+  assert.equal(
+    features.find((f) => f.id === "run-plan")?.path,
+    "/run-plan/",
+    "Existing Run plan page is a canonical menu destination",
   );
   assert.equal(
     features.find((f) => f.id === "track-items")?.path,
@@ -143,22 +149,16 @@ test("071/108 modern SSR navigation retains destinations with one consolidated w
     process.env.DMZ_UI_VARIANT = "modern";
     const html = renderMainNavigation({ page: "inventory", surface: "guide" });
     assert.match(html, /data-ui-navigation="modern"/);
-    const weaponAliases = [
-      "weapons",
-      "armory-workbench",
-      "weapon-acquisition",
-      "weapon-camos",
-    ];
     for (const feature of features) {
-      if (weaponAliases.includes(feature.id)) {
+      if (isSidebarFeature(feature.id))
+        assert(html.includes(`data-feature-id="${feature.id}"`), feature.id);
+      else
         assert(
           !html.includes(`data-feature-id="${feature.id}"`),
-          feature.id + " is consolidated",
+          feature.id + " remains accessible through directory/context",
         );
-        assert(featureURL(feature).startsWith("/armory/"));
-      } else
-        assert(html.includes(`data-feature-id="${feature.id}"`), feature.id);
     }
+    assert(html.includes('data-feature-id="features"'));
     assert.equal((html.match(/data-feature-id="armory"/g) || []).length, 1);
     assert.match(
       html,

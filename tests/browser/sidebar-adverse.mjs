@@ -155,14 +155,20 @@ export async function runSidebarAdverse({ browser, base, name }) {
       ).pathname,
       "/armory/camos/",
     );
-    assert(
-      !new URL(
-        await page
-          .locator('.site-nav [data-feature-id="hajin-map"]')
-          .getAttribute("href"),
-        base,
-      ).searchParams.has("pack"),
+    const mapLinks = page.locator('.site-nav [data-feature-id="hajin-map"]');
+    assert.equal(
+      await mapLinks.count(),
+      2,
+      "Maps root and explicit Hajin destination",
     );
+    for (const link of await mapLinks.all()) {
+      const url = new URL(await link.getAttribute("href"), base);
+      assert.equal(url.pathname, "/map/");
+      assert(
+        !url.searchParams.has("pack"),
+        "Neither map link receives private catalog context",
+      );
+    }
     const previousHref = await runLink.getAttribute("href");
     await page.evaluate(() => {
       const o = document.createElement("option");

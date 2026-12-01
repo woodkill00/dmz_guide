@@ -115,8 +115,20 @@ jobs:
       - run: npm run build
       - run: npm run build:maps
       - run: npx playwright install --with-deps chromium firefox webkit
+      - name: Install map tool test browser versions
+        working-directory: tools/hajin-map
+        run: npx playwright install --with-deps chromium firefox webkit
       - run: node tests/browser/measured-scale-runner.mjs
       - run: node tests/browser/contributor-workflows.mjs
+      - run: npm run test:visual
+      - run: npm run test:visual -- --engine=firefox
+      - run: npm run test:sidebar:maps
+      - run: npm run test:sidebar:cleanup
+      - run: npm run test:map:tools
+      - run: npm run test:sidebar:search
+      - run: npm run test:sidebar:sections
+      - run: npm run test:sidebar:entry
+      - run: npm run test:weapons:stability
       - run: npm run test:browser
       - run: node tests/browser/reliability.mjs
       - run: node tests/browser/content-touch.mjs
@@ -167,6 +179,25 @@ jobs:
         with:
           name: browser-evidence-${{ matrix.os }}
           path: test-results/
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Save visual transition evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: visual-transition-${{ matrix.os }}
+          include-hidden-files: true
+          path: |
+            .local/visual122/chromium-quick/
+            .local/visual122/firefox-quick/
+            .local/visual122/weapon-clicks/
+            .local/visual122/maps-submenu/
+            .local/visual122/navigation-cleanup/
+            tools/hajin-map/.local/122-tool-menu.json
+            .local/visual122/search-alignment/
+            .local/visual122/main-sections/
+            .local/visual122/sidebar-entry/
+            .local/visual122/sidebar-entry-results.json
           retention-days: 14
           if-no-files-found: warn
 

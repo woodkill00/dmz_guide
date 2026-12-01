@@ -1,3 +1,9 @@
+import {
+  directoryFeatures,
+  directoryAliases,
+  navigationFeatureGroup,
+} from "../domain/sidebar-navigation.mjs";
+import { featureLabel } from "./workspace-shell.mjs";
 import { navigationGroup } from "./navigation-config.mjs";
 import { dashboardShell } from "./dashboard-page.mjs";
 import { features, featureGroups, featureURL } from "./feature-registry.mjs";
@@ -10,7 +16,7 @@ const e = (v) =>
       ],
   );
 const card = (f) =>
-  `<article class="hub-card" data-feature-card data-search="${e([f.label, navigationGroup(f.group).label, f.description].join(" ").toLowerCase())}"><div><span class="eyebrow">${e(navigationGroup(f.group).label)}</span><h3><a data-feature-id="${f.id}" href="${e(featureURL(f))}"${f.kind !== "guide" ? ' target="_blank" rel="noopener noreferrer"' : ""}>${e(f.label)}${f.kind !== "guide" ? " ↗" : ""}</a></h3><p>${e(f.description)}</p></div><button type="button" data-pin-feature="${f.id}" aria-label="Pin ${e(f.label)}" aria-pressed="false" hidden>☆</button></article>`;
+  `<article class="hub-card" data-feature-card data-search="${e([featureLabel(f), f.label, ...directoryAliases(f.id).map((a) => a.label), navigationGroup(navigationFeatureGroup(f)).label, f.description].join(" ").toLowerCase())}"><div><span class="eyebrow">${e(navigationGroup(navigationFeatureGroup(f)).label)}</span><h3><a data-workspace-link data-feature-id="${f.id}" href="${e(featureURL(f))}"${f.kind !== "guide" ? ' target="_blank" rel="noopener noreferrer"' : ""}>${e(featureLabel(f))}${f.kind !== "guide" ? " ↗" : ""}</a></h3><p>${e(f.description)}</p></div><button type="button" data-pin-feature="${f.id}" aria-label="Pin ${e(featureLabel(f))}" aria-pressed="false" hidden>☆</button></article>`;
 export function renderDashboard() {
   const quick = [
     "quick-collect",
@@ -34,11 +40,11 @@ export function featurePages() {
       path: "/features/",
       title: "All features",
       page: "features",
-      body: `<header class="page-heading"><h1>All features</h1><p>Every workspace and map tool, organized around your next task. ↗ opens a companion.</p></header><label>Find a feature<input id="feature-query" type="search" maxlength="100"></label><p id="feature-count" role="status"></p>${featureGroups
+      body: `<header class="page-heading"><h1>All features</h1><p>Every workspace and map tool, organized around your next task. ↗ opens a new tab.</p></header><label>Find a feature<input id="feature-query" type="search" maxlength="100"></label><p id="feature-count" role="status"></p>${featureGroups
         .map(
           (group) =>
-            `<section id="${e(navigationGroup(group).id)}" data-feature-group><h2>${e(navigationGroup(group).label)}</h2><div class="hub-grid">${features
-              .filter((f) => f.group === group)
+            `<section id="${e(navigationGroup(group).id)}" data-feature-group><h2>${e(navigationGroup(group).label)}</h2><div class="hub-grid">${directoryFeatures()
+              .filter((f) => navigationFeatureGroup(f) === group)
               .map(card)
               .join("")}</div></section>`,
         )

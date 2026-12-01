@@ -1,0 +1,88 @@
+/* Content-sized repairs: retain readable controls rather than clipping overflow. */
+.weapon-workspace[data-selected-weapon][data-weapon-section]
+  > [data-workbench-panel] {
+  display: none;
+}
+.weapon-workspace[data-selected-weapon][data-weapon-section="acquisition"]
+  > #acquisition:not([hidden]),
+.weapon-workspace[data-selected-weapon][data-weapon-section="camos"]
+  > #camos:not([hidden]),
+.weapon-workspace[data-selected-weapon][data-weapon-section="owned-attachments"]
+  > #owned-attachments:not([hidden]),
+.weapon-workspace[data-selected-weapon][data-weapon-section="builder"]
+  > #builder:not([hidden]),
+.weapon-workspace[data-selected-weapon][data-weapon-section="compare"]
+  > #compare:not([hidden]),
+.weapon-workspace[data-selected-weapon][data-weapon-section="evidence"]
+  > #evidence:not([hidden]),
+.weapon-workspace[data-selected-weapon][data-weapon-section="reference"]
+  > #reference:not([hidden]),
+.weapon-workspace[data-selected-weapon][data-weapon-section="backups"]
+  > #backups:not([hidden]) {
+  display: block;
+}
+.safe-header,
+.help-header {
+  flex-wrap: wrap;
+}
+.safe-header > .safe-main-map-link,
+.help-header > a.action {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.mission-audit-row {
+  flex-wrap: wrap;
+}
+.mission-audit-row small {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+.x01-workbench {
+  container: x01-fit / inline-size;
+}
+@container x01-fit (max-width: 48rem) {
+  .x01-workbench .wb-grid {
+    grid-template-columns:
+      minmax(
+        min(100%, calc(var(--ui-space-unit) * 56)),
+        calc(var(--ui-space-unit) * 68)
+      )
+      minmax(0, 1fr);
+    height: auto;
+    min-block-size: 0;
+  }
+  .x01-workbench .wb-grid > :last-child {
+    grid-column: 1 / -1;
+    max-block-size: none;
+  }
+}
+
+/* A single compact selector keeps secondary tools out of global navigation. */
+.field-toolbar details {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.field-toolbar details[open] {
+  max-block-size: calc(var(--tool-menu-available, 100dvh) - var(--ui-space-4));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.field-tool-picker {
+  display: grid;
+  gap: var(--ui-space-2);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.field-tool-picker select {
+  inline-size: min(calc(var(--ui-space-unit) * 64), 100%);
+  max-inline-size: 100%;
+  min-block-size: var(--ui-hit-primary);
+  padding: var(--ui-space-3);
+  font: inherit;
+  color: inherit;
+  background: #172018;
+  border: 1px solid #849477;
+}

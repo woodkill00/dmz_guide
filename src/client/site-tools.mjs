@@ -1,3 +1,4 @@
+import { featureLabel } from "../ui/workspace-shell.mjs";
 import { features, featureURL } from "../ui/feature-registry.mjs";
 import { workspacePreferences } from "../domain/site-workflows.mjs";
 import { validateSaveReceipt } from "../domain/save-receipt.mjs";
@@ -89,7 +90,7 @@ export function setupSiteTools(root = document) {
         if (!feature) continue;
         const link = document.createElement("a");
         link.href = featureURL(feature, surface, { mapBase });
-        link.textContent = feature.label;
+        link.textContent = featureLabel(feature);
         links.append(link);
       }
     });

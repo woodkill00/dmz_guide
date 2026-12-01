@@ -64,7 +64,16 @@
     "test:ui:sweep": "node tests/browser/usability109-sweep.mjs",
     "test:ui:services": "node tests/browser/usability109-services.mjs",
     "test:ui:performance": "node tests/browser/usability109-performance.mjs",
-    "test:sidebar": "node tests/browser/sidebar-navigation-run.mjs"
+    "test:sidebar:maps": "node tests/browser/maps-submenu-run.mjs",
+    "test:sidebar:cleanup": "node tests/browser/navigation-simplification-run.mjs",
+    "test:map:tools": "npm --prefix tools/hajin-map run test:tool-menu",
+    "test:sidebar:search": "node tests/browser/sidebar-search-alignment-run.mjs",
+    "test:sidebar:sections": "node tests/browser/main-section-navigation-run.mjs",
+    "test:sidebar:entry": "node tests/browser/sidebar-entry-stability-run.mjs",
+    "test:sidebar": "node tests/browser/sidebar-navigation-run.mjs",
+    "test:visual": "node tests/browser/visual-regression-run.mjs",
+    "test:visual:all": "node tests/browser/visual-regression-run.mjs --full",
+    "test:weapons:stability": "node tests/browser/weapons-navigation-stability-engines.mjs"
   },
   "devDependencies": {
     "@tesseract.js-data/eng": "1.0.0",

@@ -24,6 +24,7 @@ Historical milestones retain their exact evidence: [baseline guide](specs/008-co
 - **Understanding the direction?** Read the [roadmap](docs/roadmap.md), [decision summary](decision-summary.md), and [foundation specification](specs/001-guide-foundation/spec.md).
 - **Reviewing or editing missions?** Open the [mission directory and editing guide](docs/mission-directory.md) for Hajin/X01 page lists, individual records and audit links.
 - **Maintaining the repository?** Read the [maintainer runbook](docs/maintainer-runbook.md) and [Spec Kit lifecycle](docs/spec-kit-cycle.md).
+- **Checking screen layouts or flashing interactions?** Run the [visual and interaction checks](docs/visual-testing.md) for retained screenshots, navigation journeys and coverage reports.
 - **Reviewing the delivered improvements?** See the [roundtable delivery ledger](docs/roundtable-delivery.md) for accepted workpackages, exact test and merge evidence, conditional decisions and documented limits.
 - **Looking for something else?** Browse the [documentation index](docs/README.md).
 

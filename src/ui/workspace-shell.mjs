@@ -57,6 +57,7 @@ export function featureHub(feature) {
     return "DMZ Weapons";
   if (
     [
+      "map-workspace",
       "settings",
       "editor",
       "local",

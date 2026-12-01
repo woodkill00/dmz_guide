@@ -335,7 +335,7 @@ async function generate(dist) {
   pages.push(...missionChapterPages(packs, chapterIntel));
   pages.push({
     path: "/map-workspace/",
-    title: "Local map workspace",
+    title: "Map administration",
     page: "map-workspace",
     body: renderMapWorkspace(),
   });

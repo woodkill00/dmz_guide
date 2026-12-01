@@ -363,7 +363,11 @@ try {
       await p.locator(".field-toolbar details > summary").click();
       await p
         .locator(".field-toolbar")
-        .getByRole("button", { name: "Backups", exact: true })
+        .getByRole("combobox", { name: "More map tools", exact: true })
+        .selectOption("backups");
+      await p
+        .locator(".field-toolbar")
+        .getByRole("button", { name: "Open tool", exact: true })
         .click();
       const guard = p.locator("#ui-pane-departure-guard");
       await guard.waitFor({ state: "visible" });

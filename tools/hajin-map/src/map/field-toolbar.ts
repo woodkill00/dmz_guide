@@ -1,6 +1,10 @@
-import { mapURL } from '../site-paths.ts';
+import { mapURL } from "../site-paths.ts";
 import L from "leaflet";
-import type { ToolTarget } from "../tool-links.ts";
+import {
+  parseToolTarget,
+  toolMenuOptions,
+  type ToolTarget,
+} from "../tool-links.ts";
 export function mountFieldToolbar(
   map: L.Map,
   openTool: (target: ToolTarget) => Promise<void>,
@@ -56,11 +60,36 @@ export function mountFieldToolbar(
   const advanced = document.createElement("details"),
     summary = document.createElement("summary");
   summary.textContent = "Advanced";
+  const picker = document.createElement("label");
+  picker.className = "field-tool-picker";
+  picker.append(document.createTextNode("More map tools"));
+  const choice = document.createElement("select");
+  choice.setAttribute("aria-label", "More map tools");
+  const placeholder = document.createElement("option");
+  placeholder.value = "";
+  placeholder.textContent = "Choose a tool…";
+  choice.append(placeholder);
+  for (const item of toolMenuOptions) {
+    const option = document.createElement("option");
+    option.value = item.id;
+    option.textContent = item.label;
+    choice.append(option);
+  }
+  picker.append(choice);
+  const selectedTool = () =>
+    parseToolTarget("?tool=" + encodeURIComponent(choice.value));
+  const openChoice = button("Open tool", () => {
+    const target = selectedTool();
+    if (target) run(target);
+  });
+  openChoice.disabled = true;
+  choice.addEventListener("change", () => {
+    openChoice.disabled = selectedTool() === null;
+  });
   advanced.append(
     summary,
-    button("Update impacts", () => run("update-impacts")),
-    button("Source review", () => run("review")),
-    button("Backups", () => run("backups")),
+    picker,
+    openChoice,
     button("Reset panel layout", () => {
       document.dispatchEvent(new Event("map-menu-reset"));
       collapsed = false;
@@ -87,6 +116,26 @@ export function mountFieldToolbar(
     }
   });
   host.append(toolbar);
+  // The toolbar wraps as text grows. Bound its disclosure using its actual
+  // position, rather than assuming a fixed toolbar height on small screens.
+  const fitAdvanced = () => {
+    if (!advanced.open) return;
+    const viewport = window.visualViewport;
+    const bottom = viewport
+      ? viewport.offsetTop + viewport.height
+      : window.innerHeight;
+    advanced.style.setProperty(
+      "--tool-menu-available",
+      `${Math.max(64, bottom - advanced.getBoundingClientRect().top)}px`,
+    );
+  };
+  const toolbarSize = new ResizeObserver(fitAdvanced);
+  toolbarSize.observe(toolbar);
+  advanced.addEventListener("toggle", fitAdvanced);
+  window.addEventListener("resize", fitAdvanced);
+  document.addEventListener("scroll", fitAdvanced, true);
+  window.visualViewport?.addEventListener("resize", fitAdvanced);
+  window.visualViewport?.addEventListener("scroll", fitAdvanced);
   let collapsed = true,
     width = 380,
     height = 300,
@@ -251,6 +300,12 @@ export function mountFieldToolbar(
   const cleanup = () => {
     if (disposed) return;
     disposed = true;
+    toolbarSize.disconnect();
+    advanced.removeEventListener("toggle", fitAdvanced);
+    window.removeEventListener("resize", fitAdvanced);
+    document.removeEventListener("scroll", fitAdvanced, true);
+    window.visualViewport?.removeEventListener("resize", fitAdvanced);
+    window.visualViewport?.removeEventListener("scroll", fitAdvanced);
     clear();
     map.off("popupopen", opened);
     map.off("popupclose", closed);

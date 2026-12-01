@@ -8,14 +8,29 @@ import { referencePlugin } from "./server/reference-plugin.mjs";
 import { renderMainNavigation } from "../../src/ui/site-navigation.mjs";
 import { defineConfig, loadEnv } from "vite";
 import { fileURLToPath } from "node:url";
+import { readFileSync } from "node:fs";
 import { sourceUpdatePlugin } from "./server/source-update-plugin.mjs";
 import { dmzhubPlugin } from "./server/dmzhub-plugin.mjs";
 const root = fileURLToPath(new URL(".", import.meta.url));
 const unified = process.env.DMZ_UNIFIED_SITE === "1";
+const shellPreferences = () => readFileSync(new URL("../../src/client/shell-preferences.js", import.meta.url), "utf8");
 export default defineConfig(({ mode }) => ({
   base: unified ? "/map/" : "/",
   publicDir: unified ? false : "public",
   plugins: [
+    {
+      name: "prepaint-shell-preferences",
+      configureServer(server) {
+        server.middlewares.use((req, res, next) => {
+          if (req.url?.split("?")[0] !== "/assets/shell-preferences.js") return next();
+          res.setHeader("Content-Type", "text/javascript; charset=utf-8");
+          res.end(shellPreferences());
+        });
+      },
+      generateBundle() {
+        this.emitFile({ type: "asset", fileName: "assets/shell-preferences.js", source: shellPreferences() });
+      },
+    },
     {
       name: "local-service-links",
       apply: "serve",
@@ -61,6 +76,7 @@ export default defineConfig(({ mode }) => ({
               /((?:href|src)="|(?:href|src)=')\/(?!\/|src\/|@fs\/|local-services\/)([^"']*)/g,
               (_, a, b) => a + "/map/" + b,
             );
+          html = html.replace("<head>", `<head><script src="${unified ? "/map" : ""}/assets/shell-preferences.js"></script>`);
           html = html.replace(
             /<body\b[^>]*>/,
             (body) =>

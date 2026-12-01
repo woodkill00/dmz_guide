@@ -464,6 +464,9 @@ test("121 companion serves exact sidebar dependencies while denying arbitrary re
     "src/domain/sidebar-navigation.mjs",
     "src/ui/sidebar-config.mjs",
     "src/ui/sidebar-navigation.css",
+    "src/client/shell-preferences.js",
+    "src/ui/navigation-shell.css",
+    "src/ui/responsive-repairs.css",
   ]) {
     const response = await fetch(app.url + "/assets/" + path);
     assert.equal(response.status, 200, path);
