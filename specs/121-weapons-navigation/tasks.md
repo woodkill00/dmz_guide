@@ -29,3 +29,5 @@
 - [x] T19 R7 secondary-origin fixture completeness: reproduce the four missing camo requests in the storage-failure home context, reuse the exact accepted-catalog image fixture there and assert positive use plus zero escaped assets. Preserve quota notice, no-JS and global health checks. Final fresh-head publication remains T9.
 
 - [x] T20 R7 fixture readiness: explicitly reveal a real lazy Home camo image and await its exact successful secondary-origin GET/image response before asserting fixture use. Preserve menu/quota/health and existing deadlines; verify all three full sidebar journeys. Final complete CI remains T9.
+
+- [x] T21 R7 WebKit X01 capture policy: reproduce four screenshot-tool inline-style CSP errors, guard only the three planner and one dashboard captures using the existing WebKit policy, retain every functional/geometry/security assertion and verify strict planner journeys in all engines. Complete final-head acceptance remains T9.

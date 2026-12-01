@@ -349,10 +349,12 @@ export async function runX01RunTests({ browser, base, name = "chromium" }) {
         true,
         `page overflow ${name}/${width}`,
       );
-      await page.screenshot({
-        path: `.local/x01-run119/${name}-page-${width}.png`,
-        fullPage: true,
-      });
+      // WebKit's capture stylesheet violates the guide's unchanged strict CSP.
+      if (name !== "webkit")
+        await page.screenshot({
+          path: `.local/x01-run119/${name}-page-${width}.png`,
+          fullPage: true,
+        });
     }
     await context.route("**/__x01-test-text.css", (route) =>
       route.fulfill({ contentType: "text/css", body: ":root{font-size:200%}" }),
@@ -373,9 +375,10 @@ export async function runX01RunTests({ browser, base, name = "chromium" }) {
       true,
       "dashboard overflow",
     );
-    await widget.screenshot({
-      path: `.local/x01-run119/${name}-dashboard-390.png`,
-    });
+    if (name !== "webkit")
+      await widget.screenshot({
+        path: `.local/x01-run119/${name}-dashboard-390.png`,
+      });
     assert.deepEqual(errors, []);
     console.log(
       `${name} X01 page/dashboard: nine recipes, vest packing, settings/migration/tab sync, invalid input, no profile writes, 360/390px and200% PASS`,
