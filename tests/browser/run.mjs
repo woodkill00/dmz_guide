@@ -62,6 +62,7 @@ try {
   await runWeaponManagerTests({ browser, base });
   await runNavigationDirectoryTests({ browser, base });
   await runTieredUpgradeTests({ browser, base });
+  await runTieredUpgradeTests({ browser, base, fontFamily: "Verdana" });
   await runCollectionTests({ browser, base });
   await runWorkbenchTests({ browser, base });
   await runCompactUITests({ browser, base });

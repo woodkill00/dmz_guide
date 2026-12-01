@@ -2,10 +2,14 @@ const assert=require('node:assert/strict');
 async function isolated(parent,base,fixture){
  const context=await parent.context().browser().newContext({viewport:{width:1440,height:1000}}),errors=[],external=[];
  await context.route('**/*',route=>{const u=new URL(route.request().url());if(u.origin!==base){external.push(u.href);return route.abort();}if(u.pathname.endsWith('/official/markers.json'))return route.fulfill({json:fixture.snapshot});if(u.pathname.endsWith('/background.webp')||u.pathname.startsWith('/maps/hajin/official/icons/'))return route.fulfill({body:fixture.image,contentType:'image/png'});if(u.pathname.startsWith('/maps/'))return route.fulfill({status:404,body:'Synthetic only'});return route.continue();});
- const page=await context.newPage();page.setDefaultTimeout(12000);page.on('pageerror',e=>errors.push(e.message));
- const read=()=>page.evaluate(async()=>{const {openWorkspace}=await import('/src/workspace/store.ts');const db=await openWorkspace();try{return(await db.read()).current?.data;}finally{db.close();}});
- const ready=async(tool='points')=>{await page.goto(base+'/?tool='+tool);await page.locator('#workspace-open:enabled').waitFor();};
- return{context,page,read,ready,verify:()=>{assert.deepEqual(errors,[]);assert.deepEqual(external,[]);}};
+ let phase='starting';const scriptFailures=[],pageErrorDetails=[];
+ context.on('requestfailed',request=>{if(['script','worker'].includes(request.resourceType())&&scriptFailures.length<20)scriptFailures.push({phase,url:request.url(),error:request.failure()?.errorText});});
+ context.on('response',response=>{if(response.status()>=400&&['script','worker'].includes(response.request().resourceType())&&scriptFailures.length<20)scriptFailures.push({phase,url:response.url(),status:response.status()});});
+ const page=await context.newPage();page.setDefaultTimeout(12000);page.on('pageerror',e=>{errors.push(e.message);pageErrorDetails.push({phase,url:page.url(),message:e.message,stack:e.stack});});
+ const navigationReady=async()=>{phase='waiting for navigation';try{await page.waitForFunction(()=>document.documentElement.dataset.uiVariant!=='modern'||document.querySelector('#theme-toggle')?.getAttribute('aria-label')?.endsWith('switch theme'));}catch(error){console.error('Synthetic navigation readiness diagnostic',JSON.stringify({phase,url:page.url(),scriptFailures,pageErrorDetails}));throw error;}};
+ const read=async()=>{await navigationReady();phase='reading workspace';return page.evaluate(async()=>{const {openWorkspace}=await import('/src/workspace/store.ts');const db=await openWorkspace();try{return(await db.read()).current?.data;}finally{db.close();}});};
+ const ready=async(tool='points')=>{phase='navigating:'+tool;await page.goto(base+'/?tool='+tool);await page.locator('#workspace-open:enabled').waitFor();await navigationReady();phase='ready:'+tool;};
+ return{context,page,read,ready,verify:()=>{assert.deepEqual(errors,[],JSON.stringify({phase,scriptFailures,pageErrorDetails}));assert.deepEqual(external,[]);}};
 }
 exports.isolated=isolated;
 exports.runSearchBrowser=async function(parent,base,fixture){const t=await isolated(parent,base,fixture),{page,read,ready}=t;try{

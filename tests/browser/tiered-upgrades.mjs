@@ -2,11 +2,29 @@ import assert from "node:assert/strict";
 import { chromium, firefox, webkit } from "playwright";
 import { pathToFileURL } from "node:url";
 import { tieredUpgradeFixture } from "../helpers/upgrade-families.mjs";
-export async function runTieredUpgradeTests({ browser, base }) {
+export async function runTieredUpgradeTests({
+  browser,
+  base,
+  fontFamily = null,
+}) {
   const context = await browser.newContext({
       viewport: { width: 1440, height: 1000 },
     }),
     page = await context.newPage();
+  if (fontFamily) {
+    await context.addInitScript(
+      (font) =>
+        document.addEventListener("DOMContentLoaded", () => {
+          if (location.pathname === "/inventory/")
+            document.body.style.fontFamily = font;
+        }),
+      fontFamily,
+    );
+    console.log(
+      "Tiered quantity geometry regression with inventory font:",
+      fontFamily,
+    );
+  }
   page.setDefaultTimeout(15000);
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
@@ -173,6 +191,17 @@ export async function runTieredUpgradeTests({ browser, base }) {
     const before = await stock.boundingBox();
     const layoutBefore = await stock.evaluate((node) => ({
       scrollY,
+      blocks: [
+        ...document.querySelectorAll(
+          ".quick-tracker-nav,.catalog-context,#save-status,#inventory-pagination,#inventory-plan-warning,.filter-bar",
+        ),
+      ].map((n) => ({
+        id: n.id,
+        cls: n.className,
+        height: n.getBoundingClientRect().height,
+        width: n.getBoundingClientRect().width,
+        text: n.textContent.slice(0, 80),
+      })),
       rowTop:
         node.closest(".inventory-row").getBoundingClientRect().top + scrollY,
       rowHeight: node.closest(".inventory-row").getBoundingClientRect().height,
@@ -181,6 +210,31 @@ export async function runTieredUpgradeTests({ browser, base }) {
     await stock.fill("100");
     await values("next", 7, 0);
     await values("all", 41, 0);
+    const rowAfter = await stock.evaluate(
+      (node) =>
+        node.closest(".inventory-row").getBoundingClientRect().top + scrollY,
+    );
+    assert.equal(
+      rowAfter,
+      layoutBefore.rowTop,
+      "Editing a quantity must not resize content above its row " +
+        JSON.stringify({
+          before: layoutBefore.blocks,
+          after: await stock.evaluate(() =>
+            [
+              ...document.querySelectorAll(
+                ".quick-tracker-nav,.catalog-context,#save-status,#inventory-pagination,#inventory-plan-warning,.filter-bar",
+              ),
+            ].map((n) => ({
+              id: n.id,
+              cls: n.className,
+              height: n.getBoundingClientRect().height,
+              width: n.getBoundingClientRect().width,
+              text: n.textContent.slice(0, 80),
+            })),
+          ),
+        }),
+    );
     assert.deepEqual(
       await stock.boundingBox(),
       before,

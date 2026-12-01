@@ -17,3 +17,5 @@
 - [x] T13 R7 delivery convergence: Safe/Loot must load all six configured providers, retain seven-source rejection and deduplication, and prove loaded data before map measurements. Preserve asynchronous native Escape/focus assertions and all metadata text/target measurements after moving Workspace controls.
 
 - [x] T14 R7 clean-checkout acceptance: use explicitly synthetic, context-only populated map inputs rather than absent ignored captures; verify all931markers/141safes/160lootstops, digest-valid parser,4096pxbackground, zero escaped owner-local map assets, unchanged loaded/performance/health gates and legacy/new visible-brand sizing. Final publication gates remain T9.
+
+- [x] T15 R7: reproduce the cross-font quantity shift, stabilize catalog-disclosure flex sizing without hiding draft text, retain exact viewport/document-row geometry, run original plus Verdana regression in browser/engine CI, and retain strict map module-error gates with complete-entry readiness/diagnostics. Final exact-head publication remains T9.

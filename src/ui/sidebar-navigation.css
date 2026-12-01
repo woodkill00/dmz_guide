@@ -422,3 +422,8 @@ html[data-sidebar="ready"] .quick-tracker .fob-stock-controls {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 2.75rem), 1fr));
   grid-column: 1 / -1;
 }
+
+/* Stable draft toolbar. */
+html[data-sidebar="ready"] .tracker-context.catalog-context {
+  flex: 0 0 min(100%, 32rem);
+}
