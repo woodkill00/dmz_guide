@@ -362,7 +362,8 @@ export async function runNavigationDirectoryTests({
     assert.equal(
       await page
         .locator(".site-nav")
-        .getByRole("link", { name: "Map", exact: true, includeHidden: true })
+        .locator('[data-feature-id="hajin-map"]')
+        .first()
         .getAttribute("href"),
       MAP_BASE,
     );
