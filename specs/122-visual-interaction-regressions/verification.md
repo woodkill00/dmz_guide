@@ -164,3 +164,6 @@ Final CI review caught upload-artifact's hidden-directory exclusion. The visual-
 
 
 PR51 C26: standalone map CI Node22/24 caught a previously unexecuted mobile no-JS fixture assumption. Focused local --navigation-only RED fails at the same role count0, GREEN passes after actual native Menu activation plus static DOM/checked/accessibility assertions. Logs pr51-map-navigation-red.log and pr51-map-navigation-green.log remain ignored. Product code unchanged. Full local map browser and new-head GitHub workflows are pending at this repair commit; no merge pass claimed yet.
+
+
+C27 focused verification: pr51-map-full-browser.log retains original Help targetset failure. pr51-help-green2.log exits0 on full original Help browser (all45tooldeep-links, retained unsaved draft, no updates/domainchanges, failedstorage/missingterrain/invalidtargets, nativeNoJS/360pxkeyboard). pr51-help-runtime.log:5passed,0failed. New Help directory is collapsed/authored inmain, never a globalmenu dump. Exact-head GitHub/fullmap reruns pending at this commit.

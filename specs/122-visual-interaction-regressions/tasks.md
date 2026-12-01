@@ -64,3 +64,4 @@
 ## Merge verification follow-up
 
 - [ ] C26 R4,R7,N5: reproduce CI standalone-map no-JS mobile navigation assertion; exercise native Menu activation before role visibility without weakening static DOM/accessibility/draft/health checks; rerun focused/full map browser and exact-head CI before merge.
+- [ ] C27 N2,N5,R7: full map browser reproduces Help losing complete direct-tool discovery after global menu cleanup. Add a collapsed, generated Help tool directory and retain the original45-target deep-link/no-auto-update tests, separate from the compact global menu.

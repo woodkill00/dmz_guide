@@ -6,6 +6,7 @@ import {
 } from "../../src/ui/presentation-config.mjs";
 import { referencePlugin } from "./server/reference-plugin.mjs";
 import { renderMainNavigation } from "../../src/ui/site-navigation.mjs";
+import { renderMapToolDirectory } from "../../src/ui/map-tool-directory.mjs";
 import { defineConfig, loadEnv } from "vite";
 import { fileURLToPath } from "node:url";
 import { readFileSync } from "node:fs";
@@ -85,6 +86,7 @@ export default defineConfig(({ mode }) => ({
               (unified ? "/map/migrate/" : "/migration.html") +
               '">Transfer from your old browser address</a></details>',
           );
+          html = html.replace("<!-- MAP_TOOL_DIRECTORY -->", renderMapToolDirectory({mapBase: unified ? "/map/" : "/"}));
           return html.replace(
             "<!-- MAIN_NAVIGATION -->",
             renderMainNavigation({

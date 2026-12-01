@@ -153,3 +153,22 @@ test("122 sidebar and compatibility menus omit internal tool lists and keep Boss
     else process.env.DMZ_NAVIGATION_VARIANT = savedNav;
   }
 });
+import { renderMapToolDirectory } from "../../src/ui/map-tool-directory.mjs";
+
+test("Help retains all authored tool destinations outside the global menu", () => {
+  const ids = [...destinations.tools, ...destinations.planner].map(
+    ([id]) => id,
+  );
+  for (const mapBase of ["/", "/map/"]) {
+    const html = renderMapToolDirectory({ mapBase });
+    assert(html.includes("<details data-map-tool-directory>"));
+    assert(!html.includes("data-map-tool-directory open"));
+    assert.deepEqual(
+      [...html.matchAll(/data-map-tool="([^"]+)"/g)].map((match) => match[1]),
+      ids,
+    );
+    for (const id of ids)
+      assert(html.includes(`href="${mapBase}?tool=${id}"`), id);
+    assert(!html.includes("pack="));
+  }
+});
