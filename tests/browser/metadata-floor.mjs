@@ -337,6 +337,14 @@ export async function runMetadataFloorTests({
               page,
               "#theme-toggle",
               async () => {
+                await page.evaluate(
+                  () =>
+                    new Promise((resolve) =>
+                      requestAnimationFrame(() =>
+                        requestAnimationFrame(resolve),
+                      ),
+                    ),
+                );
                 const result = await inspectMetadata(page, common.slice(1));
                 if (screenshots)
                   await captureDocumentEvidence(
