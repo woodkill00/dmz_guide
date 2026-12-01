@@ -23,3 +23,5 @@
 - [x] T16 R7: isolate secondary-server navigation media using exact accepted-catalog synthetic image responses; preserve real missing-artwork checks and strict health. Reproduce/fix duplicate canonical replacements with warm storage/delayed document, retain actual destination readiness and all state assertions, and follow existing WebKit CSP-safe capture policy. Final fresh-head publication remains T9.
 
 - [x] T17 R7 fixture convergence: await actual native drawer opening after the real Enter key before retaining existing open/focus/geometry assertions; preserve legacy paths and timeout failures. Verify all three Connected54 and Reflow14 journeys. Fresh publication remains T9.
+
+- [x] T18 R7 popup keyboard contract: target the actual focusable popup details with real End; assert focus, key delivery and unprevented default, retaining original scrolling, fixed-header/footer, wheel, bounds and hit-target checks. Add bounded failure diagnostics; verify three repeated journeys per engine. Exact-head CI remains T9.
