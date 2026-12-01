@@ -1,4 +1,4 @@
-# Tracking list — 2026-11-29
+# Tracking list — 2026-11-30
 
 This is a work-order snapshot, not a completion or release claim. Deferred tasks resume only when the owner requests them.
 
@@ -15,6 +15,7 @@ This is a work-order snapshot, not a completion or release claim. Deferred tasks
 - [ ] Orders and upgrade audit — deferred2026-11-29: resolve remaining requirement/scope uncertainties, source disagreements and exact source-page placement. Navigation already represents24 Hajin and5 X01 groups; uncertain source placement does not mean those pages are absent. Use `/missions/audit/` when resumed.
 - [ ] Weapon reference audit — deferred2026-11-29: verify DMZ-specific combat stats, remaining attachment/source coverage and patch applicability; retain untested/source-reported labels until supported.
 - [ ] [Android Chrome and TalkBack testing](android-testing.md) — deferred2026-11-28; physical-device acceptance remains untested.
+- [ ] [Game-image extraction / offline decoder](game-asset-extraction.md) — deferred2026-11-30. Preserve the read-only search findings; no decoder installation, development or extraction until explicitly resumed. The icon workshop can use existing images independently.
 - [ ] Personal backup/recovery verification — keep this **last**, after the other work, as previously requested. Do not restore or overwrite the owner's actual profile during unrelated checks.
 
 ## Delivery status and separate engineering follow-ups

@@ -1,8 +1,10 @@
 import destinations from "./map-destinations.json" with { type: "json" };
+import { sidebarConfig } from "./sidebar-config.mjs";
 import { mapPath } from "../domain/map-routes.mjs";
 import { servicePath } from "../domain/local-services.mjs";
 // Display names can change without changing feature IDs, routes or saved bookmarks.
 export const navigationConfig = {
+  sidebar: sidebarConfig,
   primary: [
     { id: "home", label: "Home" },
     { id: "hajin-map", label: "Map" },
@@ -54,7 +56,7 @@ export const navigationConfig = {
     "tool-workspace-search": "Search my map workspace",
     "tool-explore": "Find map locations",
     "tool-updates": "Map source updates",
-    "weapon-updates": "Weapon source updates",
+    "weapon-updates": "Weapons (legacy bookmark)",
     armory: "Weapons",
     "armory-workbench": "Weapons",
     recipes: "Crafting recipes",
@@ -132,6 +134,13 @@ const rows = [
     "Prepare",
     "/recipes/x01/",
     "In-raid printer recipes and carried-material requirements",
+  ],
+  [
+    "x01-printer-run",
+    "X01 printer run planner",
+    "Prepare",
+    "/recipes/x01/run/",
+    "Secure-slot packing, carried ingredients and maximum X01 printer return",
   ],
   [
     "needed",
@@ -284,7 +293,7 @@ const rows = [
     "Weapon updates",
     "Manage",
     "/armory/updates/",
-    "Review source checks and patch reports",
+    "Compatibility bookmark for Weapons; maintenance instructions live in repository documentation",
   ],
   [
     "settings",
@@ -415,10 +424,11 @@ export function featureURL(
 ) {
   const weaponDestinations = {
     "dmz-weapons": "/armory/",
-    weapons: "/armory/#reference",
+    weapons: "/armory/",
     "armory-workbench": "/armory/",
-    "weapon-acquisition": "/armory/#acquisition",
-    "weapon-camos": "/armory/#camos",
+    "weapon-acquisition": "/armory/",
+    "weapon-camos": "/armory/camos/",
+    "weapon-updates": "/armory/",
   };
   const path = weaponDestinations[feature.id] || feature.path;
   if (feature.kind === "studio")

@@ -1,12 +1,12 @@
 {
   "source": "src/ui/feature-registry.mjs",
-  "head": "3bf3a3f405183fe1808afd80f0ed8cb3bff0edb7",
+  "head": "fcdd399c5bf7b3bc58a9b78a3b22269123a53c62",
   "hashes": {
-    "src/ui/feature-registry.mjs": "fdb9c3914b45c698747d1dc8a0df5dcb4cea63422663cd3a05ced7d782dbd30e",
+    "src/ui/feature-registry.mjs": "fabd666054ace5d126afb74f15cedfc4b949b36501f7a3b4dc37893e3af4348d",
     "src/ui/map-destinations.json": "7eda40618c784083b520f1ad9c356fe3d284ce83a394389f9d6527beb7da85f0",
     "specs/071-ui-ux-implementation/feature-coverage.md": "3d4511eb0781dfc70cfddac5d2423913ec442a109c6dc84306e5e8f9e9b16add"
   },
-  "count": 92,
+  "count": 93,
   "features": [
     {
       "id": "track-items",
@@ -34,6 +34,13 @@
       "label": "X01 3D Printer",
       "kind": "guide",
       "path": "/recipes/x01/",
+      "group": "Prepare"
+    },
+    {
+      "id": "x01-printer-run",
+      "label": "X01 printer run planner",
+      "kind": "guide",
+      "path": "/recipes/x01/run/",
       "group": "Prepare"
     },
     {

@@ -38,9 +38,12 @@ test("Track/Progression labels retain original destinations, anchors and identit
     page: "inventory",
     packId: "fixture:pack",
   });
-  assert.match(nav, /data-feature-id="planner"[^>]*>Track<\/a>/);
-  assert.match(nav, /data-navigation-group="Track" aria-label="Progression"/);
-  assert.match(nav, /data-navigation-group="Prepare" aria-label="Track"/);
+  assert.match(
+    nav,
+    /data-feature-id="planner"[^>]*>[^]*?sidebar-root-label">Track<\/span>/,
+  );
+  assert.match(nav, /data-sidebar-branch="orders.orders"/);
+  assert.match(nav, /data-sidebar-section="track"/);
   assert.ok(!nav.includes(">Prepare</a>"));
   assert.match(
     renderBreadcrumbs("inventory"),

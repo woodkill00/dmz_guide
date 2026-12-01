@@ -20,6 +20,7 @@ export const dashboardSections = [
   "orders",
   "weapons",
   "recipes",
+  "x01",
 ];
 export const dashboardTitles = {
   builds: "Want to build · ingredients",
@@ -28,6 +29,7 @@ export const dashboardTitles = {
   orders: "Orders · Hajin & X01",
   weapons: "Weapons",
   recipes: "Item recipes & blueprints",
+  x01: "X01 printer runs",
 };
 export const dashboardLink = (path, packId) =>
   `${path}?pack=${encodeURIComponent(packId)}`;
@@ -50,8 +52,12 @@ export function dashboardPreferences(value) {
     typeof value.catalogId !== "string" ||
     value.catalogId.length > 100 ||
     !Array.isArray(value.order) ||
-    value.order.length !== 6 ||
-    new Set(value.order).size !== 6 ||
+    ![dashboardSections.length, dashboardSections.length - 1].includes(
+      value.order.length,
+    ) ||
+    new Set(value.order).size !== value.order.length ||
+    (value.order.length === dashboardSections.length - 1 &&
+      value.order.includes("x01")) ||
     value.order.some((k) => !dashboardSections.includes(k)) ||
     !value.collapsed ||
     typeof value.collapsed !== "object" ||
@@ -61,7 +67,9 @@ export function dashboardPreferences(value) {
     )
   )
     return fallback;
-  return structuredClone(value);
+  const migrated = structuredClone(value);
+  if (!migrated.order.includes("x01")) migrated.order.push("x01");
+  return migrated;
 }
 export function projectDashboard(pack, profile, { crafting = false } = {}) {
   if (!profile) return { status: "absent" };

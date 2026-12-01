@@ -1,5 +1,7 @@
 # Documentation
 
+- [X01 printer run planner](x01-printer-runs.md): secure entry/return packing, intermediate working space, editable stack limits and dashboard maxima.
+
 - [Item audit workspace](item-audit.md): grouped definitions, missing facts, repository editing and manual source-update locks.
 
 - [User task lists](../user-tasks/README.md): deferred hands-on tasks and instructions, starting with Android Chrome/TalkBack testing.
@@ -71,3 +73,5 @@ The [visual site map](site-map.md) inventories all built pages, companion destin
 - [Weapon acquisition checklist](../specs/088-weapon-acquisition/quickstart.md): researched weapons/blueprints, recorded manual extractions, source coverage and private backup recovery.
 
 - [Weapon camo reference](weapon-camos.md): per-gun requirements, unlock order, local swatches and source maintenance.
+
+- [Collapsible navigation and controls](sidebar-navigation.md)

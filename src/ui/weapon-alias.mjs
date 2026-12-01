@@ -4,7 +4,8 @@ export function weaponAlias(
   ids,
   { weapon = "", section = "acquisition" } = {},
 ) {
-  const destination = weaponURL(weapon, section);
+  const destination =
+    !weapon && !section ? "/armory/" : weaponURL(weapon, section);
   return {
     path,
     title: `Legacy weapon bookmark · ${path}`,

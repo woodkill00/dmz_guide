@@ -1,4 +1,6 @@
+import { runSidebarTests } from "./sidebar-navigation.mjs";
 import { runHomeWorkflowTests } from "./home-workflows.mjs";
+import { runX01RunTests } from "./x01-run-planner.mjs";
 import { runOrdersNavigationTests } from "./orders-navigation.mjs";
 import { runKeyWorkspaceTests } from "./key-workspace.mjs";
 import { runKeysTests } from "./keys.mjs";
@@ -42,9 +44,16 @@ try {
   });
   await mkdir("test-results", { recursive: true });
   await runArmoryTests({ browser, base });
+  await runWeaponsDirectoryTests({ browser, base, name: "chromium" });
   await runGunsmithTests({ browser, base });
   await runCodmunityTests({ browser, base });
   await runHomeWorkflowTests({ browser, base });
+  await runX01RunTests({ browser, base });
+  await runSidebarTests({
+    browser,
+    base,
+    name: "chromium",
+  });
   await runOrdersNavigationTests({ browser, base });
   await runKeysTests({ browser, base });
   await runKeyWorkspaceTests({ browser, base });
@@ -491,3 +500,4 @@ for (const script of [
   "run-review.mjs",
 ])
   await import(`./${script}`);
+import { runWeaponsDirectoryTests } from "./weapons-directory.mjs";

@@ -51,6 +51,7 @@
     "weapons:source-check": "node scripts/codmunity.mjs check",
     "weapons:source-status": "node scripts/codmunity.mjs status",
     "test:keys": "node tests/browser/keys-run.mjs",
+    "test:x01:runs": "node tests/browser/x01-run-planner-run.mjs",
     "test:home": "node tests/browser/home-run.mjs",
     "test:home:a11y": "node tests/browser/home-accessibility.mjs",
     "sitemap:audit": "node scripts/site-topology-audit.mjs",
@@ -62,7 +63,8 @@
     "test:ui:sitewide": "node tests/browser/usability109.mjs",
     "test:ui:sweep": "node tests/browser/usability109-sweep.mjs",
     "test:ui:services": "node tests/browser/usability109-services.mjs",
-    "test:ui:performance": "node tests/browser/usability109-performance.mjs"
+    "test:ui:performance": "node tests/browser/usability109-performance.mjs",
+    "test:sidebar": "node tests/browser/sidebar-navigation-run.mjs"
   },
   "devDependencies": {
     "@tesseract.js-data/eng": "1.0.0",

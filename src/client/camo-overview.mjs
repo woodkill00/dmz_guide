@@ -7,6 +7,7 @@ import {
   camoKey,
 } from "../domain/camo-progress.mjs";
 import { createCamoSession } from "./camo-session.mjs";
+import { resolveWeaponEntry } from "../domain/weapon-routes.mjs";
 
 const root = document.querySelector("#camo-overview"),
   metadata = parseProgressCatalog(
@@ -19,6 +20,19 @@ const root = document.querySelector("#camo-overview"),
   query = root.querySelector("[data-camo-query]"),
   category = root.querySelector("[data-camo-class]"),
   classes = [...root.querySelectorAll("[data-overview-class]")];
+const entry = resolveWeaponEntry(
+  location.href,
+  roster.map((w) => w.id),
+  "camos",
+);
+if (entry.weapon && !entry.notice) location.replace(entry.href);
+if (entry.notice) {
+  const notice = document.createElement("p");
+  notice.className = "notice";
+  notice.setAttribute("role", "status");
+  notice.textContent = entry.notice;
+  root.prepend(notice);
+}
 let catalog,
   session,
   savedOpen = null,

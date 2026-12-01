@@ -45,6 +45,8 @@ With `--fail-on-new`, exit 2 means new/corrected reports need review, 0 means no
 
 ## Safety and recovery
 
+Weapon updates are repository maintenance, rather than a reader navigation page. The Weapons menu now opens the weapon directory and its dedicated Camos overview. Old `/armory/updates/` bookmarks return to Weapons. Use the explicit commands above or the opt-in local manager below; source checks still require review before application. See [CODMunity baseline maintenance](codmunity-baseline.md) for that provider's separate check/probe/apply process.
+
 The [armory workbench](armory-workbench.md) adds private comparisons, builds, evidence and acquisition tracking. Run `npm run weapons:manage` for the loopback-only browser check/review/apply/rollback dashboard. Existing CLI commands remain supported. Accepted ledger changes require a separate rebuild.
 
 Apply uses an exclusive writer lock and compares the database revision against the staged proposal. If actual changes are pending and the database changed, recheck/review. Applying identical reports again is a byte-identical no-op. Other weapon/attachment/base fields are retained. A validated complete replacement is atomic, with exact prior database bytes at `.local/weapon-updates/backup.json`.

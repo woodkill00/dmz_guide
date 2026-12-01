@@ -1405,17 +1405,31 @@ $("#workspace-import-apply").addEventListener("click", async () => {
   }
 });
 function tabs() {
+  if (weaponContext?.directory) {
+    const entry = resolveWeaponEntry(
+      location.href,
+      acquisitionWeapons.map((w) => w.id),
+    );
+    if (entry.weapon || entry.href.startsWith("/armory/camos/")) {
+      location.replace(entry.href);
+      return;
+    }
+  }
   const id = location.hash.slice(1),
-    target = weaponContext
-      ? resolveWeaponEntry(
-          location.href,
-          acquisitionWeapons.map((w) => w.id),
-        ).section
-      : ["compare", "builder", "evidence", "acquisition", "backups"].includes(
-            id,
-          )
+    target = weaponContext?.directory
+      ? ["compare", "builder", "evidence", "backups"].includes(id)
         ? id
-        : "compare";
+        : ""
+      : weaponContext
+        ? resolveWeaponEntry(
+            location.href,
+            acquisitionWeapons.map((w) => w.id),
+          ).section
+        : ["compare", "builder", "evidence", "acquisition", "backups"].includes(
+              id,
+            )
+          ? id
+          : "compare";
   document.querySelectorAll("[data-workbench-panel]").forEach((n) => {
     n.hidden = n.id !== target;
   });
@@ -1423,7 +1437,7 @@ function tabs() {
     if (a.hash === "#" + target) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   });
-  if (weaponContext) {
+  if (weaponContext && !weaponContext.directory) {
     for (const link of document.querySelectorAll("[data-weapon-context]"))
       link.hash = target;
     const entry = resolveWeaponEntry(

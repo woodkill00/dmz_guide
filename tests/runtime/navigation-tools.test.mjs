@@ -43,7 +43,7 @@ test("058 every shared surface exposes boss in Track and every authored map dest
         assert(html.includes('target="_blank"'));
     }
     assert.ok(html.includes(">Boss checklist</a>"));
-    assert.ok(html.includes('aria-label="Track"'));
+    assert.ok(html.includes('aria-label="Track subsections"'));
     assert.ok(html.includes(">Content Studio<"));
     for (const href of html.matchAll(/href="([^"]+)"/g))
       if (href[1].includes("?tool="))

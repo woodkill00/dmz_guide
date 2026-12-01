@@ -113,6 +113,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run map:install
       - run: npm run build
+      - run: npm run build:maps
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: node tests/browser/measured-scale-runner.mjs
       - run: node tests/browser/contributor-workflows.mjs
@@ -299,7 +300,9 @@ jobs:
           node-version: "22.x"
           package-manager-cache: false
       - run: npm ci --ignore-scripts
+      - run: npm run map:install
       - run: npm run build
+      - run: npm run build:maps
       - run: npx playwright install --with-deps firefox webkit
         timeout-minutes: 25
       - run: node tests/browser/measured-scale-runner.mjs --engines

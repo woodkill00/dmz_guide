@@ -1,0 +1,7 @@
+# Analysis cycle
+
+Initial pass: R1–R7 map to tasks T1–T6 and existing owners. Found two integration gaps: restoring only featureURL would still rewrite Camos root in canonicalWeaponHref; hiding update sidebar alone leaves embedded reader links/article. Owning plan/contracts/tasks now cover both. Reanalysis: no known planning gap; independent review pending. No runtime acceptance claimed.
+
+Independent cycle: clarified bare/pack-context overview versus explicit single known weapon selector in contracts/routes.md; invalid/repeated selections stay on overview with notice. Added actual dashboard round-trip to T6. Reanalysis: both findings repaired in owning artifacts; awaiting reviewer closure.
+
+Implementation convergence: T7 corrected the visually observed old Reference breadcrumb (test red, then green); T8 registered the newly restored page family in the existing weapons UI audit without changing limits. Runtime101/101 passed. Actual browser workflow passed in all three engines after correcting fixture lifecycle assumptions: collapsed native disclosures require attached/enabled readiness before deliberate expansion; redirected documents require exact destination/controller readiness rather than old document load; responsive assertions require the existing two-frame layout settlement. Assertions and limits retained. Independent source review found no blocker; final reviewer evidence closure recorded in review.md. No remaining known implementation gap.

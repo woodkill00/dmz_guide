@@ -53,6 +53,9 @@ export function canonicalWeaponHref(href, ids) {
     "/armory/acquisition/": "acquisition",
     "/armory/camos/": "camos",
   };
+  // The restored overview is a real directory. Only an explicit valid weapon
+  // selection should migrate it to a dedicated weapon page.
+  if (path === "/armory/camos/" && !url.searchParams.has("weapon")) return href;
   const camo = path.match(/^\/armory\/camos\/([a-z0-9-]+)\/$/);
   if (!Object.hasOwn(defaults, path) && !(camo && ids.includes(camo[1])))
     return href;
@@ -96,7 +99,22 @@ export function resolveWeaponEntry(input, ids, fallback = "acquisition") {
   if (referenceAnchors.includes(hash) || attachmentAnchor)
     section = "reference";
   if (hash === "camo-sources") section = "camos";
-  const destination = new URL(weaponURL(weapon, section), url.origin);
+  if (!weapon && (url.pathname === "/armory/camos/" || hash === "camos")) {
+    return {
+      weapon: "",
+      section: "camos",
+      camo: "",
+      notice,
+      href:
+        "/armory/camos/" +
+        (url.search ? url.search : "") +
+        (hash === "camo-sources" ? "#camo-sources" : ""),
+    };
+  }
+  const destination = new URL(
+    !weapon && !section ? "/armory/" : weaponURL(weapon, section),
+    url.origin,
+  );
   url.searchParams.delete("weapon");
   destination.search = url.searchParams.toString();
   if (camo) destination.hash = "camo:" + camo;

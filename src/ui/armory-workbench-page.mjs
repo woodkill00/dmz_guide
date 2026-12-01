@@ -109,7 +109,7 @@ export async function featurePages(packs) {
       path: "/armory/workbench/",
       title: "Armory workbench",
       page: "armory-workbench",
-      body: `${pageHeading("PRIVATE ARMORY", "Compare. Build. Verify.", "Saved builds, evidence and acquisition stay on this device.")}<p><a href="/armory/">Weapon database</a> · <a href="/armory/updates/">Update dashboard startup</a></p>${nav}<p id="armory-status" class="notice" role="status">Opening private storage…</p><p id="armory-error" role="alert" hidden></p><noscript><p>Comparison, private storage and evidence tools require JavaScript. <a href="/armory/">The weapon database remains readable.</a></p></noscript>${compare}${builder}${evidence}${acquisition}${backups}<script type="application/json" id="armory-public-data">${payload}</script>`,
+      body: `${pageHeading("PRIVATE ARMORY", "Compare. Build. Verify.", "Saved builds, evidence and acquisition stay on this device.")}<p><a href="/armory/">Weapon database</a></p>${nav}<p id="armory-status" class="notice" role="status">Opening private storage…</p><p id="armory-error" role="alert" hidden></p><noscript><p>Comparison, private storage and evidence tools require JavaScript. <a href="/armory/">The weapon database remains readable.</a></p></noscript>${compare}${builder}${evidence}${acquisition}${backups}<script type="application/json" id="armory-public-data">${payload}</script>`,
       scripts: ["/assets/src/client/armory-workbench.mjs"],
       styles: [
         "/assets/src/ui/gunsmith.css",

@@ -1,4 +1,6 @@
+import { runSidebarTests } from "./sidebar-navigation.mjs";
 import { runDashboardTests } from "./dashboard.mjs";
+import { runX01RunTests } from "./x01-run-planner.mjs";
 import { runWeaponAcquisitionTests } from "./weapon-acquisition.mjs";
 import { runHomeWorkflowTests } from "./home-workflows.mjs";
 import { runKeyWorkspaceTests } from "./key-workspace.mjs";
@@ -37,9 +39,16 @@ try {
     });
     try {
       await runArmoryTests({ browser, base });
+      await runWeaponsDirectoryTests({ browser, base, name });
       await runGunsmithTests({ browser, base });
       await runCodmunityTests({ browser, base });
       await runHomeWorkflowTests({ browser, base });
+      await runX01RunTests({ browser, base, name });
+      await runSidebarTests({
+        browser,
+        base,
+        name: name,
+      });
       await runDashboardTests({
         browser,
         base,
@@ -154,3 +163,4 @@ try {
   await server.stop(failure);
 }
 for (const message of passed) console.log(message);
+import { runWeaponsDirectoryTests } from "./weapons-directory.mjs";

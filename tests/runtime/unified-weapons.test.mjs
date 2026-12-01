@@ -59,7 +59,7 @@ test("108 R5 route contract covers old tabs, camo/shared anchors, reference anch
     ["/armory/acquisition/?weapon=m4#weapon-m4", "/armory/m4/#acquisition"],
     ["/armory/acquisition/#weapon-m4", "/armory/m4/#acquisition"],
     ["/armory/camos/m4/#divergence", "/armory/m4/#camo:divergence"],
-    ["/armory/camos/#camos", "/armory/#camos"],
+    ["/armory/camos/#camos", "/armory/camos/"],
     ["/armory/m4/#attachments", "/armory/m4/#attachments"],
     ["/armory/m4/#owned-attachments", "/armory/m4/#owned-attachments"],
     [

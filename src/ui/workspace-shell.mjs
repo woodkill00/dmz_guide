@@ -34,6 +34,7 @@ export function featureHub(feature) {
       "field-desk",
       "run-plan",
       "x01-printer",
+      "x01-printer-run",
       "items",
       "item-maintenance",
       "upgrades",

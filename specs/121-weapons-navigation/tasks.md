@@ -1,0 +1,11 @@
+# Tasks
+
+- [x] T1 R1–R7: reproduction and independent plan/requirements review; repair artifacts and analyze again.
+- [x] T2 R2,R4,R5,R7: failing route/sidebar contracts; implement centralized routes, aliases and direct Camos child.
+- [x] T3 R1,R4,R6: directory-first hub using current transactional controller; keep generic tools and individual pages.
+- [x] T4 R3,R6,R7: restore overview root and actual browser cross-page tracking verification.
+- [x] T5 R5: remove reader maintenance links/article; retain documented CLI/manager/recovery and compatibility bookmarks.
+- [x] T6 R1–R7: scoped runtime/browser regressions including dashboard camo/manual round-trip, builds, format/repository/audit; convergence repairs and independent final review; record exact evidence and serve locally.
+- [x] T7 R7: visual convergence found old Reference breadcrumb on restored Camos; route weapon breadcrumbs through Weapons and test that hierarchy.
+- [x] T8 R3: register restored weapon-camos page under weapons UI-audit family; rerun unchanged audit limits and rebuild identity.
+- [ ] T9 Delivery: run full runtime/browser/Python checks, add missing map-install/build prerequisites to CI jobs exercising the sidebar, inspect staged public files, commit/push PR, require green checks, merge and refresh local main/service. Do not include local diagnostics/backups.

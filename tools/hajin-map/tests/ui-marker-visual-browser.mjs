@@ -266,6 +266,16 @@ try {
             childList: true,
           });
         });
+        if(process.argv.includes('--sidebar-toggle')) {
+          await p.getByRole('button',{name:'Collapse menu',exact:true}).click();
+          await settle(p);
+          assert.deepEqual(await camera(p),before,'Rail collapse preserves selected-marker camera');
+          await p.getByRole('button',{name:'Expand menu',exact:true}).click();
+          await settle(p);
+          assert.deepEqual(await camera(p),before,'Rail expansion preserves selected-marker camera');
+          assert(await title.isVisible());
+          assert.equal(await stored(p),domain,'Navigation does not mutate map workspace');
+        }
         holdRoad = false;
         await heldRoad.fulfill(
           label === "desktop" || label === "mobile"
@@ -485,6 +495,13 @@ try {
           };
           requestAnimationFrame(sample);
         });
+        if(process.argv.includes('--sidebar-toggle')) {
+          if(width>896){await p.getByRole('button',{name:'Collapse menu',exact:true}).click();await settle(p);await p.getByRole('button',{name:'Expand menu',exact:true}).click();}
+          else {await p.getByRole('button',{name:'Menu',exact:true}).click();await p.getByRole('button',{name:'Close menu',exact:true}).click();}
+          await settle(p);
+          assert(await popupNode.evaluate(n=>n.isConnected),'Safe selection survives global navigation');
+          assert(await popup.isVisible());
+        }
         await p.evaluate(() => {
           window.__holdRouteResult = false;
           window.__heldRouteResults.splice(0).forEach((fn) => fn());

@@ -108,3 +108,12 @@ Share the results with the assistant for diagnosis and receipt updates. Do not c
 3. Disable/remove the 4173 forwarding entry in desktop Chrome and disconnect USB.
 4. Disable USB debugging if no longer needed.
 5. Update the task index/results to reflect actual observations; unresolved tests stay failed, blocked or not tested.
+
+## Feature120 sidebar follow-up
+
+1. Open the unified local site on the Android device using the existing setup above.
+2. Tap Menu, expand multiple sections, follow an item, and confirm the drawer closes and can reopen.
+3. Rotate the device and open the on-screen keyboard in Find a link; confirm Close stays reachable and there is no sideways page scrolling.
+4. Open a map marker and route, open/close Menu, and confirm the selection and route remain.
+5. Check Inventory/Needed/Upgrades sticky headings remain below the menu bar, then repeat with larger Android font settings.
+6. Record device/browser/version and any clipping; browser touch emulation is not a completed physical-device check.

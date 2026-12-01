@@ -37,6 +37,12 @@ export async function runUnifiedWeaponsTests({
     await ready(page);
     assert.equal(await page.locator("[data-weapon-context]").count(), 35);
     assert.equal(
+      await page.locator("[data-workbench-panel]:visible").count(),
+      0,
+    );
+    await page.locator('[data-weapon-context="han-86"]').click();
+    await ready(page);
+    assert.equal(
       await page.locator("[data-workbench-panel]:visible").getAttribute("id"),
       "acquisition",
     );

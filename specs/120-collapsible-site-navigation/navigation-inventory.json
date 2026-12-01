@@ -1,0 +1,757 @@
+{
+  "kind": "planning-navigation-coverage",
+  "captured": "2026-11-30",
+  "source": "src/ui/feature-registry.mjs",
+  "sourceSha256": "65c0df1ff31693ab658254fba92e738535150c0c82806ad65d4c33428d897e3a",
+  "workingTree": true,
+  "capturedFeatureCount": 93,
+  "note": "Planning capture only; existing destinations are observations, not a runtime routing table. Future validation compares complete identity sets, never only the count.",
+  "features": [
+    {
+      "featureId": "track-items",
+      "label": "Items by rarity",
+      "section": "track",
+      "subsection": "collection",
+      "discovery": "sidebar-link",
+      "existingDestination": "/track/items/"
+    },
+    {
+      "featureId": "field-desk",
+      "label": "Field desk",
+      "section": "track",
+      "subsection": "collection",
+      "discovery": "sidebar-link",
+      "existingDestination": "/field-desk/"
+    },
+    {
+      "featureId": "quick-collect",
+      "label": "Quick collect",
+      "section": "track",
+      "subsection": "collection",
+      "discovery": "sidebar-link",
+      "existingDestination": "/quick-collect/"
+    },
+    {
+      "featureId": "x01-printer",
+      "label": "X01 3D Printer",
+      "section": "track",
+      "subsection": "upgrades-crafting",
+      "discovery": "sidebar-link",
+      "existingDestination": "/recipes/x01/"
+    },
+    {
+      "featureId": "x01-printer-run",
+      "label": "X01 printer run planner",
+      "section": "track",
+      "subsection": "upgrades-crafting",
+      "discovery": "sidebar-link",
+      "existingDestination": "/recipes/x01/run/"
+    },
+    {
+      "featureId": "needed",
+      "label": "Needed / remaining items",
+      "section": "track",
+      "subsection": "collection",
+      "discovery": "sidebar-link",
+      "existingDestination": "/needed/"
+    },
+    {
+      "featureId": "item-maintenance",
+      "label": "Add or edit items",
+      "section": "manage",
+      "subsection": "content-editors",
+      "discovery": "sidebar-link",
+      "existingDestination": "/items/manage/"
+    },
+    {
+      "featureId": "dmz-guide",
+      "label": "DMZ Guide",
+      "section": "reference",
+      "subsection": "database",
+      "discovery": "sidebar-link",
+      "existingDestination": "/dmz-guide/"
+    },
+    {
+      "featureId": "dmz-fob",
+      "label": "DMZ FOB",
+      "section": "track",
+      "subsection": "overview",
+      "discovery": "sidebar-link",
+      "existingDestination": "/dmz-fob/"
+    },
+    {
+      "featureId": "dmz-weapons",
+      "label": "DMZ Weapons",
+      "section": "weapons",
+      "subsection": "weapons",
+      "discovery": "canonical-alias",
+      "canonicalId": "armory",
+      "existingDestination": "/armory/"
+    },
+    {
+      "featureId": "home",
+      "label": "Home",
+      "section": "home",
+      "subsection": "overview",
+      "discovery": "sidebar-link",
+      "existingDestination": "/"
+    },
+    {
+      "featureId": "hajin-map",
+      "label": "Interactive map",
+      "section": "maps",
+      "subsection": "maps",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/"
+    },
+    {
+      "featureId": "x01-map",
+      "label": "X01 Black Site",
+      "section": "maps",
+      "subsection": "maps",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/x01/"
+    },
+    {
+      "featureId": "safe-runs",
+      "label": "Safe runs",
+      "section": "maps",
+      "subsection": "maps",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/safes/"
+    },
+    {
+      "featureId": "loot-runs",
+      "label": "Loot runs",
+      "section": "maps",
+      "subsection": "maps",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/loot/"
+    },
+    {
+      "featureId": "maps",
+      "label": "Maps",
+      "section": "reference",
+      "subsection": "database",
+      "discovery": "sidebar-link",
+      "existingDestination": "/maps/"
+    },
+    {
+      "featureId": "map-workspace",
+      "label": "Local map workspace",
+      "section": "maps",
+      "subsection": "workspace",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map-workspace/"
+    },
+    {
+      "featureId": "planner",
+      "label": "Planner",
+      "section": "track",
+      "subsection": "overview",
+      "discovery": "sidebar-link",
+      "existingDestination": "/planner/"
+    },
+    {
+      "featureId": "inventory",
+      "label": "Inventory",
+      "section": "track",
+      "subsection": "collection",
+      "discovery": "sidebar-link",
+      "existingDestination": "/inventory/"
+    },
+    {
+      "featureId": "collection",
+      "label": "Collect",
+      "section": "track",
+      "subsection": "collection",
+      "discovery": "sidebar-link",
+      "existingDestination": "/collection/"
+    },
+    {
+      "featureId": "upgrades",
+      "label": "Upgrades",
+      "section": "track",
+      "subsection": "upgrades-crafting",
+      "discovery": "sidebar-link",
+      "existingDestination": "/upgrades/"
+    },
+    {
+      "featureId": "recipes",
+      "label": "Recipes",
+      "section": "track",
+      "subsection": "upgrades-crafting",
+      "discovery": "sidebar-link",
+      "existingDestination": "/recipes/"
+    },
+    {
+      "featureId": "keys",
+      "label": "Keys",
+      "section": "reference",
+      "subsection": "database",
+      "discovery": "sidebar-link",
+      "existingDestination": "/keys/"
+    },
+    {
+      "featureId": "missions",
+      "label": "Missions",
+      "section": "orders",
+      "subsection": "orders",
+      "discovery": "sidebar-link",
+      "existingDestination": "/missions/"
+    },
+    {
+      "featureId": "mission-audit",
+      "label": "Mission audit",
+      "section": "manage",
+      "subsection": "data-audit",
+      "discovery": "sidebar-link",
+      "existingDestination": "/missions/audit/"
+    },
+    {
+      "featureId": "progression",
+      "label": "Progress",
+      "section": "orders",
+      "subsection": "orders",
+      "discovery": "sidebar-link",
+      "existingDestination": "/progression/"
+    },
+    {
+      "featureId": "catalog",
+      "label": "Catalog",
+      "section": "reference",
+      "subsection": "database",
+      "discovery": "sidebar-link",
+      "existingDestination": "/catalog/"
+    },
+    {
+      "featureId": "items",
+      "label": "Items",
+      "section": "reference",
+      "subsection": "database",
+      "discovery": "sidebar-link",
+      "existingDestination": "/items/"
+    },
+    {
+      "featureId": "weapons",
+      "label": "Weapons",
+      "section": "weapons",
+      "subsection": "weapons",
+      "discovery": "sidebar-link",
+      "existingDestination": "/armory/#reference"
+    },
+    {
+      "featureId": "armory",
+      "label": "Weapon database",
+      "section": "weapons",
+      "subsection": "weapons",
+      "discovery": "sidebar-link",
+      "existingDestination": "/armory/"
+    },
+    {
+      "featureId": "armory-workbench",
+      "label": "Armory workbench",
+      "section": "weapons",
+      "subsection": "weapons",
+      "discovery": "canonical-alias",
+      "canonicalId": "armory",
+      "existingDestination": "/armory/"
+    },
+    {
+      "featureId": "weapon-acquisition",
+      "label": "Weapon blueprints & acquisition",
+      "section": "weapons",
+      "subsection": "weapons",
+      "discovery": "sidebar-link",
+      "existingDestination": "/armory/#acquisition"
+    },
+    {
+      "featureId": "weapon-camos",
+      "label": "Weapon camos",
+      "section": "weapons",
+      "subsection": "weapons",
+      "discovery": "sidebar-link",
+      "existingDestination": "/armory/#camos"
+    },
+    {
+      "featureId": "guides",
+      "label": "Guides",
+      "section": "reference",
+      "subsection": "database",
+      "discovery": "sidebar-link",
+      "existingDestination": "/guides/"
+    },
+    {
+      "featureId": "weapon-updates",
+      "label": "Weapon updates",
+      "section": "weapons",
+      "subsection": "weapons",
+      "discovery": "sidebar-link",
+      "existingDestination": "/armory/updates/"
+    },
+    {
+      "featureId": "settings",
+      "label": "Settings",
+      "section": "manage",
+      "subsection": "profiles-backups",
+      "discovery": "sidebar-link",
+      "existingDestination": "/settings/"
+    },
+    {
+      "featureId": "workspace-backup",
+      "label": "Workspace backup",
+      "section": "manage",
+      "subsection": "profiles-backups",
+      "discovery": "sidebar-link",
+      "existingDestination": "/workspace-backup/"
+    },
+    {
+      "featureId": "data-review",
+      "label": "Source & catalog review",
+      "section": "manage",
+      "subsection": "data-audit",
+      "discovery": "sidebar-link",
+      "existingDestination": "/data-review/"
+    },
+    {
+      "featureId": "editor",
+      "label": "Editor",
+      "section": "manage",
+      "subsection": "content-editors",
+      "discovery": "contextual-and-directory",
+      "existingDestination": "/editor/"
+    },
+    {
+      "featureId": "local",
+      "label": "Private reader",
+      "section": "reference",
+      "subsection": "database",
+      "discovery": "contextual-and-directory",
+      "existingDestination": "/local/"
+    },
+    {
+      "featureId": "community",
+      "label": "Community",
+      "section": "manage",
+      "subsection": "help",
+      "discovery": "sidebar-link",
+      "existingDestination": "/community/"
+    },
+    {
+      "featureId": "help",
+      "label": "Help & instructions",
+      "section": "manage",
+      "subsection": "help",
+      "discovery": "sidebar-link",
+      "existingDestination": "/help/"
+    },
+    {
+      "featureId": "quality",
+      "label": "Content quality",
+      "section": "manage",
+      "subsection": "data-audit",
+      "discovery": "sidebar-link",
+      "existingDestination": "/quality/"
+    },
+    {
+      "featureId": "sitemap",
+      "label": "Site map",
+      "section": "manage",
+      "subsection": "help",
+      "discovery": "sidebar-link",
+      "existingDestination": "/sitemap/"
+    },
+    {
+      "featureId": "map-help",
+      "label": "Map help",
+      "section": "maps",
+      "subsection": "workspace",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/help.html"
+    },
+    {
+      "featureId": "studio",
+      "label": "Content Studio",
+      "section": "manage",
+      "subsection": "content-editors",
+      "discovery": "sidebar-link",
+      "existingDestination": "/local-services/author/?destination=%2F"
+    },
+    {
+      "featureId": "search",
+      "label": "Search everything",
+      "section": "utilities",
+      "subsection": "search",
+      "discovery": "sidebar-link",
+      "existingDestination": "/search/"
+    },
+    {
+      "featureId": "features",
+      "label": "All features",
+      "section": "manage",
+      "subsection": "help",
+      "discovery": "sidebar-link",
+      "existingDestination": "/features/"
+    },
+    {
+      "featureId": "tool-planner",
+      "label": "Map planner",
+      "section": "maps",
+      "subsection": "workspace",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=planner"
+    },
+    {
+      "featureId": "tool-health",
+      "label": "Workspace health",
+      "section": "manage",
+      "subsection": "data-audit",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=health"
+    },
+    {
+      "featureId": "tool-map",
+      "label": "Map canvas",
+      "section": "maps",
+      "subsection": "workspace",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=map"
+    },
+    {
+      "featureId": "tool-key",
+      "label": "Map key",
+      "section": "maps",
+      "subsection": "map-tools",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=key"
+    },
+    {
+      "featureId": "tool-layers",
+      "label": "Source layers",
+      "section": "maps",
+      "subsection": "map-tools",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=layers"
+    },
+    {
+      "featureId": "tool-grid",
+      "label": "Coordinate grid",
+      "section": "maps",
+      "subsection": "map-tools",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=grid"
+    },
+    {
+      "featureId": "tool-updates",
+      "label": "Source updates",
+      "section": "manage",
+      "subsection": "data-audit",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=updates"
+    },
+    {
+      "featureId": "tool-points",
+      "label": "Custom POIs",
+      "section": "maps",
+      "subsection": "map-tools",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=points"
+    },
+    {
+      "featureId": "tool-icons",
+      "label": "Icon studio",
+      "section": "maps",
+      "subsection": "map-tools",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=icons"
+    },
+    {
+      "featureId": "tool-sources",
+      "label": "Source data",
+      "section": "manage",
+      "subsection": "data-audit",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=sources"
+    },
+    {
+      "featureId": "tool-review",
+      "label": "Source review",
+      "section": "manage",
+      "subsection": "data-audit",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=review"
+    },
+    {
+      "featureId": "tool-backups",
+      "label": "Map backups",
+      "section": "manage",
+      "subsection": "profiles-backups",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=backups"
+    },
+    {
+      "featureId": "tool-explore",
+      "label": "Explore & search",
+      "section": "maps",
+      "subsection": "workspace",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=explore"
+    },
+    {
+      "featureId": "tool-duplicates",
+      "label": "Duplicate review",
+      "section": "manage",
+      "subsection": "data-audit",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=duplicates"
+    },
+    {
+      "featureId": "tool-saved-views",
+      "label": "Saved views",
+      "section": "maps",
+      "subsection": "workspace",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=saved-views"
+    },
+    {
+      "featureId": "tool-completeness",
+      "label": "Coverage",
+      "section": "manage",
+      "subsection": "data-audit",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=completeness"
+    },
+    {
+      "featureId": "tool-discrepancies",
+      "label": "Discrepancy flags",
+      "section": "manage",
+      "subsection": "data-audit",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=discrepancies"
+    },
+    {
+      "featureId": "tool-backgrounds",
+      "label": "Map backgrounds",
+      "section": "maps",
+      "subsection": "map-tools",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=backgrounds"
+    },
+    {
+      "featureId": "boss-checklist",
+      "label": "Boss checklist",
+      "section": "track",
+      "subsection": "bosses-sessions",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=boss-checklist"
+    },
+    {
+      "featureId": "tool-routes",
+      "label": "Routes",
+      "section": "maps",
+      "subsection": "routing",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=routes"
+    },
+    {
+      "featureId": "tool-observations",
+      "label": "Tracking / confidence",
+      "section": "maps",
+      "subsection": "map-tools",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=observations"
+    },
+    {
+      "featureId": "tool-comparisons",
+      "label": "Duplicate queue",
+      "section": "maps",
+      "subsection": "map-tools",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=comparisons"
+    },
+    {
+      "featureId": "tool-roads",
+      "label": "Road network",
+      "section": "maps",
+      "subsection": "routing",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=roads"
+    },
+    {
+      "featureId": "tool-gameplay",
+      "label": "Gameplay",
+      "section": "maps",
+      "subsection": "routing",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=gameplay"
+    },
+    {
+      "featureId": "tool-sharing",
+      "label": "Share view",
+      "section": "maps",
+      "subsection": "workspace",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=sharing"
+    },
+    {
+      "featureId": "tool-missions",
+      "label": "Missions",
+      "section": "orders",
+      "subsection": "orders",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=missions"
+    },
+    {
+      "featureId": "tool-collections",
+      "label": "Collections",
+      "section": "track",
+      "subsection": "collection",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=collections"
+    },
+    {
+      "featureId": "tool-tools",
+      "label": "Field tools",
+      "section": "maps",
+      "subsection": "routing",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=tools"
+    },
+    {
+      "featureId": "tool-recovery",
+      "label": "Recovery",
+      "section": "manage",
+      "subsection": "profiles-backups",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=recovery"
+    },
+    {
+      "featureId": "tool-packs",
+      "label": "Packs",
+      "section": "manage",
+      "subsection": "profiles-backups",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=packs"
+    },
+    {
+      "featureId": "tool-settings",
+      "label": "Settings",
+      "section": "manage",
+      "subsection": "profiles-backups",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=settings"
+    },
+    {
+      "featureId": "tool-source-check",
+      "label": "Source comparison",
+      "section": "manage",
+      "subsection": "data-audit",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=source-check"
+    },
+    {
+      "featureId": "tool-journal",
+      "label": "Match journal",
+      "section": "track",
+      "subsection": "bosses-sessions",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=journal"
+    },
+    {
+      "featureId": "tool-road-verification",
+      "label": "Road verification",
+      "section": "maps",
+      "subsection": "routing",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=road-verification"
+    },
+    {
+      "featureId": "tool-workspace-search",
+      "label": "Workspace search",
+      "section": "maps",
+      "subsection": "workspace",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=workspace-search"
+    },
+    {
+      "featureId": "tool-update-impacts",
+      "label": "Update impacts",
+      "section": "manage",
+      "subsection": "data-audit",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=update-impacts"
+    },
+    {
+      "featureId": "tool-route-alternatives",
+      "label": "Route alternatives",
+      "section": "maps",
+      "subsection": "routing",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=route-alternatives"
+    },
+    {
+      "featureId": "tool-backup-guide",
+      "label": "Backup guide",
+      "section": "manage",
+      "subsection": "profiles-backups",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=backup-guide"
+    },
+    {
+      "featureId": "tool-match-mode",
+      "label": "Match mode",
+      "section": "track",
+      "subsection": "bosses-sessions",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=match-mode"
+    },
+    {
+      "featureId": "tool-accuracy",
+      "label": "Accuracy dashboard",
+      "section": "maps",
+      "subsection": "routing",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=accuracy"
+    },
+    {
+      "featureId": "tool-map-presets",
+      "label": "Map presets",
+      "section": "maps",
+      "subsection": "workspace",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=map-presets"
+    },
+    {
+      "featureId": "tool-relationships",
+      "label": "Relationships",
+      "section": "maps",
+      "subsection": "map-tools",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=relationships"
+    },
+    {
+      "featureId": "tool-session-playback",
+      "label": "Session playback",
+      "section": "track",
+      "subsection": "bosses-sessions",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=session-playback"
+    },
+    {
+      "featureId": "tool-route-suggestions",
+      "label": "Route suggestions",
+      "section": "maps",
+      "subsection": "routing",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=route-suggestions"
+    },
+    {
+      "featureId": "tool-reference-library",
+      "label": "Reference library",
+      "section": "reference",
+      "subsection": "database",
+      "discovery": "sidebar-link",
+      "existingDestination": "/map/?tool=reference-library"
+    }
+  ]
+}

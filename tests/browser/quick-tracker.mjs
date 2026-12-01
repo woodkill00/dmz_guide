@@ -1,3 +1,4 @@
+import { runUnifiedWeaponsTests } from "./unified-weapons.mjs";
 import assert from "node:assert/strict";
 import { chromium, firefox, webkit } from "playwright";
 import { mkdir } from "node:fs/promises";
@@ -21,7 +22,7 @@ const ready = () =>
     () => document.querySelector("main")?.getAttribute("aria-busy") === "false",
   );
 const field = (id) =>
-  page.locator('[data-field="inventory"][data-id="' + id + '"]');
+  page.locator('[data-field="inventory"][data-id="' + id + '"]').first();
 const saved = () =>
   page.evaluate(async () =>
     (await import("/assets/src/storage/store.mjs")).loadProfile(
@@ -56,12 +57,20 @@ try {
   const initialRows = await page
     .locator("[data-inventory-item]")
     .evaluateAll((nodes) =>
-      nodes.map((n) => ({
-        id: n.dataset.inventoryItem,
-        name: n.querySelector(".inventory-name a").textContent,
-      })),
+      nodes
+        .map((n) => ({
+          id: n.dataset.inventoryItem,
+          name: n.querySelector(".inventory-name a").textContent,
+        }))
+        .filter(
+          (row, index, rows) =>
+            rows.findIndex((other) => other.id === row.id) === index,
+        ),
     );
-  assert(initialRows.length <= 50);
+  assert(
+    initialRows.length <= 50,
+    "At most50 unique paged identities; synchronized category copies are not additional items",
+  );
   await field(initialRows[0].id).focus();
   await field(initialRows[0].id).press("Enter");
   assert.equal(
@@ -73,6 +82,14 @@ try {
     await page.locator("#inventory-query").fill(item.name);
     await field(item.id).fill(String(index + 1));
     await field(item.id).press("Tab");
+    assert(
+      (
+        await page
+          .locator('[data-field="inventory"][data-id="' + item.id + '"]')
+          .evaluateAll((nodes) => nodes.map((n) => n.value))
+      ).every((value) => value === String(index + 1)),
+      "Category copies mirror the same inventory draft",
+    );
   }
   assert.equal((await saved()).value.inventory[initialRows[0].id], undefined);
   const first = initialRows[0];
@@ -85,10 +102,8 @@ try {
   assert.equal(await field(first.id).inputValue(), "21");
   assert.deepEqual(await plus.boundingBox(), rect);
   assert(await inputHandle.evaluate((n) => n.isConnected));
-  await page
-    .locator(".quick-tracker-nav a")
-    .filter({ hasText: "Upgrades" })
-    .click();
+  await revealTrackerControl(page, '.site-nav [data-feature-id="upgrades"]');
+  await page.locator('.site-nav [data-feature-id="upgrades"]').click();
   await page.locator("#draft-navigation").waitFor({ state: "visible" });
   await page.locator("#draft-stay").click();
   assert.equal(new URL(page.url()).pathname, "/inventory/");
@@ -157,8 +172,15 @@ try {
   await settle();
   assert.match(
     await page.locator("[data-tracker-context-label]").innerText(),
+    /Data & backup/,
+  );
+  assert.match(
+    await page.locator("#pack-select option:checked").textContent(),
     /source-backed starter reference/,
   );
+  await page
+    .getByRole("button", { name: "Collapse menu", exact: true })
+    .click();
   for (const [width, height] of [
     [1280, 800],
     [1440, 900],
@@ -183,63 +205,8 @@ try {
       path:
         ".local/quick-entry/screenshots/inventory-" + engine.name() + ".png",
     });
-  // Existing armory acquisition identities, stable row controls, immediate save and reload.
-  await page.goto(base + "/armory/workbench/#acquisition");
-  await page.waitForFunction(
-    () =>
-      document.querySelector("main")?.dataset.armoryRevision === "0" &&
-      document.querySelector("[data-roster-manual]") &&
-      !document.querySelector("[data-roster-manual]").disabled,
-  );
-  assert.equal(await page.locator("[data-roster-manual]").count(), 33);
-  const manual = page.locator("[data-roster-manual]").first(),
-    id = await manual.getAttribute("data-roster-manual"),
-    handle = await manual.elementHandle();
-  await manual.check();
-  await page.waitForFunction(
-    () => document.querySelector("main").dataset.armoryRevision === "1",
-  );
-  assert(await handle.evaluate((n) => n.isConnected));
-  await page.reload();
-  await page.waitForFunction(
-    () => document.querySelector("main")?.dataset.armoryRevision === "1",
-  );
-  assert(await page.locator('[data-roster-manual="' + id + '"]').isChecked());
-  await page.locator("#acquisition-show").selectOption("missing");
-  assert(
-    !(await page.locator('[data-acquisition-weapon="' + id + '"]').isVisible()),
-  );
-  await page.locator("#acquisition-show").selectOption("all");
-  await page.locator('[data-inspect-acquisition="' + id + '"]').click();
-  assert.equal(await page.locator("#tracker-weapon").inputValue(), id);
-  assert(await page.locator("#tracker-manual").isChecked());
-  await page.locator("[data-owned-attachment]").first().check();
-  await page.waitForFunction(
-    () => document.querySelector("main").dataset.armoryRevision === "2",
-  );
-  assert.match(
-    await page
-      .locator(
-        '[data-acquisition-weapon="' + id + '"] [data-acquisition-counts]',
-      )
-      .innerText(),
-    /^1 attachments/,
-  );
-  for (const [width, height] of [
-    [320, 400],
-    [390, 844],
-    [667, 375],
-    [1280, 800],
-  ]) {
-    await page.setViewportSize({ width, height });
-    await settle();
-    assert(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth,
-      ),
-      "Weapon acquisition overflow at " + width,
-    );
-  }
+  // Use the current unified workspace owner rather than retired roster selectors.
+  await runUnifiedWeaponsTests({ browser, base, name: engine.name() });
   // Each full page must retain navigation and reflow without document overflow.
   for (const path of ["inventory", "upgrades", "needed"]) {
     await page.goto(url(path));
@@ -346,7 +313,7 @@ try {
   }
   assert.deepEqual(errors, []);
   console.log(
-    "PASS quick tracker: ten staged quantities/save/reload, stable repeated increments, hidden-reserve validation recovery, dirty navigation, stale-save retention, six first-viewport rows, 33 manuals with persistent attachment tracking, compact calculations/edit-stock link, responsive pages and clean runtime.",
+    "PASS quick tracker: ten staged quantities/save/reload, stable repeated increments, hidden-reserve validation recovery, dirty navigation, stale-save retention, six first-viewport rows, unified manuals/camos/attachments persistence, compact calculations/edit-stock link, responsive pages and clean runtime.",
   );
 } finally {
   await context.close();
