@@ -24,7 +24,8 @@ jobs:
           node-version: ${{ matrix.node }}
           package-manager-cache: false
       - run: npm run map:install
-      - uses: ./.github/actions/browser-mirror
+      - run: bash scripts/ci-browser-mirror.sh
+        if: runner.os == 'Linux'
       - run: npm --prefix tools/hajin-map exec -- playwright install --with-deps chrome
       - run: npm run map:test
       - run: npm run map:build
@@ -52,7 +53,8 @@ jobs:
           node-version: '24.x'
           package-manager-cache: false
       - run: npm run map:install
-      - uses: ./.github/actions/browser-mirror
+      - run: bash scripts/ci-browser-mirror.sh
+        if: runner.os == 'Linux'
       - run: npm --prefix tools/hajin-map exec -- playwright install --with-deps chrome firefox webkit
       - run: npm --prefix tools/hajin-map run test:engines
       - name: Retain synthetic engine evidence

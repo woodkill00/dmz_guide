@@ -20,7 +20,8 @@ jobs:
           package-manager-cache: false
       - run: npm ci --ignore-scripts
       - run: npm run build
-      - uses: ./.github/actions/browser-mirror
+      - run: bash scripts/ci-browser-mirror.sh
+        if: runner.os == 'Linux'
       - run: npx playwright install --with-deps webkit
       - run: node tests/browser/focus-diagnostic.mjs webkit
       - name: Retain bounded synthetic focus timelines
