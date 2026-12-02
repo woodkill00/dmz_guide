@@ -100,8 +100,15 @@ try {
         page = await context.newPage();
       await page.goto(base);
       await page.waitForLoadState("networkidle");
-      const mapLink = page.locator('.site-nav [data-feature-id="maps"]');
-      await revealNavigationTarget(page, mapLink);
+      const directory = page.locator('.site-nav [data-feature-id="features"]');
+      await revealNavigationTarget(page, directory);
+      await directory.focus();
+      await page.keyboard.press("Enter");
+      await page.waitForURL((url) => url.pathname === "/features/");
+      const mapLink = page.locator(
+        '[data-feature-card] [data-feature-id="maps"]',
+      );
+      await mapLink.waitFor();
       await mapLink.focus();
       await page.keyboard.press("Enter");
       await page.waitForSelector("#location-list button");
