@@ -128,3 +128,38 @@ The change adds only this readiness wait. Required-key chain ordering, Bring fir
 No weakened oracle or new requirements blocker found. Native reference-map identity `maps` is intentionally hidden from the compact global sidebar but remains discoverable through All features, as N5 requires. The revised journey reveals the real global All features control, focuses/activates it with Enter, requires arrival at `/features/`, then focuses/activates the real maps feature card with Enter. This tests the approved discovery route rather than navigating directly or substituting the interactive Hajin map. The original native location-list readiness, zero-plotted assertion, screenshot policy and subsequent test owners are unchanged. No timeout, health gate or assertion was removed.
 
 The inspected focused log records Firefox and WebKit real-keyboard directory-to-native-map passes. These are implementation-owner focused receipts, not a full engines-suite pass or independent rerun. The reported remote CI missing-global-maps stack was not independently retrieved here. The integration owner's interrupted Windows Firefox supplement with a repeated headless viewport stall remains incomplete evidence and is not treated as passing. Exact revised-head full/remote verification and merge remain outside this narrow source review; this reviewer made no production/test changes.
+
+## C37 WebKit profile-toolbar overflow repair
+
+2026-12-02; HEAD `8ece636c09202e7c408af0ac864ba5e75beda1ff` plus the uncommitted three-line `src/styles.css` rule and C37 task entry. Independently inspected the exact working diff, existing toolbar grid, actual label/select owners and `.local/visual122/pr51-webkit-overflow-{owners,candidates2}.log` diagnostics.
+
+No supported requirements or fidelity blocker identified in this scoped production repair. The toolbar already uses a constrained `minmax(0,1fr)` grid; permitting its direct label grid item to shrink with `min-inline-size:0` addresses the intrinsic minimum-content contribution at its owning component. It changes neither native select semantics nor visible source labels, clipping/overflow policy, stored state or calculations. The direct-child selector applies consistently to profile-toolbar owners rather than adding a route-specific viewport exception. The existing desktop second column and text sizing remain.
+
+The inspected owner diagnostics reproduce planner document width330 at320px/100% text and654 at200% text, identify the profile-toolbar label as the overflowing owner, and distinguish other sampled routes without overflow. The candidate receipt shows the label-only minimum-size change reducing the sampled390px planner document width to390; select-only alternatives do not solve that case. These candidate diagnostics support the owner/mechanism but are not a passing rerun of every320px/theme/text scenario or the original owner suite.
+
+R2's small-width/enlarged-text requirements motivate this repair. R6 still requires honest route/profile-specific evidence and WebKit's no-capture policy; no WebKit pixels or physical-device result is implied. R7's original independent upgrade-journey assertions are unchanged: the working diff contains only stylesheet/task changes, with no reduced layout, timing, health or security gate. The original WebKit owner-journey rebuild/rerun and exact revised-head CI remain pending in this review. The integration owner's completed Firefox run at8ece is separate evidence, not certification of this new CSS. This reviewer did not execute tests, modify production/test code or authorize merge.
+
+### C37 corrected diagnosis and current repair
+
+This subsection supersedes the preceding candidate assessment. The integration owner reran the original WebKit owner journey and reported the label minimum-size candidate insufficient; it was not accepted verification. The proposed label rule has been removed, `src/styles.css` has no working diff, and the actual current repair is in the existing budgeted `src/ui/responsive-repairs.css`:
+
+`.catalog-context:not([open]) > :not(summary) { display: none; }`
+
+Independently inspected that exact diff and the two catalog-context construction owners in `src/client/catalog-context.mjs` and `src/client/quick-tracker.mjs`. They use native details with a summary followed by existing toolbar/coverage/backup controls. This rule faithfully excludes already-hidden closed disclosure children from layout/scroll contributions while keeping the summary visible. It does not match an open disclosure or alter child values, storage, event handlers or source data. The existing sidebar stylesheet uses the same native closed-details correction. No clipping or gate/assertion change is introduced.
+
+No supported source-level requirements blocker found. The refined reported diagnosis is WebKit scroll-width contribution from native closed descendants, not an accepted label minimum-content fix. The original owner journey/build/audit rerun and exact-head CI remain pending, and prior candidate output must not be recorded as final green evidence. Include real opening, keyboard access to catalog/backup controls and closing at narrow/enlarged text in acceptance evidence; a closed-disclosure width pass alone cannot establish usable open controls. This reviewer did not rerun tests or modify production/test code.
+
+### C37 final actual owner and verified local repair
+
+This final subsection supersedes both earlier C37 candidate diagnoses and their proposed rules. Neither the minimum-size candidate nor the closed-disclosure candidate was accepted after the original owner reruns. Current CSSOM evidence in `.local/visual122/pr51-c37-label-rules.log` shows planner has no catalog-context wrapper and does have the quick-tracker navigation; its label's actual component rule makes it flex. All candidate additions to `src/styles.css` / `src/ui/responsive-repairs.css` have been removed.
+
+Independently inspected the final sole production delta: in `src/ui/quick-tracker.css`'s existing `@media(max-width:700px)` label rule, replace `flex-wrap:wrap` with `display:block`, retaining `flex-basis:100%`. This restores block flow for the label text/native select on mobile, while retaining its semantic label relationship, full-width select, toolbar flex allocation and desktop styling. It introduces no clipping, script/state change or test exception. No supported R2/R6/R7 blocker found in this final scoped repair.
+
+Inspected implementation-owner local receipts:
+
+- `pr51-c37-build4.log`:2280 independent HTML routes plus404 built.
+- `pr51-c37-audit4.log`: audit completes; historical CSS423746 bytes and total447173, one byte less than the earlier receipt, with no raised budget.
+- `pr51-c37-{webkit,chromium}-owner3.log`: both original independent owner journeys pass, including the unchanged320/390px, light/dark,200%text/reduced-motion no-overflow and functional/state/recovery assertions. WebKit remains no-capture.
+- `pr51-c37-controls-final.log`:18 labelled cases pass across Chromium/Firefox/WebKit × planner/inventory/progression ×100/200%text at320px. The checks exercise visible native selection/synthetic profile export, and actual open/close only where such a disclosure exists. This addresses the previous requested open-control evidence without inventing a planner disclosure.
+
+These are inspected implementation-owner receipts, not independent reruns. They establish the final local repair's evidence separately from the failed candidates. The final CSS has not yet been certified by exact revised-head remote CI in this review; earlier green checks on8ece do not substitute for that. No production/test code was changed by this reviewer and no merge is authorized.
