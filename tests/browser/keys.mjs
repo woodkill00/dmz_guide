@@ -105,6 +105,9 @@ export async function runKeysTests({ browser, base, localImages = false }) {
       .first()
       .click();
     assert.equal(await page.locator("h1").innerText(), "Hospital Chemical Lab");
+    await page
+      .getByRole("heading", { name: "This key is needed to reach" })
+      .waitFor();
     assert.equal(
       await page
         .getByRole("heading", { name: "This key is needed to reach" })
