@@ -23,13 +23,19 @@ export default defineConfig(({ mode }) => ({
       name: "prepaint-shell-preferences",
       configureServer(server) {
         server.middlewares.use((req, res, next) => {
-          if (req.url?.split("?")[0] !== "/assets/shell-preferences.js") return next();
+          if (req.url?.split("?")[0] !== `${unified ? "/map" : ""}/assets/shell-preferences.js`) return next();
           res.setHeader("Content-Type", "text/javascript; charset=utf-8");
           res.end(shellPreferences());
         });
       },
       generateBundle() {
         this.emitFile({ type: "asset", fileName: "assets/shell-preferences.js", source: shellPreferences() });
+      },
+      transformIndexHtml: {
+        order: "post",
+        handler(html) {
+          return html.replace("<head>", `<head><script src="${unified ? "/map" : ""}/assets/shell-preferences.js"></script>`);
+        },
       },
     },
     {
@@ -77,7 +83,6 @@ export default defineConfig(({ mode }) => ({
               /((?:href|src)="|(?:href|src)=')\/(?!\/|src\/|@fs\/|local-services\/)([^"']*)/g,
               (_, a, b) => a + "/map/" + b,
             );
-          html = html.replace("<head>", `<head><script src="${unified ? "/map" : ""}/assets/shell-preferences.js"></script>`);
           html = html.replace(
             /<body\b[^>]*>/,
             (body) =>
