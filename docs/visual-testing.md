@@ -1,5 +1,7 @@
 # Visual and interaction checks
 
+CI runs the quick visual and navigation commands in a separate two-OS `visual-navigation-acceptance` matrix, parallel to the original browser suite. Each retains its 45-minute job limit. The existing runtime aggregate requires successful core, browser, Studio and visual/navigation results; failed, cancelled, skipped or missing suites fail the gate. Visual reports and screenshots remain in their explicit synthetic artifact paths.
+
 Use Node22.x or24.x and the existing Playwright installation. Build once, then keep source/build output unchanged while tests run:
 
 ```powershell

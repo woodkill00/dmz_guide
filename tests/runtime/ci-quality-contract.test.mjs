@@ -3,7 +3,12 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { assertSuiteResults } from "../../scripts/ci-suite-gate.mjs";
 
-const names = ["runtime-core", "browser-acceptance", "studio-acceptance"];
+const names = [
+  "runtime-core",
+  "browser-acceptance",
+  "studio-acceptance",
+  "visual-navigation-acceptance",
+];
 const success = () =>
   Object.fromEntries(names.map((n) => [n, { result: "success" }]));
 test("111 aggregate rejects every non-success dependency and malformed/missing results", () => {
@@ -21,9 +26,14 @@ test("111 aggregate rejects every non-success dependency and malformed/missing r
     { ...success(), extra: { result: "success" } },
   ])
     assert.throws(() => assertSuiteResults(value));
-  const missing = success();
-  delete missing["runtime-core"];
-  assert.throws(() => assertSuiteResults(missing));
+  for (const name of names) {
+    const missing = success();
+    delete missing[name];
+    assert.throws(
+      () => assertSuiteResults(missing),
+      `${name} cannot be omitted`,
+    );
+  }
 });
 
 test("111 workflow isolates suite budgets while retaining pinned coverage and fail-closed names", async () => {
@@ -69,12 +79,34 @@ test("111 workflow isolates suite budgets while retaining pinned coverage and fa
     !core.includes("run: npm run test:browser\n") &&
       !core.includes("run: npm run test:studio\n"),
   );
+  const visual = sections.get("visual-navigation-acceptance");
+  for (const command of [
+    "npm run test:visual",
+    "npm run test:visual -- --engine=firefox",
+    "npm run test:sidebar:maps",
+    "npm run test:sidebar:cleanup",
+    "npm run test:map:tools",
+    "npm run test:sidebar:search",
+    "npm run test:sidebar:sections",
+    "npm run test:sidebar:entry",
+    "npm run test:weapons:stability",
+  ]) {
+    assert.ok(visual.includes(`run: ${command}\n`), command);
+    assert.ok(
+      !browser.includes(`run: ${command}\n`),
+      `${command} has one owner`,
+    );
+  }
+  assert.match(visual, /include-hidden-files: true/);
+  assert.match(visual, /name: visual-browser-evidence-/);
+  assert.match(visual, /name: visual-transition-/);
+  assert.ok(visual.includes("tools/hajin-map/.local/122-tool-menu.json"));
   const gate = sections.get("runtime-checks");
   assert.match(gate, /name: runtime-checks \(\$\{\{ matrix.os \}\}\)/);
   assert.match(gate, /if: \$\{\{ always\(\) \}\}/);
   assert.match(
     gate,
-    /needs: \[runtime-core, browser-acceptance, studio-acceptance\]/,
+    /needs: \[runtime-core, browser-acceptance, studio-acceptance, visual-navigation-acceptance\]/,
   );
   assert.match(gate, /DMZ_SUITE_RESULTS: \$\{\{ toJSON\(needs\) \}\}/);
   assert.match(gate, /run: node scripts\/ci-suite-gate.mjs/);

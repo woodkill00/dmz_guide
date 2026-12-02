@@ -19,6 +19,7 @@ export async function runArmoryTests({
       1,
     );
     await page.locator('[data-weapon-context="han-86"]').click();
+    await page.waitForURL((url) => url.pathname === "/armory/han-86/");
     await page.waitForSelector('main[data-armory-ready="true"]');
     assert.equal(new URL(page.url()).pathname, "/armory/han-86/");
     await page.locator('.weapon-workspace-tabs a[href="#reference"]').click();
@@ -45,6 +46,7 @@ export async function runArmoryTests({
     await page
       .getByRole("link", { name: "Open catalog record", exact: true })
       .click();
+    await page.waitForURL((url) => url.pathname === "/items/mw4--han-86/");
     assert.equal(new URL(page.url()).pathname, "/items/mw4--han-86/");
     assert.match(await page.locator("main").innerText(), /740/);
     let layouts = 0;
@@ -107,6 +109,7 @@ export async function runArmoryTests({
         if (!(await p.locator(".weapon-picker").evaluate((node) => node.open)))
           await p.locator(".weapon-picker > summary").click();
       await p.locator('[data-weapon-context="han-86"]').click();
+      await p.waitForURL((url) => url.pathname === "/armory/han-86/");
       assert.equal(new URL(p.url()).pathname, "/armory/han-86/");
       await p.locator("#weapon-intel").scrollIntoViewIfNeeded();
       assert.match(

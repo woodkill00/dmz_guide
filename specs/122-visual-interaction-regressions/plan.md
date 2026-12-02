@@ -12,6 +12,10 @@ Existing Node/Playwright/static build; no dependency or player schema. Constitut
 
 Risks: profile multiplication; use named selected profiles and honest denominators. Lazy data legitimately changes content: test shell/unrelated anchors and actual semantic readiness. Frame geometry cannot certify every compositor/pixel flash; distinguish human visual review. No-JS mobile fallback is a design gate. Runtime crashes remain failed/unavailable evidence.
 
+## Merge-verification scheduling and readiness
+
+C39 separates the nine additive visual/navigation commands into a parallel two-OS job after the combined Windows job passed its main browser suite but exhausted its45-minute budget during the final touch check. Original browser commands and budgets remain; visual evidence moves with its owner. The existing aggregate explicitly requires all four suites and rejects missing or unsuccessful results. C40 awaits exact native navigation/load readiness before the original weapon geometry checks; it retains all48real resize cases and default timeouts, rather than substituting fixed viewports or suppressing driver errors. Exact-head CI remains required before merge.
+
 
 
 ## Left-menu entry repair
