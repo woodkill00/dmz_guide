@@ -29,6 +29,7 @@ test("saved preview uses validated local IDs, saved revision and eager media", (
     (m) => m[0],
   );
   assert.deepEqual(scripts, [
+    '<script src="/assets/src/client/shell-preferences.js"></script>',
     '<script type="module" src="/assets/src/client/navigation-menu-entry.mjs"></script>',
   ]);
   assert.doesNotMatch(html, /src="\/assets\/bundled|Open planner/);

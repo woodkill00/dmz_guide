@@ -64,6 +64,7 @@ try {
       for (const set of ["hajin", "x01"]) {
         await page.goto(directory);
         await page.locator(`#${set}-page-1 h4 a`).click();
+        await page.waitForURL((url) => url.pathname === `/missions/${set}/1/`);
         assert.equal(new URL(page.url()).pathname, `/missions/${set}/1/`);
         assert.equal(
           await page.locator("main h1").innerText(),
@@ -144,7 +145,11 @@ try {
       }
       await page.goto(directory);
       await page.locator("#hajin-page-1 h4 a").click();
+      await page.waitForURL((url) => url.pathname === "/missions/hajin/1/");
       await page.getByRole("link", { name: "Gear Up", exact: true }).click();
+      await page.waitForURL(
+        (url) => url.pathname === "/objectives/mw4--order-gear-up/",
+      );
       assert.equal(
         new URL(page.url()).pathname,
         "/objectives/mw4--order-gear-up/",

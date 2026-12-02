@@ -312,7 +312,7 @@
   }
   .quick-tracker .profile-toolbar label {
     flex-basis: 100%;
-    flex-wrap: wrap;
+    display: block;
   }
   .quick-tracker .profile-toolbar select {
     width: 100%;

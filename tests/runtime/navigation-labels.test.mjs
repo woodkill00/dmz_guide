@@ -33,7 +33,7 @@ test("navigation query/hash context is merged without dropping existing paramete
     }).includes("private%3Anever"),
   );
 });
-test("Track/Progression labels retain original destinations, anchors and identities", () => {
+test("Track labels and breadcrumbs use the registered sidebar destination", () => {
   const nav = renderMainNavigation({
     page: "inventory",
     packId: "fixture:pack",
@@ -42,17 +42,13 @@ test("Track/Progression labels retain original destinations, anchors and identit
     nav,
     /data-feature-id="planner"[^>]*>[^]*?sidebar-root-label">Track<\/span>/,
   );
-  assert.match(nav, /data-sidebar-branch="orders.orders"/);
+  assert(!nav.includes('data-sidebar-branch="orders.orders"'));
+  assert.match(nav, /data-feature-id="progression"/);
+  assert.match(nav, /data-sidebar-orders/);
   assert.match(nav, /data-sidebar-section="track"/);
   assert.ok(!nav.includes(">Prepare</a>"));
-  assert.match(
-    renderBreadcrumbs("inventory"),
-    /href="\/features\/#prepare">Track/,
-  );
-  assert.match(
-    renderBreadcrumbs("progression"),
-    /href="\/features\/#track">Progression/,
-  );
+  assert.match(renderBreadcrumbs("inventory"), /href="\/planner\/">Track/);
+  assert.match(renderBreadcrumbs("progression"), /href="\/missions\/">Orders/);
 });
 test("display-label edits leave hrefs and feature identities invariant across surfaces", () => {
   const edited = structuredClone(navigationConfig);

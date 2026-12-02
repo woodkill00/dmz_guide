@@ -9,21 +9,24 @@ mountLayoutSystem(document);
 const pack =
   document.body.dataset.navPack ||
   new URL(location.href).searchParams.get("pack");
-if (pack && pack.length <= 100 && ID.test(pack)) {
-  for (const anchor of document.querySelectorAll(
-    ".site-nav a[href], .site-header .brand, [data-workspace-link]",
-  )) {
-    const target = new URL(anchor.href, location.href);
-    if (
-      target.origin !== location.origin ||
-      target.pathname.startsWith("/map/") ||
-      target.pathname.startsWith("/local-services/")
-    )
-      continue;
-    target.searchParams.set("pack", pack);
-    anchor.href = target.href;
+export function applyNavigationPack(pack, root = document) {
+  if (pack && pack.length <= 100 && ID.test(pack)) {
+    for (const anchor of root.querySelectorAll(
+      ".site-nav a[href], .site-header .brand, [data-workspace-link]",
+    )) {
+      const target = new URL(anchor.href, location.href);
+      if (
+        target.origin !== location.origin ||
+        target.pathname.startsWith("/map/") ||
+        target.pathname.startsWith("/local-services/")
+      )
+        continue;
+      target.searchParams.set("pack", pack);
+      anchor.href = target.href;
+    }
   }
 }
+applyNavigationPack(pack);
 
 if (document.body.dataset.page) rememberFeature(document.body.dataset.page);
 document.addEventListener("keydown", (event) => {

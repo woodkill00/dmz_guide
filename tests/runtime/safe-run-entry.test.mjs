@@ -21,12 +21,13 @@ test("modern Home gives the existing Safe Run map a native quick link without re
     else process.env.DMZ_UI_VARIANT = previous;
   }
 });
-test("companion startup page provides separate explicit native Main Map and Safe Run links", () => {
+test("map administration retains generated native Hajin and Safe Run links and separate storage guidance", () => {
   const html = renderMapWorkspace();
-  assert.match(
-    html,
-    /href="\/map\/safes\.html" target="_blank" rel="noopener noreferrer">Open Safe Run map/,
-  );
-  assert.ok(html.includes("Open local map workspace"));
+  for (const id of ["hajin-map", "safe-runs", "loot-runs"]) {
+    const url = featureURL(features.find((f) => f.id === id));
+    assert.ok(html.includes(`data-feature-id="${id}" href="${url}"`));
+  }
+  assert.ok(html.includes("npm run local"));
+  assert.ok(html.includes("Guide and map backups use separate formats"));
   assert.ok(html.includes("do not automatically synchronize"));
 });

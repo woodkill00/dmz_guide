@@ -1420,6 +1420,12 @@ function tabs() {
       replaceWeaponEntry(entry.href);
       return;
     }
+    // Old tracker bookmarks used this fragment before Weapons became a directory.
+    if (location.hash === "#acquisition") {
+      const canonical = new URL(location.href);
+      canonical.hash = "";
+      history.replaceState(history.state, "", canonical.href);
+    }
   }
   const id = location.hash.slice(1),
     target = weaponContext?.directory
@@ -1436,6 +1442,10 @@ function tabs() {
             )
           ? id
           : "compare";
+  if (weaponContext && !weaponContext.directory) {
+    document.documentElement.dataset.weaponSection = target;
+    document.querySelector(".weapon-workspace").dataset.weaponSection = target;
+  }
   document.querySelectorAll("[data-workbench-panel]").forEach((n) => {
     n.hidden = n.id !== target;
   });
@@ -1444,8 +1454,11 @@ function tabs() {
     else a.removeAttribute("aria-current");
   });
   if (weaponContext && !weaponContext.directory) {
-    for (const link of document.querySelectorAll("[data-weapon-context]"))
-      link.hash = target;
+    for (const link of document.querySelectorAll("[data-weapon-context]")) {
+      if (link.dataset.weaponContext === weaponContext.weapon)
+        link.href = location.href;
+      else link.hash = target === "acquisition" ? "" : target;
+    }
     const entry = resolveWeaponEntry(
       location.href,
       acquisitionWeapons.map((w) => w.id),

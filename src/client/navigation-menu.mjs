@@ -1,11 +1,45 @@
 import { setupSiteTools } from "./site-tools.mjs";
 import { features, navigationConfig } from "../ui/feature-registry.mjs";
 import { featureHub, featureLabel } from "../ui/workspace-shell.mjs";
+const selfLinkRoots = new WeakSet();
+export function isCurrentNavigation(event, link, currentURL) {
+  if (
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.ctrlKey ||
+    event.metaKey ||
+    event.shiftKey ||
+    event.altKey ||
+    link.hasAttribute("download") ||
+    (link.target && link.target !== "_self")
+  )
+    return false;
+  try {
+    return new URL(link.href, currentURL).href === currentURL;
+  } catch {
+    return false;
+  }
+}
 // Native disclosures remain navigation, not application menus. No private state.
 export function setupNavigationMenu(
   root = document,
   navigation = navigationConfig,
 ) {
+  const view = root.defaultView || root.ownerDocument?.defaultView;
+  if (view && !selfLinkRoots.has(root)) {
+    selfLinkRoots.add(root);
+    root.addEventListener("click", (event) => {
+      const link = event.target.closest?.(
+        '.site-nav [data-feature-id="armory"], [data-tracker-feature="armory-workbench"], [data-weapon-context]',
+      );
+      if (link && isCurrentNavigation(event, link, view.location.href)) {
+        event.preventDefault();
+        link.dispatchEvent(
+          new view.CustomEvent("dmz-current-navigation", { bubbles: true }),
+        );
+      }
+    });
+  }
   setupSiteTools(root);
   // Older running companion servers can retain HTML templates; apply the same
   // display configuration by stable feature IDs without restarting a session.

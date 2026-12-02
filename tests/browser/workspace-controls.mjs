@@ -8,6 +8,12 @@ export async function revealNavigationTarget(
   const sidebar = await page
     .locator('.site-nav[data-navigation-presentation="sidebar"]')
     .count();
+  if (sidebar && native) {
+    const toggle = page.locator("#sidebar-native-toggle");
+    const label = page.locator('label[for="sidebar-native-toggle"]');
+    if ((await label.isVisible()) && !(await toggle.isChecked()))
+      await label.click();
+  }
   if (sidebar && !native) {
     await page.waitForSelector('html[data-sidebar="ready"]', {
       state: "attached",

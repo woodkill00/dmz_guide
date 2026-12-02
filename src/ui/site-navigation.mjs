@@ -1,6 +1,12 @@
 import { renderWorkspaceTools } from "./site-tools.mjs";
 import { renderSidebar } from "./sidebar-navigation-view.mjs";
 import {
+  sidebarModel,
+  sidebarSection,
+  isSidebarFeature,
+  navigationFeatureGroup,
+} from "../domain/sidebar-navigation.mjs";
+import {
   navigationConfig,
   navigationGroup,
   validateNavigationConfig,
@@ -15,15 +21,7 @@ import {
 } from "./feature-registry.mjs";
 // Stable compatibility identities remain available to saved shortcuts and the
 // feature directory, but the navigation exposes one weapon workspace entry.
-const features = registeredFeatures.filter(
-  (f) =>
-    ![
-      "weapons",
-      "armory-workbench",
-      "weapon-acquisition",
-      "weapon-camos",
-    ].includes(f.id),
-);
+const features = registeredFeatures;
 const e = (v) =>
   String(v ?? "").replace(
     /[&<>"']/g,
@@ -129,6 +127,7 @@ export function renderMainNavigation({
           ]
             .filter(
               (f) =>
+                isSidebarFeature(f.id, navigation.sidebar) &&
                 featureHub(f) === group.key &&
                 !navigation.modernPrimary.includes(f.id) &&
                 f.id !== "search",
@@ -156,7 +155,12 @@ export function renderMainNavigation({
           ...features,
           ...additional,
         ]
-          .filter((f) => f.group === group && !primary.includes(f.id))
+          .filter(
+            (f) =>
+              isSidebarFeature(f.id, navigation.sidebar) &&
+              navigationFeatureGroup(f, navigation.sidebar) === group &&
+              !primary.includes(f.id),
+          )
           .map((f) => link(f))
           .join("")}</section>`,
     )
@@ -170,6 +174,46 @@ export function renderBreadcrumbs(
   navigation = navigationConfig,
 ) {
   const f = featureForPage(page);
+  const overrides = typeof process !== "undefined" ? process.env : {};
+  if (
+    page !== "home" &&
+    overrides.DMZ_NAVIGATION_VARIANT !== "legacy" &&
+    overrides.DMZ_UI_VARIANT !== "legacy"
+  ) {
+    const model = sidebarModel(registeredFeatures, navigation.sidebar);
+    const section = model.sections.find(
+      (s) => s.id === sidebarSection(f?.id || page),
+    );
+    if (section) {
+      let canonical = f?.id;
+      while (model.config.aliases[canonical])
+        canonical = model.config.aliases[canonical];
+      const currentLabel =
+        title ||
+        (canonical === section.feature.id
+          ? section.label
+          : f && featureLabel(f, navigation)) ||
+        "Details";
+      const crumbs = [
+        `<a href="${e(featureURL(registeredFeatures.find((entry) => entry.id === "home")))}">Home</a>`,
+      ];
+      if (section.feature.id !== canonical || currentLabel !== section.label)
+        crumbs.push(
+          `<a href="${e(featureURL(section.feature))}">${e(section.label)}</a>`,
+        );
+      if (
+        f &&
+        canonical !== section.feature.id &&
+        title &&
+        title !== featureLabel(f, navigation)
+      )
+        crumbs.push(
+          `<a href="${e(featureURL(f))}">${e(featureLabel(f, navigation))}</a>`,
+        );
+      crumbs.push(`<span aria-current="page">${e(currentLabel)}</span>`);
+      return `<nav class="breadcrumbs" aria-label="Breadcrumb">${crumbs.join('<span aria-hidden="true">/</span>')}</nav>`;
+    }
+  }
   if (
     [
       "armory",

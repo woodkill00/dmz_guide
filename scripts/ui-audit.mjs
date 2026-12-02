@@ -223,6 +223,18 @@ else {
       "utf8",
     ),
   );
+  Object.assign(
+    additions,
+    JSON.parse(
+      await fs.readFile(
+        path.join(
+          root,
+          "specs/122-visual-interaction-regressions/css-budgets.json",
+        ),
+        "utf8",
+      ),
+    ),
+  );
   summary.cssBudget = assertStylesheetBudgets(
     sheets,
     budgets.cssSourceBytesMaximum,

@@ -25,7 +25,7 @@ export const navigationConfig = {
   trackerTabs: [
     { id: "inventory", label: "Inventory" },
     { id: "track-items", label: "Items" },
-    { id: "armory-workbench", label: "Weapons", hash: "acquisition" },
+    { id: "armory-workbench", label: "Weapons" },
     { id: "upgrades", label: "Upgrades" },
     { id: "needed", label: "Needed" },
     { id: "quick-collect", label: "Quick collect" },
@@ -36,7 +36,7 @@ export const navigationConfig = {
     "hajin-map",
     "dmz-guide",
     "dmz-fob",
-    "dmz-weapons",
+    "armory",
     "missions",
   ],
   hubs: [
@@ -47,7 +47,10 @@ export const navigationConfig = {
     { key: "Tools", label: "Tools" },
   ],
   featureLabels: {
-    "hajin-map": "Map",
+    "hajin-map": "Hajin",
+    "x01-map": "X01",
+    "safe-runs": "Safe Run Map",
+    "loot-runs": "Loot Run Map",
     missions: "Orders",
     "tool-missions": "Map mission tracker",
     settings: "Guide profiles & backups",
@@ -60,6 +63,10 @@ export const navigationConfig = {
     armory: "Weapons",
     "armory-workbench": "Weapons",
     recipes: "Crafting recipes",
+    "map-workspace": "Map administration",
+    items: "Item reference",
+    "dmz-fob": "FOB overview",
+    "workspace-backup": "Backup & recovery",
   },
 };
 export function validateNavigationConfig(config) {
@@ -209,9 +216,16 @@ const rows = [
     "Local map workspace",
     "Map",
     "/map-workspace/",
-    "Start and understand the companion",
+    "Map administration: sources, roads, backups and local setup",
   ],
   ["planner", "Planner", "Prepare", "/planner/", "Plan collection goals"],
+  [
+    "run-plan",
+    "Plan next run",
+    "Prepare",
+    "/run-plan/",
+    "Plan a deployment from saved goals and collection needs",
+  ],
   ["inventory", "Inventory", "Prepare", "/inventory/", "Record held items"],
   [
     "collection",

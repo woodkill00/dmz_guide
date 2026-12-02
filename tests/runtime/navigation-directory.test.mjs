@@ -1,6 +1,31 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { renderBreadcrumbs } from "../../src/ui/site-navigation.mjs";
+import { navigationConfig } from "../../src/ui/navigation-config.mjs";
+test("122 Keys breadcrumbs agree with the sidebar Reference destination", () => {
+  const html = renderBreadcrumbs("keys");
+  assert.match(html, /href="\/dmz-guide\/">Reference<\/a>/);
+  assert.doesNotMatch(html, />Track<\/a>/);
+  const renamed = structuredClone(navigationConfig);
+  renamed.sidebar.sections.find((s) => s.id === "reference").label = "Library";
+  assert.match(
+    renderBreadcrumbs("keys", "", renamed),
+    /href="\/dmz-guide\/">Library<\/a>/,
+  );
+});
 import { fixtureCatalog } from "../helpers/catalog.mjs";
+test("122 weapon aliases do not repeat the Weapons root or retired workbench label", () => {
+  const root = renderBreadcrumbs("armory-workbench", "Weapons");
+  assert.equal((root.match(/>Weapons</g) || []).length, 1);
+  assert.doesNotMatch(root, /Armory workbench/);
+  assert.match(
+    renderBreadcrumbs("armory-workbench", "Han 86"),
+    /href="\/armory\/">Weapons<\/a>.*>Han 86</,
+  );
+  const camos = renderBreadcrumbs("weapon-camos", "Weapon camos");
+  assert.match(camos, /href="\/armory\/">Weapons<\/a>/);
+  assert.equal((camos.match(/>Weapon camos</g) || []).length, 1);
+});
 import {
   allRecords,
   renderCatalog,
@@ -138,7 +163,9 @@ test("033 FR-004: intermediary navigation carries only a bounded pack to same-or
   const source = readFileSync(
     new URL("../../src/client/navigation.mjs", import.meta.url),
     "utf8",
-  ).replace(/^import .*?;\r?\n/gms, "");
+  )
+    .replace(/^import .*?;\r?\n/gms, "")
+    .replace(/^export\s+/gm, "");
   const run = (search, owningPack = "") => {
     const anchors = [{ href: "https://guide.test/items/" }, { href: "/map/" }];
     vm.runInNewContext(source, {

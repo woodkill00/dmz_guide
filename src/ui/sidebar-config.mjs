@@ -1,3 +1,4 @@
+import mapDestinations from "./map-destinations.json" with { type: "json" };
 // Stable navigation identities; URLs remain with featureURL.
 export const sidebarConfig = {
   sections: [
@@ -47,23 +48,23 @@ export const sidebarConfig = {
   groups: [
     {
       id: "collection",
-      label: "Collect & inventory",
+      label: "Daily tracking",
       section: "track",
+      direct: true,
       featureIds: [
+        "inventory",
         "track-items",
-        "field-desk",
         "quick-collect",
         "needed",
-        "inventory",
-        "collection",
-        "tool-collections",
+        "upgrades",
+        "boss-checklist",
       ],
     },
     {
       id: "upgrades-crafting",
-      label: "Upgrades & crafting",
+      label: "Crafting",
       section: "track",
-      featureIds: ["x01-printer", "x01-printer-run", "upgrades", "recipes"],
+      featureIds: ["recipes", "x01-printer", "x01-printer-run"],
     },
     {
       id: "content-editors",
@@ -73,24 +74,31 @@ export const sidebarConfig = {
     },
     {
       id: "database",
-      label: "Database",
+      label: "Reference",
       section: "reference",
+      direct: true,
       featureIds: [
         "dmz-guide",
-        "maps",
-        "keys",
-        "catalog",
         "items",
+        "keys",
         "guides",
+        "catalog",
+        "maps",
         "local",
         "tool-reference-library",
       ],
     },
     {
       id: "overview",
-      label: "Overview",
+      label: "Planning",
       section: "track",
-      featureIds: ["dmz-fob", "planner"],
+      featureIds: [
+        "planner",
+        "run-plan",
+        "field-desk",
+        "collection",
+        "dmz-fob",
+      ],
     },
     {
       id: "weapons",
@@ -117,15 +125,21 @@ export const sidebarConfig = {
       id: "maps",
       label: "Maps",
       section: "maps",
-      featureIds: ["hajin-map", "x01-map", "safe-runs", "loot-runs"],
+      direct: true,
+      includeRoot: true,
+      featureIds: [
+        "hajin-map",
+        "x01-map",
+        "safe-runs",
+        "loot-runs",
+        "map-help",
+      ],
     },
     {
       id: "workspace",
       label: "Workspace",
       section: "maps",
       featureIds: [
-        "map-workspace",
-        "map-help",
         "tool-planner",
         "tool-map",
         "tool-explore",
@@ -139,6 +153,7 @@ export const sidebarConfig = {
       id: "orders",
       label: "Progression",
       section: "orders",
+      direct: true,
       featureIds: ["missions", "progression", "tool-missions"],
     },
     {
@@ -164,6 +179,7 @@ export const sidebarConfig = {
       id: "profiles-backups",
       label: "Profiles & backups",
       section: "manage",
+      direct: true,
       featureIds: [
         "settings",
         "workspace-backup",
@@ -178,6 +194,7 @@ export const sidebarConfig = {
       id: "help",
       label: "Help & information",
       section: "manage",
+      direct: true,
       featureIds: ["community", "help", "sitemap", "features"],
     },
     {
@@ -206,7 +223,7 @@ export const sidebarConfig = {
       label: "Bosses & sessions",
       section: "track",
       featureIds: [
-        "boss-checklist",
+        "tool-collections",
         "tool-journal",
         "tool-match-mode",
         "tool-session-playback",
@@ -227,6 +244,21 @@ export const sidebarConfig = {
         "tool-route-suggestions",
       ],
     },
+    {
+      id: "map-administration",
+      label: "Map administration",
+      section: "manage",
+      direct: true,
+      featureIds: ["map-workspace"],
+    },
+  ],
+  sidebarHidden: [
+    "catalog",
+    "maps",
+    "community",
+    ...[...mapDestinations.tools, ...mapDestinations.planner]
+      .filter(([id]) => id !== "boss-checklist")
+      .map(([id]) => "tool-" + id),
   ],
   aliases: {
     "dmz-weapons": "armory",

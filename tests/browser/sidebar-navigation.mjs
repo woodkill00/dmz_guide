@@ -49,6 +49,22 @@ export async function runSidebarTests({
     const r = await page.goto(base + path);
     assert(r.ok(), path);
     await page.waitForSelector('html[data-sidebar="ready"]');
+    // Measure the loaded page's toggle, not an overlapping catalog/table build.
+    await page.waitForFunction(
+      () => !document.querySelector('main[aria-busy="true"]'),
+    );
+    if (await page.locator('script[src$="/armory-workbench.mjs"]').count())
+      await page.waitForSelector(
+        'main[data-armory-ready="true"][data-armory-busy="false"]',
+      );
+    if (path === "/" && (await page.locator("#hub-progress").count()))
+      await page.waitForFunction(
+        () =>
+          document.querySelector("#hub-pack")?.value &&
+          /^(Saved locally|No saved profile|Saved profile uses)/.test(
+            document.querySelector("#hub-progress")?.textContent || "",
+          ),
+      );
     if (path.startsWith("/map/")) {
       await page
         .locator(".leaflet-container")
@@ -299,8 +315,16 @@ export async function runSidebarTests({
       await nav
         .locator('[aria-current="page"]')
         .getAttribute("data-feature-id"),
-      "tool-routes",
+      "hajin-map",
     );
+    assert.equal(
+      await nav.locator('[data-feature-id="tool-routes"]').count(),
+      0,
+      "Map-local tools are absent from the global menu",
+    );
+    await page
+      .locator('#workspace-dialog[data-ui-tool-target="routes"]')
+      .waitFor({ state: "visible" });
 
     await navigate("/recipes/x01/run/");
     await page.evaluate(() => {

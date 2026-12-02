@@ -2717,12 +2717,12 @@ export function mountWorkspace(
       if(dirty||(detailActive&&!usabilityDetail)||processing||interactionLocks||unsaved||pendingVisibility)throw new Error('Save or cancel your current draft before opening another tool.');
       captureCleanView();
       currentTool=target;dialog.dataset.uiToolTarget=target;
-      if(destination.plannerSection){plannerUI!.open(destination.plannerSection);const heading=body.querySelector<HTMLElement>('h3');if(heading){heading.tabIndex=-1;heading.focus();}return true;}
+      if(destination.plannerSection){plannerUI!.open(destination.plannerSection);if(paneHost)openWorkspacePane();const heading=body.querySelector<HTMLElement>('h3');if(heading){heading.tabIndex=-1;heading.focus();}return true;}
       active=destination.tab;
       if(destination.section)usabilityUI.openSection(destination.section);
       renderPanel();
       if(modern)viewCache.restore(viewTask());
-      if(!dialog.open)openWorkspacePane();
+      if(paneHost||!dialog.open)openWorkspacePane();
       const focus=destination.focus?body.querySelector<HTMLElement>('#'+destination.focus):nav.querySelector<HTMLElement>(`[data-tab="${active}"]`);
       focus?.focus();
       if(destination.focus)focus?.scrollIntoView({block:'center'});

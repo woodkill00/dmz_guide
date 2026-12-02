@@ -19,5 +19,8 @@
   "src/client/sidebar-navigation.mjs",
   "src/domain/sidebar-navigation.mjs",
   "src/ui/sidebar-config.mjs",
-  "src/ui/sidebar-navigation.css"
+  "src/ui/sidebar-navigation.css",
+  "src/client/shell-preferences.js",
+  "src/ui/navigation-shell.css",
+  "src/ui/responsive-repairs.css"
 ]

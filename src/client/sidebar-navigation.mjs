@@ -1,5 +1,6 @@
 import {
   readSidebarBranches,
+  readSidebarHandoff,
   sidebarBranches,
   mergeSidebarBranch,
 } from "../domain/sidebar-navigation.mjs";
@@ -11,6 +12,30 @@ export function mountSidebar(
 ) {
   const nav = root.querySelector('[data-navigation-presentation="sidebar"]');
   if (!nav || mounted.has(root)) return mounted.get(root) || (() => {});
+  const scroller = nav.querySelector(".sidebar-scroll");
+  const saveScroll = () => {
+    if (!scroller?.getClientRects().length) return;
+    try {
+      win.sessionStorage.setItem(
+        "dmz-sidebar-scroll-v1",
+        String(Math.min(999999, Math.max(0, Math.round(scroller.scrollTop)))),
+      );
+    } catch {
+      /* View state must not block navigation. */
+    }
+  };
+  const restoreScroll = () => {
+    try {
+      const raw = win.sessionStorage.getItem("dmz-sidebar-scroll-v1");
+      if (raw !== null && /^\d{1,6}$/.test(raw))
+        scroller.scrollTop = Number(raw);
+    } catch {
+      /* Optional per-tab view preference. */
+    }
+  };
+  const nativeToggle = root.querySelector("[data-sidebar-native]");
+  const nativeWasOpen = nativeToggle?.checked === true;
+  const nativeScrollTop = scroller?.scrollTop || 0;
   const win = root.defaultView,
     html = root.documentElement,
     events = new AbortController(),
@@ -27,6 +52,31 @@ export function mountSidebar(
   } catch {
     writable = false;
   }
+  let handoff = null;
+  try {
+    handoff = readSidebarHandoff(
+      win.sessionStorage.getItem("dmz-sidebar-navigation-v1"),
+      win.location.pathname + win.location.search,
+    );
+    win.sessionStorage.removeItem("dmz-sidebar-navigation-v1");
+  } catch {
+    /* Optional one-shot view state; stored branch preferences stay intact. */
+  }
+  const transferred = handoff && new Set(handoff.openSections);
+  let restoringHandoff = true,
+    transferredOrders = transferred;
+  if (transferred && nav.dataset.sidebarTouched)
+    for (const branch of branches()) {
+      if (branch.open) transferred.add(branch.dataset.sidebarBranch);
+      else transferred.delete(branch.dataset.sidebarBranch);
+    }
+  const discardHandoff = () => {
+    handoff = null;
+    transferredOrders = null;
+    nav
+      .querySelector("[data-sidebar-orders]")
+      ?.style.removeProperty("min-block-size");
+  };
   const appliedPreferences = new Set(manual);
   let pendingPreferences = null;
   const notice = nav.querySelector("[data-sidebar-notice]");
@@ -53,12 +103,16 @@ export function mountSidebar(
           d.dataset.sidebarBranch ===
             nav.querySelector('[data-sidebar-active="true"]')?.dataset
               .sidebarSection);
-      d.open = manual.includes(d.dataset.sidebarBranch) || active;
+      d.open =
+        initial && restoringHandoff && transferred
+          ? transferred.has(d.dataset.sidebarBranch)
+          : manual.includes(d.dataset.sidebarBranch) || active;
       d.dataset.sidebarApplied = String(d.open);
     }
     applying = false;
   };
   const reconcile = (next) => {
+    discardHandoff();
     let deferred = false;
     applying = true;
     for (const d of branches()) {
@@ -93,6 +147,7 @@ export function mountSidebar(
   );
   const filter = nav.querySelector("[data-sidebar-filter]");
   filter.parentElement.hidden = false;
+  filter.disabled = false;
   const resetNav = nav.querySelector("[data-sidebar-reset]");
   resetNav.hidden = false;
   const placeholder = root.createComment("Sidebar home");
@@ -144,9 +199,9 @@ export function mountSidebar(
     html.dataset.sidebarCollapsed = String(getCollapsed());
     nav.dataset.sidebarCollapsed = String(getCollapsed());
     nav.dataset.sidebarMobile = String(mobile.matches);
-    const padding = "var(--sidebar-content-inset)";
-    if (root.body.style.paddingInlineStart !== padding)
-      root.body.style.paddingInlineStart = padding;
+    // CSS owns the responsive, non-inherited body inset, including before matchMedia fires.
+    if (root.body.style.paddingInlineStart)
+      root.body.style.paddingInlineStart = "";
     html.dataset.sidebarMobile = String(mobile.matches);
     schedule();
   };
@@ -162,11 +217,12 @@ export function mountSidebar(
     paintLabels();
   };
   const dismiss = () => {
+    saveScroll();
     if (dialog.open) dialog.close();
     restore();
     toggle.focus({ preventScroll: true });
   };
-  const open = () => {
+  const open = (nativeScroll) => {
     priorOverflow = root.body.style.overflow;
     root.body.style.overflow = "hidden";
     dialog.append(nav);
@@ -174,6 +230,8 @@ export function mountSidebar(
     html.dataset.sidebarDrawer = "true";
     dialog.showModal();
     paintLabels();
+    if (typeof nativeScroll === "number") scroller.scrollTop = nativeScroll;
+    else restoreScroll();
     close.focus({ preventScroll: true });
   };
   toggle.addEventListener(
@@ -252,10 +310,67 @@ export function mountSidebar(
     "click",
     (event) => {
       const a = event.target.closest("a[href]");
+      if (a) saveScroll();
+      if (
+        a &&
+        !event.defaultPrevented &&
+        !filtering &&
+        event.button === 0 &&
+        !event.ctrlKey &&
+        !event.metaKey &&
+        !event.shiftKey &&
+        !event.altKey &&
+        !a.hasAttribute("download") &&
+        (!a.target || a.target === "_self")
+      ) {
+        try {
+          const target = new URL(a.href, win.location.href);
+          if (
+            target.origin === win.location.origin &&
+            target.pathname + target.search !==
+              win.location.pathname + win.location.search
+          ) {
+            win.sessionStorage.setItem(
+              "dmz-sidebar-navigation-v1",
+              JSON.stringify({
+                version: 1,
+                path: target.pathname + target.search,
+                openSections: branches()
+                  .filter((d) => d.open)
+                  .map((d) => d.dataset.sidebarBranch),
+                scrollTop: Math.min(
+                  999999,
+                  Math.max(0, Math.round(scroller.scrollTop)),
+                ),
+                ordersHeight: Math.min(
+                  20000,
+                  Math.max(
+                    0,
+                    Math.ceil(
+                      nav
+                        .querySelector("[data-sidebar-orders]")
+                        ?.getBoundingClientRect().height || 0,
+                    ),
+                  ),
+                ),
+              }),
+            );
+          }
+        } catch {
+          /* Invalid links or blocked storage must never block navigation. */
+        }
+      }
       if (a && dialog.open)
         win.queueMicrotask(() => {
           if (!event.defaultPrevented) dismiss();
         });
+    },
+    { signal },
+  );
+  nav.addEventListener(
+    "dmz-current-navigation",
+    () => {
+      if (dialog.open) dismiss();
     },
     { signal },
   );
@@ -319,6 +434,7 @@ export function mountSidebar(
   resetNav.addEventListener(
     "click",
     () => {
+      discardHandoff();
       manual = [];
       appliedPreferences.clear();
       pendingPreferences = null;
@@ -335,6 +451,7 @@ export function mountSidebar(
   reset.addEventListener(
     "click",
     () => {
+      discardHandoff();
       manual = [];
       appliedPreferences.clear();
       pendingPreferences = null;
@@ -464,7 +581,9 @@ export function mountSidebar(
         }
         d.append(summary, ul);
         orders.append(d);
-        d.open = manual.includes(d.dataset.sidebarBranch);
+        d.open = transferredOrders
+          ? transferredOrders.has(d.dataset.sidebarBranch)
+          : manual.includes(d.dataset.sidebarBranch);
         d.dataset.sidebarApplied = String(d.open);
       }
       if (filtering) filter.dispatchEvent(new win.Event("input"));
@@ -472,6 +591,13 @@ export function mountSidebar(
       if (epoch === ordersEpoch && error.name !== "AbortError")
         orders.textContent =
           "Page list unavailable. Open All Orders for the current catalog.";
+    } finally {
+      if (epoch === ordersEpoch && !signal.aborted) {
+        orders.style.minBlockSize = "";
+        transferredOrders = null;
+        if (handoff && !nav.dataset.sidebarTouched)
+          scroller.scrollTop = handoff.scrollTop;
+      }
     }
   };
   nav.querySelector('[data-sidebar-branch="orders"]')?.addEventListener(
@@ -513,7 +639,10 @@ export function mountSidebar(
         );
       },
     );
-    const match = candidates.find((a) => a.closest(".sidebar-tree"));
+    const match =
+      candidates.find(
+        (a) => a.closest(".sidebar-tree") && !a.querySelector(".sidebar-icon"),
+      ) || candidates.find((a) => a.closest(".sidebar-tree"));
     if (match) {
       for (const a of nav.querySelectorAll('[aria-current="page"]'))
         a.removeAttribute("aria-current");
@@ -525,10 +654,24 @@ export function mountSidebar(
   };
   win.addEventListener("hashchange", syncHash, { signal });
   win.addEventListener("popstate", syncHash, { signal });
+
   syncHash();
   apply(true);
+  if (!nav.dataset.sidebarTouched) {
+    if (handoff) scroller.scrollTop = handoff.scrollTop;
+    else restoreScroll();
+  }
   paintLabels();
   html.dataset.sidebar = "ready";
+  restoringHandoff = false;
+  if (nativeToggle) nativeToggle.checked = false;
+  if (nativeWasOpen) {
+    if (mobile.matches) open(nativeScrollTop);
+    else {
+      setCollapsed(false);
+      paintLabels();
+    }
+  }
   // Server-rendered current sections may already be open before listeners mount.
   if (nav.querySelector('[data-sidebar-branch="orders"]')?.open)
     void loadOrders();

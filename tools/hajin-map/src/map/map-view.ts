@@ -136,14 +136,9 @@ export function createMapView(
     if (keepOverview) fit();
     else
       map.setView(center, keepZoom, resizeOptions);
-    map.eachLayer((layer) => {
-      if (
-        layer instanceof L.Popup &&
-        layer.options.className === "readable-marker-popup" &&
-        !layer.getElement()?.classList.contains("ui-map-selection-source")
-      )
-        layer.update();
-    });
+    // A resize changes placement, not content. Popup.update() re-evaluates its
+    // content factory and removes/reinserts the selected controls. Leaflet's
+    // view reset positions the existing popup; clamp that same node below.
     // Leaflet can reposition after earlier resize/move listeners without resizing.
     // Clamp final popup geometry after its update, keeping the camera unchanged.
     placePopup();

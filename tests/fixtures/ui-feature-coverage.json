@@ -1,12 +1,12 @@
 {
   "source": "src/ui/feature-registry.mjs",
-  "head": "fcdd399c5bf7b3bc58a9b78a3b22269123a53c62",
+  "head": "dd47bb3d698fda96233f8f8249b2b34ccbb02c41",
   "hashes": {
-    "src/ui/feature-registry.mjs": "fabd666054ace5d126afb74f15cedfc4b949b36501f7a3b4dc37893e3af4348d",
+    "src/ui/feature-registry.mjs": "7407c63bae5236579d4e84554b0e5cc9c3222ab9fb08a1b330d5ba59838f1b48",
     "src/ui/map-destinations.json": "7eda40618c784083b520f1ad9c356fe3d284ce83a394389f9d6527beb7da85f0",
     "specs/071-ui-ux-implementation/feature-coverage.md": "3d4511eb0781dfc70cfddac5d2423913ec442a109c6dc84306e5e8f9e9b16add"
   },
-  "count": 93,
+  "count": 94,
   "features": [
     {
       "id": "track-items",
@@ -132,6 +132,13 @@
       "label": "Planner",
       "kind": "guide",
       "path": "/planner/",
+      "group": "Prepare"
+    },
+    {
+      "id": "run-plan",
+      "label": "Plan next run",
+      "kind": "guide",
+      "path": "/run-plan/",
       "group": "Prepare"
     },
     {

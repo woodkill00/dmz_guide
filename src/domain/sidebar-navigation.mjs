@@ -21,11 +21,19 @@ export function sidebarModel(entries = features, config = sidebarConfig) {
     const id = g.section + "." + g.id;
     if (
       (!sections.has(g.section) && g.section !== "utilities") ||
-      groups.has(id)
+      groups.has(id) ||
+      (g.includeRoot !== undefined && typeof g.includeRoot !== "boolean")
     )
       throw Error("Invalid sidebar group parent");
     groups.add(id);
   }
+  const hidden = config.sidebarHidden === undefined ? [] : config.sidebarHidden;
+  if (
+    !Array.isArray(hidden) ||
+    new Set(hidden).size !== hidden.length ||
+    hidden.some((id) => !known.has(id))
+  )
+    throw Error("Invalid hidden sidebar feature");
   for (const id of config.contextual)
     if (!known.has(id)) throw Error("Invalid contextual feature");
   for (const [id, target] of Object.entries(config.aliases)) {
@@ -59,9 +67,8 @@ export function sidebarModel(entries = features, config = sidebarConfig) {
         items: group.featureIds
           .filter(
             (id) =>
-              id !== section.featureId &&
-              !config.aliases[id] &&
-              !config.contextual.includes(id),
+              (id !== section.featureId || group.includeRoot === true) &&
+              isSidebarFeature(id, config),
           )
           .map((id) => known.get(id)),
       }))
@@ -121,4 +128,71 @@ export function mergeSidebarBranch(openSections, id, open) {
   return open
     ? [...new Set([...openSections, id])]
     : openSections.filter((value) => value !== id);
+}
+
+// One navigation's view state only; never inventory or progress.
+export function readSidebarHandoff(raw, path) {
+  if (raw === null) return null;
+  if (
+    typeof raw !== "string" ||
+    new TextEncoder().encode(raw).byteLength > 8192
+  )
+    throw Error("Invalid navigation handoff");
+  const value = JSON.parse(raw);
+  if (
+    !value ||
+    Object.keys(value).sort().join() !==
+      "openSections,ordersHeight,path,scrollTop,version" ||
+    value.version !== 1 ||
+    typeof value.path !== "string" ||
+    !value.path.startsWith("/") ||
+    value.path.startsWith("//") ||
+    !Number.isInteger(value.scrollTop) ||
+    value.scrollTop < 0 ||
+    value.scrollTop > 999999 ||
+    !Number.isInteger(value.ordersHeight) ||
+    value.ordersHeight < 0 ||
+    value.ordersHeight > 20000
+  )
+    throw Error("Invalid navigation handoff");
+  readSidebarBranches(
+    JSON.stringify({ version: 1, openSections: value.openSections }),
+  );
+  return value.path === path ? value : null;
+}
+
+export function isSidebarFeature(id, config = sidebarConfig) {
+  return (
+    !config.aliases[id] &&
+    !config.contextual.includes(id) &&
+    !(config.sidebarHidden || []).includes(id)
+  );
+}
+export function directoryFeatures(entries = features, config = sidebarConfig) {
+  return entries.filter(
+    (f) => !config.aliases[f.id] && !config.contextual.includes(f.id),
+  );
+}
+export function directoryAliases(
+  id,
+  entries = features,
+  config = sidebarConfig,
+) {
+  return entries.filter((f) => {
+    let next = config.aliases[f.id];
+    const seen = new Set();
+    while (next && !seen.has(next)) {
+      if (next === id) return true;
+      seen.add(next);
+      next = config.aliases[next];
+    }
+    return false;
+  });
+}
+
+export function navigationFeatureGroup(feature, config = sidebarConfig) {
+  const owner = config.groups.find((g) =>
+    g.featureIds.includes(feature.id),
+  )?.section;
+  return owner === "manage" ? "Manage" : feature.group;
 }

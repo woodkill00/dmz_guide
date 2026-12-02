@@ -13,6 +13,10 @@ export function weaponURL(id = "", section = "acquisition") {
     throw Error("Invalid weapon route");
   return `/armory/${id ? id + "/" : ""}#${Object.hasOwn(weaponSections, section) ? section : "acquisition"}`;
 }
+// A name opens the weapon heading; explicit section links retain their anchors.
+export function weaponPageURL(id) {
+  return weaponURL(id).split("#", 1)[0];
+}
 export function weaponCamoURL(id, camo) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(camo))
     throw Error("Invalid camo route");

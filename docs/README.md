@@ -1,5 +1,7 @@
 # Documentation
 
+- [Visual and interaction checks](visual-testing.md): screen coverage, navigation/flash regressions and retained diagnostic evidence.
+
 - [X01 printer run planner](x01-printer-runs.md): secure entry/return packing, intermediate working space, editable stack limits and dashboard maxima.
 
 - [Item audit workspace](item-audit.md): grouped definitions, missing facts, repository editing and manual source-update locks.

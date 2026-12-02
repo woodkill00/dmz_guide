@@ -1,71 +1,4 @@
-@import "./layout-tokens.css";
-/* One global navigation owner; map panels remain in their map container. */
-html[data-sidebar="ready"] {
-  --sidebar-width: clamp(
-    calc(var(--ui-space-unit) * 56),
-    calc(var(--ui-space-unit) * 52 + 2vi),
-    calc(var(--ui-space-unit) * 72)
-  );
-  --sidebar-rail: calc(var(--ui-space-unit) * 16);
-  --sidebar-content-inset: var(--sidebar-width);
-  --sidebar-surface: var(--surface, #18201b);
-  --sidebar-line: var(--border, #465047);
-  --sidebar-ink: var(--text, #eff3e5);
-}
-html[data-sidebar="ready"][data-sidebar-collapsed="true"] {
-  --sidebar-content-inset: var(--sidebar-rail);
-}
-/* Collapse selectors stay on navigation, not ancestors of the map DOM. */
-.site-nav[data-navigation-presentation="sidebar"][data-sidebar-collapsed="true"][data-sidebar-mobile="false"] {
-  inline-size: var(--sidebar-rail);
-}
-.site-nav[data-sidebar-collapsed="true"][data-sidebar-mobile="false"]
-  .workspace-tools-panel {
-  inset-inline-start: calc(var(--sidebar-rail) + var(--ui-space-2));
-  max-inline-size: min(
-    calc(var(--ui-space-unit) * 120),
-    calc(100vi - var(--sidebar-rail) - var(--ui-space-4))
-  );
-}
-html[data-sidebar="ready"] body {
-  box-sizing: border-box;
-  padding-inline-start: var(--sidebar-content-inset);
-  min-inline-size: 0;
-}
-html[data-sidebar="ready"] :is(main, #app, .site-header, .site-footer) {
-  min-inline-size: 0;
-}
-html[data-sidebar="ready"] .site-header {
-  display: none;
-}
-html[data-sidebar="ready"] .header-note {
-  display: none;
-}
-html[data-sidebar="ready"] .quick-tracker-tabs {
-  display: none;
-}
-html[data-sidebar="ready"] .site-nav[data-navigation-presentation="sidebar"] {
-  position: fixed;
-  inset-block: 0;
-  inset-inline-start: 0;
-  inline-size: var(--sidebar-width);
-  block-size: var(--ui-visible-block, var(--ui-viewport-block));
-  display: flex;
-  flex-direction: column;
-  flex-wrap: nowrap;
-  align-items: stretch;
-  gap: 0;
-  padding: 0;
-  margin: 0;
-  border: 0;
-  border-inline-end: 1px solid var(--sidebar-line);
-  background: var(--sidebar-surface);
-  color: var(--sidebar-ink);
-  z-index: 2200;
-  isolation: isolate;
-  box-sizing: border-box;
-  font-size: var(--ui-type-label);
-}
+@import "./navigation-shell.css";
 .site-nav[data-navigation-presentation="sidebar"]
   :is(a, summary, button, input) {
   box-sizing: border-box;
@@ -87,6 +20,7 @@ html[data-sidebar="ready"] .site-nav[data-navigation-presentation="sidebar"] {
   gap: var(--ui-space-3);
   padding: var(--ui-space-3) var(--ui-space-4);
   text-decoration: none;
+  border: 0;
   border-radius: var(--ui-radius-2);
 }
 .site-nav[data-navigation-presentation="sidebar"] a:hover,
@@ -147,11 +81,18 @@ html[data-sidebar="ready"] .site-nav[data-navigation-presentation="sidebar"] {
   padding: var(--ui-space-3);
 }
 .sidebar-filter {
+  font-size: var(--ui-type-label);
+  font-weight: 650;
+  line-height: inherit;
+  margin: 0;
   display: grid;
   gap: var(--ui-space-1);
   padding: var(--ui-space-2);
 }
 .sidebar-filter input {
+  margin: 0;
+  padding: var(--ui-space-3) var(--ui-space-4);
+  border: 1px solid var(--sidebar-line);
   inline-size: 100%;
   min-inline-size: 0;
 }
@@ -227,7 +168,7 @@ html[data-sidebar="ready"] .site-nav[data-navigation-presentation="sidebar"] {
   min-block-size: var(--ui-hit-primary);
 }
 .site-nav[data-sidebar-collapsed="true"][data-sidebar-mobile="false"]
-  .sidebar-root-label {
+  :is(.sidebar-root-label, .sidebar-search-label) {
   position: absolute;
   inline-size: 0;
   block-size: 0;
@@ -285,9 +226,6 @@ html[data-sidebar="ready"] .site-nav[data-navigation-presentation="sidebar"] {
   margin-inline-start: auto;
 }
 @media (max-width: 56rem) {
-  html[data-sidebar="ready"][data-sidebar-collapsed] {
-    --sidebar-content-inset: 0px;
-  }
   html[data-sidebar="ready"] body {
     padding-inline-start: 0;
     padding-block-start: var(--sidebar-rail);
@@ -371,14 +309,19 @@ html[data-sidebar="ready"] .site-nav[data-navigation-presentation="sidebar"] {
 .sidebar-launcher-label {
   display: none;
 }
-.site-nav[data-sidebar-collapsed="true"][data-sidebar-mobile="false"]
-  .sidebar-search {
-  font-size: 0;
+.sidebar-search-icon {
+  display: none;
 }
 .site-nav[data-sidebar-collapsed="true"][data-sidebar-mobile="false"]
-  .sidebar-search::before {
-  content: "⌕";
-  font-size: var(--ui-type-lead);
+  .sidebar-search-icon {
+  display: grid;
+  place-items: center;
+  block-size: var(--ui-type-label);
+}
+.sidebar-search-icon svg {
+  display: block;
+  inline-size: var(--ui-type-label);
+  block-size: var(--ui-type-label);
 }
 @media (max-width: 56rem) {
   .sidebar-launcher {

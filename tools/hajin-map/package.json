@@ -17,7 +17,8 @@
     "test:safes": "node tests/safe-run-browser.mjs",
     "test:loot": "node tests/loot-run-browser.mjs",
     "test:sidebars": "node tests/sidebar-browser.mjs",
-    "test:menu": "node tests/menu-browser.mjs"
+    "test:menu": "node tests/menu-browser.mjs",
+    "test:tool-menu": "node tests/tool-menu-browser.mjs"
   },
   "dependencies": {
     "leaflet": "1.9.4"
