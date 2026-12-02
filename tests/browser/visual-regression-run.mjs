@@ -713,7 +713,7 @@ try {
             requestAnimationFrame(() => requestAnimationFrame(resolve)),
           ),
       );
-      const markerIndex = await page
+      const markerPoint = await page
         .locator(".leaflet-marker-icon[tabindex]")
         .evaluateAll(
           (nodes) =>
@@ -741,21 +741,37 @@ try {
                   Math.abs(a.y - innerHeight / 2) -
                   Math.abs(b.x - innerWidth / 2) -
                   Math.abs(b.y - innerHeight / 2),
-              )[0]?.index,
+              )[0],
         );
       assert.notEqual(
-        markerIndex,
+        markerPoint,
         undefined,
         "A real pointer-hit-testable synthetic marker exists",
       );
-      const marker = page
-        .locator(".leaflet-marker-icon[tabindex]")
-        .nth(markerIndex);
+      // Click the actual visible map point. Locator auto-scrolling can move a
+      // dense map under Firefox and put a different icon over the chosen node.
+      await page.mouse.move(markerPoint.x, markerPoint.y);
+      const pointedTitle = await page.evaluate(
+        ({ x, y }) =>
+          document
+            .elementFromPoint(x, y)
+            ?.closest(".leaflet-marker-icon[tabindex]")
+            ?.getAttribute("title"),
+        markerPoint,
+      );
+      assert(pointedTitle?.startsWith("SYNTHETIC sidebar location "));
       await probe(
         page,
         ".map-marker-popup",
         { anchor: false, allowOpening: true },
-        () => marker.click(),
+        () => page.mouse.click(markerPoint.x, markerPoint.y),
+      );
+      assert.equal(
+        await page
+          .locator(".map-marker-popup .marker-popup-title")
+          .textContent(),
+        pointedTitle,
+        "The real pointer opens details for the marker under it",
       );
       await page.locator(".marker-popup-details").focus();
       await page.evaluate(() => {

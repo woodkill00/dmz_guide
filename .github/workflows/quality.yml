@@ -114,6 +114,7 @@ jobs:
       - run: npm run map:install
       - run: npm run build
       - run: npm run build:maps
+      - uses: ./.github/actions/browser-mirror
       - run: npx playwright install --with-deps chromium firefox webkit
       - name: Install map tool test browser versions
         working-directory: tools/hajin-map
@@ -225,6 +226,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run map:install
       - run: npm run build
+      - uses: ./.github/actions/browser-mirror
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run test:studio
       - name: Save Studio evidence
@@ -293,6 +295,7 @@ jobs:
           package-manager-cache: false
       - run: npm ci --ignore-scripts
       - run: npm run map:install
+      - uses: ./.github/actions/browser-mirror
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: node tests/browser/page-editor-run.mjs
       - run: node tests/browser/capture-settlement.mjs
@@ -334,6 +337,7 @@ jobs:
       - run: npm run map:install
       - run: npm run build
       - run: npm run build:maps
+      - uses: ./.github/actions/browser-mirror
       - run: npx playwright install --with-deps firefox webkit
         timeout-minutes: 25
       - run: node tests/browser/measured-scale-runner.mjs --engines
