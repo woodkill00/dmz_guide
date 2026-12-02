@@ -11,7 +11,7 @@ sudo python3 - <<'PY'
 from pathlib import Path
 import re
 
-for path in (Path('/etc/apt/sources.list'), Path('/etc/apt/sources.list.d/ubuntu.sources')):
+for path in (Path('/etc/apt/sources.list'), Path('/etc/apt/sources.list.d/ubuntu.sources'), Path('/etc/apt/apt-mirrors.txt')):
     if not path.is_file():
         continue
     original = path.read_text()
