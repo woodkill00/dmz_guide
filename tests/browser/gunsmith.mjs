@@ -30,7 +30,14 @@ export async function runGunsmithTests({
     await page.locator("#weapon-context-search").fill("han 86");
     await page.locator('[data-weapon-context="han-86"]').focus();
     await page.keyboard.press("Enter");
-    await page.waitForURL("**/armory/han-86/#acquisition");
+    await page.waitForURL(
+      (url) => url.pathname === "/armory/han-86/" && url.hash === "",
+    );
+    await page.waitForSelector('main[data-armory-ready="true"]');
+    assert(
+      await page.locator(".weapon-workspace-heading").isVisible(),
+      "A weapon name opens its heading without an implicit panel jump",
+    );
     await page.locator('.weapon-workspace-tabs a[href="#reference"]').click();
     assert.equal(new URL(page.url()).pathname, "/armory/han-86/");
     await page.waitForSelector('[data-armory-filter][data-enhanced="true"]');

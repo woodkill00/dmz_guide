@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { openCatalogContext } from "./open-catalog-context.mjs";
 import { authorPath } from "../../src/content/author-target.mjs";
 import { MAP_BASE } from "../../src/domain/map-routes.mjs";
+import { features } from "../../src/ui/feature-registry.mjs";
+import { featureLabel } from "../../src/ui/workspace-shell.mjs";
 
 export async function runNavigationDirectoryTests({
   browser,
@@ -19,7 +21,7 @@ export async function runNavigationDirectoryTests({
     );
     assert.equal(
       await page.locator('.site-nav a[aria-current="page"]').textContent(),
-      "Items",
+      featureLabel(features.find((f) => f.id === "items")),
     );
     await page.selectOption("#catalog-pack", "");
     assert((await page.locator(".item-row:visible").count()) > 0);
@@ -351,12 +353,14 @@ export async function runNavigationDirectoryTests({
     }
     await page.goto(base + "/map-workspace/?pack=demo%3Atraining-pack");
     await page.waitForFunction(() =>
-      [...document.querySelectorAll(".site-nav a")]
-        .find((a) => a.textContent === "Items")
-        .href.includes("pack=demo%3Atraining-pack"),
+      document
+        .querySelector('.site-nav a[data-feature-id="items"]')
+        ?.href.includes("pack=demo%3Atraining-pack"),
     );
     assert.equal(
-      await page.locator(`main a.button.primary[href="${MAP_BASE}"]`).count(),
+      await page
+        .locator(`main a[data-feature-id="hajin-map"][href="${MAP_BASE}"]`)
+        .count(),
       1,
     );
     assert.equal(
@@ -375,7 +379,12 @@ export async function runNavigationDirectoryTests({
         path: `test-results/${browser.browserType().name()}-map-workspace-top.png`,
         fullPage: false,
       });
-      await page.locator("main .notice").scrollIntoViewIfNeeded();
+      const storage = page.locator("main details").filter({
+        has: page.getByText("Local startup & storage", { exact: true }),
+      });
+      if (!(await storage.evaluate((e) => e.open)))
+        await storage.locator(":scope > summary").click();
+      await storage.scrollIntoViewIfNeeded();
       await page.screenshot({
         path: `test-results/${browser.browserType().name()}-map-workspace-boundaries.png`,
         fullPage: false,

@@ -531,14 +531,38 @@ export async function runReaderFlowTests({
       await page.locator("#location-map").getAttribute("viewBox"),
       "0 0 100 100",
     );
-    assert.match(
-      (await page
+    if (
+      await page
         .locator('.site-nav[data-navigation-presentation="sidebar"]')
-        .count())
-        ? await page.locator('.site-nav [aria-current="page"]').textContent()
-        : await page.locator(".nav-more > summary").textContent(),
-      /Maps/,
-    );
+        .count()
+    ) {
+      // The retained native reference map belongs to Reference; the compact
+      // Maps menu now opens the interactive Hajin map, a different destination.
+      assert.equal(
+        await page
+          .locator('[data-sidebar-section="reference"]')
+          .getAttribute("data-sidebar-active"),
+        "true",
+      );
+      assert.equal(
+        await page.locator('.site-nav [aria-current="page"]').count(),
+        0,
+        "A different interactive map must not be marked as the current page",
+      );
+      assert.equal(
+        await page
+          .locator(
+            '[data-sidebar-section="maps"] > [data-feature-id="hajin-map"]',
+          )
+          .count(),
+        1,
+      );
+    } else {
+      assert.match(
+        await page.locator(".nav-more > summary").textContent(),
+        /Maps/,
+      );
+    }
     await page.goto(`${base}/catalog/`);
     const detailRoute = await page
       .locator("[data-record-card]:visible h3 a")
