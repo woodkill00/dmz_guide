@@ -37,3 +37,7 @@ Completion means scoped implementation/check execution with results in verificat
 - [x] T021 FR006,FR008,FR010 Repair superseded test assumptions without lowering checks: dashboard craft preview remains outside the main control despite new sibling links; measured scale resets only its synthetic display context per sample to measure the same unfiltered50-row population. Preserve budgets/assertions and rerun runtime/measured suites plus CI.
 
 - [x] T022 FR010 Keep runtime CI browser-free: relocate the actual skin-cover DOM regression to the existing field-reference browser job in all three engines, preserving assertions and negative fixture. Verify runtime and browser outcomes before merge.
+
+- [x] T023 FR008,FR010 Repair Track items background-read lifecycle: abort owned schema/manifest/catalog reads and clear delayed icon timer on departure; restart on persisted return; keep active errors and all assertions visible. Verify delayed-request abort/return plus three-engine navigation and runtime/CI.
+
+- [x] T024 FR008,FR010 Reproduce mission detail-return filter loss in original Home workflow; delay restoration while main is busy or saved controls disabled; retain original context/timeout checks, then verify Home journey and three-engine connected workflow.

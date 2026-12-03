@@ -121,6 +121,8 @@ function restore() {
     stopRestore();
     return;
   }
+  if (document.querySelector("main")?.getAttribute("aria-busy") === "true")
+    return;
   const pack = document.querySelector("#pack-select");
   if (
     pack &&
@@ -173,6 +175,8 @@ function restore() {
     stopRestore();
     return;
   }
+  if (Object.keys(v.fields).some((id) => document.getElementById(id)?.disabled))
+    return;
   restored = true;
   stopRestore();
   for (const [id, val] of Object.entries(v.fields)) {

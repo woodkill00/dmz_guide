@@ -54,7 +54,7 @@ try {
         page = await context.newPage(),
         errors = [];
       await liveSource(context);
-      page.on("pageerror", (e) => errors.push(e.message));
+      page.on("pageerror", (e) => errors.push(`${page.url()}: ${e.message}`));
       console.log(name + ": begin trait workflow");
       const load = () =>
         page.evaluate(
@@ -68,6 +68,10 @@ try {
         await page
           .locator("#reference-build-validation")
           .filter({ hasText: "points" })
+          .waitFor();
+        await page
+          .locator("[data-tree-node]:not([disabled])")
+          .first()
           .waitFor();
       };
       await page.goto(server.base + "/traits/builds/" + pack);
@@ -369,6 +373,46 @@ try {
         () =>
           document.querySelector(".track-items-directory")?.dataset.ready ===
           "true",
+      );
+      // A directory may be left while optional artwork reads are still pending.
+      const lifecycle = await page.evaluate(async () => {
+        const original = window.fetch;
+        let signal;
+        window.fetch = (url, options) => {
+          if (String(url).includes("/assets/schemas/pack.schema.json")) {
+            signal = options?.signal;
+            return new Promise((resolve, reject) => {
+              signal?.addEventListener(
+                "abort",
+                () =>
+                  reject(new DOMException("Fixture cancelled", "AbortError")),
+                { once: true },
+              );
+            });
+          }
+          return original(url, options);
+        };
+        window.dispatchEvent(
+          new PageTransitionEvent("pagehide", { persisted: true }),
+        );
+        window.dispatchEvent(
+          new PageTransitionEvent("pageshow", { persisted: true }),
+        );
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        window.dispatchEvent(
+          new PageTransitionEvent("pagehide", { persisted: true }),
+        );
+        const aborted = signal?.aborted;
+        window.fetch = original;
+        window.dispatchEvent(
+          new PageTransitionEvent("pageshow", { persisted: true }),
+        );
+        return aborted;
+      });
+      assert.equal(
+        lifecycle,
+        true,
+        "pagehide cancels owned icon reads and persisted return starts fresh",
       );
       await page.locator("#track-items-query").fill("Detonators");
       await page
