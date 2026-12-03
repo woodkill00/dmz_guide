@@ -17,6 +17,9 @@ def copy_sources(destination):
     for name in ('src', 'scripts', 'schemas', 'content', 'media', 'docs', 'specs'):
         shutil.copytree(ROOT / name, destination / name,
                         ignore=shutil.ignore_patterns('__pycache__', '*.pyc', '*.pyo'))
+    map_snapshot = Path('tools/hajin-map/src/x01/dmzhub-snapshot.json')
+    (destination / map_snapshot).parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ROOT / map_snapshot, destination / map_snapshot)
     for name in ('package.json', 'package-lock.json', 'LICENSE'):
         shutil.copyfile(ROOT / name, destination / name)
 
@@ -37,8 +40,10 @@ sys.path.insert(0, 'scripts')
 with patch('zipfile.time.localtime', return_value=({year},1,1,0,0,0,2,1,-1)):
     runpy.run_path('scripts/package-release.py', run_name='__main__')
 """
-    subprocess.run([sys.executable, '-c', script], cwd=root, check=True,
-                   capture_output=True, text=True, timeout=180)
+    result = subprocess.run([sys.executable, '-c', script], cwd=root,
+                            capture_output=True, text=True, timeout=180)
+    if result.returncode:
+        raise AssertionError(result.stdout + result.stderr)
     return (root / 'release/dmz-guide-static.zip').read_bytes()
 
 

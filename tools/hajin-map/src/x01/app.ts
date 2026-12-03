@@ -6,6 +6,7 @@ import raw from "./codcentral-snapshot.json";
 import { dmzhubReferences, filteredMarkers, layerNames, validateSnapshot, type X01Marker } from "./model.ts";
 import {codSharedIcon,loadSharedHajinIcons,sharedKeyIcon,sharedPin,type SharedIcons} from './shared-icons.ts';
 import './shared-icons.css';
+import "../../../../src/ui/connected-workflows.css";
 
 const snapshot=validateSnapshot(raw), width=1320, height=1188;
 const bounds=L.latLngBounds([0,0],[height,width]);

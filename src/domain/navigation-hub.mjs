@@ -73,6 +73,10 @@ export function validateSearchIndex(v) {
         "id,mapUrl,packId,planUrl,recordId,summary,title,type,url" ||
       ![
         "feature",
+        "trait",
+        "operator",
+        "skin",
+        "vehicle",
         "key",
         "weapon",
         "attachment",

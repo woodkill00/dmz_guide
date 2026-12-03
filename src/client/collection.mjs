@@ -1,3 +1,4 @@
+import { installInformationDialog } from "./information-dialog.mjs";
 import { inventoryBlueprintOwnershipLabel } from "../domain/inventory-presentation.mjs";
 import { connectedPreparation } from "../domain/connected-preparation.mjs";
 import {
@@ -401,16 +402,26 @@ function openWhy(id, trigger) {
   whyPages = { roots: 0, steps: 0, locations: 0 };
   whyTrigger = trigger;
   renderWhy();
-  if (!$("#collection-why").open) $("#collection-why").showModal();
+  whyController().open();
   $("#why-title").focus();
 }
-function closeWhy() {
-  whyItem = "";
-  closeDialog($("#collection-why"), () => {
-    if (whyTrigger?.isConnected) whyTrigger.focus();
-    else $("#shopping-query").focus();
-  });
+let whyDialogController;
+function whyController() {
+  return (whyDialogController ||= installInformationDialog(
+    $("#collection-why"),
+    {
+      getTrigger: () =>
+        whyTrigger?.isConnected ? whyTrigger : $("#shopping-query"),
+      onClose: () => {
+        whyItem = "";
+      },
+    },
+  ));
 }
+function closeWhy() {
+  whyController().dismiss();
+}
+
 function renderCraft() {
   const p = pending;
   if (!p) return;
@@ -870,10 +881,7 @@ $("#craft-dialog").addEventListener("cancel", (event) => {
   event.preventDefault();
   closeCraft();
 });
-$("#collection-why").addEventListener("cancel", (event) => {
-  event.preventDefault();
-  closeWhy();
-});
+
 $("#pack-select").addEventListener(
   "change",
   (event) => {

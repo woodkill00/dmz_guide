@@ -15,6 +15,15 @@ const directories = new Set([
   "/guides/",
   "/maps/",
   "/collection/",
+  "/traits/",
+  "/operators/",
+  "/operators/skins/",
+  "/vehicles/",
+  "/locations/",
+  "/missions/story/",
+  "/track/items/",
+  "/inventory/",
+  "/quick-collect/",
 ]);
 const ids = [
   "key-search",
@@ -33,10 +42,35 @@ const ids = [
   "unified-query",
   "unified-type",
   "feature-query",
+  "reference-query",
+  "reference-category",
+  "reference-map",
+  "reference-floor",
+  "collect-query",
+  "inventory-query",
+  "inventory-section",
+  "inventory-view",
+  "inventory-use-filter",
+  "inventory-sort",
+  "inventory-density",
+  "track-items-query",
+  "track-items-pack",
 ];
 const context = new URL(location.href).searchParams.get("pack") || "default",
   key = "dmz-list-context:" + location.pathname,
   detailKey = "dmz-return-directory";
+const reference = document.querySelector("[data-reference-kind]");
+const version = () =>
+  reference?.dataset.referenceVersion ||
+  document.body.dataset.catalogVersion ||
+  document.querySelector("[data-track-items-pack]:not([hidden])")?.dataset
+    .listVersion ||
+  "";
+let restoreObserver = null;
+const stopRestore = () => {
+  restoreObserver?.disconnect();
+  restoreObserver = null;
+};
 let edited = false,
   disposed = false,
   restored = false;
@@ -45,13 +79,27 @@ const identity = (n) =>
 function save() {
   if (!directories.has(location.pathname)) return;
   const fields = {};
+  // A loading/save guard may temporarily disable or detach display filters.
+  // Keep their last scoped values; never read numeric editors outside this allowlist.
+  try {
+    const raw = sessionStorage.getItem(key);
+    const prior = raw && parseListContext(raw, ids);
+    if (
+      prior &&
+      prior.context ===
+        (new URL(location.href).searchParams.get("pack") || "default") &&
+      prior.pack === (document.querySelector("#pack-select")?.value || "") &&
+      prior.contentVersion === version()
+    )
+      Object.assign(fields, prior.fields);
+  } catch {}
   for (const id of ids) {
     const el = document.getElementById(id);
-    if (el && !el.disabled) fields[id] = el.value.slice(0, 200);
+    if (el) fields[id] = el.value.slice(0, 200);
   }
   const value = {
     version: 1,
-    contentVersion: document.body.dataset.catalogVersion || "",
+    contentVersion: version(),
     context: new URL(location.href).searchParams.get("pack") || "default",
     pack: document.querySelector("#pack-select")?.value || "",
     fields,
@@ -69,10 +117,27 @@ function save() {
   } catch {}
 }
 function restore() {
-  if (disposed || restored || edited || !directories.has(location.pathname))
+  if (disposed || restored || edited || !directories.has(location.pathname)) {
+    stopRestore();
     return;
+  }
   const pack = document.querySelector("#pack-select");
-  if (pack && (pack.disabled || !document.body.dataset.catalogVersion)) return;
+  if (
+    pack &&
+    (pack.disabled || (!reference && !document.body.dataset.catalogVersion))
+  )
+    return;
+  if (reference && reference.dataset.referenceReady !== "true") return;
+  if (
+    document.querySelector(".track-items-directory") &&
+    document.querySelector(".track-items-directory").dataset.ready !== "true"
+  )
+    return;
+  if (
+    document.querySelector("#inventory-query") &&
+    !document.querySelector("#inventory-fields")?.children.length
+  )
+    return;
   if (
     document.querySelector("#key-workspace") &&
     !document.querySelector('main[data-key-workspace-ready="true"]')
@@ -86,23 +151,30 @@ function restore() {
   let v;
   try {
     const raw = sessionStorage.getItem(key);
-    if (!raw || raw.length > 32768) return;
+    if (!raw || raw.length > 32768) {
+      stopRestore();
+      return;
+    }
     v = parseListContext(raw, ids);
     if (
       !v ||
       v.context !== context ||
       v.pack !== (pack?.value || "") ||
-      v.contentVersion !== (document.body.dataset.catalogVersion || "") ||
+      v.contentVersion !== version() ||
       !v.fields ||
       typeof v.fields !== "object" ||
       !Array.isArray(v.groups) ||
       v.groups.length > 128
-    )
+    ) {
+      stopRestore();
       return;
+    }
   } catch {
+    stopRestore();
     return;
   }
   restored = true;
+  stopRestore();
   for (const [id, val] of Object.entries(v.fields)) {
     if (!ids.includes(id) || typeof val !== "string" || val.length > 200)
       continue;
@@ -120,9 +192,26 @@ function restore() {
   );
   form?.dispatchEvent(new Event("input", { bubbles: true }));
   if (!form)
-    document
-      .getElementById("feature-query")
-      ?.dispatchEvent(new Event("input", { bubbles: true }));
+    (
+      document.getElementById("reference-query") ||
+      document.getElementById("inventory-query") ||
+      document.getElementById("track-items-query") ||
+      document.getElementById("collect-query") ||
+      document.getElementById("feature-query")
+    )?.dispatchEvent(new Event("input", { bubbles: true }));
+  for (const id of [
+    "inventory-sort",
+    "inventory-section",
+    "inventory-view",
+    "inventory-use-filter",
+    "inventory-density",
+    "track-items-pack",
+  ]) {
+    if (v.fields[id] !== undefined)
+      document
+        .getElementById(id)
+        ?.dispatchEvent(new Event("change", { bubbles: true }));
+  }
   for (const pair of v.groups) {
     if (!Array.isArray(pair) || pair.length !== 2) continue;
     const [id, open] = pair;
@@ -145,6 +234,7 @@ if (directories.has(location.pathname)) {
   document.addEventListener("input", (e) => {
     if (e.isTrusted) {
       edited = true;
+      stopRestore();
       if (ids.includes(e.target.id)) save();
     }
   });
@@ -152,7 +242,10 @@ if (directories.has(location.pathname)) {
     document.addEventListener(
       type,
       (event) => {
-        if (event.isTrusted) edited = true;
+        if (event.isTrusted) {
+          edited = true;
+          stopRestore();
+        }
       },
       true,
     );
@@ -162,11 +255,23 @@ if (directories.has(location.pathname)) {
       restored = true;
     }
   });
-  const timer = setInterval(restore, 100);
-  setTimeout(() => clearInterval(timer), 3000);
+  restoreObserver = new MutationObserver(restore);
+  restoreObserver.observe(document.documentElement, {
+    subtree: true,
+    childList: true,
+    attributes: true,
+    attributeFilter: [
+      "disabled",
+      "aria-busy",
+      "data-catalog-version",
+      "data-reference-ready",
+      "data-ready",
+      "data-list-version",
+    ],
+  });
   window.addEventListener("pagehide", () => {
     disposed = true;
-    clearInterval(timer);
+    stopRestore();
     save();
   });
   document.addEventListener("click", (e) => {

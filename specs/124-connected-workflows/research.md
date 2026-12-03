@@ -1,0 +1,5 @@
+# Existing owners and decisions
+
+2026-12-03 local source inspection: src/domain/field-reference-state.mjs, src/storage/field-reference-store.mjs own CAS and recovery; src/client/reference-workspace.mjs owns builds/import/export; trait-tree-layout.json has48random+3Prestige revealed slots and18fixed nodes; trait-builds.mjs already compares IDs/validates unknown rules; dashboard-page.mjs has existing found/upgrade/Order/manual/recipe actions; return-context.mjs already preserves a finite read-only directory allowlist; dialog-focus.mjs has native-close race handling; collection-why is informational and craft/progress dialogs transactional. No web facts required for this feature; do not copy new game data.
+
+Rejected: new inventory/trait cloud trackers, invented Solo builds, guessed prerequisites/point costs, generic auto-dismiss for transactional confirmations, dumping arbitrary forms into session storage, treating local images as public approval. User postponed physical-device and backup-recovery exercises remain separate. PR26open is a delivery/status observation only.

@@ -1,3 +1,4 @@
+import { buildBatch } from "./build-batch.mjs";
 import { servicePath } from "../src/domain/local-services.mjs";
 import { chapterOverrides } from "./page-adapters.mjs";
 import { missionChapterPages } from "../src/ui/mission-chapter-page.mjs";
@@ -63,6 +64,7 @@ import { validateKeyInventory } from "../src/content/key-reference.mjs";
 import { prepareBundledAssets, writeBundledAssets } from "./bundled-assets.mjs";
 import { readWeaponAcquisition } from "../src/content/weapon-acquisition.mjs";
 import { weaponAlias } from "../src/ui/weapon-alias.mjs";
+import { parseFieldReference } from "../src/content/field-reference.mjs";
 import { canonicalizeWeaponAnchors } from "../src/ui/weapon-link-migration.mjs";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const digest = (bytes) => createHash("sha256").update(bytes).digest("hex");
@@ -88,60 +90,106 @@ async function generate(dist) {
   const schema = JSON.parse(
     await readFile(join(root, "schemas/pack.schema.json"), "utf8"),
   );
-  const { catalog, bundled, pageDocuments, itemPictureReceipt } =
-    await withRepositorySnapshot({ root }, async () => {
-      const catalog = await readCatalog({ root, schema });
-      const keyPack = catalog.entries.find(
-        (e) => e.pack.id === "official:mw4-dmz-starter",
-      );
-      if (keyPack) validateKeyInventory(keyPack.pack);
-      const bundled = await prepareBundledAssets({
-        root,
-        packs: catalog.packs,
-        schema,
-        assetSources: bundledSources(catalog.entries),
-        sourceFiles: catalog.files,
-      });
-      const pageDocuments = await readPageDocuments(root, catalog);
-      for (const [path, bytes] of pageDocuments.files)
-        if (bytes) catalog.files.set(path, bytes);
-      let itemPictureReceipt;
-      try {
-        const path = "content/references/item-sources-20261128.json",
-          bytes = await readCatalogFile(root, path, 2_000_000);
-        itemPictureReceipt = JSON.parse(Buffer.from(bytes));
-        catalog.files.set(path, bytes);
-      } catch (error) {
-        if (
-          error.code !== "ENOENT" ||
-          !catalog.packs.every(
-            (p) => p.game.id === "fictional-training" || isFixture(p),
-          )
-        )
-          throw error;
-        itemPictureReceipt = {
-          version: 1,
-          capturedAt: "Fictional fixture",
-          sources: [],
-          facts: [],
-          details: [],
-          pictures: [],
-          items: catalog.entries.flatMap(({ pack }) =>
-            pack.items.map((i) => ({
-              packId: pack.id,
-              itemId: i.id,
-              sourcePages: [],
-            })),
-          ),
-          totals: {
-            items: catalog.packs.reduce((n, p) => n + p.items.length, 0),
-            discoveredPictures: 0,
-            outcomes: {},
-          },
-        };
-      }
-      return { catalog, bundled, pageDocuments, itemPictureReceipt };
+  const {
+    catalog,
+    bundled,
+    pageDocuments,
+    itemPictureReceipt,
+    fieldReference,
+  } = await withRepositorySnapshot({ root }, async () => {
+    const catalog = await readCatalog({ root, schema });
+    const keyPack = catalog.entries.find(
+      (e) => e.pack.id === "official:mw4-dmz-starter",
+    );
+    if (keyPack) validateKeyInventory(keyPack.pack);
+    const bundled = await prepareBundledAssets({
+      root,
+      packs: catalog.packs,
+      schema,
+      assetSources: bundledSources(catalog.entries),
+      sourceFiles: catalog.files,
     });
+    const pageDocuments = await readPageDocuments(root, catalog);
+    for (const [path, bytes] of pageDocuments.files)
+      if (bytes) catalog.files.set(path, bytes);
+    let itemPictureReceipt;
+    try {
+      const path = "content/references/item-sources-20261128.json",
+        bytes = await readCatalogFile(root, path, 2_000_000);
+      itemPictureReceipt = JSON.parse(Buffer.from(bytes));
+      catalog.files.set(path, bytes);
+    } catch (error) {
+      if (
+        error.code !== "ENOENT" ||
+        !catalog.packs.every(
+          (p) => p.game.id === "fictional-training" || isFixture(p),
+        )
+      )
+        throw error;
+      itemPictureReceipt = {
+        version: 1,
+        capturedAt: "Fictional fixture",
+        sources: [],
+        facts: [],
+        details: [],
+        pictures: [],
+        items: catalog.entries.flatMap(({ pack }) =>
+          pack.items.map((i) => ({
+            packId: pack.id,
+            itemId: i.id,
+            sourcePages: [],
+          })),
+        ),
+        totals: {
+          items: catalog.packs.reduce((n, p) => n + p.items.length, 0),
+          discoveredPictures: 0,
+          outcomes: {},
+        },
+      };
+    }
+    let fieldReference;
+    const referencePath = "content/references/field-reference.json";
+    try {
+      const bytes = await readCatalogFile(root, referencePath, 8 * 1024 * 1024);
+      fieldReference = parseFieldReference(
+        Buffer.from(bytes).toString("utf8"),
+        { packs: catalog.packs },
+      );
+      catalog.files.set(referencePath, bytes);
+    } catch (error) {
+      if (
+        error.code !== "ENOENT" ||
+        !catalog.packs.every(
+          (p) => p.game.id === "fictional-training" || isFixture(p),
+        )
+      )
+        throw error;
+      fieldReference = {
+        schemaVersion: 1,
+        catalogId: "demo:field-reference",
+        packId: catalog.packs[0].id,
+        contentVersion: "synthetic",
+        capturedAt: "2026-12-02T00:00:00Z",
+        game: {
+          id: "fictional-training",
+          mode: "synthetic",
+          build: "synthetic",
+        },
+        sourceReferences: [],
+        rulesets: [],
+        records: [],
+        enrichments: [],
+        coverage: [],
+      };
+    }
+    return {
+      catalog,
+      bundled,
+      pageDocuments,
+      itemPictureReceipt,
+      fieldReference,
+    };
+  });
   const packs = catalog.packs;
   const weaponIds = (await readWeaponAcquisition()).weapons.map((w) => w.id);
   const chapterIntel = await chapterOverrides(root);
@@ -300,6 +348,10 @@ async function generate(dist) {
     "data-review-page",
     "mission-audit-page",
     "workspace-backup-page",
+    "field-reference-page",
+    "trait-builder-page",
+    "craftable-now-page",
+    "reference-changes-page",
   ]) {
     const file = join(root, `src/ui/${moduleName}.mjs`);
     try {
@@ -313,6 +365,7 @@ async function generate(dist) {
     )(packs, {
       chapterIntel,
       catalog,
+      fieldReference,
     });
     for (const page of extensions)
       pages.push({
@@ -392,11 +445,11 @@ async function generate(dist) {
       canonicalizeWeaponAnchors(renderLayout(page), weaponIds),
     ]),
   );
-  for (const page of pages) {
+  await buildBatch(pages, async (page) => {
     const file = join(dist, page.path, "index.html");
     await mkdir(dirname(file), { recursive: true });
     await emit(file, renderedPages.get(page.path));
-  }
+  });
   renderedPages.set(notFoundPage.path, renderLayout(notFoundPage));
   await emit(join(dist, "404.html"), renderedPages.get(notFoundPage.path));
   await mkdir(join(dist, "assets"), { recursive: true });
@@ -432,6 +485,10 @@ async function generate(dist) {
   }
   await mkdir(join(dist, "assets/content/packs"), { recursive: true });
   await emit(
+    join(dist, "assets/content/field-reference.json"),
+    JSON.stringify(fieldReference),
+  );
+  await emit(
     join(dist, "assets/content/item-picture-review.json"),
     JSON.stringify({
       version: 1,
@@ -453,7 +510,7 @@ async function generate(dist) {
   );
   await emit(
     join(dist, "assets/content/unified-search.json"),
-    JSON.stringify(await buildUnifiedIndex(packs)),
+    JSON.stringify(await buildUnifiedIndex(packs, { fieldReference })),
   );
   for (const { key, pack } of catalog.entries) {
     await emit(
@@ -517,7 +574,7 @@ try {
     root,
     generate,
     validate: async (dist, { inventory }) => {
-      for (const [file, hash] of inventory) {
+      await buildBatch([...inventory], async ([file, hash]) => {
         const path = join(dist, file),
           info = await lstat(path);
         if (
@@ -526,7 +583,7 @@ try {
           digest(await readFile(path)) !== hash
         )
           throw new Error(`Generated output missing or changed: ${file}`);
-      }
+      });
     },
   });
   for (const warning of result.warnings) console.warn(warning);

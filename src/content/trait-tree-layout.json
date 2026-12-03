@@ -1,0 +1,449 @@
+{
+  "version": 1,
+  "sourceUrl": "https://dmzhub.gg/traits",
+  "observedAt": "2026-12-02",
+  "branches": [
+    {
+      "key": "warfighter",
+      "name": "Warfighter",
+      "tiers": 9,
+      "nodes": [
+        {
+          "key": "warfighter-1",
+          "tier": 1,
+          "x": 50,
+          "recordId": null
+        },
+        {
+          "key": "warfighter-2",
+          "tier": 2,
+          "x": 10,
+          "recordId": null
+        },
+        {
+          "key": "warfighter-3",
+          "tier": 2,
+          "x": 50,
+          "recordId": null
+        },
+        {
+          "key": "warfighter-4",
+          "tier": 2,
+          "x": 90,
+          "recordId": null
+        },
+        {
+          "key": "warfighter-5",
+          "tier": 3,
+          "x": 30,
+          "recordId": "dmz:trait-equipment-professional"
+        },
+        {
+          "key": "warfighter-6",
+          "tier": 3,
+          "x": 70,
+          "recordId": "dmz:trait-combat-resistance"
+        },
+        {
+          "key": "warfighter-7",
+          "tier": 4,
+          "x": 10,
+          "recordId": null
+        },
+        {
+          "key": "warfighter-8",
+          "tier": 4,
+          "x": 50,
+          "recordId": null
+        },
+        {
+          "key": "warfighter-9",
+          "tier": 4,
+          "x": 90,
+          "recordId": null
+        },
+        {
+          "key": "warfighter-10",
+          "tier": 5,
+          "x": 10,
+          "recordId": null
+        },
+        {
+          "key": "warfighter-11",
+          "tier": 5,
+          "x": 50,
+          "recordId": null
+        },
+        {
+          "key": "warfighter-12",
+          "tier": 5,
+          "x": 90,
+          "recordId": null
+        },
+        {
+          "key": "warfighter-13",
+          "tier": 6,
+          "x": 30,
+          "recordId": "dmz:trait-viper-sense"
+        },
+        {
+          "key": "warfighter-14",
+          "tier": 6,
+          "x": 70,
+          "recordId": "dmz:trait-quick-fix"
+        },
+        {
+          "key": "warfighter-15",
+          "tier": 7,
+          "x": 10,
+          "recordId": null
+        },
+        {
+          "key": "warfighter-16",
+          "tier": 7,
+          "x": 50,
+          "recordId": null
+        },
+        {
+          "key": "warfighter-17",
+          "tier": 7,
+          "x": 90,
+          "recordId": null
+        },
+        {
+          "key": "warfighter-18",
+          "tier": 8,
+          "x": 10,
+          "recordId": null
+        },
+        {
+          "key": "warfighter-19",
+          "tier": 8,
+          "x": 50,
+          "recordId": null
+        },
+        {
+          "key": "warfighter-20",
+          "tier": 8,
+          "x": 90,
+          "recordId": null
+        },
+        {
+          "key": "warfighter-21",
+          "tier": 9,
+          "x": 30,
+          "recordId": "dmz:trait-possum"
+        },
+        {
+          "key": "warfighter-22",
+          "tier": 9,
+          "x": 70,
+          "recordId": "dmz:trait-adaptive-restock"
+        }
+      ]
+    },
+    {
+      "key": "scout",
+      "name": "Scout",
+      "tiers": 9,
+      "nodes": [
+        {
+          "key": "scout-1",
+          "tier": 1,
+          "x": 50,
+          "recordId": null
+        },
+        {
+          "key": "scout-2",
+          "tier": 2,
+          "x": 10,
+          "recordId": null
+        },
+        {
+          "key": "scout-3",
+          "tier": 2,
+          "x": 50,
+          "recordId": null
+        },
+        {
+          "key": "scout-4",
+          "tier": 2,
+          "x": 90,
+          "recordId": null
+        },
+        {
+          "key": "scout-5",
+          "tier": 3,
+          "x": 30,
+          "recordId": "dmz:trait-hostile-looter"
+        },
+        {
+          "key": "scout-6",
+          "tier": 3,
+          "x": 70,
+          "recordId": "dmz:trait-container-looter"
+        },
+        {
+          "key": "scout-7",
+          "tier": 4,
+          "x": 10,
+          "recordId": null
+        },
+        {
+          "key": "scout-8",
+          "tier": 4,
+          "x": 50,
+          "recordId": null
+        },
+        {
+          "key": "scout-9",
+          "tier": 4,
+          "x": 90,
+          "recordId": null
+        },
+        {
+          "key": "scout-10",
+          "tier": 5,
+          "x": 10,
+          "recordId": null
+        },
+        {
+          "key": "scout-11",
+          "tier": 5,
+          "x": 50,
+          "recordId": null
+        },
+        {
+          "key": "scout-12",
+          "tier": 5,
+          "x": 90,
+          "recordId": null
+        },
+        {
+          "key": "scout-13",
+          "tier": 6,
+          "x": 30,
+          "recordId": "dmz:trait-field-crafting"
+        },
+        {
+          "key": "scout-14",
+          "tier": 6,
+          "x": 70,
+          "recordId": "dmz:trait-uav-upgrade"
+        },
+        {
+          "key": "scout-15",
+          "tier": 7,
+          "x": 10,
+          "recordId": null
+        },
+        {
+          "key": "scout-16",
+          "tier": 7,
+          "x": 50,
+          "recordId": null
+        },
+        {
+          "key": "scout-17",
+          "tier": 7,
+          "x": 90,
+          "recordId": null
+        },
+        {
+          "key": "scout-18",
+          "tier": 8,
+          "x": 10,
+          "recordId": null
+        },
+        {
+          "key": "scout-19",
+          "tier": 8,
+          "x": 50,
+          "recordId": null
+        },
+        {
+          "key": "scout-20",
+          "tier": 8,
+          "x": 90,
+          "recordId": null
+        },
+        {
+          "key": "scout-21",
+          "tier": 9,
+          "x": 30,
+          "recordId": "dmz:trait-overwatch"
+        },
+        {
+          "key": "scout-22",
+          "tier": 9,
+          "x": 70,
+          "recordId": "dmz:trait-thermal-padding"
+        }
+      ]
+    },
+    {
+      "key": "survivalist",
+      "name": "Survivalist",
+      "tiers": 9,
+      "nodes": [
+        {
+          "key": "survivalist-1",
+          "tier": 1,
+          "x": 50,
+          "recordId": null
+        },
+        {
+          "key": "survivalist-2",
+          "tier": 2,
+          "x": 10,
+          "recordId": null
+        },
+        {
+          "key": "survivalist-3",
+          "tier": 2,
+          "x": 50,
+          "recordId": null
+        },
+        {
+          "key": "survivalist-4",
+          "tier": 2,
+          "x": 90,
+          "recordId": null
+        },
+        {
+          "key": "survivalist-5",
+          "tier": 3,
+          "x": 30,
+          "recordId": "dmz:trait-faster-revive"
+        },
+        {
+          "key": "survivalist-6",
+          "tier": 3,
+          "x": 70,
+          "recordId": "dmz:trait-consumable-duration"
+        },
+        {
+          "key": "survivalist-7",
+          "tier": 4,
+          "x": 10,
+          "recordId": null
+        },
+        {
+          "key": "survivalist-8",
+          "tier": 4,
+          "x": 50,
+          "recordId": null
+        },
+        {
+          "key": "survivalist-9",
+          "tier": 4,
+          "x": 90,
+          "recordId": null
+        },
+        {
+          "key": "survivalist-10",
+          "tier": 5,
+          "x": 10,
+          "recordId": null
+        },
+        {
+          "key": "survivalist-11",
+          "tier": 5,
+          "x": 50,
+          "recordId": null
+        },
+        {
+          "key": "survivalist-12",
+          "tier": 5,
+          "x": 90,
+          "recordId": null
+        },
+        {
+          "key": "survivalist-13",
+          "tier": 6,
+          "x": 30,
+          "recordId": "dmz:trait-impact-smokes"
+        },
+        {
+          "key": "survivalist-14",
+          "tier": 6,
+          "x": 70,
+          "recordId": "dmz:trait-free-revive"
+        },
+        {
+          "key": "survivalist-15",
+          "tier": 7,
+          "x": 10,
+          "recordId": null
+        },
+        {
+          "key": "survivalist-16",
+          "tier": 7,
+          "x": 50,
+          "recordId": null
+        },
+        {
+          "key": "survivalist-17",
+          "tier": 7,
+          "x": 90,
+          "recordId": null
+        },
+        {
+          "key": "survivalist-18",
+          "tier": 8,
+          "x": 10,
+          "recordId": null
+        },
+        {
+          "key": "survivalist-19",
+          "tier": 8,
+          "x": 50,
+          "recordId": null
+        },
+        {
+          "key": "survivalist-20",
+          "tier": 8,
+          "x": 90,
+          "recordId": null
+        },
+        {
+          "key": "survivalist-21",
+          "tier": 9,
+          "x": 30,
+          "recordId": "dmz:trait-numb-the-pain"
+        },
+        {
+          "key": "survivalist-22",
+          "tier": 9,
+          "x": 70,
+          "recordId": "dmz:trait-die-hard"
+        }
+      ]
+    },
+    {
+      "key": "prestige",
+      "name": "Prestige",
+      "tiers": 3,
+      "nodes": [
+        {
+          "key": "prestige-1",
+          "tier": 1,
+          "x": 50,
+          "recordId": null
+        },
+        {
+          "key": "prestige-2",
+          "tier": 2,
+          "x": 50,
+          "recordId": null
+        },
+        {
+          "key": "prestige-3",
+          "tier": 3,
+          "x": 50,
+          "recordId": null
+        }
+      ]
+    }
+  ]
+}

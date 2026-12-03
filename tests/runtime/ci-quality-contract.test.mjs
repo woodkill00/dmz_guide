@@ -5,6 +5,7 @@ import { assertSuiteResults } from "../../scripts/ci-suite-gate.mjs";
 
 const names = [
   "runtime-core",
+  "field-reference-acceptance",
   "browser-acceptance",
   "studio-acceptance",
   "visual-navigation-acceptance",
@@ -45,7 +46,9 @@ test("111 workflow isolates suite budgets while retaining pinned coverage and fa
       ),
     ].map((m) => [m[1], m[2]]),
   );
-  for (const name of names) {
+  for (const name of names.filter(
+    (name) => name !== "field-reference-acceptance",
+  )) {
     const job = sections.get(name);
     assert.ok(job, `missing ${name}`);
     assert.match(job, /os: \[ubuntu-latest, windows-latest\]/);
@@ -54,6 +57,15 @@ test("111 workflow isolates suite budgets while retaining pinned coverage and fa
     assert.match(job, /npm ci --ignore-scripts/);
     assert.match(job, /npm run build/);
   }
+  const reference = sections.get("field-reference-acceptance");
+  assert(reference);
+  assert.match(reference, /engine: \[chromium, firefox, webkit\]/);
+  assert.match(reference, /timeout-minutes: 45/);
+  assert(
+    reference.includes(
+      "node tests/browser/field-reference-run.mjs --engine=${{ matrix.engine }}",
+    ),
+  );
   const core = sections.get("runtime-core");
   for (const command of [
     "npm test",
@@ -106,7 +118,7 @@ test("111 workflow isolates suite budgets while retaining pinned coverage and fa
   assert.match(gate, /if: \$\{\{ always\(\) \}\}/);
   assert.match(
     gate,
-    /needs: \[runtime-core, browser-acceptance, studio-acceptance, visual-navigation-acceptance\]/,
+    /needs: \[runtime-core, browser-acceptance, studio-acceptance, visual-navigation-acceptance, field-reference-acceptance\]/,
   );
   assert.match(gate, /DMZ_SUITE_RESULTS: \$\{\{ toJSON\(needs\) \}\}/);
   assert.match(gate, /run: node scripts\/ci-suite-gate.mjs/);

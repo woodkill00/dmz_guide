@@ -42,3 +42,25 @@ All 14 functional requirements and six success criteria have work and verificati
 Independent promotion checks by the existing requirements and standards reviewers both returned no supported consistency finding. They confirmed the promoted owning drafts and active feature/branch/base matched their reviewed scope; neither performed implementation tests or approved source admission. Root then recorded this formal analysis and the two completed planning tasks. T003–T024 remain unchecked. No custom reviewer-owned checklist was self-approved.
 
 Checkpoint verification: `py scripts/check.py` reported zero failures; `npm run format:check`, `npm run skills:check` and `git diff --check` passed. These validate the documentation checkpoint and pinned tooling, not feature 123 application behavior. The owner service remains on its existing process at port 4173; no owner profile was read or changed.
+
+
+## Implementation analysis and repair cycle — 2026-12-02
+
+Active artifacts remain feature123 on `feature/123-connected-field-reference`, base `a879c56a951a03bb25ad64cb39889e1c6a3e20de`. Fourteen requirements, five journeys, six success criteria and the implementation tasks were inspected against the current owners. No change expands the strict existing pack/profile/run-plan schemas. The new reference state is a separate bounded module.
+
+Independent read-only requirements/state and navigation/allocation reviews found selection retention, save races, source-rules fingerprinting, corrupt-state recovery, output capacity, stale-parent demand, carried/FOB mismatch, self-input cycles and ruleset-only change-review gaps. Owning source/tests were repaired and re-reviewed; no concrete blocker remained in those inspected deltas. Reviewers did not edit files, execute tests, approve data completeness or access owner browser state.
+
+Convergence appended T025–T029 for missing-reference audit discovery, observed Firefox Story startup behavior, final evidence, measured build performance and run-plan Back/forward lifecycle. Actual browser health failure in WebKit prompted removing a departure-time fetch in favor of inert public metadata. Persisted-page retry is idempotent. The initial retry-count assertion was strengthened to await a fresh DOM mutation rather than accepting the prior section immediately.
+
+The first full runtime run had1336passes/3failures: all three were fixture omissions of the newly required X01 source snapshot. The corrected owning build suites then passed27tests. The initial Python suite had84passes/one fixture omission. Its rerun exposed the unchanged60second build limit; a measured isolated build took63.715seconds. Bounded batches of eight independent candidate writes/checks, drained before rollback, reduced the measured build to53.349seconds. Three batch tests cover normal visitation and asynchronous/synchronous failure drains. The packager's explicit source inventory also now includes the two newly captured source paths. Final repeat gates remain separately recorded in verification.md.
+
+Source coverage is intentionally partial:136admitted metadata records and zero newly redistributed images. Live403/unsupported source contracts retain old data; missing costs/slots/conditions stay unknown. The reference completeness audit links supported corrections to the existing guarded owner editor. This satisfies the supported fallback workflow, not a complete-game data claim.
+
+
+## Final convergence and review
+
+Thirty tasks map to the same14requirements/five journeys/six criteria. T025–T030 close the implementation/verification findings. No new feature-specific missing implementation or source-level blocker remains in the reviewed scope; source/data completeness remains explicitly partial under the approved fallback contract. Deferred owner work remains untouched.
+
+The independent final review accepted the guide-only hidden-header/native-fallback retirement after successful hydration, exact-node disposal restoration and five-suite fail-closed CI aggregate. Original three-engine menu entry/native handoff and the new three-engine state journeys passed. The workflow line-ending failure was corrected and its owning tests rerun, rather than suppressed.
+
+Historical map DOM performance remains an inherited failed check, not a pass or a reset baseline. Its original receipt/budget are retained, a same-source prefeature comparison identifies the small feature delta, and an engineering follow-up records the remaining work. The final convergence result is scoped feature completion with this explicit inherited limitation; it does not certify universal repository performance, complete game data, remote CI or a merge.

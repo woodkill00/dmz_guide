@@ -1,3 +1,5 @@
+import { itemMapAreas } from "../domain/item-map-areas.mjs";
+import { itemOverview } from "./item-summary.mjs";
 import {
   renderItemCardBody,
   renderItemCard,
@@ -85,7 +87,18 @@ export function dashboardTile(row, pack, section, key) {
       note: "dash-tile-note",
     },
   });
-  return `<div class="dash-item-entry"><button type="button" class="dash-tile item-card" data-item-size="regular" data-dash-item="${e(row.id)}" data-dash-key="${e(key)}" data-dash-owner="${section}" data-state="${state}" data-rarity="${e(item?.rarity || "unknown")}" aria-expanded="false" aria-controls="dash-detail-${section}">${body}</button>${renderCraftPreview(pack, row.id)}</div>`;
+  const areas =
+    item && !item.spoiler
+      ? itemMapAreas(item, pack, itemOverview(item, pack))
+      : [];
+  const next = `<div class="dash-item-next"><a href="${e(dashboardLink("/quick-collect/", pack.id) + "&item=" + encodeURIComponent(row.id) + "&scope=" + (section === "builds" ? "build" : "outstanding"))}">Collect</a><a href="${e(dashboardItemLink(pack.id, row.id))}">Inspect</a>${areas
+    .slice(0, 2)
+    .map(
+      (area) =>
+        `<a href="${e(area.mapURL)}" title="Possible area, not a guaranteed spawn">${e(area.name)} map</a>`,
+    )
+    .join("")}</div>`;
+  return `<div class="dash-item-entry"><button type="button" class="dash-tile item-card" data-item-size="regular" data-dash-item="${e(row.id)}" data-dash-key="${e(key)}" data-dash-owner="${section}" data-state="${state}" data-rarity="${e(item?.rarity || "unknown")}" aria-expanded="false" aria-controls="dash-detail-${section}">${body}</button>${next}${renderCraftPreview(pack, row.id)}</div>`;
 }
 export function dashboardItemPanel(
   row,

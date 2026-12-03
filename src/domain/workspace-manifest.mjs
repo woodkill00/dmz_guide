@@ -2,8 +2,14 @@ import { validateQualityLog } from "./site-quality.mjs";
 import { weaponURL } from "./weapon-routes.mjs";
 import { parseBounded } from "../content/limits.mjs";
 import { hashBytes } from "../content/portable.mjs";
+import { validateReferenceState } from "./field-reference-state.mjs";
 
 export const WORKSPACE_MODULES = Object.freeze({
+  reference: {
+    label: "Traits, skins and linked craft targets",
+    origin: "http://127.0.0.1:4173",
+    restore: "/traits/builds/#reference-backups",
+  },
   profile: {
     label: "Guide profile",
     origin: "http://127.0.0.1:4173",
@@ -47,6 +53,10 @@ const encoder = new TextEncoder();
 export function moduleKind(value) {
   if (!value || typeof value !== "object" || Array.isArray(value))
     throw Error("Choose a supported JSON workspace export");
+  if (value.kind === "dmz-field-reference") {
+    validateReferenceState(value);
+    return "reference";
+  }
   if (
     value.version === 1 &&
     Object.keys(value).sort().join() === "entries,version"
@@ -87,8 +97,8 @@ const parse = (text, max = MAX_PART) =>
 
 /** Bundle only files explicitly selected by the owner. No cross-origin reads. */
 export async function createWorkspaceManifest(files) {
-  if (!Array.isArray(files) || !files.length || files.length > 7)
-    throw Error("Choose one to seven workspace exports");
+  if (!Array.isArray(files) || !files.length || files.length > 8)
+    throw Error("Choose one to eight workspace exports");
   const modules = [],
     seen = new Set();
   let total = 0;
@@ -142,7 +152,7 @@ export async function inspectWorkspaceManifest(bundle) {
     bundle.version !== 1 ||
     !Array.isArray(bundle.modules) ||
     !bundle.modules.length ||
-    bundle.modules.length > 7 ||
+    bundle.modules.length > 8 ||
     !Array.isArray(bundle.omitted)
   )
     throw Error("Unsupported workspace manifest");
@@ -180,7 +190,14 @@ export async function inspectWorkspaceManifest(bundle) {
   const expectedOmitted = Object.keys(WORKSPACE_MODULES).filter(
     (id) => !seen.has(id),
   );
-  if (JSON.stringify(bundle.omitted) !== JSON.stringify(expectedOmitted))
+  const legacyOmitted = expectedOmitted.filter((id) => id !== "reference");
+  if (
+    JSON.stringify(bundle.omitted) !== JSON.stringify(expectedOmitted) &&
+    !(
+      !seen.has("reference") &&
+      JSON.stringify(bundle.omitted) === JSON.stringify(legacyOmitted)
+    )
+  )
     throw Error("Workspace omission list does not match bundled files");
   return {
     modules: bundle.modules.map((row) => ({

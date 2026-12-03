@@ -12,6 +12,13 @@ import { loadProfile } from "../storage/store.mjs";
 import { hydrateInventoryIcons } from "./inventory-icons.mjs";
 import { refreshTrackerContext } from "./quick-tracker.mjs";
 import { buildTargetNeeds, setBuildTarget } from "../domain/build-targets.mjs";
+import { loadReferenceState } from "../storage/field-reference-store.mjs";
+import { activeCraftTargets } from "../domain/field-reference-state.mjs";
+import { loadRunPlans } from "../domain/run-plans.mjs";
+import { subscribeSaveReceipts } from "../storage/save-events.mjs";
+import { readReferenceTargets } from "../storage/reference-demands.mjs";
+let referenceTargets = [];
+let referenceGeneration = 0;
 import { mountBuildSummary } from "./build-summary.mjs";
 import {
   buildGroupsMarkup,
@@ -20,6 +27,8 @@ import {
 } from "./build-collect-view.mjs";
 const $ = (s) => document.querySelector(s),
   n = (v) => (v == null ? "Review" : Number(v).toLocaleString("en-US"));
+let focusedItem = new URL(location.href).searchParams.get("item");
+const focusedScope = new URL(location.href).searchParams.get("scope");
 let identity = null,
   ids = [],
   lastRows = new Map(),
@@ -83,7 +92,9 @@ function render() {
   for (const d of buildRoot.querySelectorAll("[data-build-options]"))
     open.set("opt:" + d.dataset.buildOptions, d.open);
   if (buildsPack !== state.pack || buildsProfile !== state.profile) {
-    buildsModel = buildTargetNeeds(state.pack, state.profile);
+    buildsModel = buildTargetNeeds(state.pack, state.profile, {
+      externalTargets: referenceTargets,
+    });
     buildsPack = state.pack;
     buildsProfile = state.profile;
   }
@@ -99,6 +110,9 @@ function render() {
   buildRoot.innerHTML =
     "<h2>Want to build / get</h2>" +
     buildGroupsMarkup(builds, state.pack, amounts, busy, open);
+  if (builds.externalGroups?.length) {
+    buildRoot.innerHTML += `<details open><summary>Saved plan targets · ${builds.externalGroups.length}</summary>${builds.externalGroups.map((g) => `<section><h3><a href="/local/?pack=${encodeURIComponent(state.pack.id)}&amp;id=${encodeURIComponent(g.id)}">${esc(g.name)}</a> · ${g.quantity} more</h3>${g.direct.map((r) => `<p><a href="/local/?pack=${encodeURIComponent(state.pack.id)}&amp;id=${encodeURIComponent(r.id)}">${esc(r.name)}</a> · ${n(r.required)} needed</p>`).join("")}</section>`).join("")}<a href="/crafting/available/">Edit plan targets</a></details>`;
+  }
   for (const [id, markup] of [
     ["build-ingredients-summary", buildSummaryMarkup(builds, state.pack)],
     ["outstanding-items-summary", outstandingSummaryMarkup(model, state.pack)],
@@ -147,12 +161,55 @@ function render() {
                 remaining: 0,
               },
           )
-          .filter((r) => r.name.toLowerCase().includes(query))
+          .filter(
+            (r) =>
+              (!focusedItem || r.id === focusedItem) &&
+              r.name.toLowerCase().includes(query),
+          )
       : [];
+  const buildFocused =
+    focusedItem && builds.combined.find((row) => row.id === focusedItem);
+  if (
+    model.status === "ok" &&
+    buildFocused &&
+    (focusedScope === "build" || !rows.length)
+  ) {
+    rows.splice(0, rows.length, buildFocused);
+  }
   $("#collect-count").textContent =
     model.status !== "ok"
       ? "Update tracking before using these counts."
       : `${rows.filter((r) => r.remaining !== 0).length} outstanding item types${rows.some((r) => r.remaining === 0) ? " · collected rows kept in place" : ""}${rows.length > 200 ? " · showing first 200; search to narrow" : ""}`;
+  let focusNotice = $("#collect-item-focus");
+  if (!focusNotice) {
+    focusNotice = document.createElement("p");
+    focusNotice.id = "collect-item-focus";
+    $("#collect-count").after(focusNotice);
+  }
+  focusNotice.replaceChildren();
+  if (focusedItem) {
+    focusNotice.append(
+      document.createTextNode(
+        rows.length
+          ? buildFocused &&
+            (focusedScope === "build" || !current.has(focusedItem))
+            ? "Showing the selected build ingredient using shared build totals. "
+            : "Showing the selected outstanding item. "
+          : "This item is not in the current outstanding list or is filtered out. No new requirement was created. ",
+      ),
+    );
+    const clear = document.createElement("button");
+    clear.type = "button";
+    clear.textContent = "Show all outstanding items";
+    clear.addEventListener("click", () => {
+      focusedItem = null;
+      const u = new URL(location.href);
+      u.searchParams.delete("item");
+      history.replaceState(history.state, "", u);
+      render();
+    });
+    focusNotice.append(clear);
+  }
   $("#collect-empty").hidden = model.status !== "ok" || rows.length > 0;
   $("#collect-list").innerHTML = rows
     .slice(0, 200)
@@ -315,4 +372,25 @@ installBudgetSetup({
   },
   error,
 });
-init(render).catch(error);
+async function refreshReferenceTargets() {
+  const token = ++referenceGeneration,
+    pack = state.pack;
+  let targets = [];
+  try {
+    targets = await readReferenceTargets(pack);
+  } catch (reason) {
+    if (token === referenceGeneration && pack === state.pack) error(reason);
+  }
+  if (token !== referenceGeneration || pack !== state.pack) return;
+  referenceTargets = targets;
+  buildsProfile = null;
+  render();
+}
+subscribeSaveReceipts((receipt) => {
+  if (
+    ["reference", "plans"].includes(receipt.owner) &&
+    receipt.key === state.pack?.id
+  )
+    refreshReferenceTargets().catch(error);
+});
+init(refreshReferenceTargets).catch(error);

@@ -27,8 +27,16 @@ test("122 simplified global menus retain core destinations with bounded static l
     "loot-runs",
     "map-help",
   ]);
-  assert.deepEqual(ids("reference"), ["items", "keys", "guides"]);
-  assert.deepEqual(ids("orders"), ["progression"]);
+  assert.deepEqual(ids("reference"), [
+    "locations",
+    "traits",
+    "operators",
+    "vehicles",
+    "items",
+    "keys",
+    "guides",
+  ]);
+  assert.deepEqual(ids("orders"), ["story-missions", "progression"]);
   assert.deepEqual(ids("weapons"), ["weapon-camos"]);
   assert.deepEqual(
     section("track")
@@ -47,9 +55,9 @@ test("122 simplified global menus retain core destinations with bounded static l
   assert(ids("manage").includes("map-workspace"));
   assert.equal(
     model.sections.flatMap((s) => s.groups.flatMap((g) => g.items)).length,
-    33,
+    40,
   );
-  assert.equal(model.covered.size, 94);
+  assert.equal(model.covered.size, 101);
   for (const legacy of [
     "maps.workspace",
     "maps.map-tools",
@@ -69,7 +77,7 @@ test("122 simplified global menus retain core destinations with bounded static l
 test("122 canonical directory retains every map target and historical alias search terms", () => {
   const body = featurePages().find((p) => p.page === "features").body;
   const cards = [...body.matchAll(/data-feature-card/g)];
-  assert.equal(cards.length, 87);
+  assert.equal(cards.length, 94);
   for (const [id] of [...destinations.tools, ...destinations.planner]) {
     const f = features.find(
       (f) => f.id === (id === "boss-checklist" ? id : "tool-" + id),

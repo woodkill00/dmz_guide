@@ -8,6 +8,11 @@ export const sections = Object.freeze([
   "missions",
   "weapons",
   "manuals",
+  "traits",
+  "operators",
+  "vehicles",
+  "locations",
+  "bosses",
 ]);
 export const routes = Object.freeze({
   items: "/items",
@@ -18,6 +23,11 @@ export const routes = Object.freeze({
   missions: "/missions",
   weapons: "/weapons",
   manuals: "/weapons/manuals",
+  traits: "/traits",
+  operators: "/operators",
+  vehicles: "/vehicles",
+  locations: "/locations",
+  bosses: "/bosses",
 });
 export function boundedTree(value) {
   let count = 0;
@@ -129,7 +139,17 @@ export function decodeSection(
   if (section === "manuals")
     rows = props.find((p) => Array.isArray(p.manuals))?.manuals;
   if (
-    ["orders", "orders-x01", "missions", "weapons"].includes(section) &&
+    [
+      "orders",
+      "orders-x01",
+      "missions",
+      "weapons",
+      "traits",
+      "operators",
+      "vehicles",
+      "locations",
+      "bosses",
+    ].includes(section) &&
     directory.length
   ) {
     if (directory.length > 2000) throw Error("Directory exceeds bounds.");
@@ -138,6 +158,9 @@ export function decodeSection(
       const url = new URL(row.url, "https://dmzhub.gg");
       if (
         url.origin !== "https://dmzhub.gg" ||
+        url.username ||
+        url.password ||
+        /(?:^|\/)\.\.(?:\/|$)|%2e|%2f|%5c/i.test(row.url) ||
         !new RegExp(`^${routes[section]}/[a-z0-9/-]+$`).test(url.pathname) ||
         url.search ||
         url.hash ||

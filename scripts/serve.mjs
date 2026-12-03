@@ -165,6 +165,28 @@ const server = createServer(async (req, res) => {
       "; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
   );
   if (mapHandler && (await mapHandler(req, res))) return;
+  if (!mapHandler && req.url === "/local-site/status.json") {
+    const allowed = ["GET", "HEAD"].includes(req.method);
+    res.writeHead(allowed ? 200 : 405, {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      ...(allowed ? {} : { Allow: "GET, HEAD" }),
+    });
+    return res.end(
+      req.method === "HEAD"
+        ? undefined
+        : JSON.stringify({
+            kind: "dmz-unified-local-site",
+            version: 1,
+            guide: true,
+            maps: false,
+            mapBase: "/map/",
+            bundleId: null,
+            reason: "disabled",
+          }),
+    );
+  }
+
   if (serviceLinks && serviceLinks(req, res)) return;
   if (!serviceLinks && req.url?.startsWith("/local-services/")) {
     if (

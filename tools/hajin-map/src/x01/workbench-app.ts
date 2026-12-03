@@ -4,6 +4,7 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "./style.css";
 import "./workbench-style.css";
+import "../../../../src/ui/connected-workflows.css";
 import hubRaw from "./dmzhub-snapshot.json";
 import codRaw from "./codcentral-snapshot.json";
 import {

@@ -27,7 +27,7 @@ export function setBuildTarget(pack, profile, id, quantity) {
   else p.buildTargets[id] = quantity;
   return validateProfile(p);
 }
-export function buildTargetNeeds(pack, profile) {
+export function buildTargetNeeds(pack, profile, { externalTargets = [] } = {}) {
   const guard = spoilerGuard(pack, profile.spoilers),
     items = new Map(
       pack.items
@@ -47,7 +47,7 @@ export function buildTargetNeeds(pack, profile) {
   if (
     profile.packId !== pack.id ||
     profile.contentVersion !== pack.contentVersion ||
-    targets.length *
+    (targets.length + externalTargets.length) *
       (pack.items.length + pack.recipes.length + pack.objectives.length) >
       200000
   )
@@ -77,9 +77,10 @@ export function buildTargetNeeds(pack, profile) {
     if (recipe && profile.routes[id] && recipe.id !== profile.routes[id])
       planningProfile.routes[id] = recipe.id;
   }
-  const project = (entries) => {
+  const project = (entries, routeOverrides = {}) => {
     const projection = {
       ...planningProfile,
+      routes: { ...planningProfile.routes, ...routeOverrides },
       reserves: { ...profile.reserves },
     };
     for (const [id] of entries) projection.reserves[id] = 0;
@@ -148,14 +149,80 @@ export function buildTargetNeeds(pack, profile) {
       noRecipe: !recipes.length,
     };
   });
+  const seenIntents = new Set();
+  const externalGroups = externalTargets
+    .filter((t) => {
+      if (seenIntents.has(t.intentId)) return false;
+      const recipe = pack.recipes.find(
+        (r) => r.id === t.selectedRecipeId && r.output.itemId === t.itemId,
+      );
+      if (
+        !items.has(t.itemId) ||
+        !recipe ||
+        recipe.eligibility === "carried" ||
+        t.printerScope !== "fob" ||
+        !Number.isSafeInteger(t.additionalQuantity) ||
+        t.additionalQuantity < 1 ||
+        t.additionalQuantity > 1000000
+      )
+        return false;
+      seenIntents.add(t.intentId);
+      return true;
+    })
+    .map((t) => {
+      const recipe = pack.recipes.find((r) => r.id === t.selectedRecipeId),
+        rows = project([[t.itemId, t.additionalQuantity]], {
+          [t.itemId]: t.selectedRecipeId,
+        });
+      const direct = new Set(recipe.inputs.map((r) => r.itemId));
+      return {
+        intentId: t.intentId,
+        id: t.itemId,
+        name: items.get(t.itemId).name,
+        quantity: t.additionalQuantity,
+        recipe: recipe.id,
+        rows: rows.filter((r) => r.id !== t.itemId),
+        direct: rows.filter((r) => direct.has(r.id)),
+      };
+    });
+  const baseCombined = project(targets).filter(
+    (r) =>
+      !targets.some(([id]) => id === r.id) ||
+      r.craft ||
+      groups.some((g) => g.id === r.id && g.noRecipe),
+  );
+  const merged = new Map();
+  for (const row of [
+    ...baseCombined,
+    ...externalGroups.flatMap((g) => g.rows),
+  ]) {
+    const existing = merged.get(row.id);
+    if (!existing) merged.set(row.id, { ...row });
+    else {
+      existing.consumed = (existing.consumed || 0) + (row.consumed || 0);
+      existing.retained = Math.max(existing.retained || 0, row.retained || 0);
+      existing.partial ||= row.partial;
+      existing.minimum ||= row.minimum;
+      existing.unknown ||= row.unknown;
+      existing.required =
+        existing.minimum || existing.unknown
+          ? null
+          : existing.consumed + existing.retained;
+      existing.remaining =
+        existing.required === null
+          ? null
+          : Math.max(
+              0,
+              existing.required +
+                (profile.reserves[row.id] || 0) -
+                (profile.inventory[row.id] || 0),
+            );
+    }
+  }
   return {
     status: "ok",
     groups,
-    combined: project(targets).filter(
-      (r) =>
-        !targets.some(([id]) => id === r.id) ||
-        r.craft ||
-        groups.some((g) => g.id === r.id && g.noRecipe),
-    ),
+    externalGroups,
+    combined: [...merged.values()],
   };
 }

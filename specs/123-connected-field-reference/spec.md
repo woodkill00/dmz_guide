@@ -1,7 +1,7 @@
 # Feature Specification: Connected field reference and DMZHub coverage
 
 **Feature Branch**: `feature/123-connected-field-reference`
-**Status**: Planning; product implementation not yet started.
+**Status**: Implemented locally on feature branch with verification and independent repair cycle complete; inherited historical map DOM performance debt is disclosed in verification.md. Source coverage remains partial as recorded in source-admission.md.
 **Integration base**: `a879c56a951a03bb25ad64cb39889e1c6a3e20de` (merged PR #51; all 20 checks passed on its exact feature head).
 **Input**: Merge feature122, then start a new Spec Kit feature integrating useful DMZHub capabilities absent from this guide. Preserve existing trackers, compact navigation and deferred owner testing.
 
@@ -67,3 +67,18 @@ SourceClaim; CanonicalReference (trait/operator/skin/vehicle); Relation; TraitRu
 Unavailable/challenged/paginated provider data; duplicate source aliases; map/floor mismatch; unknown prerequisite/quantity; deleted/changed trait rules; image failure; no stash; parallel-tab writes; corrupt/older/future backups; cancellation; stale author revision; spoilers and protected data; shared ingredient competition; retained tools; source recipe labels contradicting local ownership rules.
 
 Core features remain local/no account. Native app/store distribution, public community submissions, translations and hosted cross-device sync are ledgered future capabilities, not silently implemented here. Existing screenshot recognition stays available but its deferred owner/physical-device/image-review tasks stay deferred; no screen capture is added. Provider metadata and game verification remain distinct. Publication/deployment/account integration are not authorized by this feature.
+
+
+## Trait-tree refinement (owner request2026-12-02)
+
+FR005/FR011/FR013/FR014: Traits and Trait builds show the source-observed nine-tier branching layout, three colored/icon-shaped branches plus three Prestige reveal slots, with zoom/reset and branch filtering. Match DMZHub's visual structure using project-owned rendering and existing local artwork. Named nodes open stable inline details/full-record links. The builder can toggle the same canonical trait checkboxes and saved selections; reload/open/new/restore reflect those selections without another tracker. Random nodes and Prestige reveal slots stay explicitly unidentified and do not create game identities or pretend known costs/prerequisites. Directory/build fallbacks remain navigable without scripts. Keep clicks/keyboard focus stable, fit320–1920px and200% text; zoom scroll is confined to the tree. No owner progress, existing source facts or validation rules change.
+
+
+## Trait-tree interaction repair (2026-12-02)
+
+FR005/FR013/FR014: mouse-wheel over the tree must continue vertical page scrolling; enlarged horizontal diagram scrolling remains available. Named nodes display explicit hover/focus names and click opens a compact modal with name, description, tree/cost/source information and full-record link; builder reuses Add/Remove selections. Keep popup open when mouse leaves marker, close with explicit Close/Escape/outside click, return focus to the invoking node without changing saved state. Fit320px/200%text and preserve keyboard/build save/reload. This supersedes the previous inline-inspector presentation only.
+
+
+## Trait directory grouping (2026-12-02)
+
+FR005/FR013/FR014: group all existing trait cards under their catalog tree/category with alphabetical names, matching tree colors for assigned types and a separate neutral section for unassigned/random skills (white on dark theme, readable neutral on light theme). Keep source categories intact; no invented fixed placements. Preserve icons, record links and current search/catalog/category filters. Hide sections with zero matching records and display per-section matching counts. Tree/build/state behavior is unchanged. Working interpretation stated to the owner: neutral/white means the existing unassigned Random Skills; original categories remain unchanged.

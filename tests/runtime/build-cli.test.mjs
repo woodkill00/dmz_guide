@@ -26,6 +26,7 @@ async function fixture(t) {
     "media",
     "package.json",
     "package-lock.json",
+    "tools/hajin-map/src/x01/dmzhub-snapshot.json",
   ])
     await cp(join(source, part), join(root, part), { recursive: true });
   await mkdir(join(root, "dist"));

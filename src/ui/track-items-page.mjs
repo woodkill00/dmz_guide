@@ -25,7 +25,7 @@ export function renderTrackItems(packs) {
   return `<header class="page-heading"><h1>Items</h1><p>Crafting uses and other items, grouped by rarity and alphabetical name.</p></header><section class="track-items-directory" data-default-pack="${e(defaultPack.id)}"><form id="track-items-filters" class="filter-bar"><label>Find item<input id="track-items-query" type="search" maxlength="200" placeholder="Item name or category"></label><label>Catalog<select id="track-items-pack">${packs.map((pack) => `<option value="${e(pack.id)}"${pack.id === defaultPack.id ? " selected" : ""}>${e(pack.title)}${isFixture(pack) ? " · FICTIONAL" : ""}</option>`).join("")}</select></label></form><p id="track-items-count" role="status">${defaultCount} catalog items</p><noscript>Showing the default catalog. Enable JavaScript for search and catalog switching.</noscript><div class="actions"><button type="button" data-track-items-expand>Expand sections</button><button type="button" data-track-items-collapse>Collapse sections</button></div>${packs
     .map(
       (pack, packIndex) =>
-        `<section data-track-items-pack="${e(pack.id)}"${pack.id === defaultPack.id ? "" : " hidden"}>${isFixture(pack) ? '<p class="notice">FICTIONAL TRAINING DATA · NOT GAME FACTS</p>' : ""}<div class="track-items-columns">${rarityItemColumns(
+        `<section data-track-items-pack="${e(pack.id)}" data-list-version="${e(pack.contentVersion)}"${pack.id === defaultPack.id ? "" : " hidden"}>${isFixture(pack) ? '<p class="notice">FICTIONAL TRAINING DATA · NOT GAME FACTS</p>' : ""}<div class="track-items-columns">${rarityItemColumns(
           pack,
         )
           .map(

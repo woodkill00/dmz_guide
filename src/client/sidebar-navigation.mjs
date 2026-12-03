@@ -675,6 +675,21 @@ export function mountSidebar(
   // Server-rendered current sections may already be open before listeners mount.
   if (nav.querySelector('[data-sidebar-branch="orders"]')?.open)
     void loadOrders();
+  // Keep SSR/native fallback nodes intact until setup and any native handoff succeed.
+  const retiredChrome = [];
+  for (const node of [
+    nav.dataset.navigationSurface === "guide"
+      ? root.querySelector(".site-header")
+      : null,
+    root.querySelector(".sidebar-fallback"),
+  ]) {
+    if (!node) continue;
+    const focused = node.contains(root.activeElement),
+      marker = root.createComment("Native navigation fallback");
+    node.replaceWith(marker);
+    retiredChrome.push({ node, marker });
+    if (focused) toggle.focus({ preventScroll: true });
+  }
   const dispose = () => {
     ordersEpoch++;
     catalogObserver.disconnect();
@@ -690,6 +705,8 @@ export function mountSidebar(
     delete html.dataset.sidebar;
     delete html.dataset.sidebarMobile;
     delete html.dataset.sidebarCollapsed;
+    for (const { node, marker } of retiredChrome)
+      if (marker.parentNode) marker.replaceWith(node);
     mounted.delete(root);
   };
   mounted.set(root, dispose);

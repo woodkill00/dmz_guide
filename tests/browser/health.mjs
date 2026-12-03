@@ -1,14 +1,25 @@
+import referenceArtwork from "../../src/content/field-reference-images.json" with { type: "json" };
+import {
+  referenceImagePath,
+  validateReferenceImages,
+} from "../../src/content/reference-images.mjs";
 import assert from "node:assert/strict";
 import { readWeaponCamos } from "../../src/content/weapon-camos.mjs";
 import { camoImagePath } from "../../src/domain/weapon-camos.mjs";
 export async function optionalCamoArtwork(base) {
   const catalog = await readWeaponCamos();
   return {
-    urls: catalog.weapons.flatMap((weapon) =>
-      weapon.rows.map(
-        (row) => new URL(camoImagePath(weapon.id, row.id), base).href,
+    urls: [
+      ...Object.values(validateReferenceImages(referenceArtwork).assets).map(
+        (asset) => new URL(referenceImagePath(asset), base).href,
       ),
-    ),
+      ...catalog.weapons.flatMap((weapon) =>
+        weapon.rows.map(
+          (row) => new URL(camoImagePath(weapon.id, row.id), base).href,
+        ),
+      ),
+    ],
+    // The existing count limit also bounds optional local reference artwork.
     // Four complete catalog visits per context; repeated failures remain bounded.
     maxCount:
       catalog.weapons.reduce((n, weapon) => n + weapon.rows.length, 0) * 4,

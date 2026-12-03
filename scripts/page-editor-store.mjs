@@ -230,6 +230,11 @@ export function createPageEditorStore({ root, store }) {
       if (resolved.group === "special") {
         const data = structuredClone(resolved.sourceData),
           row = sourceRecord(input.record);
+        if (
+          input.target.adapter === "field-reference" &&
+          stableJSON(row) !== stableJSON(sourceRecord(resolved.record))
+        )
+          row.verification = "locally-authored";
         if (input.target.adapter === "weapon-acquisition") {
           const { blueprints, ...weapon } = row;
           assert(

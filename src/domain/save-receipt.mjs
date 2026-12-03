@@ -7,7 +7,7 @@ export function validateSaveReceipt(value, now = Date.now()) {
     Object.keys(value).sort().join() !== "key,owner,revision,savedAt,version" ||
     JSON.stringify(value).length > 1024 ||
     value.version !== 1 ||
-    !["profile", "armory"].includes(value.owner) ||
+    !["profile", "armory", "reference", "plans"].includes(value.owner) ||
     typeof value.key !== "string" ||
     !keyPattern.test(value.key) ||
     (value.owner === "armory" && value.key !== "main") ||

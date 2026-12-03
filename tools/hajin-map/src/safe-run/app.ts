@@ -5,6 +5,7 @@ import L from "leaflet";
 import SafeRunWorker from "./worker.ts?worker&inline";
 import "leaflet/dist/leaflet.css";
 import "./style.css";
+import "../../../../src/ui/connected-workflows.css";
 import { createMapView } from "../map/map-view.ts";
 import { gridReferenceAt } from "../map/tactical-grid.ts";
 import { hajin } from "../map/hajin.ts";
