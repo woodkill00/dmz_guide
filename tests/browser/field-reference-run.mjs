@@ -4,6 +4,7 @@ import { mkdir } from "node:fs/promises";
 import { startOwnedServer } from "../../scripts/server-readiness.mjs";
 import { monitorBrowser, optionalCamoArtwork } from "./health.mjs";
 import { installSidebarMapFixture } from "./sidebar-map-fixture.mjs";
+import { runReferenceArtworkSource } from "./reference-artwork-source.mjs";
 import { runReferenceState } from "./field-reference-state.mjs";
 const server = await startOwnedServer({ entrypoint: "scripts/serve-ui.mjs" });
 const pack = "?pack=official%3Amw4-dmz-starter";
@@ -31,6 +32,7 @@ try {
     page.on("pageerror", (error) => errors.push(error.message));
     await installSidebarMapFixture(context, server.base);
     try {
+      await runReferenceArtworkSource(browser);
       for (const [path, title] of [
         ["/locations/", "Locations"],
         ["/missions/story/", "Story missions"],

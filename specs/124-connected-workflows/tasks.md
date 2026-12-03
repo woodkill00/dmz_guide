@@ -34,4 +34,6 @@ Completion means scoped implementation/check execution with results in verificat
 
 - [x] T020 FR010 Repair exact-head CI health helper mismatch: generated registered reference-image paths must pass the optional-artwork validator; unregistered paths and all unexpected failures remain rejected. Add red/green runtime coverage and rerun field-reference CI before merge.
 
-- [ ] T021 FR006,FR008,FR010 Repair superseded test assumptions without lowering checks: dashboard craft preview remains outside the main control despite new sibling links; measured scale resets only its synthetic display context per sample to measure the same unfiltered50-row population. Preserve budgets/assertions and rerun runtime/measured suites plus CI.
+- [x] T021 FR006,FR008,FR010 Repair superseded test assumptions without lowering checks: dashboard craft preview remains outside the main control despite new sibling links; measured scale resets only its synthetic display context per sample to measure the same unfiltered50-row population. Preserve budgets/assertions and rerun runtime/measured suites plus CI.
+
+- [x] T022 FR010 Keep runtime CI browser-free: relocate the actual skin-cover DOM regression to the existing field-reference browser job in all three engines, preserving assertions and negative fixture. Verify runtime and browser outcomes before merge.

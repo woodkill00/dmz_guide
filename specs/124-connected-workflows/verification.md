@@ -61,3 +61,8 @@ Exact-head CI first exposed T020, a health-helper mismatch between generated opt
 CI also reproduced the scale fixture's stale expectation of an unfiltered inventory after every reload. FR008 now retains that query intentionally. T021 clears only the measurement context's inventory display key before each sample; all population/sample/timing assertions remain. No player quantities/drafts are cleared. Both fixture repairs received independent read-only review. Final exact-head CI and merge status are maintained in PR52; the historical prepublication statements above are not a current remote-status claim.
 
 PR26's head09431f4 is an ancestor of origin/main (git merge-base --is-ancestor returned0). The obsolete PR was closed without replaying old changes into a stale feature branch.
+
+
+Final local delivery repairs:20runtime checks passed (`delivery-repairs-final.log`). Complete measured-scale/pagination suites passed Chromium (`measured-final.log`), Firefox and WebKit (`measured-engines-final.log`), retaining original50-row assertions and budgets. The synthetic context reset is limited to actual inventory documents, avoiding storage access in about:blank.
+
+T022 repaired CI test ownership: the skin-cover extraction DOM fixture requires a browser, so it moved unchanged from runtime/reference-images.test.mjs to browser/reference-artwork-source.mjs and is invoked inside each field-reference engine's protected lifecycle. The actual helper passed all three installed engines (`source-dom-final.log`); runtime CI continues without a browser dependency. No assertions or negative cases were removed. Final remote checks are intentionally awaited through PR52 before merge.
