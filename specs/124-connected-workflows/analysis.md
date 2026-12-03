@@ -17,3 +17,5 @@ Final readiness convergence: disabled display fields could lose last input durin
 Final independent startup review found generic startup restoration could enable tree controls before installation. Tree controls now retain initial disabled state under a tree-owned marker; only the installed controller enables them. Independent bounded re-review confirmed the finding resolved.
 
 Convergence outcome: T004–T019 implemented and scoped verification executed. No remaining supported finding in the final bounded independent startup review. Production three-engine connected, popup and serial tree results and explicit legacy/non-green audit limits are recorded in verification.md. No remote CI or universal site-green claim.
+
+Delivery CI finding (T020): original health helper generated optional registered reference-artwork URLs but its input validator still allowed only camo paths. All reference jobs failed before browser journeys. New regression reproduces the mismatch; repair admits only exact catalog-registered paths without changing error/status/count or performance guards.

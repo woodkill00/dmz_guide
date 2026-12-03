@@ -126,6 +126,11 @@ export function expectResponseErrors(
     };
   };
 }
+const registeredReferenceArtwork = new Set(
+  Object.values(validateReferenceImages(referenceArtwork).assets).map(
+    referenceImagePath,
+  ),
+);
 export function monitorBrowser(browser, { optionalArtwork } = {}) {
   const artworkURLs = new Set(optionalArtwork?.urls || []);
   for (const raw of artworkURLs) {
@@ -138,7 +143,9 @@ export function monitorBrowser(browser, { optionalArtwork } = {}) {
         !url.password,
     );
     assert(
-      /^\/local-camo-images\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/.test(url.pathname),
+      /^\/local-camo-images\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/.test(
+        url.pathname,
+      ) || registeredReferenceArtwork.has(url.pathname),
     );
   }
   if (optionalArtwork)

@@ -31,3 +31,5 @@ Dependencies: T001â†’T002â†’T003; T004â†’T005â†’T006â†’
 - [x] T019 FR007,FR008,FR010 Repair observed WebKit navigation stall while trait-reference personal tracking is initializing: use non-document-blocking interactive startup and keep tree controls startup-disabled until handlers are installed. Retain read-only directory/no-JS links and rerun built-file three-engine navigation/popup checks. Previous interrupted runs stay recorded as failures, not passes.
 
 Completion means scoped implementation/check execution with results in verification.md; it does not assert inherited topology/performance gates or unrun remote CI are green. No reviewer-owned approval checklist was self-approved.
+
+- [ ] T020 FR010 Repair exact-head CI health helper mismatch: generated registered reference-image paths must pass the optional-artwork validator; unregistered paths and all unexpected failures remain rejected. Add red/green runtime coverage and rerun field-reference CI before merge.
