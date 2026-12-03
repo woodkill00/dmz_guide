@@ -723,6 +723,10 @@ async function measure({ browser, base, count, kind, baseline }) {
     }),
   );
   await context.addInitScript(() => {
+    // Each timing sample starts with the full unfiltered population. The product
+    // intentionally restores display filters across reloads; clear only that
+    // fixture-owned display context, never inventory or saved player state.
+    sessionStorage.removeItem("dmz-list-context:/inventory/");
     const observer = new MutationObserver(() => {
       if (
         document.querySelector("main")?.getAttribute("aria-busy") === "false"

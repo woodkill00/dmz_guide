@@ -48,3 +48,16 @@ Interrupted or failed runs were not passes. Two earlier WebKit navigation runs s
 Live repository lookup found one open PR: [#26](https://github.com/woodkill00/dmz_guide/pull/26), an old feature021 map PR. It was not merged or assumed necessary without comparison. There is no published feature124 PR yet.
 
 Local HTTP verification after the final build: Home, Traits, Trait builds, Source review, Quick collect, Inventory and Track items all returned200 on127.0.0.1:4173. The existing service was not stopped; all test browsers used new anonymous contexts.
+
+
+## Delivery validation follow-up
+
+Authorized commit/push/merge delivery uses [PR52](https://github.com/woodkill00/dmz_guide/pull/52). This PR carries feature123 and124. Independent fresh read-only release review found no supported blockers in the scoped privacy/state/build/CI review; its additional targeted runtime set passed15tests.
+
+A fresh complete local runtime command executed1,358tests:1,357passed, one stale dashboard preview adjacency assertion failed (`delivery-runtime.log`). T021 retains the outside-control requirement while admitting intentional sibling navigation. The repaired crafting/health set passed19tests (`fixture-repairs.log`); this does not rewrite the earlier full-run result.
+
+Exact-head CI first exposed T020, a health-helper mismatch between generated optional reference-art URLs and its camo-only input validator. A red regression reproduced it; repair admits only exact registry pathnames and preserves all diagnostic/status/method/count guards.15health tests passed; c1dfa1b field-reference CI passed Chromium, Firefox and WebKit. Independent review found no supported issue with this repair.
+
+CI also reproduced the scale fixture's stale expectation of an unfiltered inventory after every reload. FR008 now retains that query intentionally. T021 clears only the measurement context's inventory display key before each sample; all population/sample/timing assertions remain. No player quantities/drafts are cleared. Both fixture repairs received independent read-only review. Final exact-head CI and merge status are maintained in PR52; the historical prepublication statements above are not a current remote-status claim.
+
+PR26's head09431f4 is an ancestor of origin/main (git merge-base --is-ancestor returned0). The obsolete PR was closed without replaying old changes into a stale feature branch.
