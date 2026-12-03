@@ -8,6 +8,7 @@ import {mountKeyMarkerTarget} from './map/key-marker-link.ts';
 import { parseToolTarget } from './tool-links.ts';
 import 'leaflet/dist/leaflet.css';
 import './styles.css';
+import "../../../src/ui/connected-workflows.css";
 import { createMapView, type MapState } from './map/map-view';
 import { hajin } from './map/hajin';
 import { createSourceMarkers } from './map/source-markers';

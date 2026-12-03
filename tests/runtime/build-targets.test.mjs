@@ -17,6 +17,32 @@ import { collectionFixture } from "../helpers/collection-needs.mjs";
 import { createInventoryDraft } from "../../src/client/inventory-window.mjs";
 import { buildGroupsMarkup } from "../../src/client/build-collect-view.mjs";
 const real = loadFixturePack("official-starter");
+test("123 saved-plan targets share ingredient totals with owner goals without duplicate intents or owned-output subtraction", () => {
+  const p = loadFixturePack("demo-training"),
+    profile = newProfile(p);
+  profile.spoilers = true;
+  for (const item of p.items) profile.inventory[item.id] = 0;
+  profile.inventory["demo:board"] = 1000;
+  profile.buildTargets = { "demo:board": 2 };
+  profile.routes["demo:board"] = "demo:board-batch";
+  const target = {
+    intentId: crypto.randomUUID(),
+    itemId: "demo:board",
+    additionalQuantity: 2,
+    selectedRecipeId: "demo:board-batch",
+    printerScope: "fob",
+    priority: 0,
+  };
+  const before = JSON.stringify(profile);
+  const result = buildTargetNeeds(p, profile, {
+    externalTargets: [target, { ...target }],
+  });
+  assert.equal(result.externalGroups.length, 1);
+  const wire = result.combined.find((r) => r.id === "demo:wire");
+  assert.equal(wire.required, 6);
+  assert.equal(wire.remaining, 6);
+  assert.equal(JSON.stringify(profile), before);
+});
 test("optional build targets round-trip v1–v3, reject invalid shapes and reset with references", () => {
   for (const version of [1, 2, 3]) {
     const p = newProfile(real);

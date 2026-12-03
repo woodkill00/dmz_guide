@@ -8,8 +8,9 @@ export function mountCatalogContext({
   if (!select || select.dataset.compactContext) return null;
   select.dataset.compactContext = "true";
   if (!doc.querySelector(".quick-tracker-nav")) {
-    const controls =
-      select.closest(".profile-toolbar") || select.closest("label");
+    const controls = select.closest("[data-reference-kind]")
+      ? select.closest("label")
+      : select.closest(".profile-toolbar") || select.closest("label");
     const context = doc.createElement("details");
     context.className = "catalog-context";
     const summary = doc.createElement("summary");

@@ -1,0 +1,247 @@
+{
+  "version": 1,
+  "sourceURL": "https://dmzhub.gg/bosses",
+  "entries": [
+    {
+      "sourceId": "dmztracker-bosses",
+      "recordId": "39c1faa5cebd311eddbf94aa5dcd308e201491b2e183d4cbdd37dd5d5f0ddde8",
+      "name": "Colossus",
+      "type": "commander",
+      "url": "https://www.dmztracker.gg/bosses/colossus/",
+      "summary": "Heavily armoured minigun commander. Reported around Chang-san Air Base and Cheonwang Peak Array; these are possible areas, not fixed spawns.",
+      "tactics": "Use cover and elevated positions. The source describes thermite and tactical equipment as options.",
+      "itemIds": [
+        "mw4:ingredient-military-composites"
+      ],
+      "verification": "source-reported"
+    },
+    {
+      "sourceId": "dmztracker-bosses",
+      "recordId": "ceb569f22525ffe074dbfcccc0ccd1dff7ac82cf0d089cebc302e6ef4f0021be",
+      "name": "Deathstalker",
+      "type": "commander",
+      "url": "https://www.dmztracker.gg/bosses/deathstalker/",
+      "summary": "Autonomous aircraft commander, reported over Hajin and during Operation Grid Assault near DBN Headquarters.",
+      "tactics": "The source recommends SAM sites, launchers or sustained fire. Loot is not guaranteed.",
+      "itemIds": [
+        "mw4:ingredient-prototype-rf-module"
+      ],
+      "verification": "source-reported"
+    },
+    {
+      "sourceId": "dmztracker-bosses",
+      "recordId": "3fb46af9b9bb8ab95613e31ed08a3194ba4280e9782c64214c98be3a8aae0c79",
+      "name": "NK Battle Tank",
+      "type": "commander",
+      "url": "https://www.dmztracker.gg/bosses/nk-battle-tank/",
+      "summary": "Armoured commander that patrols Hajin roads; no fixed location is reported.",
+      "tactics": "The source recommends launchers or explosive equipment and warns that ordinary bullets are ineffective.",
+      "itemIds": [
+        "mw4:ingredient-nano-structured-alloy"
+      ],
+      "verification": "source-reported"
+    },
+    {
+      "sourceId": "dmztracker-bosses",
+      "recordId": "06c484c1f558536fbd79890c3800d2dbd82cb724046ec897e0b38320cdca5f20",
+      "name": "Lt. Bale",
+      "type": "lieutenant",
+      "url": "https://www.dmztracker.gg/bosses/bale/",
+      "summary": "Detailed access and tactics have not been admitted for this source identity.",
+      "tactics": "",
+      "itemIds": [],
+      "verification": "source-reported"
+    },
+    {
+      "sourceId": "dmztracker-bosses",
+      "recordId": "bd4b56321dfc9b5fd3ed714eb197f1b4b85cda5917a1144665f3431070fee9a5",
+      "name": "Lt. Gorani",
+      "type": "lieutenant",
+      "url": "https://www.dmztracker.gg/bosses/gorani/",
+      "summary": "Detailed access and tactics have not been admitted for this source identity.",
+      "tactics": "",
+      "itemIds": [],
+      "verification": "source-reported"
+    },
+    {
+      "sourceId": "dmztracker-bosses",
+      "recordId": "ef56bf9ff5aa97349b68a50ce55d1afb1ba9e6249c22bdae77835b8d9d921730",
+      "name": "Lt. Jang-ui",
+      "type": "lieutenant",
+      "url": "https://www.dmztracker.gg/bosses/jang-ui/",
+      "summary": "Detailed access and tactics have not been admitted for this source identity.",
+      "tactics": "",
+      "itemIds": [],
+      "verification": "source-reported"
+    },
+    {
+      "sourceId": "dmztracker-bosses",
+      "recordId": "a837d438759c91e7bdb4dd73eb054ccba96c46bb229243d3d0f84b73e146106b",
+      "name": "The Warden",
+      "type": "lieutenant",
+      "url": "https://www.dmztracker.gg/bosses/the-warden/",
+      "summary": "Detailed access and tactics have not been admitted for this source identity.",
+      "tactics": "",
+      "itemIds": [],
+      "verification": "source-reported"
+    },
+    {
+      "sourceId": "dmztracker-bosses",
+      "recordId": "0e64c601615ae662ffc734f704275b5d2e9a49d327bcef105c1c949cb3543b4d",
+      "name": "The Scavenger",
+      "type": "lieutenant",
+      "url": "https://www.dmztracker.gg/bosses/the-scavenger/",
+      "summary": "Detailed access and tactics have not been admitted for this source identity.",
+      "tactics": "",
+      "itemIds": [],
+      "verification": "source-reported"
+    },
+    {
+      "sourceId": "dmztracker-bosses",
+      "recordId": "5c2970aada73fe29ffcbaa1dfd9c586ba00970d35ac9a5b54556bf62c612cc91",
+      "name": "Jin-tae",
+      "type": "lieutenant",
+      "url": "https://www.dmztracker.gg/bosses/jin-tae/",
+      "summary": "Detailed access and tactics have not been admitted for this source identity.",
+      "tactics": "",
+      "itemIds": [],
+      "verification": "source-reported"
+    },
+    {
+      "sourceId": "dmztracker-bosses",
+      "recordId": "3af08d6f7a98c628acbbebfdddcf9b39472c8f192d22739c7545a47eac8172f8",
+      "name": "The Doctor",
+      "type": "lieutenant",
+      "url": "https://www.dmztracker.gg/bosses/the-doctor/",
+      "summary": "Detailed access and tactics have not been admitted for this source identity.",
+      "tactics": "",
+      "itemIds": [],
+      "verification": "source-reported"
+    },
+    {
+      "sourceId": "dmztracker-bosses",
+      "recordId": "e9f37f78f8a2b614f934880e0cc47a9f799599effe867cb3e696bb9503036ec1",
+      "name": "Iskra",
+      "type": "lieutenant",
+      "url": "https://www.dmztracker.gg/bosses/iskra/",
+      "summary": "Detailed access and tactics have not been admitted for this source identity.",
+      "tactics": "",
+      "itemIds": [],
+      "verification": "source-reported"
+    },
+    {
+      "sourceId": "dmztracker-bosses",
+      "recordId": "3b4d22231704ba5ecce272719bb3ed48595a1452b5feb0c6c2220109c5023f66",
+      "name": "Roze",
+      "type": "lieutenant",
+      "url": "https://www.dmztracker.gg/bosses/roze/",
+      "summary": "Detailed access and tactics have not been admitted for this source identity.",
+      "tactics": "",
+      "itemIds": [],
+      "verification": "source-reported"
+    },
+    {
+      "sourceId": "dmztracker-bosses",
+      "recordId": "3590822d00dcc3f1877ee4d418273b70b46f77e1133f4d413c1c930bbab7f8a0",
+      "name": "The Chemist",
+      "type": "lieutenant",
+      "url": "https://www.dmztracker.gg/bosses/the-chemist/",
+      "summary": "Detailed access and tactics have not been admitted for this source identity.",
+      "tactics": "",
+      "itemIds": [],
+      "verification": "source-reported"
+    }
+  ],
+  "dmzhubRoster": [
+    {
+      "name": "Colossus",
+      "type": "commander",
+      "map": "Hajin"
+    },
+    {
+      "name": "Deathstalker",
+      "type": "commander",
+      "map": "Hajin"
+    },
+    {
+      "name": "Battle Tank",
+      "type": "commander",
+      "map": "Hajin"
+    },
+    {
+      "name": "Scavenger",
+      "type": "lieutenant",
+      "map": "Hajin"
+    },
+    {
+      "name": "The Doctor",
+      "type": "lieutenant",
+      "map": "Hajin"
+    },
+    {
+      "name": "Jin-Tae",
+      "type": "lieutenant",
+      "map": "Hajin"
+    },
+    {
+      "name": "Bale",
+      "type": "lieutenant",
+      "map": "Hajin"
+    },
+    {
+      "name": "Iskra",
+      "type": "lieutenant",
+      "map": "Hajin"
+    },
+    {
+      "name": "Roze",
+      "type": "lieutenant",
+      "map": "Hajin"
+    },
+    {
+      "name": "Gorani",
+      "type": "lieutenant",
+      "map": "Hajin"
+    },
+    {
+      "name": "The Chemist",
+      "type": "lieutenant",
+      "map": "Hajin"
+    },
+    {
+      "name": "Jang-Ui",
+      "type": "lieutenant",
+      "map": "Hajin"
+    },
+    {
+      "name": "Warden",
+      "type": "lieutenant",
+      "map": "Hajin"
+    },
+    {
+      "name": "The Captain",
+      "type": "commander",
+      "map": "X01 Black Site"
+    },
+    {
+      "name": "Tae-Hyun (Knuckle)",
+      "type": "lieutenant",
+      "map": null
+    },
+    {
+      "name": "Wheelson",
+      "type": "commander",
+      "map": "X01 Black Site"
+    },
+    {
+      "name": "Chol-Min (The Wrench)",
+      "type": "lieutenant",
+      "map": null
+    },
+    {
+      "name": "Blix",
+      "type": "lieutenant",
+      "map": "X01 Black Site"
+    }
+  ]
+}

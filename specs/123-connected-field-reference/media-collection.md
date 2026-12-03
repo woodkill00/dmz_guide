@@ -1,0 +1,16 @@
+# Local reference artwork follow-up
+
+Owner request: collect all available DMZHub images/icons for the existing136 companion identities. Existing local collection permission applies; this is not redistribution permission. Original bytes stay ignored in `.local/field-reference-images/`; no assets are committed or added to public release output.
+
+Observed normal headed Edge successfully loads public directories while direct HTTP/headless requests can403. Use the existing public browser approach without private cookies, stealth, proxy rotation or challenge solving. Only HTTPS `cdn.dmzhub.gg/storage/media/YYYY/MM/<id>.(png|webp|jpg|jpeg)` observed under exact source record cards/detail pages is eligible. No guessed asset URLs, logos, ads or generic Lucide placeholders.
+
+Caps:136 current records, at most512 unique raster assets,2MiB each/32MiB total,16Mpixels, finite page/time limits. Match directory names and exact observed links; preserve primary/gallery associations and explicitly missing/blocked statuses. Verify native image decode plus header/MIME/size/hash before atomic content-addressed writes. Duplicate URL or bytes reuse one file. Failed refresh retains old valid entries; a source with no image retains fallback.
+
+Use a separate local image metadata register and allowlisted local GET reader; optional client hydration uses existing CSP self/blob permissions. Source catalog `media` remains reserved for reviewed public assets, never populated with private cache paths. A fresh test server verifies the reader; do not stop the current owner service merely to perform collection. If its old router needs a reload, document it explicitly after collection rather than making assets public or using an arbitrary file endpoint.
+
+Analysis: maps/markers, inventory, build/skin ownership and progress schemas are unchanged. Downloader accepts only observed fixed-CDN rasters; no imported SVG/HTML is executed. Per-record/source status is distinct from file availability. A successful local download does not authorize redistribution. TasksT031–T034 extend existing FR011; no new material product decision is needed.
+
+
+Implementation refinement: reuse the already bounded local map-provider asset mount (`/map/maps/hajin/providers/field-reference/`) rather than restarting the owner server or adding an arbitrary file endpoint. Originals also remain in `.local/field-reference-images/`. Metadata/hashes are a separate source register; no bytes enter the guide's static build. Client hydration runs only on loopback when the existing unified-map status reports ready. Non-map Node servers explicitly report maps:false; production/public hosts keep fallbacks. Missing optional rasters follow the existing exact URL/image-only404 test allowance without raising its count limit.
+
+The source's primary selectors are `.trait-card__image > img`, `.operator-card__image > img`, `.vehicle-card__image > img`, and `.skin-card__image > img`. Nested DMZ+ bonus-trait icons must never be used as skin portraits. CDN images with a same-origin embedding policy are opened by ordinary first-party Edge navigation in a separate anonymous asset context; browser security settings are unchanged, and HTTP403 is still a failed request, never a solved challenge.

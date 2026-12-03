@@ -1,13 +1,62 @@
 {
   "source": "src/ui/feature-registry.mjs",
-  "head": "dd47bb3d698fda96233f8f8249b2b34ccbb02c41",
+  "head": "62ff56304ee25f3ecdd2482f3ef04d5d61b3df82",
   "hashes": {
-    "src/ui/feature-registry.mjs": "7407c63bae5236579d4e84554b0e5cc9c3222ab9fb08a1b330d5ba59838f1b48",
+    "src/ui/feature-registry.mjs": "06d0c62415e3550d4db1c5f8c410c22bae52676bec68617cb37cf6653a2619f6",
     "src/ui/map-destinations.json": "7eda40618c784083b520f1ad9c356fe3d284ce83a394389f9d6527beb7da85f0",
     "specs/071-ui-ux-implementation/feature-coverage.md": "3d4511eb0781dfc70cfddac5d2423913ec442a109c6dc84306e5e8f9e9b16add"
   },
-  "count": 94,
+  "count": 101,
   "features": [
+    {
+      "id": "reference-changes",
+      "label": "Reference source review",
+      "kind": "guide",
+      "path": "/reference/changes/",
+      "group": "Manage"
+    },
+    {
+      "id": "craftable-now",
+      "label": "Craftable now",
+      "kind": "guide",
+      "path": "/crafting/available/",
+      "group": "Prepare"
+    },
+    {
+      "id": "locations",
+      "label": "Locations",
+      "kind": "guide",
+      "path": "/locations/",
+      "group": "Reference"
+    },
+    {
+      "id": "story-missions",
+      "label": "Story missions",
+      "kind": "guide",
+      "path": "/missions/story/",
+      "group": "Track"
+    },
+    {
+      "id": "traits",
+      "label": "Traits",
+      "kind": "guide",
+      "path": "/traits/",
+      "group": "Reference"
+    },
+    {
+      "id": "operators",
+      "label": "Operators",
+      "kind": "guide",
+      "path": "/operators/",
+      "group": "Reference"
+    },
+    {
+      "id": "vehicles",
+      "label": "Vehicles",
+      "kind": "guide",
+      "path": "/vehicles/",
+      "group": "Reference"
+    },
     {
       "id": "track-items",
       "label": "Items by rarity",

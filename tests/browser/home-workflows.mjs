@@ -158,9 +158,24 @@ export async function runHomeWorkflowTests({ browser, base }) {
     await detail.click();
     await page.locator(".return-results").click();
     await ready();
-    await page.waitForFunction(
-      () => document.querySelector("#progress-query").value === "delivery",
-    );
+    await page
+      .waitForFunction(
+        () => document.querySelector("#progress-query").value === "delivery",
+      )
+      .catch(async (reason) => {
+        console.log(
+          "Mission return context",
+          await page.evaluate(() => ({
+            query: document.querySelector("#progress-query")?.value,
+            pack: document.querySelector("#pack-select")?.value,
+            disabled: document.querySelector("#pack-select")?.disabled,
+            version: document.body.dataset.catalogVersion,
+            context: sessionStorage.getItem("dmz-list-context:/missions/"),
+            url: location.href,
+          })),
+        );
+        throw reason;
+      });
     assert.equal(
       await page.locator("#pack-select").inputValue(),
       "demo:training-pack",

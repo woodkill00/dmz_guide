@@ -58,6 +58,13 @@ export const visualProfiles = [
 
 // Reviewed inventory: selection of a representative must not auto-approve a new family.
 const families = new Set([
+  "reference-changes",
+  "craftable-now",
+  "locations",
+  "story-missions",
+  "traits",
+  "operators",
+  "vehicles",
   "404",
   "armory",
   "armory-workbench",

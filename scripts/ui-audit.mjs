@@ -80,6 +80,13 @@ const routes = topology.nodes
   .filter((n) => n.id.startsWith("route:"))
   .map((n) => ({ href: n.href, family: n.family || n.kind, kind: n.kind }));
 const familyOwners = {
+  "reference-changes": "management",
+  "craftable-now": "needed-quick-collect",
+  locations: "reference-details",
+  "story-missions": "orders-story",
+  traits: "reference-details",
+  operators: "reference-details",
+  vehicles: "reference-details",
   404: "aliases-status",
   home: "dashboard",
   inventory: "inventory-items",
@@ -239,6 +246,21 @@ else {
     sheets,
     budgets.cssSourceBytesMaximum,
     {
+      ...JSON.parse(
+        await fs.readFile(
+          path.join(
+            root,
+            "specs/123-connected-field-reference/css-budgets.json",
+          ),
+          "utf8",
+        ),
+      ),
+      ...JSON.parse(
+        await fs.readFile(
+          path.join(root, "specs/124-connected-workflows/css-budgets.json"),
+          "utf8",
+        ),
+      ),
       ...additions,
       ...JSON.parse(
         await fs.readFile(

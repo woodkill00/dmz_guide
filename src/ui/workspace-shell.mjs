@@ -9,6 +9,11 @@ export function featureHub(feature) {
   if (
     [
       "dmz-guide",
+      "locations",
+      "traits",
+      "operators",
+      "vehicles",
+      "story-missions",
       "keys",
       "missions",
       "progression",
@@ -25,6 +30,7 @@ export function featureHub(feature) {
   if (
     [
       "dmz-fob",
+      "craftable-now",
       "planner",
       "inventory",
       "track-items",
@@ -58,6 +64,7 @@ export function featureHub(feature) {
   if (
     [
       "map-workspace",
+      "reference-changes",
       "settings",
       "editor",
       "local",

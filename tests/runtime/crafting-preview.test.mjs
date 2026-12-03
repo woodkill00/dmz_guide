@@ -132,6 +132,12 @@ test("all explicit tile/list adapters add previews outside the main controls", (
     assert.ok(html.includes(`data-craft-preview="${r.id}"`));
     assert.ok(!html.includes('<button type="button" class="craft-preview"'));
   }
-  assert.ok(views[0].includes("</button><details"));
+  const buttonEnd = views[0].indexOf("</button>"),
+    previewStart = views[0].indexOf(`<details`);
+  assert.ok(
+    buttonEnd >= 0 && previewStart > buttonEnd,
+    "craft preview is outside the item action button; sibling navigation may appear between them",
+  );
+  assert.ok(!views[0].slice(0, buttonEnd).includes("data-craft-preview="));
   assert.ok(views[4].includes("/items/"));
 });

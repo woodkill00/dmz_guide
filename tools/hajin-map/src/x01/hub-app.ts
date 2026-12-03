@@ -8,6 +8,7 @@ import raw from './dmzhub-snapshot.json';
 import {filteredHubMarkers,hubCategory,hubName,hubFeatureURL,hubContextReferences,validateHubSnapshot,type HubMarker} from './dmzhub-model.ts';
 import {hubSharedIcon,loadSharedHajinIcons,sharedKeyIcon,sharedPin,type SharedIcons} from './shared-icons.ts';
 import './shared-icons.css';
+import "../../../../src/ui/connected-workflows.css";
 
 const snapshot=validateHubSnapshot(raw),side=4096,bounds=L.latLngBounds([0,0],[side,side]);
 function contentBounds(floor:1|2){const frame=snapshot.floors[floor-1].grid.frame;return L.latLngBounds([side*(1-frame.y-frame.height),side*frame.x],[side*(1-frame.y),side*(frame.x+frame.width)]);}

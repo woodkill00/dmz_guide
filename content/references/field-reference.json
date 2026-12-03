@@ -1,0 +1,2287 @@
+{
+  "schemaVersion": 1,
+  "catalogId": "dmz:field-reference",
+  "packId": "official:mw4-dmz-starter",
+  "contentVersion": "1",
+  "capturedAt": "2026-12-02T16:21:23.880Z",
+  "game": {
+    "id": "mw4",
+    "mode": "dmz",
+    "build": "unknown"
+  },
+  "sourceReferences": [
+    {
+      "id": "dmzhub-traits",
+      "url": "https://dmzhub.gg/traits",
+      "capturedAt": "2026-12-02T16:21:23.880Z",
+      "status": "public-reader-observation"
+    },
+    {
+      "id": "dmzhub-operators",
+      "url": "https://dmzhub.gg/operators",
+      "capturedAt": "2026-12-02T16:21:23.880Z",
+      "status": "public-reader-observation"
+    },
+    {
+      "id": "dmzhub-vehicles",
+      "url": "https://dmzhub.gg/vehicles",
+      "capturedAt": "2026-12-02T16:21:23.880Z",
+      "status": "public-reader-observation"
+    },
+    {
+      "id": "dmzhub-locations",
+      "url": "https://dmzhub.gg/locations",
+      "capturedAt": "2026-12-02T16:21:23.880Z",
+      "status": "public-reader-observation"
+    },
+    {
+      "id": "dmzhub-bosses",
+      "url": "https://dmzhub.gg/bosses",
+      "capturedAt": "2026-12-02T16:21:23.880Z",
+      "status": "public-reader-observation"
+    }
+  ],
+  "rulesets": [
+    {
+      "id": "dmz:traits",
+      "version": "source-observation-1",
+      "trees": [
+        "Warfighter",
+        "Scout",
+        "Survivalist",
+        "Prestige",
+        "Random Skills"
+      ],
+      "points": 18,
+      "perTree": 9,
+      "prestigeSlots": 3,
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "partial"
+    }
+  ],
+  "records": [
+    {
+      "id": "dmz:trait-adaptive-restock",
+      "type": "trait",
+      "name": "Adaptive Restock",
+      "description": "Defeated hostiles provide an extra loot item.",
+      "sourceUrl": "https://dmzhub.gg/traits/adaptive-restock",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Warfighter",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-adaptive-restock-pro",
+      "type": "trait",
+      "name": "Adaptive Restock Pro",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Prestige",
+        "cost": 0,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-adrenaline-burst",
+      "type": "trait",
+      "name": "Adrenaline Burst",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-air-superiority",
+      "type": "trait",
+      "name": "Air Superiority",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-ammo-reserves",
+      "type": "trait",
+      "name": "Ammo Reserves",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-ammo-scavenger",
+      "type": "trait",
+      "name": "Ammo Scavenger",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-auto-fill",
+      "type": "trait",
+      "name": "Auto Fill",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-bounty-hunter",
+      "type": "trait",
+      "name": "Bounty Hunter",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-bounty-intel",
+      "type": "trait",
+      "name": "Bounty Intel",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-cash-ops",
+      "type": "trait",
+      "name": "Cash Ops",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-combat-resistance",
+      "type": "trait",
+      "name": "Combat Resistance",
+      "description": "Reported protection against explosives and tactical equipment effects.",
+      "sourceUrl": "https://dmzhub.gg/traits/combat-resistance",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Warfighter",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-combat-scanner",
+      "type": "trait",
+      "name": "Combat Scanner",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-combat-scavenger",
+      "type": "trait",
+      "name": "Combat Scavenger",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-consumable-duration",
+      "type": "trait",
+      "name": "Consumable Duration",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Survivalist",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-consumable-stacker",
+      "type": "trait",
+      "name": "Consumable Stacker",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-container-looter",
+      "type": "trait",
+      "name": "Container Looter",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Scout",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-deep-breath",
+      "type": "trait",
+      "name": "Deep Breath",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-die-hard",
+      "type": "trait",
+      "name": "Die Hard",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Survivalist",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-die-hard-pro",
+      "type": "trait",
+      "name": "Die Hard Pro",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Prestige",
+        "cost": 0,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-equipment-professional",
+      "type": "trait",
+      "name": "Equipment Professional",
+      "description": "Equipped lethal and tactical equipment replenishes gradually after use.",
+      "sourceUrl": "https://dmzhub.gg/traits/equipment-professional",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Warfighter",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-expedited-extraction",
+      "type": "trait",
+      "name": "Expedited Extraction",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-fast-learner",
+      "type": "trait",
+      "name": "Fast Learner",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-faster-learner",
+      "type": "trait",
+      "name": "Faster Learner",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-faster-revive",
+      "type": "trait",
+      "name": "Faster Revive",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Survivalist",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-field-crafting",
+      "type": "trait",
+      "name": "Field Crafting",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Scout",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-field-crafting-pro",
+      "type": "trait",
+      "name": "Field Crafting Pro",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Prestige",
+        "cost": 0,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-field-medic",
+      "type": "trait",
+      "name": "Field Medic",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-final-intel",
+      "type": "trait",
+      "name": "Final Intel",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-free-prep",
+      "type": "trait",
+      "name": "Free Prep",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-free-revive",
+      "type": "trait",
+      "name": "Free Revive",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Survivalist",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-free-revive-pro",
+      "type": "trait",
+      "name": "Free Revive Pro",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Prestige",
+        "cost": 0,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-fuel-economy",
+      "type": "trait",
+      "name": "Fuel Economy",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-hostile-ammo",
+      "type": "trait",
+      "name": "Hostile Ammo",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-hostile-looter",
+      "type": "trait",
+      "name": "Hostile Looter",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Scout",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-impact-smokes",
+      "type": "trait",
+      "name": "Impact Smokes",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Survivalist",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-impact-smokes-pro",
+      "type": "trait",
+      "name": "Impact Smokes Pro",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Prestige",
+        "cost": 0,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-investor",
+      "type": "trait",
+      "name": "Investor",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-key-cash",
+      "type": "trait",
+      "name": "Key Cash",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-killing-spree",
+      "type": "trait",
+      "name": "Killing Spree",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-lt-hunter",
+      "type": "trait",
+      "name": "LT Hunter",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-lucky",
+      "type": "trait",
+      "name": "Lucky",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-mechanic",
+      "type": "trait",
+      "name": "Mechanic",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-metabolism",
+      "type": "trait",
+      "name": "Metabolism",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-mini-tracker",
+      "type": "trait",
+      "name": "Mini Tracker",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-numb-the-pain-pro",
+      "type": "trait",
+      "name": "Numb The Pain Pro",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Prestige",
+        "cost": 0,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-numb-the-pain",
+      "type": "trait",
+      "name": "Numb the Pain",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Survivalist",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-objective-oriented",
+      "type": "trait",
+      "name": "Objective Oriented",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-operator-tracker",
+      "type": "trait",
+      "name": "Operator Tracker",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-overwatch",
+      "type": "trait",
+      "name": "Overwatch",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Scout",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-overwatch-pro",
+      "type": "trait",
+      "name": "Overwatch Pro",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Prestige",
+        "cost": 0,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-pack-rat",
+      "type": "trait",
+      "name": "Pack Rat",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-plate-organization",
+      "type": "trait",
+      "name": "Plate Organization",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-plate-pouch",
+      "type": "trait",
+      "name": "Plate Pouch",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-plate-speed",
+      "type": "trait",
+      "name": "Plate Speed",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-popcorn-lethals",
+      "type": "trait",
+      "name": "Popcorn Lethals",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-popcorn-tacticals",
+      "type": "trait",
+      "name": "Popcorn Tacticals",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-possum",
+      "type": "trait",
+      "name": "Possum",
+      "description": "Reported once-per-match self-revive option into Last Stand.",
+      "sourceUrl": "https://dmzhub.gg/traits/possum",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Warfighter",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-possum-pro",
+      "type": "trait",
+      "name": "Possum Pro",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Prestige",
+        "cost": 0,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-quick-fix",
+      "type": "trait",
+      "name": "Quick Fix",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Warfighter",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-quick-fix-pro",
+      "type": "trait",
+      "name": "Quick Fix Pro",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Prestige",
+        "cost": 0,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-quick-knife",
+      "type": "trait",
+      "name": "Quick Knife",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-quick-regen",
+      "type": "trait",
+      "name": "Quick Regen",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-rad-blocker",
+      "type": "trait",
+      "name": "Rad Blocker",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-rampage",
+      "type": "trait",
+      "name": "Rampage",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-rescuer",
+      "type": "trait",
+      "name": "Rescuer",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-resource-hoarder",
+      "type": "trait",
+      "name": "Resource Hoarder",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-resource-management",
+      "type": "trait",
+      "name": "Resource Management",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-resource-pockets",
+      "type": "trait",
+      "name": "Resource Pockets",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-resupply",
+      "type": "trait",
+      "name": "Resupply",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-stealthy",
+      "type": "trait",
+      "name": "Stealthy",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-strong-arm",
+      "type": "trait",
+      "name": "Strong Arm",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-supplied-drops",
+      "type": "trait",
+      "name": "Supplied Drops",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Random Skills",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-thermal-padding",
+      "type": "trait",
+      "name": "Thermal Padding",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Scout",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-thermal-padding-pro",
+      "type": "trait",
+      "name": "Thermal Padding Pro",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Prestige",
+        "cost": 0,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-uav-upgrade",
+      "type": "trait",
+      "name": "UAV Upgrade",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Scout",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-uav-upgrade-pro",
+      "type": "trait",
+      "name": "UAV Upgrade Pro",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Prestige",
+        "cost": 0,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-viper-sense",
+      "type": "trait",
+      "name": "Viper Sense",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Warfighter",
+        "cost": null,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:trait-viper-sense-pro",
+      "type": "trait",
+      "name": "Viper Sense Pro",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/traits",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "trait": {
+        "rulesetId": "dmz:traits",
+        "tree": "Prestige",
+        "cost": 0,
+        "prerequisites": [],
+        "exclusive": [],
+        "slot": null
+      }
+    },
+    {
+      "id": "dmz:operator-dunn",
+      "type": "operator",
+      "name": "Dunn",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators/dunn",
+      "verification": "source-reported",
+      "relations": [
+        {
+          "targetType": "skin",
+          "targetId": "dmz:skin-dunn-dunn",
+          "packId": "official:mw4-dmz-starter",
+          "sourceUrl": "https://dmzhub.gg/operators/dunn",
+          "status": "resolved"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "dmz:operator-kal",
+      "type": "operator",
+      "name": "Kal",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators",
+      "verification": "source-reported",
+      "relations": [],
+      "media": []
+    },
+    {
+      "id": "dmz:operator-oh-ji",
+      "type": "operator",
+      "name": "Oh-Ji",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators",
+      "verification": "source-reported",
+      "relations": [],
+      "media": []
+    },
+    {
+      "id": "dmz:operator-luca",
+      "type": "operator",
+      "name": "Luca",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators",
+      "verification": "source-reported",
+      "relations": [],
+      "media": []
+    },
+    {
+      "id": "dmz:operator-dallas",
+      "type": "operator",
+      "name": "Dallas",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators",
+      "verification": "source-reported",
+      "relations": [],
+      "media": []
+    },
+    {
+      "id": "dmz:operator-cho",
+      "type": "operator",
+      "name": "Cho",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators",
+      "verification": "source-reported",
+      "relations": [],
+      "media": []
+    },
+    {
+      "id": "dmz:operator-german-sf",
+      "type": "operator",
+      "name": "German SF",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators",
+      "verification": "source-reported",
+      "relations": [],
+      "media": []
+    },
+    {
+      "id": "dmz:operator-com-fst",
+      "type": "operator",
+      "name": "COM FST",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators",
+      "verification": "source-reported",
+      "relations": [],
+      "media": []
+    },
+    {
+      "id": "dmz:operator-south-korean-sf",
+      "type": "operator",
+      "name": "South Korean SF",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators",
+      "verification": "source-reported",
+      "relations": [],
+      "media": []
+    },
+    {
+      "id": "dmz:operator-sas",
+      "type": "operator",
+      "name": "SAS",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators",
+      "verification": "source-reported",
+      "relations": [],
+      "media": []
+    },
+    {
+      "id": "dmz:operator-price",
+      "type": "operator",
+      "name": "Price",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators/price",
+      "verification": "source-reported",
+      "relations": [
+        {
+          "targetType": "skin",
+          "targetId": "dmz:skin-price-price",
+          "packId": "official:mw4-dmz-starter",
+          "sourceUrl": "https://dmzhub.gg/operators/price",
+          "status": "resolved"
+        },
+        {
+          "targetType": "skin",
+          "targetId": "dmz:skin-price-blackout",
+          "packId": "official:mw4-dmz-starter",
+          "sourceUrl": "https://dmzhub.gg/operators/price",
+          "status": "resolved"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "dmz:operator-valeria",
+      "type": "operator",
+      "name": "Valeria",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators/valeria",
+      "verification": "source-reported",
+      "relations": [
+        {
+          "targetType": "skin",
+          "targetId": "dmz:skin-valeria-valeria",
+          "packId": "official:mw4-dmz-starter",
+          "sourceUrl": "https://dmzhub.gg/operators/valeria",
+          "status": "resolved"
+        },
+        {
+          "targetType": "skin",
+          "targetId": "dmz:skin-valeria-santa-muerte",
+          "packId": "official:mw4-dmz-starter",
+          "sourceUrl": "https://dmzhub.gg/operators/valeria",
+          "status": "resolved"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "dmz:operator-blix",
+      "type": "operator",
+      "name": "Blix",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators",
+      "verification": "source-reported",
+      "relations": [],
+      "media": []
+    },
+    {
+      "id": "dmz:operator-ghost",
+      "type": "operator",
+      "name": "Ghost",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators/ghost",
+      "verification": "source-reported",
+      "relations": [
+        {
+          "targetType": "skin",
+          "targetId": "dmz:skin-ghost-ghost",
+          "packId": "official:mw4-dmz-starter",
+          "sourceUrl": "https://dmzhub.gg/operators/ghost",
+          "status": "resolved"
+        },
+        {
+          "targetType": "skin",
+          "targetId": "dmz:skin-ghost-golden-wrath",
+          "packId": "official:mw4-dmz-starter",
+          "sourceUrl": "https://dmzhub.gg/operators/ghost",
+          "status": "resolved"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "dmz:operator-hunter-killer",
+      "type": "operator",
+      "name": "Hunter Killer",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators",
+      "verification": "source-reported",
+      "relations": [],
+      "media": []
+    },
+    {
+      "id": "dmz:operator-isof-north",
+      "type": "operator",
+      "name": "ISOF North",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators",
+      "verification": "source-reported",
+      "relations": [],
+      "media": []
+    },
+    {
+      "id": "dmz:operator-uctf",
+      "type": "operator",
+      "name": "UCTF",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators",
+      "verification": "source-reported",
+      "relations": [],
+      "media": []
+    },
+    {
+      "id": "dmz:operator-milsim-ksk-artic",
+      "type": "operator",
+      "name": "Milsim KSK Artic",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators",
+      "verification": "source-reported",
+      "relations": [],
+      "media": []
+    },
+    {
+      "id": "dmz:operator-ctsfo",
+      "type": "operator",
+      "name": "CTSFO",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators",
+      "verification": "source-reported",
+      "relations": [],
+      "media": []
+    },
+    {
+      "id": "dmz:operator-min-hee",
+      "type": "operator",
+      "name": "Min-Hee",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators",
+      "verification": "source-reported",
+      "relations": [],
+      "media": []
+    },
+    {
+      "id": "dmz:operator-west",
+      "type": "operator",
+      "name": "West",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators",
+      "verification": "source-reported",
+      "relations": [],
+      "media": []
+    },
+    {
+      "id": "dmz:operator-park",
+      "type": "operator",
+      "name": "Park",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators",
+      "verification": "source-reported",
+      "relations": [],
+      "media": []
+    },
+    {
+      "id": "dmz:operator-reece",
+      "type": "operator",
+      "name": "Reece",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators",
+      "verification": "source-reported",
+      "relations": [],
+      "media": []
+    },
+    {
+      "id": "dmz:operator-coffey",
+      "type": "operator",
+      "name": "Coffey",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators",
+      "verification": "source-reported",
+      "relations": [],
+      "media": []
+    },
+    {
+      "id": "dmz:operator-simone",
+      "type": "operator",
+      "name": "Simone",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators",
+      "verification": "source-reported",
+      "relations": [],
+      "media": []
+    },
+    {
+      "id": "dmz:operator-hector",
+      "type": "operator",
+      "name": "Hector",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators",
+      "verification": "source-reported",
+      "relations": [],
+      "media": []
+    },
+    {
+      "id": "dmz:operator-blackwell",
+      "type": "operator",
+      "name": "Blackwell",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators",
+      "verification": "source-reported",
+      "relations": [],
+      "media": []
+    },
+    {
+      "id": "dmz:operator-jae",
+      "type": "operator",
+      "name": "Jae",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators",
+      "verification": "source-reported",
+      "relations": [],
+      "media": []
+    },
+    {
+      "id": "dmz:operator-velikan",
+      "type": "operator",
+      "name": "Velikan",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators",
+      "verification": "source-reported",
+      "relations": [],
+      "media": []
+    },
+    {
+      "id": "dmz:operator-valen",
+      "type": "operator",
+      "name": "Valen",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators",
+      "verification": "source-reported",
+      "relations": [],
+      "media": []
+    },
+    {
+      "id": "dmz:operator-zimo",
+      "type": "operator",
+      "name": "Zimo",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators",
+      "verification": "source-reported",
+      "relations": [],
+      "media": []
+    },
+    {
+      "id": "dmz:operator-kyle",
+      "type": "operator",
+      "name": "Kyle",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators",
+      "verification": "source-reported",
+      "relations": [],
+      "media": []
+    },
+    {
+      "id": "dmz:operator-ju-kwon",
+      "type": "operator",
+      "name": "Ju Kwon",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators",
+      "verification": "source-reported",
+      "relations": [],
+      "media": []
+    },
+    {
+      "id": "dmz:operator-xero",
+      "type": "operator",
+      "name": "Xero",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators",
+      "verification": "source-reported",
+      "relations": [],
+      "media": []
+    },
+    {
+      "id": "dmz:operator-cdl-male",
+      "type": "operator",
+      "name": "CDL Male",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators",
+      "verification": "source-reported",
+      "relations": [],
+      "media": []
+    },
+    {
+      "id": "dmz:operator-cdl-female",
+      "type": "operator",
+      "name": "CDL Female",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators",
+      "verification": "source-reported",
+      "relations": [],
+      "media": []
+    },
+    {
+      "id": "dmz:vehicle-camper",
+      "type": "vehicle",
+      "name": "Camper",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/vehicles",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "category": "Ground Transportation",
+      "control": "controllable"
+    },
+    {
+      "id": "dmz:vehicle-sedan",
+      "type": "vehicle",
+      "name": "Sedan",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/vehicles",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "category": "Ground Transportation",
+      "control": "controllable"
+    },
+    {
+      "id": "dmz:vehicle-grizzly",
+      "type": "vehicle",
+      "name": "Grizzly",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/vehicles",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "category": "Ground Transportation",
+      "control": "controllable"
+    },
+    {
+      "id": "dmz:vehicle-dreadnought",
+      "type": "vehicle",
+      "name": "Dreadnought",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/vehicles",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "category": "Ground Transportation",
+      "control": "controllable"
+    },
+    {
+      "id": "dmz:vehicle-polaris-dagor-a1",
+      "type": "vehicle",
+      "name": "Polaris Dagor A1",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/vehicles",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "category": "Ground Transportation",
+      "control": "controllable"
+    },
+    {
+      "id": "dmz:vehicle-ltv",
+      "type": "vehicle",
+      "name": "LTV",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/vehicles",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "category": "Ground Transportation",
+      "control": "controllable"
+    },
+    {
+      "id": "dmz:vehicle-cargo-truck",
+      "type": "vehicle",
+      "name": "Cargo Truck",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/vehicles",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "category": "Ground Transportation",
+      "control": "controllable"
+    },
+    {
+      "id": "dmz:vehicle-d50-radar-flatbed",
+      "type": "vehicle",
+      "name": "D50 Radar Flatbed",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/vehicles",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "category": "Ground Transportation",
+      "control": "controllable"
+    },
+    {
+      "id": "dmz:vehicle-train",
+      "type": "vehicle",
+      "name": "Train",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/vehicles",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "category": "Rail Transit",
+      "control": "not player-controlled"
+    },
+    {
+      "id": "dmz:vehicle-tram",
+      "type": "vehicle",
+      "name": "Tram",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/vehicles",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "category": "Rail Transit",
+      "control": "not player-controlled"
+    },
+    {
+      "id": "dmz:vehicle-rhib",
+      "type": "vehicle",
+      "name": "RHIB",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/vehicles",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "category": "Watercraft",
+      "control": "controllable"
+    },
+    {
+      "id": "dmz:vehicle-heli",
+      "type": "vehicle",
+      "name": "Heli",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/vehicles",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "category": "Aircraft",
+      "control": "controllable"
+    },
+    {
+      "id": "dmz:vehicle-heavy-chopper",
+      "type": "vehicle",
+      "name": "Heavy Chopper",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/vehicles",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "category": "Aircraft",
+      "control": "rarely player-controlled"
+    },
+    {
+      "id": "dmz:vehicle-monarch",
+      "type": "vehicle",
+      "name": "Monarch",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/vehicles",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "category": "Aircraft",
+      "control": "not player-controlled"
+    },
+    {
+      "id": "dmz:vehicle-cargo-plane",
+      "type": "vehicle",
+      "name": "Cargo Plane",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/vehicles",
+      "verification": "source-reported",
+      "relations": [],
+      "media": [],
+      "category": "Aircraft",
+      "control": "not player-controlled"
+    },
+    {
+      "id": "dmz:skin-dunn-dunn",
+      "type": "skin",
+      "name": "Dunn",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators/dunn",
+      "verification": "source-reported",
+      "relations": [
+        {
+          "targetType": "operator",
+          "targetId": "dmz:operator-dunn",
+          "packId": "official:mw4-dmz-starter",
+          "sourceUrl": "https://dmzhub.gg/operators/dunn",
+          "status": "resolved"
+        }
+      ],
+      "media": [],
+      "operatorId": "dmz:operator-dunn"
+    },
+    {
+      "id": "dmz:skin-price-price",
+      "type": "skin",
+      "name": "Price",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators/price",
+      "verification": "source-reported",
+      "relations": [
+        {
+          "targetType": "operator",
+          "targetId": "dmz:operator-price",
+          "packId": "official:mw4-dmz-starter",
+          "sourceUrl": "https://dmzhub.gg/operators/price",
+          "status": "resolved"
+        },
+        {
+          "targetType": "trait",
+          "targetId": "dmz:trait-free-revive-pro",
+          "packId": "official:mw4-dmz-starter",
+          "sourceUrl": "https://dmzhub.gg/operators/price",
+          "status": "resolved"
+        }
+      ],
+      "media": [],
+      "operatorId": "dmz:operator-price",
+      "bonuses": "Reported trait: Free Revive Pro"
+    },
+    {
+      "id": "dmz:skin-price-blackout",
+      "type": "skin",
+      "name": "Blackout",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators/price",
+      "verification": "source-reported",
+      "relations": [
+        {
+          "targetType": "operator",
+          "targetId": "dmz:operator-price",
+          "packId": "official:mw4-dmz-starter",
+          "sourceUrl": "https://dmzhub.gg/operators/price",
+          "status": "resolved"
+        },
+        {
+          "targetType": "trait",
+          "targetId": "dmz:trait-die-hard-pro",
+          "packId": "official:mw4-dmz-starter",
+          "sourceUrl": "https://dmzhub.gg/operators/price",
+          "status": "resolved"
+        }
+      ],
+      "media": [],
+      "operatorId": "dmz:operator-price",
+      "bonuses": "Reported trait: Die Hard Pro"
+    },
+    {
+      "id": "dmz:skin-valeria-valeria",
+      "type": "skin",
+      "name": "Valeria",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators/valeria",
+      "verification": "source-reported",
+      "relations": [
+        {
+          "targetType": "operator",
+          "targetId": "dmz:operator-valeria",
+          "packId": "official:mw4-dmz-starter",
+          "sourceUrl": "https://dmzhub.gg/operators/valeria",
+          "status": "resolved"
+        },
+        {
+          "targetType": "trait",
+          "targetId": "dmz:trait-free-revive-pro",
+          "packId": "official:mw4-dmz-starter",
+          "sourceUrl": "https://dmzhub.gg/operators/valeria",
+          "status": "resolved"
+        }
+      ],
+      "media": [],
+      "operatorId": "dmz:operator-valeria",
+      "bonuses": "Reported trait: Free Revive Pro"
+    },
+    {
+      "id": "dmz:skin-valeria-santa-muerte",
+      "type": "skin",
+      "name": "Santa Muerte",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators/valeria",
+      "verification": "source-reported",
+      "relations": [
+        {
+          "targetType": "operator",
+          "targetId": "dmz:operator-valeria",
+          "packId": "official:mw4-dmz-starter",
+          "sourceUrl": "https://dmzhub.gg/operators/valeria",
+          "status": "resolved"
+        },
+        {
+          "targetType": "trait",
+          "targetId": "dmz:trait-die-hard-pro",
+          "packId": "official:mw4-dmz-starter",
+          "sourceUrl": "https://dmzhub.gg/operators/valeria",
+          "status": "resolved"
+        }
+      ],
+      "media": [],
+      "operatorId": "dmz:operator-valeria",
+      "bonuses": "Reported trait: Die Hard Pro"
+    },
+    {
+      "id": "dmz:skin-ghost-ghost",
+      "type": "skin",
+      "name": "Ghost",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators/ghost",
+      "verification": "source-reported",
+      "relations": [
+        {
+          "targetType": "operator",
+          "targetId": "dmz:operator-ghost",
+          "packId": "official:mw4-dmz-starter",
+          "sourceUrl": "https://dmzhub.gg/operators/ghost",
+          "status": "resolved"
+        },
+        {
+          "targetType": "trait",
+          "targetId": "dmz:trait-field-crafting-pro",
+          "packId": "official:mw4-dmz-starter",
+          "sourceUrl": "https://dmzhub.gg/operators/ghost",
+          "status": "resolved"
+        }
+      ],
+      "media": [],
+      "operatorId": "dmz:operator-ghost",
+      "bonuses": "Reported trait: Field Crafting Pro"
+    },
+    {
+      "id": "dmz:skin-ghost-golden-wrath",
+      "type": "skin",
+      "name": "Golden Wrath",
+      "description": "",
+      "sourceUrl": "https://dmzhub.gg/operators/ghost",
+      "verification": "source-reported",
+      "relations": [
+        {
+          "targetType": "operator",
+          "targetId": "dmz:operator-ghost",
+          "packId": "official:mw4-dmz-starter",
+          "sourceUrl": "https://dmzhub.gg/operators/ghost",
+          "status": "resolved"
+        },
+        {
+          "targetType": "trait",
+          "targetId": "dmz:trait-free-revive-pro",
+          "packId": "official:mw4-dmz-starter",
+          "sourceUrl": "https://dmzhub.gg/operators/ghost",
+          "status": "resolved"
+        }
+      ],
+      "media": [],
+      "operatorId": "dmz:operator-ghost",
+      "bonuses": "Reported trait: Free Revive Pro"
+    }
+  ],
+  "enrichments": [],
+  "coverage": [
+    {
+      "section": "traits",
+      "status": "partial",
+      "observed": 78,
+      "declared": 78,
+      "reason": "Public directory identities recorded. Detailed mechanics, individual skins and image rights remain incomplete. Live collection currently returns HTTP 403; updates must be reviewed."
+    },
+    {
+      "section": "operators",
+      "status": "partial",
+      "observed": 36,
+      "declared": 36,
+      "reason": "Public directory identities recorded. Detailed mechanics, individual skins and image rights remain incomplete. Live collection currently returns HTTP 403; updates must be reviewed."
+    },
+    {
+      "section": "vehicles",
+      "status": "partial",
+      "observed": 15,
+      "declared": 15,
+      "reason": "Public directory identities recorded. Detailed mechanics, individual skins and image rights remain incomplete. Live collection currently returns HTTP 403; updates must be reviewed."
+    },
+    {
+      "section": "locations",
+      "status": "blocked",
+      "observed": 0,
+      "declared": 50,
+      "reason": "DMZHub public location directory collection is blocked. Existing 13 canonical Hajin locations and 125 previously registered X01 map markers remain available through their original owners; these are not claimed as the 50-location directory capture."
+    },
+    {
+      "section": "bosses",
+      "status": "partial",
+      "observed": 18,
+      "declared": 18,
+      "reason": "Public roster of 18 entries is shown separately in the existing boss tracker. Only exact DMZTracker source-record IDs enrich the 13 existing tracked profiles; unmatched DMZHub identities remain review-only."
+    },
+    {
+      "section": "skins",
+      "status": "partial",
+      "observed": 7,
+      "declared": null,
+      "reason": "Seven skin identities and reported trait links from the public Dunn, Price, Valeria and Ghost detail pages. Other skins, unlock requirements and images remain unrecorded."
+    }
+  ]
+}

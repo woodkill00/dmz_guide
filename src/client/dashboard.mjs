@@ -1,4 +1,6 @@
 import { dashboardBlueprintCards } from "../ui/blueprint-cards.mjs";
+import { readReferenceTargets } from "../storage/reference-demands.mjs";
+import { subscribeSaveReceipts } from "../storage/save-events.mjs";
 import "./x01-run-planner.mjs";
 import { createOrderDisclosures } from "./order-disclosures.mjs";
 import { activeOrderPageKeys } from "../domain/order-progress.mjs";
@@ -94,6 +96,14 @@ export async function mountDashboard() {
   let showCompletedOrders = false;
   let crafting = false,
     refreshNeeded = false;
+  let externalTargets = [];
+  subscribeSaveReceipts((receipt) => {
+    if (
+      ["reference", "plans"].includes(receipt.owner) &&
+      receipt.key === pack?.id
+    )
+      void refresh({ force: true });
+  });
   const status = (text) => {
     $("#dashboard-action-status").textContent = text;
   };
@@ -345,6 +355,12 @@ export async function mountDashboard() {
         }
       }
       pack = nextPack;
+      externalTargets = await readReferenceTargets(nextPack).catch(() => {
+        catalogWarning =
+          "Saved plan demand could not be read. Reference targets are unavailable, not cleared; open Traits → backups to inspect the saved module.";
+        return [];
+      });
+      if (signal.aborted || token !== generation) return;
       profile = nextProfile;
       if (
         upgradeUndo &&
@@ -353,7 +369,7 @@ export async function mountDashboard() {
           upgradeUndo.overlayTag !== overlayTag)
       )
         upgradeUndo = null;
-      model = projectDashboard(pack, profile, { crafting });
+      model = projectDashboard(pack, profile, { crafting, externalTargets });
       $("#hub-progress").textContent =
         model.status === "ready"
           ? `Saved locally · revision ${profile.revision}`
@@ -483,7 +499,7 @@ export async function mountDashboard() {
           saved.revision === op.committedRevision
             ? `${op.displayName}: status saved. Inventory unchanged.`
             : "Latest saved progress loaded. This action did not change inventory.";
-      model = projectDashboard(pack, profile, { crafting });
+      model = projectDashboard(pack, profile, { crafting, externalTargets });
       render();
       syncPanels();
       status(
@@ -983,7 +999,7 @@ export async function mountDashboard() {
       }
       crafting = event.target.checked;
       clearPanels();
-      model = projectDashboard(pack, profile, { crafting });
+      model = projectDashboard(pack, profile, { crafting, externalTargets });
       pages.needed = 0;
       render();
       $("#dashboard-crafting")?.focus({ preventScroll: true });

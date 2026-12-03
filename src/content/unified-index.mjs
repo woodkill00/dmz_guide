@@ -10,6 +10,7 @@ import { gridReferences } from "../ui/key-workspace-view.mjs";
 import { readWeaponIntel } from "./weapon-intel.mjs";
 import { spoilerGuard } from "../domain/progression.mjs";
 import { boundSearchEntries } from "../domain/navigation-hub.mjs";
+import { validateFieldReference, referenceURL } from "./field-reference.mjs";
 const row = (id, type, title, summary, url, extra = {}) => ({
   id,
   type,
@@ -22,7 +23,7 @@ const row = (id, type, title, summary, url, extra = {}) => ({
   recordId: "",
   ...extra,
 });
-export async function buildUnifiedIndex(packs) {
+export async function buildUnifiedIndex(packs, { fieldReference = null } = {}) {
   const essential = features.map((f) =>
     row(
       "feature:" + f.id,
@@ -35,6 +36,22 @@ export async function buildUnifiedIndex(packs) {
     ),
   );
   const other = [];
+  if (fieldReference) {
+    validateFieldReference(fieldReference);
+    for (const r of fieldReference.records)
+      other.push(
+        row(
+          "reference:" + r.id,
+          r.type,
+          r.name,
+          [r.description, r.trait?.tree, r.category, r.verification]
+            .filter(Boolean)
+            .join(" · "),
+          referenceURL(r),
+          { packId: fieldReference.packId, recordId: r.id },
+        ),
+      );
+  }
   for (const k of allKeys) {
     const ref = keyReference(k.id),
       marker = ref.markers[0];

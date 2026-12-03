@@ -26,3 +26,8 @@ Delivery is complete: [PR48](https://github.com/woodkill00/dmz_guide/pull/48) me
 - [ ] Refresh remaining roadmap/status documents to reflect delivered features and the explicit deferred backlog.
 
 The audit deferral does not automatically start either engineering follow-up. Item/data/map/mission/weapon audits, physical-device acceptance and personal recovery remain parked until explicitly resumed. Personal recovery stays last.
+
+
+## Added engineering follow-up — 2026-12-02
+
+- [ ] [Inherited map DOM performance budget](map-dom-performance.md) — the unchanged historical109 DOM gate remains failing for map pages. Feature123 matched-source comparisons show only10additional nodes (under1%); guide Settings/Help counts were repaired to their prefeature values. Keep the failed historical receipt and budgets; investigate map chrome/data rendering separately. No owner profile action is required.

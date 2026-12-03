@@ -4,6 +4,7 @@ export const PROFILE_BACKUP_SCOPE = Object.freeze([
   "Carried gear, field history and discovery metadata",
 ]);
 export const PROFILE_BACKUP_EXCLUSIONS = Object.freeze([
+  "Trait builds, skin ownership and linked craft targets",
   "Discovery photo bytes",
   "Map workspace and source captures",
   "Armory workspace",

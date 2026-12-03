@@ -115,6 +115,55 @@ export const navigationGroup = (key, config = navigationConfig) =>
 export const featureGroups = navigationConfig.groups.map((group) => group.key);
 const rows = [
   [
+    "reference-changes",
+    "Reference source review",
+    "Manage",
+    "/reference/changes/",
+    "Compare reference updates, manual locks and affected saved plans",
+  ],
+  [
+    "craftable-now",
+    "Craftable now",
+    "Prepare",
+    "/crafting/available/",
+    "Recipe availability and priority-ordered multi-item crafting plans",
+  ],
+  [
+    "locations",
+    "Locations",
+    "Reference",
+    "/locations/",
+    "Places, access information and map references",
+  ],
+  [
+    "story-missions",
+    "Story missions",
+    "Track",
+    "/missions/story/",
+    "Story mission steps and existing progress",
+  ],
+  [
+    "traits",
+    "Traits",
+    "Reference",
+    "/traits/",
+    "Trait reference, named builds and comparisons",
+  ],
+  [
+    "operators",
+    "Operators",
+    "Reference",
+    "/operators/",
+    "Operators, skins and reported bonuses",
+  ],
+  [
+    "vehicles",
+    "Vehicles",
+    "Reference",
+    "/vehicles/",
+    "Transport categories and control information",
+  ],
+  [
     "track-items",
     "Items by rarity",
     "Prepare",

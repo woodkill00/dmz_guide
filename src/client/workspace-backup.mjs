@@ -80,10 +80,10 @@ $("workspace-create").addEventListener("click", async () => {
     const files = [...$("workspace-files").files];
     if (
       !files.length ||
-      files.length > 7 ||
+      files.length > 8 ||
       files.some((file) => file.size > 20 * 1024 * 1024)
     )
-      throw Error("Choose one to seven JSON exports, each up to 20 MiB");
+      throw Error("Choose one to eight JSON exports, each up to 20 MiB");
     const inputs = await Promise.all(
       files.map(async (file) => ({ name: file.name, text: await file.text() })),
     );

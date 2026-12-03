@@ -1,5 +1,6 @@
 import { CURRENCY_STOCK_LIMIT } from "./quantity-limits.mjs";
 import { readRecord, commitRecord } from "../storage/store.mjs";
+import { publishSaveReceipt } from "../storage/save-events.mjs";
 
 const MAX_PLANS = 8;
 const MAX_REFS = 32;
@@ -195,11 +196,13 @@ export async function loadRunPlans(pack) {
 }
 export async function saveRunPlans(doc, expectedRevision) {
   validateRunPlans(doc);
-  return commitRecord(
+  const result = await commitRecord(
     "content",
     storageKey(doc.packId),
     doc,
     expectedRevision,
     { keepPrevious: true },
   );
+  publishSaveReceipt("plans", result.packId, result.revision);
+  return result;
 }

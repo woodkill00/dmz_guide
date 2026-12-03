@@ -3,6 +3,7 @@ import { pathToFileURL } from "node:url";
 export function assertSuiteResults(results) {
   const expected = [
     "browser-acceptance",
+    "field-reference-acceptance",
     "runtime-core",
     "studio-acceptance",
     "visual-navigation-acceptance",
@@ -15,7 +16,7 @@ export function assertSuiteResults(results) {
     expected.some((name) => results[name]?.result !== "success")
   ) {
     throw Error(
-      "Runtime gate requires successful core, browser, Studio and visual navigation suites",
+      "Runtime gate requires successful core, browser, field reference, Studio and visual navigation suites",
     );
   }
 }
@@ -26,6 +27,6 @@ if (
 ) {
   assertSuiteResults(JSON.parse(process.env.DMZ_SUITE_RESULTS || "null"));
   console.log(
-    "Core, browser, Studio and visual navigation suites passed on both operating systems.",
+    "Required runtime suites and field-reference engine checks passed.",
   );
 }

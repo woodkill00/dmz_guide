@@ -34,7 +34,7 @@ const groups =
 const categories =
   "items|weapons|recipes|objectives|guides|maps|locations|other";
 const paths = [
-  /^(?:content\/(?:weapon-intel|weapon-acquisition|mission-chapter-overrides)\.json|src\/ui\/(?:weapon-camos|keys|key-supplemental)\.json)$/,
+  /^(?:content\/(?:weapon-intel|weapon-acquisition|mission-chapter-overrides)\.json|content\/references\/field-reference\.json|src\/ui\/(?:weapon-camos|keys|key-supplemental)\.json)$/,
   /^content\/page-documents\/manifest\.json$/,
   /^content\/page-documents\/[a-f0-9]{2}\/[a-f0-9]{64}\.json$/,
   /^\.author-state\/page-operations\/(?:[a-f0-9]{32}|active)\.json$/,

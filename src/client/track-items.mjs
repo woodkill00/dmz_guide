@@ -12,7 +12,9 @@ if (root) {
     sections = [...root.querySelectorAll("[data-track-items-pack]")],
     count = root.querySelector("#track-items-count");
   let loader,
-    priorSearch = false;
+    priorSearch = false,
+    iconsActive = true,
+    iconReads = new AbortController();
   const openBeforeSearch = new Map();
   function filter(write = true) {
     applyNavigationPack(select.value);
@@ -75,29 +77,40 @@ if (root) {
     }
   }
   async function icons() {
-    const id = select.value;
+    if (!iconsActive) return;
+    const id = select.value,
+      owner = iconReads;
     try {
       loader ??= Promise.all([
-        fetch("/assets/schemas/pack.schema.json").then((r) => {
+        fetch("/assets/schemas/pack.schema.json", {
+          signal: owner.signal,
+        }).then((r) => {
           if (!r.ok) throw Error("Schema unavailable");
           return r.json();
         }),
-        fetch("/assets/content/manifest.json").then((r) => {
-          if (!r.ok) throw Error("Catalog unavailable");
-          return r.text();
-        }),
+        fetch("/assets/content/manifest.json", { signal: owner.signal }).then(
+          (r) => {
+            if (!r.ok) throw Error("Catalog unavailable");
+            return r.text();
+          },
+        ),
       ]).then(([schema, text]) =>
-        createCatalogLoader({ schema, manifest: parseCatalogManifest(text) }),
+        createCatalogLoader({
+          schema,
+          manifest: parseCatalogManifest(text),
+          fetcher: (path) => fetch(path, { signal: owner.signal }),
+        }),
       );
       const pack = await (await loader).getPublished(id);
-      if (select.value === id)
+      if (iconsActive && owner === iconReads && select.value === id)
         await hydrateInventoryIcons(pack, {
           root,
           readOnly: true,
           visibleOnly: true,
         });
     } catch {
-      root.dataset.images = "unavailable";
+      if (iconsActive && owner === iconReads && !owner.signal.aborted)
+        root.dataset.images = "unavailable";
     }
   }
   function readURL() {
@@ -136,6 +149,18 @@ if (root) {
         for (const group of section.querySelectorAll("[data-track-rarity]"))
           group.open = open;
     });
+  window.addEventListener("pagehide", () => {
+    iconsActive = false;
+    clearTimeout(imageTimer);
+    iconReads.abort();
+  });
+  window.addEventListener("pageshow", (event) => {
+    if (!event.persisted) return;
+    iconsActive = true;
+    iconReads = new AbortController();
+    loader = null;
+    void icons();
+  });
   window.addEventListener("popstate", readURL);
   readURL();
   root.dataset.ready = "true";

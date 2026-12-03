@@ -50,6 +50,8 @@
     "weapons:art": "node scripts/collect-weapon-art.mjs",
     "weapons:source-check": "node scripts/codmunity.mjs check",
     "weapons:source-status": "node scripts/codmunity.mjs status",
+    "reference:images": "node scripts/collect-reference-images.mjs",
+    "test:reference": "node tests/browser/field-reference-run.mjs",
     "test:keys": "node tests/browser/keys-run.mjs",
     "test:x01:runs": "node tests/browser/x01-run-planner-run.mjs",
     "test:home": "node tests/browser/home-run.mjs",
@@ -73,7 +75,8 @@
     "test:sidebar": "node tests/browser/sidebar-navigation-run.mjs",
     "test:visual": "node tests/browser/visual-regression-run.mjs",
     "test:visual:all": "node tests/browser/visual-regression-run.mjs --full",
-    "test:weapons:stability": "node tests/browser/weapons-navigation-stability-engines.mjs"
+    "test:weapons:stability": "node tests/browser/weapons-navigation-stability-engines.mjs",
+    "test:connected": "node tests/browser/connected-workflows-run.mjs"
   },
   "devDependencies": {
     "@tesseract.js-data/eng": "1.0.0",

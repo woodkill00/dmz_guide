@@ -15,6 +15,10 @@ import {
 import { assertSafePath, readCatalogFile } from "./catalog.mjs";
 import { stableJSON } from "../src/domain/page-document.mjs";
 import { weaponURL } from "../src/domain/weapon-routes.mjs";
+import {
+  validateFieldReference,
+  referenceURL,
+} from "../src/content/field-reference.mjs";
 const escape = (v) =>
   String(v ?? "").replace(
     /[&<>"']/g,
@@ -24,6 +28,13 @@ const escape = (v) =>
       ],
   );
 export const SOURCE_ADAPTERS = {
+  "field-reference": {
+    catalogId: "field-reference",
+    path: "content/references/field-reference.json",
+    collection: "records",
+    route: (id) => referenceURL({ id, type: /:([a-z]+)-/.exec(id)?.[1] }),
+    validate: validateFieldReference,
+  },
   "mission-chapter": {
     catalogId: "mission-chapters",
     path: "content/mission-chapter-overrides.json",
@@ -143,6 +154,11 @@ export async function registerSpecialTarget(
       .data.weapons;
     validate = (v) => validateCamoCatalog(v, roster);
   }
+  if (target.adapter === "field-reference")
+    validate = (value) =>
+      validateFieldReference(value, {
+        packs: catalog.entries.map((e) => e.pack),
+      });
   if (target.adapter === "key-reference") {
     const base = source.data,
       images = (await json(root, "src/ui/key-images.json", 1048576)).data;

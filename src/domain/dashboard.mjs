@@ -71,7 +71,11 @@ export function dashboardPreferences(value) {
   if (!migrated.order.includes("x01")) migrated.order.push("x01");
   return migrated;
 }
-export function projectDashboard(pack, profile, { crafting = false } = {}) {
+export function projectDashboard(
+  pack,
+  profile,
+  { crafting = false, externalTargets = [] } = {},
+) {
   if (!profile) return { status: "absent" };
   validateProfile(profile);
   if (
@@ -87,7 +91,7 @@ export function projectDashboard(pack, profile, { crafting = false } = {}) {
     (profile.spoilers || !r.spoiler) &&
     !guard.contains(r.id) &&
     !guard.contains(r.name || "");
-  const builds = buildTargetNeeds(pack, profile),
+  const builds = buildTargetNeeds(pack, profile, { externalTargets }),
     needs = quickCollect(pack, profile, { crafting });
   const budget = upgradeBudget(pack, profile),
     families = upgradeFamilies(pack, profile).families;

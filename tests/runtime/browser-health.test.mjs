@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { EventEmitter } from "node:events";
 import {
   monitorBrowser,
+  optionalCamoArtwork,
   expectConsoleErrors,
   expectResponseErrors,
   expectScriptCancellation,
@@ -461,4 +462,29 @@ test("health diagnostics retain blob schemes, console locations and error bodies
   diagnostics.failures.length = 0;
   assert.throws(check, /No unexpected/);
   assert.equal((await check.diagnostics()).failures.length, 3);
+});
+
+test("generated optional reference artwork is admitted exactly without waiving other paths or diagnostics", async () => {
+  const artwork = await optionalCamoArtwork("http://127.0.0.1:4174");
+  assert(artwork.urls.some((url) => url.includes("/field-reference/")));
+  assert.doesNotThrow(() =>
+    monitorBrowser({ newContext() {} }, { optionalArtwork: artwork }),
+  );
+  for (const suffix of [
+    "/map/maps/hajin/providers/field-reference/unknown.png",
+    "/other/image.webp",
+    "/map/maps/hajin/providers/field-reference/" + "0".repeat(64) + ".png",
+  ]) {
+    assert.throws(() =>
+      monitorBrowser(
+        { newContext() {} },
+        {
+          optionalArtwork: {
+            urls: ["http://127.0.0.1:4174" + suffix],
+            maxCount: 1,
+          },
+        },
+      ),
+    );
+  }
 });

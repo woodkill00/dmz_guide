@@ -64,7 +64,12 @@ export const sidebarConfig = {
       id: "upgrades-crafting",
       label: "Crafting",
       section: "track",
-      featureIds: ["recipes", "x01-printer", "x01-printer-run"],
+      featureIds: [
+        "craftable-now",
+        "recipes",
+        "x01-printer",
+        "x01-printer-run",
+      ],
     },
     {
       id: "content-editors",
@@ -79,6 +84,10 @@ export const sidebarConfig = {
       direct: true,
       featureIds: [
         "dmz-guide",
+        "locations",
+        "traits",
+        "operators",
+        "vehicles",
         "items",
         "keys",
         "guides",
@@ -154,7 +163,12 @@ export const sidebarConfig = {
       label: "Progression",
       section: "orders",
       direct: true,
-      featureIds: ["missions", "progression", "tool-missions"],
+      featureIds: [
+        "missions",
+        "story-missions",
+        "progression",
+        "tool-missions",
+      ],
     },
     {
       id: "data-audit",
@@ -163,6 +177,7 @@ export const sidebarConfig = {
       featureIds: [
         "mission-audit",
         "data-review",
+        "reference-changes",
         "quality",
         "tool-health",
         "tool-updates",

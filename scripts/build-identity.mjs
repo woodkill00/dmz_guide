@@ -72,6 +72,18 @@ export async function captureBuildSources(root) {
   ])
     await walk(relative);
   try {
+    await lstat(join(root, "tools/hajin-map/src/x01/dmzhub-snapshot.json"));
+    await walk("tools/hajin-map/src/x01/dmzhub-snapshot.json");
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+  }
+  try {
+    await lstat(join(root, "content/references/field-reference.json"));
+    await walk("content/references/field-reference.json");
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+  }
+  try {
     await lstat(join(root, "content/mission-chapter-overrides.json"));
     await walk("content/mission-chapter-overrides.json");
   } catch (error) {

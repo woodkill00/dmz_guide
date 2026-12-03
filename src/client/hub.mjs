@@ -1,4 +1,5 @@
 import { serviceOrigin } from "../domain/local-services.mjs";
+import "./field-reference-summary.mjs";
 import { features, featureURL } from "../ui/feature-registry.mjs";
 import { getNavigation, toggleFeaturePin } from "./navigation-state.mjs";
 const $ = (id) => document.getElementById(id);

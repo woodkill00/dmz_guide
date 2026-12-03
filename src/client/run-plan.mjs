@@ -14,6 +14,7 @@ import {
   saveRunPlans,
   validateRunPlans,
 } from "../domain/run-plans.mjs";
+import { decorateReferencePlans } from "./run-plan-reference.mjs";
 import { parseBounded } from "../content/limits.mjs";
 import {
   traceRunPrerequisites,
@@ -237,6 +238,7 @@ function draw() {
   $("#run-plan-list").innerHTML =
     rows.join("") ||
     '<section class="panel"><p>No run plans yet. Create one above to start preparing.</p></section>';
+  void decorateReferencePlans(doc, state.pack, $("#run-plan-list"));
   show(
     `${doc.plans.length} saved plan${doc.plans.length === 1 ? "" : "s"}${readiness.stale ? " · catalog changed; review plan references" : ""}`,
   );
