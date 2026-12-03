@@ -222,7 +222,14 @@ try {
         .waitFor();
       await page.keyboard.press("Escape");
       await other.locator('[data-tree-node="warfighter-1"]').click();
-      await other.locator("[data-tree-unlocked]").uncheck();
+      // A stale save can restore the checkbox before Playwright's uncheck()
+      // postcondition runs. Exercise the actual click, then assert rejection
+      // and unchanged canonical state rather than demanding the rejected value.
+      assert.equal(
+        await other.locator("[data-tree-unlocked]").isChecked(),
+        true,
+      );
+      await other.locator("[data-tree-unlocked]").click();
       await other
         .locator("[data-tree-personal-status]")
         .filter({ hasText: "Not saved" })

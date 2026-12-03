@@ -41,3 +41,5 @@ Completion means scoped implementation/check execution with results in verificat
 - [x] T023 FR008,FR010 Repair Track items background-read lifecycle: abort owned schema/manifest/catalog reads and clear delayed icon timer on departure; restart on persisted return; keep active errors and all assertions visible. Verify delayed-request abort/return plus three-engine navigation and runtime/CI.
 
 - [x] T024 FR008,FR010 Reproduce mission detail-return filter loss in original Home workflow; delay restoration while main is busy or saved controls disabled; retain original context/timeout checks, then verify Home journey and three-engine connected workflow.
+
+- [x] T025 FR001,FR010 Correct stale-save browser stimulus: click a known checked control and assert rejection/canonical-state retention; do not require the rejected checkbox state to remain via uncheck(). Existing rejection/export assertions retained. Verify Firefox and final CI.
