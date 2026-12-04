@@ -2,7 +2,11 @@
 
 **Feature Branch**: `feature/125-sitewide-reliability`
 **Created**: 2026-12-03
-**Status**: Implemented · local acceptance complete (see verification.md)
+**Status**: Implemented · post-merge focus repair locally verified; hosted gates tracked in the repair PR (see verification.md)
+
+## Post-merge repair: early boss-detail editing
+
+On merged baseline `a116d2f`, a deferred heading-focus callback can take focus from the current boss detail's editor before text insertion. The notes remain empty, so the unchanged dirty-navigation guard correctly sees no draft. FR007/FR020 acceptance now explicitly requires early editor focus and typed notes to survive that callback, with Back still blocked for the resulting draft. Default heading autofocus must remain when the user has not focused an editor. Preserve all counters, history, persistence and unrelated focus behavior; no owner data may be used in verification.
 **Input**: Build a Spec Kit feature from the full-site review and implement it. Existing inventory, sources, maps, editing, progression and recovery remain authoritative.
 
 ## User Scenarios & Testing

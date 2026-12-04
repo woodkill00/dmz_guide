@@ -1,5 +1,13 @@
 # Feature 125 delivery evidence
 
+## Post-merge focus repair — T095–T096
+
+Baseline `a116d2f`; branch `fix/125-boss-detail-focus`; active feature125. Main's WebKit map job145260458665failed at the boss-detail dirty-Back URL assertion. The original local case also failed (`125-main-checklist-repeats.log`). An event-only trace captured textarea focus followed by heading focus before input (`125-main-checklist-focus-trace.log`); a controlled delayed-frame/keyboard test reproduces empty notes against old source (`125-main-boss-focus-red.log`).
+
+The deferred focus callback now preserves a connected editor only in the selected boss detail. Default autofocus, callback cancellation, history, dirty-navigation and persistence guards remain. Controlled tests pass all3engines (`125-main-boss-focus-green.log`), the original WebKit failure fixture passes5unchanged repeats (`125-main-checklist-green.log`), and full map-engine/accessibility acceptance passes Chromium/Firefox/WebKit (`125-boss-repair-map-engines.log`). TypeScript and315unit tests pass (`125-main-boss-focus-types.log`, `125-main-boss-focus-unit.log`); unified build passes (`125-main-boss-focus-build.log`). Formatting, UI audit, repository validation and independent read-only review pass. The existing owner service reports guide/maps ready; no real owner profile was accessed.
+
+The repair's PR and subsequent main workflows must pass before delivery is complete; their hosted outcomes belong to the PR checks/evidence. Local completion of T095–T096 records implementation, verification and preparation, not an unexecuted hosted result. No test assertion, error check, deadline or job cap was weakened. The separate raw rapid-WebKit cancellation diagnostic remains qualified above/below.
+
 ## Subsequent hosted convergence — T094
 
 Personal-goal setup now uses the same-origin static feature directory for synthetic storage seeding, avoiding unrelated Home dashboard reads. No Home assertion was removed; dedicated Home coverage and all actual goal/search/activity/health/layout/privacy/error checks remain. All3engine journeys pass (`125-ci-goals-seed-green.log`), and8WebKit repetitions pass (`125-ci-goals-webkit-repeats.log`). Formatting/repository checks and independent source review pass. No product code, assertion, deadline or error filter changed. All94tasks are implemented; fresh exact-head hosted acceptance remains required. Raw rapid-WebKit diagnostics remain separately qualified evidence.

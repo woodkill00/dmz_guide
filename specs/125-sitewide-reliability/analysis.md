@@ -1,5 +1,13 @@
 # Analysis cycle 2026-12-03
 
+## Post-merge assessment — T095–T096
+
+Local convergence is complete. The guarded callback preserves only a connected editor within the currently selected boss detail, while default heading/list focus and reset/destroy cancellation remain. Controlled default-autofocus/early-keyboard/dirty-Back checks pass all3engines; the original failing WebKit fixture passes5unchanged repeats, and the full map-engine/accessibility suite passes Chromium/Firefox/WebKit. TypeScript,315unit tests, unified map build and format/UI/repository checks pass. Independent source review reports no supported remaining defect in this repair. Publication uses a focused repair PR; its exact-head and subsequent main workflows remain mandatory gates, with hosted outcomes recorded separately rather than preclaimed here.
+
+PR53 merged at `a116d2f` only after all25PR checks passed, including one unchanged Windows retry. Post-merge WebKit map acceptance then timed out returning to the original detail URL after early note entry. The exact original case also failed locally. An event-only diagnostic captured textarea focus, then deferred heading focus while notes were still empty, followed by Back navigation; no input event reached the editor. This supports a focus-ownership defect rather than changing the dirty-navigation guard.
+
+The controlled regression holds scheduled frames, proves default heading autofocus without editor interaction, then focuses the editor, releases the callback and inserts actual keyboard text. Old source fails with empty notes (`125-main-boss-focus-red.log`). The proposed repair checks only a connected editor in the selected boss detail before deferred focus. Existing history, dirty guards, persistence, callback cancellation, deadlines and error assertions remain. Independent source review supported this narrow assessment; implementation and full acceptance remain open.
+
 ## Hosted convergence T094
 
 The personal-goals fixture opened Home only to establish an origin for synthetic profile/armory seeding, then immediately left it; no Home assertion was present there. Hosted WebKit reported canceled dashboard-weapons/catalog reads in that setup. The fixture now seeds on the static feature directory, preserving every actual goal/search/activity/health/layout/privacy/error assertion and the dedicated Home suites. All3goal journeys pass, as do8unchanged WebKit repetitions, formatting and repository validation. Independent read-only review finds no supported coverage weakening. This removes an unrelated fixture workload; it does not explain or resolve all natural rapid-departure diagnostics. Fresh exact-head CI remains the merge gate for all94implemented tasks.

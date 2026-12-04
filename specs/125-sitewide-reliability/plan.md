@@ -1,5 +1,13 @@
 # Implementation Plan: Sitewide reliability and daily workflows
 
+## Post-merge focused repair — 2026-12-04
+
+Baseline `a116d2f`; branch `fix/125-boss-detail-focus`; active feature pointer remains explicitly125. The owner's later commit/push/merge authorization applies to completing this delivery; the original planning-only safety statement below is historical.
+
+Assessment: main's WebKit boss-navigation test fails after early typing. A private event trace records textarea focus followed by heading focus before any input event; the controlled browser regression reproduces empty notes after real text insertion. Repair only `checklist-ui.ts` deferred focus ownership: skip heading focus when a connected editor in the currently selected detail already owns focus. Retain existing callback cancellation and default autofocus.
+
+Implement a synthetic `boss-focus.browser.cjs` frame-order regression in the existing checklist engine suite, preserving every old assertion/deadline. Verify no-interaction autofocus, early input, exact notes and dirty Back protection in all3engines, then rerun original WebKit failure cases, map unit/type/build and affected full browser acceptance. Independent read-only review precedes publication. Use a focused repair PR and require exact-head and subsequent main checks green; preserve failed receipts and real owner profiles.
+
 Branch feature/125-sitewide-reliability;2026-12-03; spec.md. Baseline main57a623b. Active feature pointer explicitly125.
 
 ## Summary
