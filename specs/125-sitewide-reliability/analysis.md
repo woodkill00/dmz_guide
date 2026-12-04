@@ -1,5 +1,11 @@
 # Analysis cycle 2026-12-03
 
+## Hosted convergence T089–T090
+
+WebKit's service-check fixture attempted its button while the enclosing disclosure remained hidden after a click during Home initialization. It now waits for the displayed Home read to settle before the actual disclosure click; all original service/transport assertions remain. Windows browser acceptance reached weapon-manager cleanup but failed with EBUSY removing its generated temporary directory. After context/server shutdown, cleanup now uses the same bounded3-retry/100ms policy as the existing CODMunity fixture; failure still propagates. All3engine focused Home failure and real manager apply/rollback journeys pass, with formatting/repository checks. Independent source review reports no supported blocker; best-effort diagnostics retain the original error if a page closes.
+
+A separate held-summary switch assertion failed once in hosted Firefox without capturing its final status. Twelve unchanged isolated Firefox repeats and the Home failure/back segment of the broader engine run pass. No cause or product fix is claimed; diagnostic capture was added without changing the assertion or deadline. An unchanged hosted retry remains necessary. A Node22map job was canceled at its existing10-minute job cap after lengthy setup; an unchanged rerun was requested, without increasing the budget. Exact-head hosted acceptance remains the merge gate.
+
 ## Hosted convergence T087–T088
 
 The connected disabled-filter fixture now waits for the actual owner readiness and an admitted saved query before deliberately disabling it. Its original5-second return assertion remains; a failure to capture the query fails the added assertion. This is distinct from early input before hydration, which that fixture does not cover.

@@ -1,5 +1,11 @@
 # Feature 125 delivery evidence
 
+## Subsequent hosted convergence — T089–T090
+
+Three-engine focused Home failure and real weapon-manager apply/rollback journeys pass (`125-ci-home-manager-focused.log`). The service fixture waits for Home initialization before its actual disclosure click, retaining all original service/transport checks. Windows cleanup retains context/server shutdown and propagated errors, with the existing3-retry/100ms policy used by the neighboring CODMunity fixture. No functional assertion, timeout or job cap was removed or widened. Formatting and repository validation pass; independent read-only source review reports no supported blocker.
+
+The separate hosted Firefox held-summary switch timeout remains cause-unconfirmed. Twelve unchanged isolated repeats pass (`125-ci-home-stale-probe.log`); best-effort failure diagnostics now report catalog/progress/status and rethrow the original error. This does not constitute a product fix or erase the failed hosted receipt. Fresh hosted acceptance is required for all90locally completed tasks, including Windows cleanup and the unchanged map job canceled at its10-minute cap.
+
 ## Subsequent hosted convergence — T087–T088
 
 Hosted connected failures showed an empty prior snapshot before the intentional disable fixture. It now establishes owner readiness and a saved query before that transition, without changing its5-second return deadline. Separately, repeated Firefox navigation reproduced an open saved group despite a closed live group; the new stored-state assertion failed against the old owner (`125-ci-context-events-red.log`). Trusted change and edited disclosure-toggle events now save their current allowlisted context. Keyboard selection tests the real trusted-event path; synthetic events remain excluded.
