@@ -1,5 +1,9 @@
 # Analysis cycle 2026-12-03
 
+## Hosted convergence T086
+
+Both hosted browser-acceptance jobs exposed the same Home shortcut mismatch: visible Upgrades was absent from its singular accessible label. The unchanged touch/Axe suite reproduced it locally. The shortcut now includes its visible text; the exact map accessible name and all navigation targets remain unchanged. Chromium, Firefox and WebKit pass the unchanged suite without Axe exclusions. Fourteen reader-flow runtime cases, formatting, UI audit and repository validation pass. Independent read-only source review found no supported remaining defect or weakened assertion. All86implementation/convergence tasks are locally complete; exact-head hosted checks remain required before merge.
+
 ## Hosted convergence T081–T082
 
 T083–T085 follow-up: actual disabled-field departure/return reproduced a scoped display-snapshot overwrite and now passes three engines without private-field admission. Private probe evidence distinguished missing post-dialog text entry from an application value reset; a real outside pointer handoff plus value assertion preserves the original preset workflow. Full connected and collection journeys pass all3engines. The Windows CI core job uses the same complete test glob with one worker after readiness bounds were missed in the four-worker run. Four CI contracts and38isolated readiness tests pass; all budgets, coverage and server cleanup assertions are retained. Independent reviews find no supported blocker in these repairs. All85tasks are locally complete; hosted exact-head acceptance remains required before merge and is not inferred from these local receipts.

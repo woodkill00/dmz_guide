@@ -1,5 +1,9 @@
 # Feature 125 delivery evidence
 
+## Subsequent hosted convergence — T086
+
+The unchanged local touch/Axe suite reproduced the Home Upgrades label-content-name-mismatch reported by both hosted browser jobs. The visible plural label is now included in that shortcut's accessible name. All3engines pass (`125-ci-touch-green.log`); the failure is retained in `125-ci-touch-red.log`. Guide2425-route and unified-map builds,14reader-flow runtime cases, formatting, UI audit and repository validation pass. Independent read-only source review found no supported issue or test weakening. No Axe exclusions, test deadlines, owner profiles or navigation targets changed. Fresh hosted checks remain the merge gate; this receipt does not assert their outcome.
+
 ## Final local acceptance — 2026-12-04
 
 The entire approved FR001–022 software roadmap is implemented and accepted locally on `feature/125-sitewide-reliability`, against baseline `57a623b5cb724d0f4ebff8fe1668ebab1aa2dd21`. This summary supersedes the historical phased checkpoints below. This is the pre-publication local acceptance record; subsequent commit, hosted CI and merge status belong to the feature pull request and its checks. No public launch is claimed.

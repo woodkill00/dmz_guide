@@ -65,7 +65,7 @@ function dashboardShellContent() {
     )
     .map(
       ([id, label]) =>
-        `<a href="${workflowLink(id)}" data-feature-id="${id}" aria-label="${e(id === "hajin-map" ? "Open map ↗" : label)}"${id === "hajin-map" ? ' target="_blank" rel="noopener noreferrer"' : ""}>${e({ "quick-collect": "Collect", inventory: "Inventory", upgrades: "Upgrades", missions: "Orders", "hajin-map": "Map" }[id])}</a>`,
+        `<a href="${workflowLink(id)}" data-feature-id="${id}" aria-label="${e(id === "hajin-map" ? "Open map ↗" : id === "upgrades" ? "Upgrades · " + label : label)}"${id === "hajin-map" ? ' target="_blank" rel="noopener noreferrer"' : ""}>${e({ "quick-collect": "Collect", inventory: "Inventory", upgrades: "Upgrades", missions: "Orders", "hajin-map": "Map" }[id])}</a>`,
     )
     .join(
       "",
