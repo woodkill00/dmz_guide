@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { chromium, firefox, webkit } from "playwright";
 import { mkdir, readFile } from "node:fs/promises";
 import { startOwnedServer } from "../../scripts/server-readiness.mjs";
+import { runCancelledCatalogTests } from "./cancelled-catalog125.mjs";
 const requestedEngine = process.argv
   .find((arg) => arg.startsWith("--engine="))
   ?.split("=")[1];
@@ -366,6 +367,8 @@ try {
         .locator("#reference-rows a")
         .filter({ hasText: "Equipment Professional" })
         .click();
+      await page.locator("main[aria-busy=false]").waitFor();
+      await page.waitForLoadState("networkidle");
       await page.getByRole("link", { name: "← Back to results" }).click();
       await page
         .waitForFunction(
@@ -440,15 +443,21 @@ try {
         "pagehide cancels owned icon reads and persisted return starts fresh",
       );
       await page.locator("#track-items-query").fill("Detonators");
+      // Completed navigation waits for optional reads; controlled pagehide cases
+      // above and below retain interrupted-loading coverage without error filters.
+      await page.waitForLoadState("networkidle");
       await page
         .locator('.track-items-directory a[href*="id="]:visible')
         .first()
         .click();
+      await page.locator("main[aria-busy=false]").waitFor();
+      await page.waitForLoadState("networkidle");
       await page.getByRole("link", { name: "← Back to results" }).click();
       await page.waitForFunction(
         () =>
           document.getElementById("track-items-query")?.value === "Detonators",
       );
+      await page.waitForLoadState("networkidle");
       await page.goto(server.base + "/reference/changes/" + pack);
       await page.locator("#reference-completeness summary").first().click();
       await page.locator("#reference-quality-filter").selectOption("verified");
@@ -729,6 +738,7 @@ try {
       console.log(name + ": closing cold context");
       await cold.close();
       console.log(name + ": cold context closed");
+      await runCancelledCatalogTests({ browser, base: server.base });
 
       console.log(
         `${name}: observations/unlocks/preset/comparison/export-preview-restore/stale-save/unavailable IDs/return filters/source quality/viewport/delayed-dismiss passed`,

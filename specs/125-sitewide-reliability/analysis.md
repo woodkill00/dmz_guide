@@ -1,5 +1,13 @@
 # Analysis cycle 2026-12-03
 
+## Hosted convergence T091–T092
+
+A controlled real-response fixture dispatches pagehide after schema decoding and checks subsequent reads with that exact owner signal. The old common owner starts a manifest fetch after departure; it fails the new assertion. Common initialization now rejects departed entry and rechecks its owner after decoding; the optional item-image loader rechecks after its catalog loader resolves. All3controlled cases, full connected/reliability journeys and40affected runtime cases pass. Independent read-only review finds no supported cancellation/resume blocker.
+
+Positive navigation now waits for observable read completion before detail return, the second Home Back cycle and standalone map ready transitions. The first deliberately interrupted Home cycle, explicit pagehide ownership fixture, new decode-boundary fixture, strict error assertions and all original deadlines remain. All3Home failure/back journeys pass strict browser health; map Chromium passes while remaining map engines are still running at this checkpoint. No error filtering was added.
+
+This is not a claim that natural rapid departure is fully repaired. The20-case raw WebKit probe completed its navigation assertions but recorded2pageerrors for canceled in-flight pack fetches. A later probe with the stage guards still reported an error. No unhandledrejection was logged by a diagnostic probe, and a same-origin-mode experiment did not resolve it; neither result proves an engine defect. The normal settled journey and controlled interruption checks pass, while the raw rapid-departure diagnostic remains unresolved evidence. The separate full local Firefox confirmation was invalidated late when a concurrent clean build removed its test stylesheet; its earlier passing segments do not constitute a full-engine pass. Hosted exact-head checks remain required.
+
 ## Hosted convergence T089–T090
 
 WebKit's service-check fixture attempted its button while the enclosing disclosure remained hidden after a click during Home initialization. It now waits for the displayed Home read to settle before the actual disclosure click; all original service/transport assertions remain. Windows browser acceptance reached weapon-manager cleanup but failed with EBUSY removing its generated temporary directory. After context/server shutdown, cleanup now uses the same bounded3-retry/100ms policy as the existing CODMunity fixture; failure still propagates. All3engine focused Home failure and real manager apply/rollback journeys pass, with formatting/repository checks. Independent source review reports no supported blocker; best-effort diagnostics retain the original error if a page closes.

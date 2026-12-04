@@ -527,6 +527,12 @@ async function runBackNavigationTests({ browser, base }) {
         await page
           .locator('#hub-pack option[value="official:mw4-dmz-starter"]')
           .waitFor({ state: "attached" });
+        await page.waitForFunction(() => {
+          const text = document
+            .getElementById("hub-progress")
+            ?.textContent.trim();
+          return text && !/^Reading/.test(text);
+        });
       } else if (path === "/missions/") {
         await page.locator('main[aria-busy="false"]').waitFor();
         assert(await page.locator("#pack-select").isEnabled());
@@ -537,6 +543,7 @@ async function runBackNavigationTests({ browser, base }) {
             document.querySelectorAll(".search-result").length > 0,
         );
       }
+      await page.waitForLoadState("networkidle");
       await page.goto(base + "/features/");
       await page.goBack();
       assert.equal(new URL(page.url()).pathname, path);
