@@ -21,6 +21,9 @@ export async function runTacticalGridBrowser(parent, base, fixture) {
       return route.fulfill({ body: fixture.image, contentType: "image/png" });
     return route.continue();
   });
+  // Grid toggles/zoom must preserve raw individual icons, irrespective of the
+  // separately tested overview projection changing group membership.
+  await context.addInitScript(() => localStorage.setItem("hajin-marker-display-v1", "individual"));
   const page = await context.newPage();
   page.setDefaultTimeout(10000);
   page.on("pageerror", (e) => errors.push(e.message));
@@ -129,9 +132,15 @@ export async function runTacticalGridBrowser(parent, base, fixture) {
     );
     await page.locator("#cancel-workspace-draft").click();
     await page.locator("#close-workspace").click();
+    const visibleBeforeToggle = await page.locator('[data-source-id="official"]').evaluateAll(nodes => nodes.map(node => node.dataset.sourceMarkerId).sort());
     await page.locator("#show-coordinate-grid").focus();
     await page.keyboard.press("Space");
     assert.equal(await page.locator(".hajin-coordinate-grid").count(), 0);
+    assert.deepEqual(await page.locator('[data-source-id="official"]').evaluateAll(nodes => nodes.map(node => node.dataset.sourceMarkerId).sort()), visibleBeforeToggle, 'Grid visibility preserves exact individual icons at the same camera');
+    // Zooming/panning above legitimately culls offscreen icons. Restore the
+    // original camera before retaining the original complete-payload count.
+    await page.locator("#reset").click();
+    await page.waitForFunction(count => document.querySelectorAll('[data-source-id="official"]').length === count, markerCount);
     assert.equal(
       await page.locator('[data-source-id="official"]').count(),
       markerCount,

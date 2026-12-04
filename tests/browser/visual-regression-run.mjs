@@ -704,6 +704,21 @@ try {
       await page.goto(server.base + "/map/");
       currentStage = "map-marker-hit-test";
       await ready(page, "/map/");
+      // This journey tests a real individual marker's pointer/popup continuity.
+      // Explicitly select that display mode; grouped-mode behavior has its own
+      // source-identity, selection and layout acceptance in feature125.
+      await page.locator("#group-nearby-markers").evaluate((input) => {
+        if (input.checked) {
+          input.checked = false;
+          input.dispatchEvent(new Event("change"));
+        }
+      });
+      await page.waitForFunction(
+        () =>
+          document.querySelectorAll("[data-display-group]").length === 0 &&
+          document.querySelectorAll('[data-source-id="official"]').length ===
+            931,
+      );
       await page
         .locator(".leaflet-container")
         .evaluate((e) => e.scrollIntoView({ block: "center" }));

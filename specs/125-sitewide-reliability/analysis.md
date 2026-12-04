@@ -1,5 +1,9 @@
 # Analysis cycle 2026-12-03
 
+## Hosted convergence T081–T082
+
+Initial PR53 acceptance reproduced raw-icon and pointer fixture assumptions that conflict with intentional grouping/culling; fixtures now explicitly choose individual display, preserve original counts and compare identities at matched cameras. A real enlarged tracker-tab overflow is repaired by scoped wrapping, with independently expected text-spacing containment. Full standalone map, both visual quick engines, three-engine overview and unchanged Chromium measured checks pass locally. Independent review finds no supported weakening. Original budgets, assertions and timeouts remain. The earlier hosted Windows selected-response timeout remains subject to hosted rerun; no unsupported product cause or deadline exception is asserted. All82implementation/convergence tasks are complete locally; hosted acceptance must pass before merge.
+
 ## Final convergence follow-up — 2026-12-04
 
 Final acceptance closure: the full broad browser command and Firefox/WebKit measured/contributor suites passed after the finite local-tool asset repair. Final runtime passed1,392tests with no failures/skips; clean production build,2,865-file packaging/extracted verification, format, helper integrity and UI audit passed. Final documentation validation reports0failures. Independent final source/artifact review found no supported scope/evidence blocker and explicitly accepted the qualified Python evidence and superseded historical checkpoints. T001–T080 are complete. The original historical budgets and tests remain; current source is uncommitted and no hosted post-change CI/publication is claimed. Deferred owner/device/data work is unchanged. The live4173service returns200for Home, Hajin, X01, Safe Run, run plans, search and source review, with guide/maps ready.

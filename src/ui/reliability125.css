@@ -89,6 +89,10 @@ body[data-page="home"] .site-task-launchpad a {
   gap: calc(var(--ui-space-2));
   margin-block: calc(var(--ui-space-3));
 }
+.quick-tracker .quick-tracker-nav > a[data-tracker-link] {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .quick-tracker
   :is(.tracker-context, .tracker-explanation, .tracker-catalog-note)
   > summary {

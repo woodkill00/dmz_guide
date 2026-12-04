@@ -221,6 +221,42 @@ try {
               `${name} ${route} ${width} ${theme} 200% no body overflow`,
             );
           }
+        await page.setViewportSize({ width: 390, height: 900 });
+        await page
+          .locator(".quick-tracker-nav>a[data-tracker-link]")
+          .evaluateAll((links) => {
+            for (const link of links) {
+              link.style.letterSpacing = ".12em";
+              link.style.wordSpacing = ".16em";
+            }
+          });
+        const navFits = await page
+          .locator(".quick-tracker-nav>a[data-tracker-link]")
+          .evaluateAll(
+            (links) =>
+              links.length > 0 &&
+              links.every((link) => {
+                const box = link.getBoundingClientRect(),
+                  range = document.createRange();
+                range.selectNodeContents(link);
+                return [...range.getClientRects()].every(
+                  (rect) =>
+                    rect.left >= box.left - 1 && rect.right <= box.right + 1,
+                );
+              }),
+          );
+        assert(
+          navFits,
+          `${name} ${route} enlarged and spaced navigation text stays inside each link`,
+        );
+        await page
+          .locator(".quick-tracker-nav>a[data-tracker-link]")
+          .evaluateAll((links) => {
+            for (const link of links) {
+              link.style.removeProperty("letter-spacing");
+              link.style.removeProperty("word-spacing");
+            }
+          });
       }
       await context.close();
       console.log(

@@ -30,6 +30,14 @@ Independent read-only requirements/source reviews report no supported remaining 
 
 Physical Android/TalkBack, owner backup/recovery, item/image/game-fact audits and future public-host/auth/asset approval remain explicitly deferred. Automated software acceptance does not complete those tasks. The local service remains at `http://127.0.0.1:4173/` with unified `/map/` routes.
 
+## Hosted acceptance convergence — 2026-12-04
+
+[PR53](https://github.com/woodkill00/dmz_guide/pull/53) first ran against90ed564. Hosted map and visual suites exposed older fixtures assuming every source record was an individual DOM icon. Their explicit individual-display setup now preserves all original raw counts, exact identities, pointer/popup tests and grid geometry. Grid toggles compare exact visible IDs at the same camera, then restore the original camera before the original complete-count assertion; intentional viewport culling is retained. Separate grouped-mode acceptance is unchanged.
+
+Hosted enlarged-text checks also found the active Quick collect tab overflowing its flex cell under different font metrics. Its scoped wrapping repair retains text size and touch targets. A new accessibility text-spacing fixture reproduced the issue locally, then passed all3engines with actual text-rectangle containment and a nonempty link collection. Feature CSS is now5,604/6,000bytes; budgets are unchanged.
+
+Executed local repair checks: complete standalone `map:test:browser` passes (`125-ci-workspace-green.log`); Chromium and Firefox visual quick suites each pass28/28checks (`125-ci-visual-green.log`, `125-ci-visual-firefox-green.log`); all3engines pass the overview/layout/text-spacing suite (`125-ci-navspacing-green.log`); Chromium measured-scale passes unchanged (`125-ci-measured-chromium.log`). The first hosted Windows measured run timed out waiting for its selected response; that timeout was not reproduced locally and no deadline was widened. Its hosted rerun remains required. Formatting, UI audit and repository validation pass (`125-ci-format.log`, `125-ci-ui-audit.log`, `125-ci-repository.log`). Independent source review accepts T081–T082 without supported test weakening. Hosted CI/merge status remains authoritative in the PR; this section does not mark its earlier failed run green.
+
 ## Historical implementation checkpoint — 2026-12-04
 
 US5 and maintenance implementations are present. `125-goals-accepted.log` passes Chromium/Firefox/WebKit typed manual/extraction/camo/trait references, reload/canonical-owner parity, optional local search, opt-in history/clear, source health and five-width plan layout. Private search leaves public index data untouched; unavailable/stale/cross-catalog references are unknown. History records at most100 validated metadata receipts after explicit opt-in, outside canonical backups. Sources expose recorded capture/review dates and explicitly unknown live-check state; checks remain in their owner tools.
