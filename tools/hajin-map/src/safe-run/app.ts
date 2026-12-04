@@ -1,3 +1,4 @@
+import {mountCandidateList} from "./candidate-list.ts";
 import {mapMarkup,mapURL,guideURL} from '../site-paths.ts';
 import {mountSafeRunLayout} from './layout.ts';
 import { mountSidebarSections } from "../map/sidebar-sections.ts";
@@ -418,35 +419,12 @@ function toggle(key: string, on: boolean) {
   draw();
   calculate(!p.manual);
 }
-function renderChoices() {
-  if (!p) return;
-  const root = $("safe-list"),
-    query = ($("safe-search") as HTMLInputElement).value.trim().toLowerCase();
-  root.replaceChildren();
-  const shown = data.safes.filter((s) =>
-    (
-      display(s) +
-      " " +
-      s.notes +
-      " " +
-      accessLabel(access(s)) +
-      " " +
-      access(s)
-        .keys.map((k) => k.name)
-        .join(" ") +
-      (restricted(s) ? " locked restricted" : "")
-    )
-      .toLowerCase()
-      .includes(query),
-  );
-  $("selection-count").textContent =
-    `${p.order.length} selected / ${data.safes.length} source candidates${isLootRun ? ` · ${data.safes.filter((s) => s.kind === "safe").length} safes · ${data.safes.filter((s) => s.kind === "clinic").length} clinics` : ""} · ${data.safes.filter(restricted).length} reported access restrictions · ${shown.length} listed · maximum 64 per run`;
-  for (const s of shown) {
+function choiceRow(s:Stop) {
     const row = el("div", undefined, "safe-choice"),
       label = el("label"),
       check = el("input");
     check.type = "checkbox";
-    check.checked = p.order.includes(s.key);
+    check.checked = !!p?.order.includes(s.key);
     check.dataset.safe = s.key;
     check.addEventListener("change", () => toggle(s.key, check.checked));
     label.append(check, el("span", display(s)));
@@ -466,11 +444,39 @@ function renderChoices() {
       row.append(
         el("small", "Matched source reports: " + s.matches.join(", ")),
       );
-    if (isLootRun && observationFor(s.key)) row.append(el("small", `Gameplay check: ${observationFor(s.key)!.result} · ${observationFor(s.key)!.observedAt}`));
-    root.append(row);
-  }
-  if (!shown.length)
-    root.append(el("p", `No ${candidateLabel} match this search.`));
+    if (isLootRun) { const observation=el("small"); observation.dataset.candidateObservation=""; row.append(observation); }
+    return row;
+}
+const candidateList=mountCandidateList<Stop>($("safe-list"),{
+  buildRow:choiceRow,
+  updateRow(row,stop){
+    row.querySelector<HTMLInputElement>('[data-safe]')!.checked=!!p?.order.includes(stop.key);
+    const note=row.querySelector<HTMLElement>('[data-candidate-observation]');
+    if(note){const observation=observationFor(stop.key);note.hidden=!observation;note.textContent=observation?`Gameplay check: ${observation.result} · ${observation.observedAt}`:'';}
+  },
+});
+function renderChoices() {
+  if (!p) return;
+  const query = ($("safe-search") as HTMLInputElement).value.trim().toLowerCase();
+  const shown = data.safes.filter((s) =>
+    (
+      display(s) +
+      " " +
+      s.notes +
+      " " +
+      accessLabel(access(s)) +
+      " " +
+      access(s)
+        .keys.map((k) => k.name)
+        .join(" ") +
+      (restricted(s) ? " locked restricted" : "")
+    )
+      .toLowerCase()
+      .includes(query),
+  );
+  $("selection-count").textContent =
+    `${p.order.length} selected / ${data.safes.length} source candidates${isLootRun ? ` · ${data.safes.filter((s) => s.kind === "safe").length} safes · ${data.safes.filter((s) => s.kind === "clinic").length} clinics` : ""} · ${data.safes.filter(restricted).length} reported access restrictions · ${shown.length} match search · maximum 64 per run`;
+  candidateList.show(shown,query);
 }
 function move(from: string, to: string) {
   if (!p) return;
@@ -965,4 +971,4 @@ window.addEventListener("pageshow", (event) => {
 });
 void load();
 
-if(import.meta.hot)import.meta.hot.dispose(disposeModernLayout);
+if(import.meta.hot)import.meta.hot.dispose(()=>{candidateList.dispose();disposeModernLayout();});

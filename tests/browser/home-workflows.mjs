@@ -334,11 +334,26 @@ async function runHomeFailureTests({ browser, base }) {
       .selectOption("observed:upgrade-review-20261026");
     await p.waitForFunction(() => !!window.__releaseSummary);
     await p.locator("#hub-pack").selectOption("official:mw4-dmz-starter");
-    await p.waitForFunction(() =>
-      document
-        .querySelector("#hub-progress")
-        .textContent.includes("No saved profile"),
-    );
+    await p
+      .waitForFunction(() =>
+        document
+          .querySelector("#hub-progress")
+          .textContent.includes("No saved profile"),
+      )
+      .catch(async (error) => {
+        console.log(
+          "Held dashboard read diagnostic",
+          await p
+            .evaluate(() => ({
+              catalog: document.getElementById("hub-pack")?.value,
+              progress: document.getElementById("hub-progress")?.textContent,
+              status: document.getElementById("dashboard-action-status")
+                ?.textContent,
+            }))
+            .catch(() => ({ diagnosticUnavailable: true })),
+        );
+        throw error;
+      });
     await p.evaluate(
       (value) => window.__releaseSummary({ value, previous: null }),
       fixture,
@@ -424,6 +439,10 @@ async function runHomeFailureTests({ browser, base }) {
   const sp = await service.newPage();
   try {
     await sp.goto(base + "/");
+    await sp.waitForFunction(() => {
+      const text = document.getElementById("hub-progress")?.textContent.trim();
+      return text && !/^Reading/.test(text);
+    });
     if (
       !(await sp
         .locator("#hub-service-check")
@@ -508,6 +527,12 @@ async function runBackNavigationTests({ browser, base }) {
         await page
           .locator('#hub-pack option[value="official:mw4-dmz-starter"]')
           .waitFor({ state: "attached" });
+        await page.waitForFunction(() => {
+          const text = document
+            .getElementById("hub-progress")
+            ?.textContent.trim();
+          return text && !/^Reading/.test(text);
+        });
       } else if (path === "/missions/") {
         await page.locator('main[aria-busy="false"]').waitFor();
         assert(await page.locator("#pack-select").isEnabled());
@@ -518,6 +543,7 @@ async function runBackNavigationTests({ browser, base }) {
             document.querySelectorAll(".search-result").length > 0,
         );
       }
+      await page.waitForLoadState("networkidle");
       await page.goto(base + "/features/");
       await page.goBack();
       assert.equal(new URL(page.url()).pathname, path);

@@ -1,4 +1,5 @@
 import { withWorkspaceControl } from "./workspace-controls.mjs";
+import { selectBrowserEngines } from "./engine-selection.mjs";
 import assert from "node:assert/strict";
 import { mkdtemp, cp, rm, mkdir, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -481,9 +482,7 @@ export async function runContributorWorkflows({
 }
 async function main() {
   const engines = await import("playwright");
-  for (const name of process.argv.includes("--engines")
-    ? ["firefox", "webkit"]
-    : ["chrome"]) {
+  for (const name of selectBrowserEngines(process.argv.slice(2))) {
     const browser = await engines[name === "chrome" ? "chromium" : name].launch(
       {
         headless: true,

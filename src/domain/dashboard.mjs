@@ -74,7 +74,7 @@ export function dashboardPreferences(value) {
 export function projectDashboard(
   pack,
   profile,
-  { crafting = false, externalTargets = [] } = {},
+  { crafting = false, externalTargets = [], includeBuildTargets = false } = {},
 ) {
   if (!profile) return { status: "absent" };
   validateProfile(profile);
@@ -92,7 +92,7 @@ export function projectDashboard(
     !guard.contains(r.id) &&
     !guard.contains(r.name || "");
   const builds = buildTargetNeeds(pack, profile, { externalTargets }),
-    needs = quickCollect(pack, profile, { crafting });
+    needs = quickCollect(pack, profile, { crafting, includeBuildTargets });
   const budget = upgradeBudget(pack, profile),
     families = upgradeFamilies(pack, profile).families;
   const upgrades = families.map((f) => ({

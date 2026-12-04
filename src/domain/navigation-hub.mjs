@@ -22,7 +22,13 @@ export function navigationPreferences(raw) {
     return { pins: [], recent: [] };
   }
 }
-export function searchEntries(index, query, type = "", offset = 0) {
+export function searchEntries(
+  index,
+  query,
+  type = "",
+  offset = 0,
+  predicate = () => true,
+) {
   validateSearchIndex(index);
   const tokens = String(query)
     .normalize("NFKC")
@@ -35,6 +41,7 @@ export function searchEntries(index, query, type = "", offset = 0) {
   const matching = index.entries.filter(
     (r) =>
       (!type || r.type === type) &&
+      predicate(r) &&
       tokens.every((t) =>
         (r.title + " " + r.summary).toLowerCase().normalize("NFKC").includes(t),
       ),

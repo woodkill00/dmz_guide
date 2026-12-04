@@ -1123,7 +1123,7 @@ function renderRequirementBudget(details) {
     root.innerHTML =
       advice.status === "blocked"
         ? `<p class="notice">Requirement preview unavailable: ${advice.reasons.map(esc).join("; ")}</p>`
-        : `<h3>Focused upgrade · requirement preview</h3><p>This upgrade and its known unfinished prerequisites, not your shared goal allocation or proof of readiness. Required quantities and retained roles remain distinct; current stock is your saved manual report.</p><div class="table-wrap"><table><thead><tr><th scope="col">Item / unit</th><th scope="col">Owned</th><th scope="col">Reserve</th><th scope="col">Available</th><th scope="col">Required</th><th scope="col">Known consumed</th><th scope="col">Known retained</th><th scope="col">Missing</th><th scope="col">Kept for / uses</th></tr></thead><tbody>${advice.rows
+        : `<h3>Focused upgrade · requirement preview</h3><p>This upgrade and its known unfinished prerequisites, not your shared goal allocation or proof of readiness. Required quantities and retained roles remain distinct; current stock is your saved manual report.</p><div class="table-wrap" role="region" aria-label="Focused upgrade requirements" tabindex="0"><table><thead><tr><th scope="col">Item / unit</th><th scope="col">Owned</th><th scope="col">Reserve</th><th scope="col">Available</th><th scope="col">Required</th><th scope="col">Known consumed</th><th scope="col">Known retained</th><th scope="col">Missing</th><th scope="col">Kept for / uses</th></tr></thead><tbody>${advice.rows
             .filter((row) => row.contributors.length)
             .slice(0, 50)
             .map(

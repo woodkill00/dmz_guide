@@ -5,6 +5,9 @@ on:
     branches: [main]
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   webkit-focus:
     name: WebKit modal focus diagnostic repeats (Ubuntu)
@@ -17,7 +20,10 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: '22.x'
-          package-manager-cache: false
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            tools/hajin-map/package-lock.json
       - run: npm ci --ignore-scripts
       - run: npm run build
       - run: bash scripts/ci-browser-mirror.sh
@@ -43,7 +49,10 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: '22.x'
-          package-manager-cache: false
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            tools/hajin-map/package-lock.json
       - run: npm ci --ignore-scripts
       - run: npm run build
       - run: npx playwright install chromium

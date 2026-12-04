@@ -6,6 +6,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   local-map:
     name: local-map (Node ${{ matrix.node }})
@@ -22,7 +25,9 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: ${{ matrix.node }}
-          package-manager-cache: false
+          cache: npm
+          cache-dependency-path: |
+            tools/hajin-map/package-lock.json
       - run: npm run map:install
       - run: bash scripts/ci-browser-mirror.sh
         if: runner.os == 'Linux'
@@ -51,7 +56,9 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: '24.x'
-          package-manager-cache: false
+          cache: npm
+          cache-dependency-path: |
+            tools/hajin-map/package-lock.json
       - run: npm run map:install
       - run: bash scripts/ci-browser-mirror.sh
         if: runner.os == 'Linux'

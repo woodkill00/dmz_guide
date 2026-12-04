@@ -259,6 +259,7 @@ export async function init(
 ) {
   resumeInitialization = () =>
     init(render, { requestedPack, opaqueContext }).catch(error);
+  if (documentDeparted) return;
   if (!disabledControls.length)
     disabledControls = [
       ...document.querySelectorAll("main button, main input, main select"),
@@ -278,6 +279,12 @@ export async function init(
     });
     if (!schemaResponse.ok) throw Error("Content schema unavailable.");
     schema = await schemaResponse.json();
+    if (
+      owner.signal.aborted ||
+      owner !== catalogReadController ||
+      documentDeparted
+    )
+      return;
     const manifestResponse = await fetch("/assets/content/manifest.json", {
       signal: owner.signal,
     });

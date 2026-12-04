@@ -25,3 +25,6 @@ release/
 
 # Local candidate/OLD build trees and interrupted-build lock.
 .build-state/
+
+# Private assets, proposals, diagnostics and player exports stay local in every clone.
+/.local/

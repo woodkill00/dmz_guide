@@ -1,4 +1,6 @@
 import { renderItemIcon } from "../ui/item-card.mjs";
+import { deferHiddenPanel } from "./deferred-panel.mjs";
+let deferredRestore = null;
 import { CURRENCY_STOCK_LIMIT } from "../domain/quantity-limits.mjs";
 import { hydrateInventoryIcons } from "./inventory-icons.mjs";
 import { buildTargetControl } from "../ui/build-target-control.mjs";
@@ -921,6 +923,7 @@ $("#completion-fields")?.addEventListener("change", async (e) => {
   }
 });
 function preview(p) {
+  deferredRestore?.ensure();
   const summary = profileChangeSummary(state.profile, p, state.pack);
   staged = p;
   stagedPack = state.pack.id;
@@ -1328,7 +1331,12 @@ document.addEventListener("pack-changing", () => {
   dismissUpgradeProgress({ focus: false });
 });
 installSpending({ onSaved: render, isDirty: hasUnsavedDraft });
-init(render).catch(error);
+init(render)
+  .then(() => {
+    deferredRestore = deferHiddenPanel($("#restore-preview"));
+  })
+  .catch(error);
+window.addEventListener("pagehide", () => deferredRestore?.dispose());
 
 function filterInventory(reset = true) {
   if (reset) {

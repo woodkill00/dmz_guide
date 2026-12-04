@@ -168,6 +168,9 @@ export async function runSourceUpdatesBrowser(parent, fixture) {
       return route.fulfill({ body: fixture.image, contentType: "image/png" });
     return route.continue();
   });
+  // Capacity/review assertions below inspect every individual source icon.
+  // Keep their original record counts independent of overview grouping.
+  await context.addInitScript(() => localStorage.setItem("hajin-marker-display-v1", "individual"));
   const page = await context.newPage();
   page.setDefaultTimeout(10000);
   page.setDefaultNavigationTimeout(15000);

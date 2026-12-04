@@ -1,4 +1,5 @@
 import { servicePath } from "../domain/local-services.mjs";
+import { renderSourceHealth } from "./source-health.mjs";
 import { init, state, esc, error } from "./common.mjs";
 import { dataReviewIssues } from "../domain/data-review.mjs";
 import { previewSourceImpact } from "../domain/source-impact.mjs";
@@ -16,6 +17,7 @@ import {
   validateSourceReviewLog,
   recordSourceDecision,
   verifySourceDecisions,
+  proposalForClaim,
 } from "../domain/source-review-log.mjs";
 
 const query = document.querySelector("#review-query");
@@ -24,24 +26,40 @@ let claimQueue = [];
 let candidateDigest = null;
 let reviewLog = null;
 let reviewLogError = "";
+let reviewReadEpoch = 0,
+  previewEpoch = 0,
+  claimCoverage = null,
+  reviewRaw = null;
 const reviewKey = (id) => `dmz:source-review:v1:${id}`;
-function loadReviewLog() {
+async function loadReviewLog() {
+  const owner = state.pack,
+    epoch = ++reviewReadEpoch;
+  reviewLog = null;
   try {
-    const raw = localStorage.getItem(reviewKey(state.pack.id));
+    const raw = localStorage.getItem(reviewKey(owner.id));
     const loaded = raw
-      ? validateSourceReviewLog(JSON.parse(raw), state.pack.id)
-      : emptySourceReviewLog(state.pack.id);
-    const verified = verifySourceDecisions(loaded, state.pack);
+      ? validateSourceReviewLog(JSON.parse(raw), owner.id)
+      : emptySourceReviewLog(owner.id);
+    const verified = await verifySourceDecisions(loaded, owner);
+    if (epoch !== reviewReadEpoch || state.pack !== owner) return;
+    if (localStorage.getItem(reviewKey(owner.id)) !== raw)
+      throw Error(
+        "Review decisions changed in another tab; reload before editing",
+      );
     if (verified.changed)
       localStorage.setItem(
         reviewKey(state.pack.id),
         JSON.stringify(verified.log),
       );
+    reviewRaw = localStorage.getItem(reviewKey(owner.id));
     reviewLog = verified.log;
     reviewLogError = "";
+    renderClaimQueue();
   } catch (reason) {
+    if (epoch !== reviewReadEpoch || state.pack !== owner) return;
     reviewLog = null;
     reviewLogError = `Source decisions unavailable: ${reason.message}. Candidate catalog unchanged.`;
+    renderClaimQueue();
   }
 }
 function decisionFor(row) {
@@ -64,15 +82,26 @@ function saveDecision(row, decision) {
     sourceDate: row.sourceDate,
     currentBuild: row.currentBuild,
     candidateBuild: row.candidateBuild,
-    proposed: JSON.stringify({ value: row.newValue, status: row.newStatus }),
+    proposed: row.proposal,
     verifiedAt: null,
   };
   const next = recordSourceDecision(reviewLog, entry);
+  if (localStorage.getItem(reviewKey(state.pack.id)) !== reviewRaw)
+    throw Error(
+      "Review decisions changed in another tab; reload before editing",
+    );
   localStorage.setItem(reviewKey(state.pack.id), JSON.stringify(next));
+  reviewRaw = JSON.stringify(next);
   reviewLog = next;
   renderClaimQueue();
 }
 function renderClaimQueue() {
+  if (state.pack)
+    renderSourceHealth(state.pack, reviewLog, {
+      queued: claimQueue.length,
+      complete: claimCoverage ? !claimCoverage.truncated : null,
+      error: !!reviewLogError,
+    });
   const descriptor = state.catalogs.find((row) => row.id === state.pack.id);
   const packKey = descriptor?.path.match(/\/([a-z0-9-]+)\.json$/)?.[1];
   const visible = claimQueue.filter(
@@ -80,7 +109,7 @@ function renderClaimQueue() {
   );
   const rejected = claimQueue.length - visible.length;
   document.querySelector("#source-change-status").textContent =
-    `${visible.length} proposed claim changes · ${rejected} rejected for this candidate. ${reviewLogError || "Decisions saved only on this device. Catalog and private progress unchanged."}`;
+    `${visible.length} proposed claim changes${claimCoverage?.truncated ? ` of ${claimCoverage.eligibleCount} eligible (limit ${claimCoverage.limit}; narrow the candidate to review remaining changes)` : ""} · ${rejected} rejected for this candidate. ${reviewLogError || "Decisions saved only on this device. Catalog and private progress unchanged."}`;
   document.querySelector("#source-change-results").innerHTML = visible.length
     ? `<ul>${visible
         .map((row) => {
@@ -133,7 +162,9 @@ function render() {
     document.querySelector("#source-impact-results").replaceChildren();
     claimQueue = [];
     candidateDigest = null;
-    loadReviewLog();
+    previewEpoch++;
+    claimCoverage = null;
+    void loadReviewLog();
     renderClaimQueue();
   }
   const result = dataReviewIssues(state.pack);
@@ -197,7 +228,9 @@ document
   .addEventListener("click", async () => {
     const status = document.querySelector("#source-impact-status");
     const results = document.querySelector("#source-impact-results");
-    const selected = state.pack;
+    const selected = state.pack,
+      epoch = ++previewEpoch;
+    claimCoverage = null;
     results.replaceChildren();
     claimQueue = [];
     candidateDigest = null;
@@ -213,34 +246,50 @@ document
       const schemaResponse = await fetch("/assets/schemas/pack.schema.json");
       if (!schemaResponse.ok) throw Error("Catalog schema unavailable.");
       validatePack(candidate, await schemaResponse.json());
-      if (state.pack !== selected)
+      if (epoch !== previewEpoch || state.pack !== selected)
         throw Error("Selected catalog changed; choose the file again.");
       const plans = await loadRunPlans(selected);
-      if (state.pack !== selected)
+      if (epoch !== previewEpoch || state.pack !== selected)
         throw Error("Selected catalog changed; choose the file again.");
       const impact = previewSourceImpact(selected, candidate, plans);
-      claimQueue = sourceClaimChanges(selected, candidate).changes;
-      candidateDigest = Array.from(
+      const coverage = sourceClaimChanges(selected, candidate);
+      const nextClaims = new Map(
+        (candidate.claims || []).map((claim) => [claim.id, claim]),
+      );
+      const preparedQueue = [];
+      for (const row of coverage.changes)
+        preparedQueue.push({
+          ...row,
+          proposal: await proposalForClaim(nextClaims.get(row.id) ?? null),
+        });
+      const preparedDigest = Array.from(
         new Uint8Array(
           await crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw)),
         ),
         (byte) => byte.toString(16).padStart(2, "0"),
       ).join("");
-      if (state.pack !== selected)
-        throw Error("Selected catalog changed; choose the file again.");
+      if (epoch !== previewEpoch || state.pack !== selected) return;
+      claimQueue = preparedQueue;
+      claimCoverage = coverage;
+      candidateDigest = preparedDigest;
       renderClaimQueue();
-      const affected = impact.filter((row) => row.changes.length);
-      status.textContent = `${plans.plans.length} saved plans checked · ${affected.length} affected. No catalog or plan was changed.`;
+      const partial = impact.filter((row) => !row.complete);
+      const affected = impact.filter(
+        (row) => row.changes.length || !row.complete,
+      );
+      status.textContent = partial.length
+        ? `${plans.plans.length} saved plan previews · ${partial.length} incomplete dependency reviews (limit512 IDs per catalog). An unaffected result cannot be certified. No catalog or plan was changed.`
+        : `${plans.plans.length} saved plans checked · ${affected.length} affected. No catalog or plan was changed.`;
       results.innerHTML = affected.length
         ? `<ul>${affected
             .map((row) => {
               const plan = plans.plans.find((item) => item.id === row.planId);
-              return `<li><a href="/run-plan/?pack=${encodeURIComponent(selected.id)}&amp;plan=${encodeURIComponent(row.planId)}">${esc(plan?.name || row.planId)}</a><ul>${row.changes.map((change) => `<li>${esc(change.state)} · ${esc(change.id)}</li>`).join("")}</ul></li>`;
+              return `<li><a href="/run-plan/?pack=${encodeURIComponent(selected.id)}&amp;plan=${encodeURIComponent(row.planId)}">${esc(plan?.name || row.planId)}</a>${!row.complete ? " · Partial dependency review; additional references may differ." : ""}<ul>${row.changes.map((change) => `<li>${esc(change.state)} · ${esc(change.id)}</li>`).join("")}</ul></li>`;
             })
             .join("")}</ul>`
         : "<p>No saved plan references differ between these catalogs. This does not verify the candidate's game facts.</p>";
     } catch (reason) {
-      if (state.pack !== selected) return;
+      if (epoch !== previewEpoch || state.pack !== selected) return;
       status.textContent = reason.message || String(reason);
     }
   });

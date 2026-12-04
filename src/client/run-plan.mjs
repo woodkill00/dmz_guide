@@ -15,6 +15,8 @@ import {
   validateRunPlans,
 } from "../domain/run-plans.mjs";
 import { decorateReferencePlans } from "./run-plan-reference.mjs";
+import { decoratePersonalPlans } from "./run-plan-personal.mjs";
+import { personalTypes, goalKey } from "../domain/workflow-goals.mjs";
 import { parseBounded } from "../content/limits.mjs";
 import {
   traceRunPrerequisites,
@@ -72,6 +74,7 @@ function mapHandoff(plan) {
       .filter(
         (ref) =>
           ref.type !== "key" &&
+          !personalTypes.includes(ref.type) &&
           state.pack.objectives.some(
             (row) => row.id === ref.id && !row.spoiler,
           ),
@@ -146,6 +149,7 @@ function draw() {
       )
       .join("");
     const objectives = plan.objectives
+      .filter((ref) => !personalTypes.includes(ref.type))
       .map((ref) => {
         const row = state.pack.objectives.find((entry) => entry.id === ref.id);
         const keyUse =
@@ -163,7 +167,9 @@ function draw() {
       .join("");
     const chain = traceRunPrerequisites(
       state.pack,
-      plan.objectives.filter((ref) => ref.type !== "key"),
+      plan.objectives.filter(
+        (ref) => ref.type !== "key" && !personalTypes.includes(ref.type),
+      ),
     );
     const selectedKeyUses = plan.objectives
       .filter((ref) => ref.type === "key")
@@ -239,6 +245,42 @@ function draw() {
     rows.join("") ||
     '<section class="panel"><p>No run plans yet. Create one above to start preparing.</p></section>';
   void decorateReferencePlans(doc, state.pack, $("#run-plan-list"));
+  void decoratePersonalPlans(
+    doc,
+    state.pack,
+    $("#run-plan-list"),
+    (id, ref) =>
+      change((current) => ({
+        ...current,
+        plans: current.plans.map((p) =>
+          p.id === id
+            ? {
+                ...p,
+                objectives: p.objectives.some(
+                  (r) => goalKey(r) === goalKey(ref),
+                )
+                  ? p.objectives
+                  : [...p.objectives, ref],
+              }
+            : p,
+        ),
+      })),
+    (id, ref) =>
+      change((current) => ({
+        ...current,
+        plans: current.plans.map((p) =>
+          p.id === id
+            ? {
+                ...p,
+                objectives: p.objectives.filter(
+                  (r) => goalKey(r) !== goalKey(ref),
+                ),
+              }
+            : p,
+        ),
+      })),
+    { keyUses: keyAccess.uses, keys: allKeys },
+  );
   show(
     `${doc.plans.length} saved plan${doc.plans.length === 1 ? "" : "s"}${readiness.stale ? " · catalog changed; review plan references" : ""}`,
   );

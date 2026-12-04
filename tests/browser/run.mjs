@@ -1,5 +1,6 @@
 import { withWorkspaceControl } from "./workspace-controls.mjs";
 import { runSidebarTests } from "./sidebar-navigation.mjs";
+import { captureReady } from "./capture-readiness.mjs";
 import { runHomeWorkflowTests } from "./home-workflows.mjs";
 import { runX01RunTests } from "./x01-run-planner.mjs";
 import { runOrdersNavigationTests } from "./orders-navigation.mjs";
@@ -78,6 +79,7 @@ try {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(base);
+  await captureReady(page);
   await page.screenshot({
     path: "test-results/home-desktop.png",
     fullPage: true,
@@ -85,7 +87,7 @@ try {
   const routes = ["/", "/catalog/", "/planner/", "/inventory/", "/settings/"];
   for (const route of routes) {
     await page.goto(base + route);
-    await page.waitForTimeout(150);
+    await captureReady(page);
     assert.equal(
       await page.locator("h1").count(),
       1,
@@ -239,7 +241,7 @@ try {
     );
     for (const route of routes) {
       await page.goto(base + route);
-      await page.waitForTimeout(100);
+      await captureReady(page);
       await page.screenshot({
         path: `test-results/${route.replaceAll("/", "") || "home"}-${width}.png`,
         fullPage: true,

@@ -2,6 +2,7 @@ import { upgradeAdvice } from "./upgrade-advice.mjs";
 import { validateProfile, validateInventoryForPack } from "./profile.mjs";
 import { requirementFacts, scopeOf } from "../content/validate.mjs";
 import { spoilerGuard } from "./progression.mjs";
+import { recordDetailHref } from "./mission-links.mjs";
 import {
   isObjectiveCompleted,
   upgradeProgressFor,
@@ -88,9 +89,16 @@ export function upgradeBudget(pack, profile) {
         partial: false,
         unknown: false,
         contributors: new Set(),
+        contributorRefs: new Map(),
         ...stock(item.id),
       };
       row.contributors.add(guard.text(root.name));
+      row.contributorRefs.set(root.id, {
+        kind: "objective",
+        id: root.id,
+        name: guard.text(root.name),
+        href: recordDetailHref(pack.id, root.id),
+      });
       if (raw.quantity === null || !number(raw.quantity)) {
         row.unknown = true;
         row.partial = true;
@@ -118,6 +126,7 @@ export function upgradeBudget(pack, profile) {
             ? null
             : Math.max(0, required + r.reserve - r.held),
         contributors: [...r.contributors],
+        contributorRefs: [...r.contributorRefs.values()],
       };
     };
     let completed = 0;
@@ -260,7 +269,16 @@ export function upgradeBudget(pack, profile) {
             unit: guard.text(input.unit),
             required: 0,
             available: initial.get(id),
+            contributorRefs: new Map(),
           };
+        for (const ref of row.contributorRefs)
+          entry.contributorRefs.set(ref.kind + ":" + ref.id, ref);
+        entry.contributorRefs.set("recipe:" + r.id, {
+          kind: "recipe",
+          id: r.id,
+          name: guard.text(r.name),
+          href: recordDetailHref(pack.id, r.id),
+        });
         entry.required += q * batches;
         if (!number(entry.required)) throw Error("Print-input overflow.");
         inputs.set(id, entry);
@@ -292,6 +310,8 @@ export function upgradeBudget(pack, profile) {
       printInputs: [...inputs.values()]
         .map((r) => ({
           ...r,
+          contributorRefs: [...r.contributorRefs.values()],
+          contributors: [...r.contributorRefs.values()].map((ref) => ref.name),
           missing:
             r.available === null ? null : Math.max(0, r.required - r.available),
         }))

@@ -7,48 +7,56 @@ import { validateReferenceState } from "./field-reference-state.mjs";
 export const WORKSPACE_MODULES = Object.freeze({
   reference: {
     label: "Traits, skins and linked craft targets",
-    origin: "http://127.0.0.1:4173",
     restore: "/traits/builds/#reference-backups",
   },
   profile: {
     label: "Guide profile",
-    origin: "http://127.0.0.1:4173",
     restore: "/settings/",
   },
   field: {
     label: "Field backup with photos",
-    origin: "http://127.0.0.1:4173",
     restore: "/field-desk/#field-backups",
   },
   audit: {
     label: "Mission editorial audit",
-    origin: "http://127.0.0.1:4173",
     restore: "/missions/audit/",
   },
   plans: {
     label: "Named run plans",
-    origin: "http://127.0.0.1:4173",
     restore: "/run-plan/",
   },
   map: {
     label: "Map private workspace",
-    origin: "http://127.0.0.1:4173",
     restore: "/map/?tool=backups",
   },
   quality: {
     label: "Content quality editorial notes",
-    origin: "http://127.0.0.1:4173",
     restore: "/quality/",
   },
   armory: {
     label: "Armory workspace",
-    origin: "http://127.0.0.1:4173",
     restore: weaponURL("", "backups"),
   },
 });
 const MAX_BYTES = 32 * 1024 * 1024;
 const MAX_PART = 20 * 1024 * 1024;
 const encoder = new TextEncoder();
+
+function checkedOrigin(value) {
+  if (value === null) return null;
+  try {
+    const url = new URL(value);
+    if (
+      typeof value !== "string" ||
+      !["http:", "https:"].includes(url.protocol) ||
+      url.origin !== value
+    )
+      throw Error();
+    return value;
+  } catch {
+    throw Error("Invalid workspace origin metadata");
+  }
+}
 
 export function moduleKind(value) {
   if (!value || typeof value !== "object" || Array.isArray(value))
@@ -96,7 +104,11 @@ const parse = (text, max = MAX_PART) =>
   });
 
 /** Bundle only files explicitly selected by the owner. No cross-origin reads. */
-export async function createWorkspaceManifest(files) {
+export async function createWorkspaceManifest(
+  files,
+  { exportOrigin = globalThis.location?.origin ?? null } = {},
+) {
+  checkedOrigin(exportOrigin);
   if (!Array.isArray(files) || !files.length || files.length > 8)
     throw Error("Choose one to eight workspace exports");
   const modules = [],
@@ -124,7 +136,8 @@ export async function createWorkspaceManifest(files) {
     modules.push({
       id,
       name: file.name,
-      origin: WORKSPACE_MODULES[id].origin,
+      origin: checkedOrigin(file.origin ?? null),
+      provenance: file.origin == null ? "unknown" : "recorded",
       bytes: bytes.length,
       sha256: await hashBytes(bytes),
       text: file.text,
@@ -134,6 +147,7 @@ export async function createWorkspaceManifest(files) {
     kind: "dmz-workspace-manifest",
     version: 1,
     createdAt: new Date().toISOString(),
+    exportOrigin,
     modules,
     omitted: Object.keys(WORKSPACE_MODULES).filter((id) => !seen.has(id)),
     notice:
@@ -156,6 +170,7 @@ export async function inspectWorkspaceManifest(bundle) {
     !Array.isArray(bundle.omitted)
   )
     throw Error("Unsupported workspace manifest");
+  checkedOrigin(bundle.exportOrigin ?? null);
   const seen = new Set();
   let total = 0;
   for (const row of bundle.modules) {
@@ -163,8 +178,9 @@ export async function inspectWorkspaceManifest(bundle) {
       !row ||
       !WORKSPACE_MODULES[row.id] ||
       seen.has(row.id) ||
-      (row.origin !== WORKSPACE_MODULES[row.id].origin &&
-        !(row.id === "map" && row.origin === "http://127.0.0.1:5175")) ||
+      ![undefined, "unknown", "recorded"].includes(row.provenance) ||
+      (row.provenance === "recorded" && row.origin == null) ||
+      (row.provenance === "unknown" && row.origin !== null) ||
       typeof row.name !== "string" ||
       !row.name ||
       row.name.length > 120 ||
@@ -176,6 +192,7 @@ export async function inspectWorkspaceManifest(bundle) {
       !/^[a-f0-9]{64}$/.test(row.sha256)
     )
       throw Error("Invalid workspace module metadata");
+    checkedOrigin(row.origin ?? null);
     seen.add(row.id);
     const bytes = encoder.encode(row.text);
     total += bytes.length;
@@ -205,10 +222,12 @@ export async function inspectWorkspaceManifest(bundle) {
       label: WORKSPACE_MODULES[row.id].label,
       bytes: row.bytes,
       origin: row.origin,
+      provenance: row.provenance ?? "legacy-unverified",
       restore: WORKSPACE_MODULES[row.id].restore,
       requiresOwnerValidation: true,
     })),
     omitted: expectedOmitted,
     totalBytes: total,
+    exportOrigin: bundle.exportOrigin ?? null,
   };
 }

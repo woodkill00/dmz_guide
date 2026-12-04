@@ -37,6 +37,7 @@ function referencedIds(pack, plan) {
     recipes.get(output).push(recipe);
   }
   const queue = [...ids];
+  let complete = true;
   for (let index = 0; index < queue.length && index < 512; index++) {
     const id = queue[index];
     const objective = objectives.get(id);
@@ -55,13 +56,16 @@ function referencedIds(pack, plan) {
       ...(claimsByEntity.get(id) || []),
     );
     for (const next of related) {
-      if (ids.size >= 512) break;
       if (!next || ids.has(next)) continue;
+      if (ids.size >= 512) {
+        complete = false;
+        continue;
+      }
       ids.add(next);
       queue.push(next);
     }
   }
-  return ids;
+  return { ids, complete };
 }
 
 // Read-only preview: it reports affected saved references, never applies a
@@ -73,10 +77,10 @@ export function previewSourceImpact(before, after, doc) {
   const oldRows = recordIndex(before);
   const newRows = recordIndex(after);
   return doc.plans.map((plan) => {
-    const ids = new Set([
-      ...referencedIds(before, plan),
-      ...referencedIds(after, plan),
-    ]);
+    const oldScope = referencedIds(before, plan),
+      newScope = referencedIds(after, plan);
+    const ids = new Set([...oldScope.ids, ...newScope.ids]);
+    const complete = oldScope.complete && newScope.complete;
     const changes = [...ids]
       .filter((id) => signature(oldRows.get(id)) !== signature(newRows.get(id)))
       .map((id) => ({
@@ -89,6 +93,13 @@ export function previewSourceImpact(before, after, doc) {
       }));
     if (before.contentVersion !== after.contentVersion)
       changes.push({ id: "catalog content version", state: "changed" });
-    return { planId: plan.id, changes };
+    return {
+      planId: plan.id,
+      changes,
+      complete,
+      visitedCount: ids.size,
+      limit: 512,
+      reason: complete ? null : "dependency-limit",
+    };
   });
 }

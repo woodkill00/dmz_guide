@@ -64,6 +64,7 @@ export async function previewSavedWorkspace(
         ? { format: "dmz-armory-backup", version: 1, workspace: value }
         : value;
     files.push({
+      origin: globalThis.location?.origin ?? null,
       name: `${owner.id}-${previous ? "previous" : "current"}.json`,
       text: JSON.stringify(payload),
     });

@@ -1,3 +1,5 @@
+import { dashboardWeaponOverview } from "../domain/dashboard-weapon-overview.mjs";
+import { weaponURL } from "../domain/weapon-routes.mjs";
 import { renderWeaponCard } from "../ui/weapon-picker-view.mjs";
 import { weaponClasses } from "../ui/gunsmith-presentation.mjs";
 import { weaponPicker } from "./weapon-picker.mjs";
@@ -43,7 +45,7 @@ export function mountDashboardWeapons(
         })[c],
     );
   root.classList.add("weapon-workspace", "dash-weapon-workspace");
-  root.innerHTML = `<p data-dashboard-weapon-status role="status">Reading existing armory…</p><div id="dash-weapon-recovery" hidden><p data-dashboard-weapon-error role="alert"></p><button type="button" data-weapon-recovery="export">Export unsaved</button><button type="button" data-weapon-recovery="retry">Retry save</button><button type="button" data-weapon-recovery="reload">Reload saved</button></div><div data-dashboard-weapon-groups>${weaponClasses
+  root.innerHTML = `<p data-dashboard-weapon-status role="status">Reading existing armory…</p><div id="dash-weapon-recovery" hidden><p data-dashboard-weapon-error role="alert"></p><button type="button" data-weapon-recovery="export">Export unsaved</button><button type="button" data-weapon-recovery="retry">Retry save</button><button type="button" data-weapon-recovery="reload">Reload saved</button></div><div data-dashboard-weapon-overview hidden><label>Find a weapon<input data-dashboard-weapon-query type="search" maxlength="200" placeholder="Weapon or class" aria-label="Find a dashboard weapon"></label><p data-dashboard-weapon-window role="status"></p><div class="actions"><button type="button" data-dashboard-weapon-more>Show more</button><button type="button" data-dashboard-weapon-less hidden>Show less</button><a href="${weaponURL()}">Full weapons workspace</a></div></div><div data-dashboard-weapon-groups>${weaponClasses
     .map(([id, label]) => {
       const weapons = metadata.weapons
         .filter((w) => w.category === id)
@@ -56,6 +58,82 @@ export function mountDashboardWeapons(
   for (const type of ["pointerdown", "keydown", "input"])
     document.addEventListener(type, () => intent++);
   const cards = [...root.querySelectorAll("[data-weapon-card]")];
+  const overviewControls = root.querySelector(
+    "[data-dashboard-weapon-overview]",
+  );
+  const overviewQuery = root.querySelector("[data-dashboard-weapon-query]");
+  const overviewStatus = root.querySelector("[data-dashboard-weapon-window]");
+  const more = root.querySelector("[data-dashboard-weapon-more]"),
+    less = root.querySelector("[data-dashboard-weapon-less]");
+  const orderedWeapons = cards.map((card) => {
+    const weapon = metadata.weapons.find(
+      (w) => w.id === card.dataset.weaponCard,
+    );
+    return {
+      ...weapon,
+      classLabel:
+        weaponClasses.find(([id]) => id === weapon.category)?.[1] ||
+        weapon.category,
+    };
+  });
+  let overviewLimit = 8,
+    searchOpenStates = null;
+  function applyOverview(reveal = false) {
+    if (!readable) return;
+    const view = dashboardWeaponOverview(orderedWeapons, snapshot, {
+      query: overviewQuery.value,
+      limit: overviewLimit,
+    });
+    const pendingIds = new Set(view.pending.map((w) => w.id)),
+      completedIds = new Set(view.completed.map((w) => w.id));
+    for (const card of cards)
+      card.hidden =
+        !pendingIds.has(card.dataset.weaponCard) &&
+        !completedIds.has(card.dataset.weaponCard);
+    for (const group of root.querySelectorAll("[data-dashboard-weapon-type]")) {
+      group.hidden = ![...group.querySelectorAll("[data-weapon-card]")].some(
+        (card) => !card.hidden,
+      );
+      if (reveal && overviewQuery.value.trim() && !group.hidden) {
+        group.open = true;
+        const completed = group.querySelector("[data-dashboard-completed]");
+        if (
+          [...completed.querySelectorAll("[data-weapon-card]")].some((card) =>
+            completedIds.has(card.dataset.weaponCard),
+          )
+        )
+          completed.open = true;
+      }
+    }
+    overviewStatus.textContent = `${view.pending.length} / ${view.matchingPending} pending matches${view.completed.length ? ` · ${view.completed.length} completed in dropdowns` : ""}`;
+    more.hidden = view.pending.length >= view.matchingPending;
+    less.hidden = overviewLimit <= 8;
+  }
+  overviewQuery.addEventListener("input", () => {
+    if (overviewQuery.value.trim() && !searchOpenStates)
+      searchOpenStates = new Map(
+        [
+          ...root.querySelectorAll(
+            "[data-dashboard-weapon-type],[data-dashboard-completed]",
+          ),
+        ].map((group) => [group, group.open]),
+      );
+    if (!overviewQuery.value.trim() && searchOpenStates) {
+      for (const [group, open] of searchOpenStates) group.open = open;
+      searchOpenStates = null;
+    }
+    overviewLimit = 8;
+    applyOverview(true);
+  });
+  more.addEventListener("click", () => {
+    overviewLimit = Math.min(200, overviewLimit + 8);
+    applyOverview();
+  });
+  less.addEventListener("click", () => {
+    overviewLimit = 8;
+    applyOverview();
+    (more.hidden ? overviewQuery : more).focus({ preventScroll: true });
+  });
   const status = root.querySelector("[data-dashboard-weapon-status]");
   status.tabIndex = -1;
   const recovery = root.querySelector("#dash-weapon-recovery");
@@ -140,7 +218,11 @@ export function mountDashboardWeapons(
   function paint() {
     if (!active) return;
     picker.paint(snapshot, readable);
-    if (readable) organize();
+    if (readable) {
+      organize();
+      applyOverview();
+    }
+    overviewControls.hidden = !readable;
     root.querySelector("[data-dashboard-weapon-groups]").hidden = !readable;
     const editable = readable && !pending && !reading && !candidate;
     for (const fieldset of root.querySelectorAll("[data-private-controls]"))

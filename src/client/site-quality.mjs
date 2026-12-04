@@ -1,6 +1,8 @@
 import {
   readQualityReviews,
   saveQualityReviews,
+  inspectQualityRecovery,
+  recoverQualityReviews,
 } from "../storage/quality-review-store.mjs";
 import {
   validateQualityIndex,
@@ -21,6 +23,24 @@ let log = { version: 1, entries: [] },
   pending = false,
   revision = 0,
   loading = false;
+let recovery = null,
+  exportedSnapshot = null,
+  importEpoch = 0;
+function invalidateImport() {
+  importEpoch++;
+  staged = null;
+  $("quality-import-apply").hidden = true;
+}
+function download(name, text) {
+  const url = URL.createObjectURL(
+    new Blob([text], { type: "application/json" }),
+  );
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 function fail(error) {
   $("quality-error").textContent = error.message || String(error);
   $("quality-error").hidden = false;
@@ -29,6 +49,10 @@ async function load() {
   if (pending || loading) return;
   loading = true;
   writable = false;
+  invalidateImport();
+  recovery = null;
+  exportedSnapshot = null;
+  $("quality-recovery-ack").checked = false;
   render();
   try {
     const record = await readQualityReviews();
@@ -39,15 +63,21 @@ async function load() {
     } else {
       revision = 0;
       raw = localStorage.getItem(key);
-      log = raw
-        ? validateQualityLog(JSON.parse(raw))
-        : { version: 1, entries: [] };
+      log =
+        raw !== null
+          ? validateQualityLog(JSON.parse(raw))
+          : { version: 1, entries: [] };
     }
     writable = true;
     $("quality-error").hidden = true;
   } catch (error) {
     writable = false;
     fail(error);
+    try {
+      recovery = await inspectQualityRecovery();
+    } catch (inspectionError) {
+      recovery = { state: "unsupported", reason: inspectionError.message };
+    }
   } finally {
     loading = false;
     render();
@@ -78,6 +108,27 @@ async function save(candidate) {
   }
 }
 function render() {
+  $("quality-export").disabled = !writable || pending || loading;
+  $("quality-refresh").disabled = pending || loading;
+  $("quality-recovery").hidden = !recovery;
+  $("quality-recovery-status").textContent =
+    recovery?.state === "invalid"
+      ? "Saved editorial notes could not be read. Download the complete recovery record first, then choose a valid replacement log. The last three recovery records are also retained locally. Player progress is separate."
+      : recovery
+        ? `Recovery is read-only: ${recovery.reason || "record changed; reload reviews"}. Original data retained.`
+        : "";
+  $("quality-recovery-export").disabled =
+    recovery?.state !== "invalid" || pending || loading;
+  $("quality-recovery-ack").disabled = !exportedSnapshot || pending || loading;
+  $("quality-import").disabled =
+    pending ||
+    loading ||
+    (!writable &&
+      !(
+        recovery?.state === "invalid" &&
+        exportedSnapshot === recovery.snapshot &&
+        $("quality-recovery-ack").checked
+      ));
   const query = $("quality-query").value.trim().toLowerCase();
   const rows = index.entries.filter(
     (row) =>
@@ -152,19 +203,26 @@ $("quality-next").onclick = () => {
 };
 $("quality-refresh").onclick = load;
 $("quality-export").onclick = () => {
-  const blob = new Blob([JSON.stringify(log, null, 2)], {
-      type: "application/json",
-    }),
-    url = URL.createObjectURL(blob),
-    a = document.createElement("a");
-  a.href = url;
-  a.download = "editorial-reviews.json";
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  if (!writable || pending || loading) return;
+  download("editorial-reviews.json", JSON.stringify(log, null, 2));
 };
-let importEpoch = 0;
+$("quality-recovery-export").onclick = () => {
+  if (recovery?.state !== "invalid" || pending || loading) return;
+  download("editorial-recovery-record.json", recovery.snapshot);
+  exportedSnapshot = recovery.snapshot;
+  $("quality-import").closest("details").open = true;
+  $("quality-recovery-ack").checked = false;
+  invalidateImport();
+  $("quality-import-status").textContent =
+    "Download requested. Confirm the complete file exists in Downloads before selecting a replacement. This record is recovery evidence, not a review-log import.";
+  render();
+};
+$("quality-recovery-ack").onchange = () => {
+  invalidateImport();
+  render();
+};
 $("quality-import").onchange = async (event) => {
-  if (pending) return;
+  if (pending || loading || $("quality-import").disabled) return;
   const epoch = ++importEpoch;
   staged = null;
   $("quality-import-apply").hidden = true;
@@ -181,10 +239,16 @@ $("quality-import").onchange = async (event) => {
       if (s.stale) stale++;
       else if (s.state !== "pending") current++;
     }
-    staged = { candidate, raw, revision };
+    staged = {
+      candidate,
+      raw,
+      revision,
+      recoverySnapshot: !writable ? recovery?.snapshot : null,
+    };
     $("quality-import-status").textContent =
       `Preview: ${current} current checks, ${stale} stale checks; ${candidate.entries.length} notes total. Applying replaces editorial notes only.`;
     $("quality-import-apply").hidden = false;
+    $("quality-import-apply").disabled = false;
   } catch (error) {
     if (epoch === importEpoch && !pending) fail(error);
   }
@@ -194,7 +258,43 @@ $("quality-import-apply").onclick = async () => {
     if (!staged || staged.raw !== raw || staged.revision !== revision)
       throw Error("Review state changed; preview again");
     const selected = staged;
-    await save(selected.candidate);
+    if (selected.recoverySnapshot) {
+      if (
+        pending ||
+        loading ||
+        !$("quality-recovery-ack").checked ||
+        exportedSnapshot !== selected.recoverySnapshot ||
+        recovery?.snapshot !== selected.recoverySnapshot
+      )
+        throw Error("Recovery export or preview changed; preview again");
+      if (
+        !confirm(
+          "Replace unreadable editorial notes with this reviewed log? The complete original must already be downloaded. A recovery copy is retained locally; player progress is unchanged.",
+        )
+      )
+        return;
+      pending = true;
+      $("quality-import-apply").disabled = true;
+      render();
+      try {
+        const saved = await recoverQualityReviews(
+          selected.candidate,
+          selected.recoverySnapshot,
+          exportedSnapshot,
+        );
+        log = saved.value;
+        revision = saved.revision;
+        raw = null;
+        writable = true;
+        recovery = null;
+        exportedSnapshot = null;
+        $("quality-error").hidden = true;
+      } finally {
+        pending = false;
+        $("quality-import-apply").disabled = false;
+        render();
+      }
+    } else await save(selected.candidate);
     if (staged !== selected) return;
     staged = null;
     $("quality-import-apply").hidden = true;

@@ -1,4 +1,5 @@
 import { runSidebarTests } from "./sidebar-navigation.mjs";
+import { selectBrowserEngines } from "./engine-selection.mjs";
 import { runDashboardTests } from "./dashboard.mjs";
 import { runX01RunTests } from "./x01-run-planner.mjs";
 import { runWeaponAcquisitionTests } from "./weapon-acquisition.mjs";
@@ -32,7 +33,11 @@ const passed = [];
 let failure;
 try {
   await mkdir("test-results", { recursive: true });
-  for (const [name, engine] of Object.entries({ firefox, webkit })) {
+  for (const name of selectBrowserEngines(process.argv.slice(2), [
+    "firefox",
+    "webkit",
+  ])) {
+    const engine = { firefox, webkit }[name];
     const browser = await engine.launch({ headless: true });
     const health = monitorBrowser(browser, {
       optionalArtwork: await optionalCamoArtwork(base),

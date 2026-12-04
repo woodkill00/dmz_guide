@@ -1,4 +1,5 @@
 import { withWorkspaceControl } from "./workspace-controls.mjs";
+import { selectBrowserEngines } from "./engine-selection.mjs";
 import { runDirectoryRemovalTests } from "./navigation-directory.mjs";
 import { STUDIO_API_FUNCTIONAL_DEADLINE_MS } from "./studio-functional-deadline.mjs";
 import { runUpgradeStudioRoundtrip } from "./upgrades-studio.mjs";
@@ -1853,14 +1854,13 @@ export async function runStudioTests({
 
 async function main() {
   const args = process.argv.slice(2);
-  assert(
-    args.length === 0 || (args.length === 1 && args[0] === "--engines"),
-    "Usage: npm run test:studio -- [--engines]",
-  );
   const { chromium, firefox, webkit } = await import("playwright");
-  const engines = args.includes("--engines")
-    ? { firefox, webkit }
-    : { chrome: chromium };
+  const engines = Object.fromEntries(
+    selectBrowserEngines(args).map((name) => [
+      name,
+      { chrome: chromium, firefox, webkit }[name],
+    ]),
+  );
   for (const [engineName, engine] of Object.entries(engines)) {
     const browser = await engine.launch({
       headless: true,

@@ -329,6 +329,40 @@ export async function runMetadataFloorTests({
           for (const width of [320, 390, 1280]) {
             await page.setViewportSize({ width, height: 900 });
             await page.evaluate(() => document.fonts.ready);
+            if (mode === "fixed" && surface.name === "progression") {
+              const region = page.getByRole("region", {
+                name: "Focused upgrade requirements",
+                exact: true,
+              });
+              assert.equal(await region.count(), 1);
+              assert.equal(await region.getAttribute("tabindex"), "0");
+              assert.equal(await region.locator("thead th").count(), 9);
+              const columns = await region
+                .locator("thead th")
+                .evaluateAll((nodes) =>
+                  nodes.map((node) => ({
+                    width: node.getBoundingClientRect().width,
+                    font: parseFloat(getComputedStyle(node).fontSize),
+                  })),
+                );
+              assert(
+                columns.every((column) => column.width >= column.font * 4),
+                "Requirement columns retain readable width instead of vertical letters",
+              );
+              if (theme === "dark" && enlarged && width === 320) {
+                await region.focus();
+                await page.keyboard.press("ArrowRight");
+                await page.waitForFunction(
+                  () =>
+                    document.querySelector(
+                      '[aria-label="Focused upgrade requirements"]',
+                    ).scrollLeft > 0,
+                );
+                await region.evaluate((node) => {
+                  node.scrollLeft = 0;
+                });
+              }
+            }
             const evidence = await inspectMetadata(page, [
               common[0],
               ...surface.targets,

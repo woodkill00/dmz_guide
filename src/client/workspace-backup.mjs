@@ -1,3 +1,4 @@
+import { readPublicJSON } from "./public-data.mjs";
 import { previewSavedWorkspace } from "../storage/workspace-preview.mjs";
 import { parseBounded } from "../content/limits.mjs";
 import {
@@ -27,7 +28,7 @@ function showInspection(bundle, projection) {
   $("workspace-modules").replaceChildren();
   status(
     $("workspace-import-preview"),
-    `${projection.modules.length} checked modules · ${projection.omitted.length} omitted · ${projection.totalBytes.toLocaleString()} bytes. No data restored. Each owner tool must validate its file.`,
+    `${projection.modules.length} checked modules · ${projection.omitted.length} omitted · ${projection.totalBytes.toLocaleString()} bytes. Bundle assembled at ${projection.exportOrigin || "an unknown address"}. No data restored. Each owner tool must validate its file.`,
   );
   for (const [index, row] of projection.modules.entries()) {
     const section = document.createElement("section");
@@ -36,7 +37,7 @@ function showInspection(bundle, projection) {
     heading.textContent = `${row.label} · ${row.bytes.toLocaleString()} bytes`;
     const note = document.createElement("p");
     note.textContent = row.restore
-      ? `Download this checked module, then import it at its owner tool. Origin: ${row.origin}. Restore tools open at the current site address. No restore has occurred.`
+      ? `Download this checked module, then import it at its owner tool. Original address: ${row.provenance === "recorded" ? row.origin + " (recorded metadata)" : row.provenance === "legacy-unverified" ? "unverified legacy metadata" : "unknown"}. Restore tools open at the current site address. No restore has occurred.`
       : "This module has no supported import tool yet. Retain the original export; no restore is offered.";
     section.append(heading, note);
     const button = document.createElement("button");
@@ -210,3 +211,30 @@ $("saved-backup-download").onclick = () => {
     "Bundle download requested. Confirm the file exists in browser Downloads; this does not prove filesystem persistence. No restore performed.";
 };
 window.addEventListener("pagehide", invalidateSaved);
+
+// Catalog names are public display metadata. Reading them never opens a profile database.
+async function catalogChoices() {
+  try {
+    const manifest = await readPublicJSON(
+      "/assets/content/manifest.json",
+      65536,
+    );
+    const list = document.getElementById("saved-backup-catalogs");
+    if (!Array.isArray(manifest.catalogs) || manifest.catalogs.length > 100)
+      return;
+    for (const row of manifest.catalogs) {
+      if (
+        !/^[A-Za-z0-9:._-]{1,100}$/.test(row.id) ||
+        typeof row.title !== "string"
+      )
+        continue;
+      const option = document.createElement("option");
+      option.value = row.id;
+      option.label = row.title.slice(0, 200);
+      list.append(option);
+    }
+  } catch {
+    /* Original identity input remains usable when catalog names are unavailable. */
+  }
+}
+void catalogChoices();

@@ -76,7 +76,12 @@
     "test:visual": "node tests/browser/visual-regression-run.mjs",
     "test:visual:all": "node tests/browser/visual-regression-run.mjs --full",
     "test:weapons:stability": "node tests/browser/weapons-navigation-stability-engines.mjs",
-    "test:connected": "node tests/browser/connected-workflows-run.mjs"
+    "test:connected": "node tests/browser/connected-workflows-run.mjs",
+    "test:reliability125": "node tests/browser/reliability125-store.mjs && node tests/browser/reliability125-source.mjs && node tests/browser/reliability125-run.mjs",
+    "test:collection125": "node tests/browser/collection125-run.mjs",
+    "test:overview125": "node tests/browser/overview125-run.mjs",
+    "test:goals125": "node tests/browser/goals125-run.mjs",
+    "test:map125": "npm --prefix tools/hajin-map run test:display125 && node tests/browser/map125-selection.mjs && node tests/browser/map125-performance.mjs"
   },
   "devDependencies": {
     "@tesseract.js-data/eng": "1.0.0",

@@ -8,7 +8,7 @@ async function isolated(parent,base,fixture){
  const page=await context.newPage();page.setDefaultTimeout(12000);page.on('pageerror',e=>{errors.push(e.message);pageErrorDetails.push({phase,url:page.url(),message:e.message,stack:e.stack});});
  const navigationReady=async()=>{phase='waiting for navigation';try{await page.waitForFunction(()=>document.documentElement.dataset.uiVariant!=='modern'||document.querySelector('#theme-toggle')?.getAttribute('aria-label')?.endsWith('switch theme'));}catch(error){console.error('Synthetic navigation readiness diagnostic',JSON.stringify({phase,url:page.url(),scriptFailures,pageErrorDetails}));throw error;}};
  const read=async()=>{await navigationReady();phase='reading workspace';return page.evaluate(async()=>{const {openWorkspace}=await import('/src/workspace/store.ts');const db=await openWorkspace();try{return(await db.read()).current?.data;}finally{db.close();}});};
- const ready=async(tool='points')=>{phase='navigating:'+tool;await page.goto(base+'/?tool='+tool);await page.locator('#workspace-open:enabled').waitFor();await navigationReady();phase='ready:'+tool;};
+ const ready=async(tool='points')=>{phase='navigating:'+tool;await page.goto(base+'/?tool='+tool);await page.locator('#workspace-open:enabled').waitFor();await navigationReady();await page.waitForLoadState('networkidle');phase='ready:'+tool;};
  return{context,page,read,ready,verify:()=>{assert.deepEqual(errors,[],JSON.stringify({phase,scriptFailures,pageErrorDetails}));assert.deepEqual(external,[]);}};
 }
 exports.isolated=isolated;

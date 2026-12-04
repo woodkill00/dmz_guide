@@ -1,5 +1,11 @@
 # Inherited map DOM performance budget
 
+Feature125 software follow-up: all38 historical route/viewport comparisons and10 navigation samples now pass the original budgets. The three affected map routes also pass six390/1440comparisons using the unchanged historical baseline and1.2growth cap. The fixed931-source fixture retains exact IDs and141safe/160loot candidates. Counts are883/1075for Hajin,775for Safe Run and1067for Loot Run. See [feature125 verification](../specs/125-sitewide-reliability/verification.md); reproduce the full gate with `node tests/browser/performance125-run.mjs` after building the guide/maps, or the affected map checks with `npm run test:map125`.
+
+The software performance follow-up is resolved without resetting baselines or raising limits. Android and owner tests remain parked. The historical investigation below retains its earlier failed/matched evidence; it describes the pre-repair checkpoint rather than the current status.
+
+## Historical investigation
+
 Engineering follow-up recorded2026-12-02. This is not owner testing and does not reopen the parked account, Android, image-review or personal recovery tasks. Do not edit the saved owner browser profile.
 
 The original `tests/browser/usability109-performance.mjs` gate has not passed for the current map pages. Its20% DOM-growth budget and historical baseline remain unchanged. A fresh38-case software sweep passed route/width/overflow checks, then the old DOM comparison exposed accumulated growth. Feature123 repaired Settings/Help by retiring only already-hidden hydrated chrome; SSR/no-JS markup and exact-node disposal restoration remain.

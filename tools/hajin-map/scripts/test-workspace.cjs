@@ -59,10 +59,19 @@ const checks = [];
     return route.continue();
   });
   const page = await context.newPage(); page.on('pageerror', error => errors.push(error.message));
-  async function ready() { await page.goto(base); await page.locator('#key-show-all:enabled').waitFor({ state: 'attached' }); await page.locator('#zoom-in:enabled').waitFor(); }
+  async function individualDisplay() {
+    // Payload/category assertions below concern individual source records.
+    // Overview grouping is covered independently by display125-browser.mjs.
+    await page.locator('#group-nearby-markers').evaluate(input => {
+      if (input.checked) { input.checked = false; input.dispatchEvent(new Event('change')); }
+    });
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  }
+  async function ready() { await page.goto(base); await page.locator('#key-show-all:enabled').waitFor({ state: 'attached' }); await page.locator('#zoom-in:enabled').waitFor(); await individualDisplay(); }
   const count = () => page.locator('[data-source-id="official"]').count();
   await ready();
   assert.equal(await count(), 6);
+  assert.deepEqual(await page.locator('[data-source-id="official"]').evaluateAll(nodes => nodes.map(node => node.dataset.sourceMarkerId).sort()), snapshot.records.map(row => row.id).sort(), 'All six exact synthetic source identities remain available');
   const fits = await page.evaluate(() => {
     const image = document.querySelector('.leaflet-image-layer').getBoundingClientRect();
     const map = document.querySelector('#map').getBoundingClientRect();
@@ -116,7 +125,7 @@ const checks = [];
   checks.push('mobile direct key opening/close and no horizontal overflow');
   for (const failure of ['missing', 'invalid', 'many', 'oversize']) {
     mode = failure;
-    await page.goto(base); await page.locator('#zoom-in:enabled').waitFor();
+    await page.goto(base); await page.locator('#zoom-in:enabled').waitFor(); await individualDisplay();
     await page.locator('#layers').click(); await page.locator('#retry-official').waitFor();
     assert.equal(await count(), 0);
     mode = 'valid'; await page.locator('#retry-official').click(); await page.locator('#official-count').waitFor();

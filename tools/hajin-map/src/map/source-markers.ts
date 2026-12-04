@@ -5,6 +5,7 @@ import { hajin } from './hajin';
 import { toPixels } from './coordinates';
 import type { MarkerSource } from './marker-sources';
 import { boundedBytes } from './bounded-input';
+import {mountMarkerDisplay} from './marker-display.ts';
 
 import {parseSnapshot, type Snapshot, type SourceRecord} from './source-snapshot.ts';
 type State = 'loading' | 'ready' | 'failed';
@@ -12,6 +13,9 @@ type State = 'loading' | 'ready' | 'failed';
 export function createSourceMarkers(source: MarkerSource, map: L.Map, container: HTMLElement, onUpdate: (visible: number, total: number, state: State) => void, keyContainer?: HTMLElement) {
   const root = L.layerGroup().addTo(map);
   const groups = new Map<string, L.LayerGroup>();
+  const displayGroups=L.layerGroup().addTo(root);
+  const display=mountMarkerDisplay(map,displayGroups);
+  let pinnedIds:ReadonlySet<string>=new Set();
   const enabled = new Set<string>();
   let suppressed = new Set<string>(), duplicates = new Map<string,string>();
   let snapshot: Snapshot | undefined, captureDigest: string | undefined;
@@ -37,17 +41,9 @@ export function createSourceMarkers(source: MarkerSource, map: L.Map, container:
 
   function update(persistLegacy = true) {
     if (!snapshot) return;
-    if(capacityBlocked){root.clearLayers();onUpdate(0,snapshot.records.length,'failed');capacityMessage();return;}
+    if(capacityBlocked){display.show([]);root.clearLayers();onUpdate(0,snapshot.records.length,'failed');capacityMessage();return;}
     // Reconcile membership without detaching unchanged selected markers/popups.
-    if (markerPool.length) {
-      const wanted = new Map<L.LayerGroup, Set<L.Layer>>();
-      groups.forEach(group => wanted.set(group, new Set()));
-      for (const {record, marker} of markerPool) if (!suppressed.has(record.id) && `${record.name} ${record.category}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())) wanted.get(groups.get(record.category)!)?.add(marker);
-      for (const [group, members] of wanted) {
-        group.eachLayer(layer => { if (!members.has(layer)) group.removeLayer(layer); });
-        for (const layer of members) if (!group.hasLayer(layer)) group.addLayer(layer);
-      }
-    }
+    display.show(markerPool.filter(({record})=>master&&enabled.has(record.category)&&!suppressed.has(record.id)&&`${record.name} ${record.category}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())).map(({record,marker})=>({id:record.id,marker,layer:groups.get(record.category)!,floor:record.floor})),pinnedIds);
     for (const [id, group] of groups) {
       if (master && enabled.has(id)) { if (!root.hasLayer(group)) root.addLayer(group); }
       else if (root.hasLayer(group)) root.removeLayer(group);
@@ -193,7 +189,7 @@ export function createSourceMarkers(source: MarkerSource, map: L.Map, container:
   function addRecords() {
     if (!snapshot) return;
     if(capacityBlocked){capacityMessage();return;}
-    root.clearLayers(); groups.clear(); enabled.clear(); markerPool.length = 0;
+    display.show([]);root.clearLayers();displayGroups.addTo(root);groups.clear(); enabled.clear(); markerPool.length = 0;
     const categories = new Map(snapshot.categories.map(c => [c.id, c]));
     for (const category of snapshot.categories) groups.set(category.id, L.layerGroup());
     available().forEach(category => enabled.add(category.id));
@@ -250,7 +246,6 @@ export function createSourceMarkers(source: MarkerSource, map: L.Map, container:
       for(const [action,label] of [['waypoint','Add waypoint'],['tracking','My tracking']]){const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',()=>document.dispatchEvent(new CustomEvent('map-planner-record',{detail:{sourceId:source.id,recordId:record.id,action}})));actions.append(b);}
       marker.bindPopup(popup, markerPopupOptions);
       markerPool.push({record, marker});
-      groups.get(record.category)!.addLayer(marker);
     }
     renderKey();
     renderControls();
@@ -260,7 +255,7 @@ export function createSourceMarkers(source: MarkerSource, map: L.Map, container:
     controller?.abort();
     const request = new AbortController(); controller = request;
     const timeout = setTimeout(() => request.abort(), 10000);
-    root.clearLayers(); groups.clear(); snapshot = undefined;
+    display.show([]);root.clearLayers();displayGroups.addTo(root);groups.clear(); snapshot = undefined;
     onUpdate(0, 0, 'loading');
     container.textContent = `Loading ${source.name} locations…`;
     if (keyContainer) keyContainer.textContent = `Loading ${source.name} icons…`;
@@ -297,15 +292,15 @@ export function createSourceMarkers(source: MarkerSource, map: L.Map, container:
     for(const host of [container,keyContainer])if(host&&!host.querySelector('[data-source-capacity]')){host.replaceChildren();const note=document.createElement('p');note.dataset.sourceCapacity=source.id;note.setAttribute('role','status');note.textContent=`${source.name} unavailable: the combined source view exceeds20,000 records. Hide another website layer to make room, or reduce imported source records. This capture is retained.`;const link=document.createElement('a');link.href=mapURL(source.page);link.target='_blank';link.rel='noopener noreferrer';link.textContent=`Open ${source.name}`;host.append(note,link);}
   }
   return { id: source.id, reload: load, setAll,
-    setCapacityBlocked(value:boolean){if(value===capacityBlocked)return;capacityBlocked=value;if(value){root.clearLayers();groups.clear();markerPool.length=0;capacityMessage();onUpdate(0,snapshot?.records.length??0,'failed');}else if(snapshot){restoringSnapshot=true;try{addRecords();}finally{restoringSnapshot=false;}}},
+    setCapacityBlocked(value:boolean){if(value===capacityBlocked)return;capacityBlocked=value;if(value){display.show([]);root.clearLayers();groups.clear();markerPool.length=0;capacityMessage();onUpdate(0,snapshot?.records.length??0,'failed');}else if(snapshot){restoringSnapshot=true;try{addRecords();}finally{restoringSnapshot=false;}}},
     async replaceCapture(next: MarkerSource) { if(next.id!==source.id||next.page!==source.page)throw new Error('Source identity cannot change.');Object.assign(source,next);await load();if(!snapshot)throw new Error(`${source.name} capture could not reload. Reload the page to retry.`); },
     setPresentationHidden(hidden:boolean){if(hidden)map.removeLayer(root);else if(!map.hasLayer(root))root.addTo(map);},
     getSnapshot: () => snapshot,
     getSnapshotDigest: () => captureDigest,
     getSnapshotLocation:()=>({snapshot:source.snapshot,iconDirectory:source.iconDirectory,digest:captureDigest??null}),
     getFilters: () => ({master, enabled: [...enabled], categories: snapshot?.categories.map(c => c.id) ?? []}),
-    setFilters(value: {master: boolean; enabled: string[]; query?: string; persistLegacy?: boolean; suppressed?: Set<string>; duplicates?: Map<string,string>}) { master = value.master; enabled.clear(); const valid = new Set(snapshot ? available().map(category => category.id) : []); value.enabled.forEach(id => { if (valid.has(id)) enabled.add(id); }); query = value.query ?? query; suppressed=value.suppressed??suppressed; duplicates=value.duplicates??duplicates; update(value.persistLegacy ?? false); },
+    setFilters(value: {master: boolean; enabled: string[]; query?: string; persistLegacy?: boolean; suppressed?: Set<string>; duplicates?: Map<string,string>;pinnedIds?:ReadonlySet<string>}) { master = value.master; enabled.clear(); const valid = new Set(snapshot ? available().map(category => category.id) : []); value.enabled.forEach(id => { if (valid.has(id)) enabled.add(id); }); query = value.query ?? query; suppressed=value.suppressed??suppressed; duplicates=value.duplicates??duplicates;pinnedIds=value.pinnedIds??pinnedIds; update(value.persistLegacy ?? false); },
     setQuery(value: string) { query = value; update(false); },
     setLegacyPersistence(value: boolean) { legacyPersistence = value; },
-    destroy() { disposed = true; controller?.abort(); map.removeLayer(root); } };
+    destroy() { disposed = true; controller?.abort();display.dispose(); map.removeLayer(root); } };
 }

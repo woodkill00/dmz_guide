@@ -102,6 +102,11 @@ export async function runWeaponManagerTests({ browser }) {
   } finally {
     await context.close();
     await app.close();
-    await rm(root, { recursive: true, force: true });
+    await rm(root, {
+      recursive: true,
+      force: true,
+      maxRetries: 3,
+      retryDelay: 100,
+    });
   }
 }

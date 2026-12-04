@@ -5,6 +5,7 @@ import {
   recordSourceDecision,
   validateSourceReviewLog,
   verifySourceDecisions,
+  proposalForClaim,
 } from "../../src/domain/source-review-log.mjs";
 
 const entry = {
@@ -20,8 +21,15 @@ const entry = {
   verifiedAt: null,
 };
 
-test("source decision is scoped to candidate digest and verifies only after current catalog matches", () => {
-  const log = recordSourceDecision(emptySourceReviewLog("test:pack"), entry);
+test("source decision is scoped to candidate digest and verifies only after current catalog matches", async () => {
+  const log = recordSourceDecision(emptySourceReviewLog("test:pack"), {
+    ...entry,
+    proposed: await proposalForClaim({
+      id: "claim:damage",
+      value: 25,
+      status: "observed",
+    }),
+  });
   assert.equal(log.entries.length, 1);
   assert.equal(
     recordSourceDecision(log, { ...entry, decision: "rejected" }).entries
@@ -29,13 +37,15 @@ test("source decision is scoped to candidate digest and verifies only after curr
     1,
   );
   assert.equal(
-    verifySourceDecisions(log, {
-      id: "test:pack",
-      claims: [{ id: "claim:damage", value: 20, status: "observed" }],
-    }).changed,
+    (
+      await verifySourceDecisions(log, {
+        id: "test:pack",
+        claims: [{ id: "claim:damage", value: 20, status: "observed" }],
+      })
+    ).changed,
     false,
   );
-  const verified = verifySourceDecisions(log, {
+  const verified = await verifySourceDecisions(log, {
     id: "test:pack",
     claims: [{ id: "claim:damage", value: 25, status: "observed" }],
   });

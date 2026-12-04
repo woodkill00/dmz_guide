@@ -99,6 +99,17 @@ test("049 manager readonly startup, fixed assets and origin/token boundary", asy
     /frame-ancestors 'none'/,
   );
   assert.equal(response.headers.get("cache-control"), "no-store");
+  for (const path of [
+    "src/storage/activity-journal.mjs",
+    "src/domain/activity-journal.mjs",
+  ]) {
+    const asset = await fetch(f.app.url + "/assets/" + path);
+    assert.equal(asset.status, 200, "Shared save-receipt dependency: " + path);
+    assert.equal(
+      await asset.text(),
+      await readFile(new URL("../../" + path, import.meta.url), "utf8"),
+    );
+  }
   assert.equal(
     (await fetch(f.app.url + "/assets/src/client/studio.mjs")).status,
     404,

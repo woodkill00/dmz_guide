@@ -651,7 +651,9 @@ export async function runReaderFlowTests({
           const before = await page
             .locator("body")
             .evaluate((n) => parseFloat(getComputedStyle(n).fontSize));
-          await page.addStyleTag({ url: base + "/__test-text-zoom.css" });
+          await page.evaluate(() => {
+            document.documentElement.style.fontSize = "200%";
+          });
           assert.equal(
             await page
               .locator("body")

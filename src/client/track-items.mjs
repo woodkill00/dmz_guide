@@ -101,7 +101,15 @@ if (root) {
           fetcher: (path) => fetch(path, { signal: owner.signal }),
         }),
       );
-      const pack = await (await loader).getPublished(id);
+      const catalog = await loader;
+      if (
+        !iconsActive ||
+        owner !== iconReads ||
+        owner.signal.aborted ||
+        select.value !== id
+      )
+        return;
+      const pack = await catalog.getPublished(id);
       if (iconsActive && owner === iconReads && select.value === id)
         await hydrateInventoryIcons(pack, {
           root,

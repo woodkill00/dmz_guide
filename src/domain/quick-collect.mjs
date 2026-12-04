@@ -1,11 +1,18 @@
 import { collectionBudget } from "./collection-budget.mjs";
 import { parseUpgradeStock } from "./inventory-stock.mjs";
-export function quickCollect(pack, profile, { crafting = false } = {}) {
-  const budget = collectionBudget(pack, profile);
+export function quickCollect(
+  pack,
+  profile,
+  { crafting = false, includeBuildTargets = false } = {},
+) {
+  const budget = collectionBudget(pack, profile, { includeBuildTargets });
   if (budget.status !== "ok" || profile.contentVersion !== pack.contentVersion)
     return { status: "blocked", items: [] };
   return {
     status: "ok",
+    ...(includeBuildTargets
+      ? { unavailableTargets: budget.unavailableTargets }
+      : {}),
     items: budget.items
       .filter((r) => crafting || r.direct)
       .map((r) => {

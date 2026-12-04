@@ -2,6 +2,7 @@ import {
   validateSaveReceipt,
   receiptAdmission,
 } from "../domain/save-receipt.mjs";
+import { recordActivity } from "./activity-journal.mjs";
 export const SAVE_RECEIPT_KEY = "dmz-save-receipt-v1";
 const channelName = "dmz-workspace-v1";
 /** Best-effort metadata only. It must never change a transaction's result. */
@@ -15,6 +16,7 @@ export function publishSaveReceipt(owner, key, revision) {
       revision,
       savedAt: new Date().toISOString(),
     });
+    recordActivity(receipt);
     window.dispatchEvent(
       new CustomEvent("workspace-saved", { detail: receipt }),
     );
