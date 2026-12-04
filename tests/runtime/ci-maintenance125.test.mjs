@@ -1,6 +1,21 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+
+test("125 Windows runtime isolation retains every test and strict existing job budget", async () => {
+  const quality = await readFile(".github/workflows/quality.yml", "utf8");
+  const core = quality
+    .split("  runtime-core:")[1]
+    .split("  field-reference-acceptance:")[0];
+  assert.match(core, /if: runner.os != 'Windows'\n        run: npm test/);
+  assert.match(
+    core,
+    /if: runner.os == 'Windows'\n        run: node --test --test-concurrency=1 tests\/runtime\/\*\.test\.mjs/,
+  );
+  assert.match(core, /timeout-minutes: 45/);
+  assert.match(core, /node-version: "22.x"/);
+  assert(!core.includes("continue-on-error"));
+});
 test("125 engine shards keep all suites, fail-closed aggregate and immutable actions", async () => {
   const quality = await readFile(".github/workflows/quality.yml", "utf8");
   const shard = quality.slice(quality.indexOf("  browser-engine-shards:"));

@@ -102,6 +102,7 @@ try {
         .waitFor();
       await page.locator("[data-tree-toggle]").click();
       await page.keyboard.press("Escape");
+      await page.locator("[data-tree-dialog]").waitFor({ state: "hidden" });
       assert.equal(
         await page
           .locator('[data-build-trait="dmz:trait-adrenaline-burst"]')
@@ -119,12 +120,20 @@ try {
         .waitFor();
       await page.locator("[data-tree-toggle]").click();
       await page.keyboard.press("Escape");
+      await page.locator("[data-tree-dialog]").waitFor({ state: "hidden" });
       assert(
         (await page.locator('[data-tree-edge][data-selected="true"]').count()) >
           0,
         "adjacent selected observations highlight connectors",
       );
+      // A real outside pointer handoff cancels pending native dialog focus
+      // cleanup; fill alone can miss its target during WebKit focus cleanup.
+      await page.locator("#reference-build-name").click();
       await page.locator("#reference-build-name").fill("Synthetic Solo preset");
+      assert.equal(
+        await page.locator("#reference-build-name").inputValue(),
+        "Synthetic Solo preset",
+      );
       await page.locator("#reference-build-purpose").selectOption("Solo");
       await page.locator("#reference-build-preset").check();
       await page

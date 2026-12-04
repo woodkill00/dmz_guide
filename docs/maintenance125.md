@@ -16,6 +16,10 @@ The repository maintainer owns root package-lock.json, Node22/24 support and Pla
 
 Update one bounded dependency group on a reviewed branch, retain lockfile pins and run its owner tests plus shared browser/build/package contracts. Browser downloads belong to their matching Playwright version; root and map browser caches are not interchangeable. Review action commit pins and downloaded artifact trust separately. Roll back through a normal reviewed revert, regenerate the lockfile with its supported Node/npm toolchain, rebuild and reverify; never reset player browser storage as part of a dependency rollback.
 
+## Windows runtime scheduling
+
+Hosted Windows runtime fixtures missed existing probe/cleanup bounds in the four-worker run. The Windows core job therefore runs the complete unchanged test glob with one worker; Linux and the local npm command retain four. Individual startup/request/cleanup deadlines and the45-minute job cap are unchanged. This is scheduling isolation, not reduced coverage or a measured speed improvement; hosted results remain the acceptance gate.
+
 ## Future public-host acceptance
 
 Before deployment, name a host and verify HTTPS, same-origin route/status handling, cache invalidation, static asset availability and content security headers against actual output. Test CSP, nosniff, referrer policy and permissions policy without breaking workers, local imports, inert media or account-free reading. Inventory every distributable asset's permission/attribution, exclude private backups and owner screenshots, and require the existing clean release/package verification. These are prospective gates, not claims that headers or a host are configured.

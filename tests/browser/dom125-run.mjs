@@ -144,9 +144,40 @@ try {
         await details.locator("a").first().getAttribute("href"),
         /^\/local\//,
       );
+      await page.goto(server.base + "/traits/?pack=official%3Amw4-dmz-starter");
+      await page.locator("main[aria-busy=false]").waitFor();
+      await page.locator("#reference-query").fill("Equipment Professional");
+      await page.waitForFunction(
+        () =>
+          JSON.parse(
+            sessionStorage.getItem("dmz-list-context:/traits/") || "null",
+          )?.fields?.["reference-query"] === "Equipment Professional",
+      );
+      // Controlled browser/lifecycle fixture: a disabled display field can be
+      // cleared during departure; its last scoped user choice must survive.
+      await page.locator("#reference-query").evaluate((input) => {
+        input.disabled = true;
+        input.value = "";
+      });
+      await page
+        .locator("#reference-rows a")
+        .filter({ hasText: "Equipment Professional" })
+        .click();
+      await page
+        .getByRole("link", { name: "← Back to results", exact: true })
+        .click();
+      await page.waitForFunction(
+        () =>
+          document.getElementById("reference-query")?.value ===
+          "Equipment Professional",
+      );
+      assert.equal(
+        await page.locator("[data-reference-card]:visible").count(),
+        1,
+      );
       console.log(
         name +
-          ": Settings exact-node restore preview and cancel; lazy keyboard contributor links preserve identity/count passed",
+          ": Settings exact-node restore preview/cancel, contributor identity/paging and disabled-filter return context passed",
       );
       await context.close();
     } finally {

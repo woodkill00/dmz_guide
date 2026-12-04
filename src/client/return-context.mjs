@@ -107,7 +107,7 @@ function save() {
   } catch {}
   for (const id of ids) {
     const el = document.getElementById(id);
-    if (el)
+    if (el && !(el.disabled && Object.hasOwn(fields, id)))
       fields[id] =
         el.type === "checkbox" ? String(el.checked) : el.value.slice(0, 200);
   }
