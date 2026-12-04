@@ -1,5 +1,11 @@
 # Feature 125 delivery evidence
 
+## Subsequent hosted convergence — T087–T088
+
+Hosted connected failures showed an empty prior snapshot before the intentional disable fixture. It now establishes owner readiness and a saved query before that transition, without changing its5-second return deadline. Separately, repeated Firefox navigation reproduced an open saved group despite a closed live group; the new stored-state assertion failed against the old owner (`125-ci-context-events-red.log`). Trusted change and edited disclosure-toggle events now save their current allowlisted context. Keyboard selection tests the real trusted-event path; synthetic events remain excluded.
+
+All3engines pass the full reliability, lifecycle, collection and connected suites (`125-ci-context-events-green.log`, `125-ci-context-events-dom.log`, `125-ci-context-events-collection.log`, `125-ci-context-events-connected.log`). Firefox12repeats pass (`125-ci-needed-scope-repeats-green.log`), compared with2passes then failure in the earlier probe (`125-ci-needed-scope-repeats.log`, `125-ci-needed-scope-diagnostic.log`). Fourteen reader-flow runtime cases, rebuilt guide, formatting, UI audit and repository validation pass. Independent source review reports no supported remaining issue. All88tasks are locally complete; fresh exact-head hosted checks remain the merge gate. No real owner profile or deferred recovery/device work was accessed.
+
 ## Subsequent hosted convergence — T086
 
 The unchanged local touch/Axe suite reproduced the Home Upgrades label-content-name-mismatch reported by both hosted browser jobs. The visible plural label is now included in that shortcut's accessible name. All3engines pass (`125-ci-touch-green.log`); the failure is retained in `125-ci-touch-red.log`. Guide2425-route and unified-map builds,14reader-flow runtime cases, formatting, UI audit and repository validation pass. Independent read-only source review found no supported issue or test weakening. No Axe exclusions, test deadlines, owner profiles or navigation targets changed. Fresh hosted checks remain the merge gate; this receipt does not assert their outcome.

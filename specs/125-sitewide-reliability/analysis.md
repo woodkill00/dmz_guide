@@ -1,5 +1,11 @@
 # Analysis cycle 2026-12-03
 
+## Hosted convergence T087–T088
+
+The connected disabled-filter fixture now waits for the actual owner readiness and an admitted saved query before deliberately disabling it. Its original5-second return assertion remains; a failure to capture the query fails the added assertion. This is distinct from early input before hydration, which that fixture does not cover.
+
+A12-run Firefox probe reproduced stale disclosure state after2passes: the DOM group was closed before reload but the saved snapshot was still open. The new pre-reload stored-group assertion fails the old owner at5seconds. The owner now saves trusted change events after dependent select rendering and edited disclosure toggles, retaining initial/restore guards and pagehide fallback. Playwright selectOption produces synthetic events, so this specific saved-state fixture uses actual keyboard selection and verifies the selected value rather than weakening the production untrusted-event guard. All3engine reliability, lifecycle, collection and full connected journeys pass; the Firefox repeated fixture passes12/12. Independent read-only review reports no supported remaining defect or weakened assertion; exact-head hosted acceptance is still required.
+
 ## Hosted convergence T086
 
 Both hosted browser-acceptance jobs exposed the same Home shortcut mismatch: visible Upgrades was absent from its singular accessible label. The unchanged touch/Axe suite reproduced it locally. The shortcut now includes its visible text; the exact map accessible name and all navigation targets remain unchanged. Chromium, Firefox and WebKit pass the unchanged suite without Axe exclusions. Fourteen reader-flow runtime cases, formatting, UI audit and repository validation pass. Independent read-only source review found no supported remaining defect or weakened assertion. All86implementation/convergence tasks are locally complete; exact-head hosted checks remain required before merge.

@@ -259,13 +259,28 @@ function restore() {
   });
 }
 if (directories.has(location.pathname)) {
-  document.addEventListener("input", (e) => {
-    if (e.isTrusted) {
-      edited = true;
-      stopRestore();
-      if (ids.includes(e.target.id)) save();
-    }
-  });
+  for (const type of ["input", "change"])
+    document.addEventListener(type, (e) => {
+      if (e.isTrusted) {
+        edited = true;
+        stopRestore();
+        if (ids.includes(e.target.id)) save();
+      }
+    });
+  document.addEventListener(
+    "toggle",
+    (event) => {
+      if (
+        edited &&
+        !disposed &&
+        event.target.matches?.(
+          "details[data-key-group],details[data-upgrade-family],details[data-needed-group-key]",
+        )
+      )
+        save();
+    },
+    true,
+  );
   for (const type of ["pointerdown", "keydown"])
     document.addEventListener(
       type,

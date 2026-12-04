@@ -348,7 +348,16 @@ try {
         });
         throw reason;
       }
+      await page.locator("main[aria-busy=false]").waitFor();
       await page.locator("#reference-query").fill("Equipment Professional");
+      await page.waitForFunction(
+        () =>
+          JSON.parse(
+            sessionStorage.getItem("dmz-list-context:/traits/") || "null",
+          )?.fields?.["reference-query"] === "Equipment Professional",
+        null,
+        { timeout: 5000 },
+      );
       // Deliberate lifecycle fixture: navigation can occur while a loader has disabled display inputs.
       await page
         .locator("#reference-query")

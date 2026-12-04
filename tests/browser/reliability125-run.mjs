@@ -21,6 +21,20 @@ try {
         page = await context.newPage();
       const base = server.base,
         ready = () => page.locator('main[aria-busy="false"]').waitFor();
+      const choose = async (selector, value) => {
+        const control = page.locator(selector);
+        const index = await control.evaluate(
+          (node, wanted) =>
+            [...node.options].findIndex((option) => option.value === wanted),
+          value,
+        );
+        assert(index >= 0, "requested option exists");
+        await control.focus();
+        await control.press("Home");
+        for (let i = 0; i < index; i++) await control.press("ArrowDown");
+        await control.press("Enter");
+        assert.equal(await control.inputValue(), value);
+      };
       await page.goto(base + "/needed/?pack=official%3Amw4-dmz-starter");
       await ready();
       await page.locator("#needed-query").fill("Detonators");
@@ -55,6 +69,14 @@ try {
         .first()
         .locator(":scope > summary")
         .click();
+      await page.waitForFunction(
+        (key) =>
+          JSON.parse(
+            sessionStorage.getItem("dmz-list-context:/needed/") || "null",
+          )?.groups?.some(([id, open]) => id === key && open === false),
+        groupKey,
+        { timeout: 5000 },
+      );
       await page.reload();
       await ready();
       await page.waitForFunction(
@@ -69,8 +91,21 @@ try {
       // Fictional training pack has categories present only in Collection scope.
       await page.goto(base + "/needed/?pack=demo%3Atraining-pack");
       await ready();
-      await page.locator("#needed-scope").selectOption("collection");
-      await page.locator("#needed-category").selectOption("Equipment");
+      await choose("#needed-scope", "collection");
+      await choose("#needed-category", "Equipment");
+      await page.waitForFunction(
+        () => {
+          const fields = JSON.parse(
+            sessionStorage.getItem("dmz-list-context:/needed/") || "null",
+          )?.fields;
+          return (
+            fields?.["needed-scope"] === "collection" &&
+            fields?.["needed-category"] === "Equipment"
+          );
+        },
+        null,
+        { timeout: 5000 },
+      );
       await page.reload();
       await ready();
       await page.waitForFunction(
