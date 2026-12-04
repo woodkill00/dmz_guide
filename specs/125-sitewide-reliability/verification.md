@@ -1,5 +1,9 @@
 # Feature 125 delivery evidence
 
+## Subsequent hosted convergence — T094
+
+Personal-goal setup now uses the same-origin static feature directory for synthetic storage seeding, avoiding unrelated Home dashboard reads. No Home assertion was removed; dedicated Home coverage and all actual goal/search/activity/health/layout/privacy/error checks remain. All3engine journeys pass (`125-ci-goals-seed-green.log`), and8WebKit repetitions pass (`125-ci-goals-webkit-repeats.log`). Formatting/repository checks and independent source review pass. No product code, assertion, deadline or error filter changed. All94tasks are implemented; fresh exact-head hosted acceptance remains required. Raw rapid-WebKit diagnostics remain separately qualified evidence.
+
 ## Subsequent hosted convergence — T093
 
 The7fe52b9 map workflow47376822022passes all3jobs, including full Chromium/Firefox/WebKit map-engine/accessibility acceptance; modal diagnostics47376822081also pass. The Windows browser failure was a late generated-zoom-stylesheet ErrorEvent. The local clean-output404reproduction produces the same Event (`125-ci-reader-zoom-red.log`) without proving that was the hosted cause.

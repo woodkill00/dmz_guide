@@ -23,7 +23,8 @@ try {
         urls = [];
       page.on("pageerror", (e) => errors.push(e.message));
       page.on("request", (r) => urls.push(r.url()));
-      await page.goto(server.base + "/");
+      // Seed this fixture without starting an unrelated dashboard read.
+      await page.goto(server.base + "/features/");
       await page.evaluate(async () => {
         const pack = await (
           await fetch("/assets/content/packs/official-starter.json")

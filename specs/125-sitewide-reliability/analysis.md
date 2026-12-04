@@ -1,5 +1,9 @@
 # Analysis cycle 2026-12-03
 
+## Hosted convergence T094
+
+The personal-goals fixture opened Home only to establish an origin for synthetic profile/armory seeding, then immediately left it; no Home assertion was present there. Hosted WebKit reported canceled dashboard-weapons/catalog reads in that setup. The fixture now seeds on the static feature directory, preserving every actual goal/search/activity/health/layout/privacy/error assertion and the dedicated Home suites. All3goal journeys pass, as do8unchanged WebKit repetitions, formatting and repository validation. Independent read-only review finds no supported coverage weakening. This removes an unrelated fixture workload; it does not explain or resolve all natural rapid-departure diagnostics. Fresh exact-head CI remains the merge gate for all94implemented tasks.
+
 ## Hosted convergence T093
 
 The7fe52b9 hosted map workflow passes all3jobs, including full Chromium/Firefox/WebKit map acceptance, closing the earlier local Firefox marker-editor uncertainty for that run. The quality run's Windows browser job fails late at reader-flow's test-only stylesheet injection (`page.addStyleTag: Event`). A clean build without the generated file reproduces404and the same Event (`125-ci-reader-zoom-red.log`); this demonstrates the dependency, not the hosted failure's cause.
