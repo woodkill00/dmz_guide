@@ -1,5 +1,11 @@
 # Analysis cycle 2026-12-03
 
+## Hosted convergence T093
+
+The7fe52b9 hosted map workflow passes all3jobs, including full Chromium/Firefox/WebKit map acceptance, closing the earlier local Firefox marker-editor uncertainty for that run. The quality run's Windows browser job fails late at reader-flow's test-only stylesheet injection (`page.addStyleTag: Event`). A clean build without the generated file reproduces404and the same Event (`125-ci-reader-zoom-red.log`); this demonstrates the dependency, not the hosted failure's cause.
+
+Reader text sizing now uses the repository's canonical CSSOM200% root-font method. Exact computed-body doubling, overflow, metadata, geometry and screenshot assertions remain; no CSP rule or deadline changed. Full reader journeys pass Chromium/Firefox/WebKit with strict browser health and no generated zoom stylesheet (`125-ci-reader-zoom-green.log`). The focused runner disables screenshot capture for speed; the normal CI runner retains capture. Fourteen reader-flow runtime cases, formatting and repository validation pass. Independent read-only review accepts equivalent test coverage. Fresh exact-head hosted acceptance remains required for all93implemented tasks; raw rapid-WebKit diagnostics and deferred owner tasks remain separately documented.
+
 ## Hosted convergence T091–T092
 
 A controlled real-response fixture dispatches pagehide after schema decoding and checks subsequent reads with that exact owner signal. The old common owner starts a manifest fetch after departure; it fails the new assertion. Common initialization now rejects departed entry and rechecks its owner after decoding; the optional item-image loader rechecks after its catalog loader resolves. All3controlled cases, full connected/reliability journeys and40affected runtime cases pass. Independent read-only review finds no supported cancellation/resume blocker.

@@ -1,5 +1,11 @@
 # Feature 125 delivery evidence
 
+## Subsequent hosted convergence — T093
+
+The7fe52b9 map workflow47376822022passes all3jobs, including full Chromium/Firefox/WebKit map-engine/accessibility acceptance; modal diagnostics47376822081also pass. The Windows browser failure was a late generated-zoom-stylesheet ErrorEvent. The local clean-output404reproduction produces the same Event (`125-ci-reader-zoom-red.log`) without proving that was the hosted cause.
+
+The reader test now sets200%root font sizing via CSSOM, retaining its exact computed-body doubling, overflow, metadata, geometry and configured screenshot checks. Full reader journeys pass all3engines with strict health and no generated stylesheet (`125-ci-reader-zoom-green.log`); the focused runner omits screenshot capture while normal CI still captures it. Fourteen affected runtime cases pass (`125-ci-reader-runtime.log`), as do formatting and repository validation. Independent source review accepts the equivalent outcome coverage; no CSP change, error filter or deadline widening was added. All93tasks are implemented; fresh exact-head hosted checks remain the merge gate.
+
 ## Subsequent hosted convergence — T091–T092
 
 Controlled schema-decode departure fails against the old owner (`125-ci-catalog-departure-red.log`) and passes in all3engines after owner guards (`125-ci-catalog-departure-green.log`). The rebuilt guide passes40affected runtime cases (`125-ci-catalog-runtime.log`), full three-engine connected/reliability journeys (`125-ci-catalog-connected-settled.log`, `125-ci-catalog-reliability.log`) and strict Home failure/back health (`125-ci-home-lifecycle-green.log`). Map Chromium passes; Firefox/WebKit map checks are still running in `125-ci-map-ready-engines.log` at this pre-commit checkpoint. Formatting, UI audit and repository checks pass. Independent read-only review finds no supported issue in the guards or positive-readiness changes. Exact-head hosted checks remain the merge gate for all92implemented tasks.
