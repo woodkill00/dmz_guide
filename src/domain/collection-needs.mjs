@@ -7,7 +7,12 @@ export function collectionNeeds(
   pack,
   profile,
   upgrades,
-  { reported = false, missions = true } = {},
+  {
+    reported = false,
+    missions = true,
+    manualTargets = null,
+    excludeCarried = false,
+  } = {},
 ) {
   const guard = spoilerGuard(pack, profile.spoilers);
   const safe = (r) =>
@@ -18,6 +23,9 @@ export function collectionNeeds(
     !guard.contains(r.name);
   const items = new Map(pack.items.filter(safe).map((r) => [r.id, r]));
   const rows = new Map();
+  const targetReserves = new Map();
+  const reserveFor = (id) =>
+    targetReserves.get(id) ?? profile.reserves[id] ?? 0;
   const objectives = new Map(pack.objectives.map((r) => [r.id, r]));
   let work = 0;
   const tick = () => {
@@ -164,6 +172,30 @@ export function collectionNeeds(
         }
       }
     }
+    // Add manual output demand before expanding the common recipe graph.
+    // Existing output can cover objectives; manual targets always request MORE.
+    for (const [id, extra] of Object.entries(manualTargets || {})) {
+      tick();
+      if (!items.has(id)) continue;
+      if (!Number.isSafeInteger(extra) || extra < 1 || extra > 1000000)
+        throw Error("Invalid additional target");
+      const base = rows.get(id);
+      if (!base?.used) targetReserves.set(id, 0);
+      const held = profile.inventory[id] ?? 0,
+        existing = base ? base.consumed + base.retained : 0;
+      const offset = Math.max(0, held - existing - reserveFor(id));
+      add(id, extra + offset, "consumed", false, items.get(id).name);
+      const target = ensure(id);
+      target.additional = extra;
+      target.rootIds.add(id);
+      target.causes.push({
+        kind: "item",
+        id,
+        name: items.get(id).name,
+        quantity: extra,
+        consumption: "consumed",
+      });
+    }
     const producers = new Map();
     const recipeVisible = (r) => {
       tick();
@@ -180,8 +212,11 @@ export function collectionNeeds(
         })
       );
     };
-    const automaticRoutes = (pack.recipes || []).every(recipeVisible);
-    for (const r of pack.recipes || []) {
+    const eligibleRecipes = (pack.recipes || []).filter(
+      (r) => !excludeCarried || r.eligibility !== "carried",
+    );
+    const automaticRoutes = eligibleRecipes.every(recipeVisible);
+    for (const r of eligibleRecipes) {
       tick();
       if (!safe(r) || !items.has(r.output?.itemId)) continue;
       const output = items.get(r.output.itemId);
@@ -250,7 +285,8 @@ export function collectionNeeds(
       let deficit = 0;
       if (d?.used) {
         const held = profile.inventory[id],
-          reserve = profile.reserves[id] ?? 0;
+          reserve = reserveFor(id);
+        d.reserve = reserve;
         d.required = d.unknown ? null : d.consumed + d.retained;
         d.knownMissing =
           !amount(d.consumed + d.retained) || !amount(held) || !amount(reserve)
@@ -322,7 +358,7 @@ export function collectionNeeds(
         const d = rows.get(id);
         if (!d?.used) return false;
         const held = profile.inventory[id],
-          reserve = profile.reserves[id] ?? 0;
+          reserve = reserveFor(id);
         return (
           d.unknown ||
           !amount(held) ||

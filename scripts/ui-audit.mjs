@@ -242,6 +242,18 @@ else {
       ),
     ),
   );
+  const feature125Budget = JSON.parse(
+    await fs.readFile(
+      path.join(root, "specs/125-sitewide-reliability/css-budget.json"),
+      "utf8",
+    ),
+  );
+  Object.assign(
+    additions,
+    Object.fromEntries(
+      feature125Budget.files.map((row) => [row.path, row.maxBytes]),
+    ),
+  );
   summary.cssBudget = assertStylesheetBudgets(
     sheets,
     budgets.cssSourceBytesMaximum,

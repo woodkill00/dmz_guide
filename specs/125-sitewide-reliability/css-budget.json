@@ -1,0 +1,9 @@
+{
+  "files": [
+    {
+      "path": "src/ui/reliability125.css",
+      "maxBytes": 6000
+    }
+  ],
+  "notice": "New shared feature CSS only; existing historical map DOM baselines and limits remain unchanged."
+}

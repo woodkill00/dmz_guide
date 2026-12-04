@@ -1,0 +1,200 @@
+/* Feature 125 shared spacing. Save/error feedback retains its existing owner. */
+[data-personal-goals],
+[data-collection-areas],
+[data-recorded-activity],
+#source-health125 {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+[data-personal-goal-form],
+#search-personal {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, calc(10rem + var(--ui-space-2))), 1fr)
+  );
+  gap: calc(var(--ui-space-2));
+  min-inline-size: 0;
+}
+[data-personal-goal-form] :is(label, select),
+#search-personal > * {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+#search-personal > p {
+  grid-column: 1 / -1;
+}
+html[data-ui-variant="modern"] body.map-page .app-header {
+  flex-wrap: wrap;
+  gap: calc(var(--ui-space-2));
+  min-inline-size: 0;
+}
+html[data-ui-variant="modern"] body.map-page .app-header > *,
+html[data-ui-variant="modern"] body.map-page .header-links {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+html[data-ui-variant="modern"] body.map-page .header-links {
+  flex-wrap: wrap;
+}
+body[data-page="home"] .hub-heading {
+  display: block;
+  margin-block-end: calc(var(--ui-space-3));
+}
+body[data-page="home"] .site-task-launchpad {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, calc(7rem + var(--ui-space-2))), 1fr)
+  );
+  gap: calc(var(--ui-space-2));
+  margin-block: calc(var(--ui-space-3)) calc(var(--ui-space-5));
+}
+body[data-page="home"] .site-task-launchpad a {
+  min-inline-size: 0;
+  min-block-size: calc(var(--ui-type-base) * 2.75);
+  padding: calc(var(--ui-space-2)) calc(var(--ui-space-3));
+  overflow-wrap: anywhere;
+}
+.dash-weapon-workspace [data-dashboard-weapon-overview]:not([hidden]) {
+  display: grid;
+  gap: calc(var(--ui-space-2));
+  margin-block-end: calc(var(--ui-space-4));
+  min-inline-size: 0;
+}
+.dash-weapon-workspace [data-dashboard-weapon-overview] label {
+  display: grid;
+  gap: calc(var(--ui-space-2));
+  min-inline-size: 0;
+}
+.dash-weapon-workspace [data-dashboard-weapon-overview] input,
+.dash-inline-options select {
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  box-sizing: border-box;
+}
+.quick-tracker .page-heading {
+  margin-block-end: calc(var(--ui-space-3));
+}
+.quick-tracker .page-heading h1 {
+  font-size: clamp(
+    calc(var(--ui-type-base) * 1.25),
+    calc(var(--ui-type-base) + 1.5vw),
+    calc(var(--ui-type-base) * 2)
+  );
+  margin-block-end: calc(var(--ui-space-2));
+}
+.quick-tracker .filter-bar {
+  gap: calc(var(--ui-space-2));
+  margin-block: calc(var(--ui-space-3));
+}
+.quick-tracker
+  :is(.tracker-context, .tracker-explanation, .tracker-catalog-note)
+  > summary {
+  min-block-size: calc(var(--ui-type-base) * 1.5);
+  font-size: max(var(--ui-type-meta), calc(var(--ui-type-base) * 0.875));
+}
+.collection-contributors ul {
+  padding-inline-start: calc(var(--ui-space-4));
+  margin-block: calc(var(--ui-space-2));
+}
+.collection-contributors li {
+  overflow-wrap: anywhere;
+  margin-block: calc(var(--ui-space-2));
+}
+[data-upgrade-budget] .table-wrap {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+[data-upgrade-budget] table {
+  min-inline-size: calc(var(--ui-type-base) * 60);
+  table-layout: auto;
+}
+[data-upgrade-budget] :is(th, td) {
+  min-inline-size: calc(var(--ui-type-base) * 6);
+  overflow-wrap: normal;
+  word-break: normal;
+}
+/* Contain Safari's native select's internal text box, leaving room for focus. */
+.dash-inline-options:has(> select) {
+  display: grid;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+  padding: calc(var(--ui-space-2));
+  overflow: hidden;
+}
+.dash-detail form label {
+  display: grid;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.dash-detail form input {
+  inline-size: min(100%, calc(var(--ui-type-base) * 7));
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+}
+
+.quick-tracker .needed-grouped-list {
+  container-type: inline-size;
+  min-inline-size: 0;
+}
+@container (max-width: calc(36rem)) {
+  .quick-tracker .needed-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .quick-tracker .needed-identity,
+  .quick-tracker .needed-details-button {
+    grid-column: 1 / -1;
+  }
+  .quick-tracker .needed-details-button {
+    justify-self: start;
+    min-block-size: calc(var(--ui-hit-primary));
+  }
+}
+.quick-tracker .quick-collect-list {
+  container-type: inline-size;
+  min-inline-size: 0;
+}
+@container (max-width: calc(36rem)) {
+  .quick-tracker .collect-row {
+    grid-template-columns: calc(var(--ui-type-base) * 2) minmax(0, 1fr);
+  }
+  .quick-tracker .collect-remaining,
+  .quick-tracker .collect-row form {
+    grid-column: 2;
+  }
+  .quick-tracker .collect-row form {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .quick-tracker .collect-row form > :is(input, button) {
+    flex: 1 1 calc(var(--ui-type-base) * 3);
+    max-inline-size: 100%;
+    box-sizing: border-box;
+  }
+}
+@media (max-width: calc(40rem)) {
+  html[data-sidebar="ready"] .quick-tracker .filter-bar:has(#inventory-query) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .quick-tracker
+    .filter-bar:has(#inventory-query)
+    > label:has(#inventory-query),
+  .quick-tracker .filter-bar:has(#inventory-query) > .tracker-more-filters {
+    grid-column: 1 / -1;
+  }
+  .quick-tracker .filter-bar:has(#inventory-query) > label {
+    min-inline-size: 0;
+    grid-column: auto;
+  }
+  .quick-tracker .filter-bar:has(#inventory-query) select {
+    inline-size: 100%;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+}

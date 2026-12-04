@@ -1,4 +1,5 @@
 import { dashboardBlueprintCards } from "../ui/blueprint-cards.mjs";
+import "./activity-journal.mjs";
 import { readReferenceTargets } from "../storage/reference-demands.mjs";
 import { subscribeSaveReceipts } from "../storage/save-events.mjs";
 import "./x01-run-planner.mjs";
@@ -94,7 +95,8 @@ export async function mountDashboard() {
     drafts = {},
     rows = new Map();
   let showCompletedOrders = false;
-  let crafting = false,
+  let includeBuildTargets = false,
+    crafting = false,
     refreshNeeded = false;
   let externalTargets = [];
   subscribeSaveReceipts((receipt) => {
@@ -155,6 +157,43 @@ export async function mountDashboard() {
       b.setAttribute("aria-expanded", String(!prefs.collapsed[id]));
     }
   }
+  function revealFragment({ focus = false } = {}) {
+    const id = location.hash.slice("#dashboard-".length);
+    if (!location.hash.startsWith("#dashboard-") || !prefs.order.includes(id))
+      return;
+    if (prefs.collapsed[id]) {
+      prefs.collapsed[id] = false;
+      savePrefs();
+      layout();
+    }
+    const section = $(`[data-dashboard-section="${id}"]`);
+    if (focus && section) {
+      section.setAttribute("tabindex", "-1");
+      section.focus({ preventScroll: true });
+      section.scrollIntoView({ block: "start" });
+    }
+  }
+  window.addEventListener("hashchange", () => revealFragment({ focus: true }));
+  root.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href]");
+    if (
+      !link ||
+      event.button !== 0 ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
+    const target = new URL(link.href, location.href);
+    if (
+      target.origin === location.origin &&
+      target.pathname === location.pathname &&
+      target.search === location.search &&
+      target.hash === location.hash
+    )
+      revealFragment({ focus: true });
+  });
   const contextHref = (id) =>
     id === "x01"
       ? dashboardDestinations[id]
@@ -217,7 +256,7 @@ export async function mountDashboard() {
         const last = Math.max(0, Math.ceil(list.length / count) - 1);
         pages[id] = Math.min(pages[id] || 0, last);
         const start = (pages[id] || 0) * count;
-        content.innerHTML = `<label class="dash-inline-options"><input id="dashboard-crafting" type="checkbox"${crafting ? " checked" : ""}>Show crafting options</label>${model.needed.status !== "ok" ? "<p>Counts need a catalog or scope review.</p>" : list.length ? collectionTiles(list.slice(start, start + count), id, "needed") : "<p>No known outstanding items in this scope.</p>"}${list.length > 12 ? expandButton(id) : ""}${expanded[id] ? pager(id, list.length, 50) : ""}<p>Known requirements only. Build ingredients are tracked separately.</p>`;
+        content.innerHTML = `<label class="dash-inline-options">Requirements<select id="dashboard-collection-scope"><option value="collection"${!includeBuildTargets ? " selected" : ""}>Upgrades + missions</option><option value="all-goals"${includeBuildTargets ? " selected" : ""}>Upgrades + missions + Want to build</option></select></label><label class="dash-inline-options"><input id="dashboard-crafting" type="checkbox"${crafting ? " checked" : ""}>Show crafting options</label>${model.needed.status !== "ok" ? "<p>Counts need a catalog or scope review.</p>" : list.length ? collectionTiles(list.slice(start, start + count), id, "needed") : "<p>No known outstanding items in this scope.</p>"}${list.length > 12 ? expandButton(id) : ""}${expanded[id] ? pager(id, list.length, 50) : ""}<p>${model.needed.unavailableTargets ? "Some saved build targets are unavailable; these totals do not cover them. " : ""}${includeBuildTargets ? "Stock counted once across upgrades, missions and additional Want to build targets. Individual build cards are separate estimates; do not add them to this shared list. Planner one-off goals and saved reference-plan targets are excluded." : "Known upgrade and mission requirements. Build ingredients are tracked separately."} <a href="${e(dashboardLink("/needed/", pack.id) + (includeBuildTargets ? "&scope=all-goals" : ""))}">Full requirements</a></p>`;
       } else if (id === "upgrades") {
         const list = model.upgrades,
           sorted = [
@@ -369,7 +408,11 @@ export async function mountDashboard() {
           upgradeUndo.overlayTag !== overlayTag)
       )
         upgradeUndo = null;
-      model = projectDashboard(pack, profile, { crafting, externalTargets });
+      model = projectDashboard(pack, profile, {
+        crafting,
+        externalTargets,
+        includeBuildTargets,
+      });
       $("#hub-progress").textContent =
         model.status === "ready"
           ? `Saved locally · revision ${profile.revision}`
@@ -499,7 +542,11 @@ export async function mountDashboard() {
           saved.revision === op.committedRevision
             ? `${op.displayName}: status saved. Inventory unchanged.`
             : "Latest saved progress loaded. This action did not change inventory.";
-      model = projectDashboard(pack, profile, { crafting, externalTargets });
+      model = projectDashboard(pack, profile, {
+        crafting,
+        externalTargets,
+        includeBuildTargets,
+      });
       render();
       syncPanels();
       status(
@@ -992,6 +1039,24 @@ export async function mountDashboard() {
       changeUpgrade(upgrade);
       return;
     }
+    if (event.target.id === "dashboard-collection-scope") {
+      if (!mayLeave()) {
+        event.target.value = includeBuildTargets ? "all-goals" : "collection";
+        return;
+      }
+      includeBuildTargets = event.target.value === "all-goals";
+      if (includeBuildTargets) crafting = true;
+      clearPanels();
+      model = projectDashboard(pack, profile, {
+        crafting,
+        externalTargets,
+        includeBuildTargets,
+      });
+      pages.needed = 0;
+      render();
+      $("#dashboard-collection-scope")?.focus({ preventScroll: true });
+      return;
+    }
     if (event.target.id === "dashboard-crafting") {
       if (!mayLeave()) {
         event.target.checked = crafting;
@@ -999,7 +1064,11 @@ export async function mountDashboard() {
       }
       crafting = event.target.checked;
       clearPanels();
-      model = projectDashboard(pack, profile, { crafting, externalTargets });
+      model = projectDashboard(pack, profile, {
+        crafting,
+        externalTargets,
+        includeBuildTargets,
+      });
       pages.needed = 0;
       render();
       $("#dashboard-crafting")?.focus({ preventScroll: true });
@@ -1122,5 +1191,6 @@ export async function mountDashboard() {
     }
   }
   await loadCatalogs();
+  revealFragment();
 }
 import { weaponURL } from "../domain/weapon-routes.mjs";

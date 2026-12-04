@@ -30,6 +30,10 @@ test("source change preview only reports referenced records and never edits plan
   assert.deepEqual(previewSourceImpact(before, after, doc), [
     {
       planId: "p1",
+      complete: true,
+      visitedCount: 1,
+      limit: 512,
+      reason: null,
       changes: [
         { id: "fixture:goal", state: "changed" },
         { id: "catalog content version", state: "changed" },

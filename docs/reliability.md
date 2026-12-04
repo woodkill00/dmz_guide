@@ -22,6 +22,10 @@ CI separates runtime/package, browser acceptance and Studio acceptance on Window
 
 ## Private preservation and deferred recovery
 
+Feature125 adds explicit local personal goals on `/run-plan/`, progress filters on `/search/`, a source-health disclosure on `/data-review/`, and optional recorded-save metadata on Home and `/workspace-backup/`. Plan references open their canonical tracker; they never complete it. Unknown/stale/cross-catalog references remain unknown. Collection-area suggestions rank recorded associations by selected-item coverage, with deterministic name/ID ties; floor/access/placement gaps stay visible. No loot guarantee or road optimum is claimed.
+
+Recorded history is off by default and starts at explicit opt-in. It keeps at most100 owner/key/revision/time receipts and displays the newest10. It does not reconstruct gameplay or earlier history, does not enter the public search index, and is excluded from canonical progress bundles; download it separately if useful. Disable and clear removes only this advisory history. Browser quota/denial or simultaneous tabs can omit receipts without undoing a confirmed canonical save. See [maintenance125](maintenance125.md) for CI timing observations and future-host acceptance gates.
+
 Private backups stay under ignored `.local/private-backups/` in this checkout and are never source/build inputs or CI evidence. A saved-file hash or valid owner export does not prove successful restoration. Browser-local records are separate for each browser/address. Do not reset or restore the live profile during reliability testing.
 
 The dedicated backup/recovery verification workpackage is **deferred until last**, after the other reliability tasks and independent review. It remains a separate follow-up and is not marked complete by this feature.

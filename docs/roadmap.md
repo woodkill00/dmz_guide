@@ -1,6 +1,6 @@
 # Product roadmap
 
-Status: current implementation map, updated2026-11-28. The original scope remains [feature001](../specs/001-guide-foundation/spec.md). Shipped local capabilities do not imply verified complete-game coverage or a public launch.
+Status: current implementation map, updated2026-12-04. The original scope remains [feature001](../specs/001-guide-foundation/spec.md). Shipped local capabilities do not imply verified complete-game coverage or a public launch. Feature125's software implementation and local acceptance are complete; see its [delivery evidence](../specs/125-sitewide-reliability/verification.md) for exact results and deferred manual work. Hosted CI and merge status are tracked in its pull request.
 
 | Area | Implemented locally | Remaining verification / work |
 | --- | --- | --- |
@@ -23,6 +23,8 @@ Status: current implementation map, updated2026-11-28. The original scope remain
 Maps, editing, progression/story and community remain part of the requested product. Optional offline downloads, accounts, cloud sync, bots and public services require separate assessment and approval.
 
 ## Decisions before launch
+
+The reliability roadmap adds source proposal integrity/recovery, shared collection demand, compact Home summaries, overview map grouping and bounded route lists. Run plans now support personal manual/extraction/camo/trait goals; optional search reads saved local progress, and recorded-save history is explicitly opt-in. Source-health summaries distinguish snapshot review dates from unknown live checks. These reuse canonical trackers; no account sync, source auto-approval or real recovery is implied. [Maintenance and future-host gates](maintenance125.md) document CI provisioning, dependency ownership and the work required before a public rollout.
 
 Owner: target game/build and first-release scope; hosting/domain/budget; named content and moderation owners; verified community destination. Content reviewers: record coverage and asset rights. Engineering/review: actual acceptance, security, accessibility, mobile and performance evidence.
 

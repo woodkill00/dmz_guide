@@ -1,4 +1,4 @@
-import { LOCAL_SERVICE_PORTS } from "../../src/domain/local-services.mjs";
+import { LOCAL_SERVICE_PORTS, servicePath } from "../../src/domain/local-services.mjs";
 import { createServiceLinkHandler } from "../../scripts/local-service-links.mjs";
 import {
   resolvePresentation,
@@ -69,6 +69,7 @@ export default defineConfig(({ mode }) => ({
             `<html lang="en" ${presentationAttributes(surface)}>`,
           );
           html = html.replace("</head>", '<link rel="stylesheet" href="/@fs/' + fileURLToPath(new URL("../../src/ui/sidebar-navigation.css", import.meta.url)).replaceAll("\\", "/") + '"></head>');
+          html = html.replace("</head>", '<link rel="stylesheet" href="/@fs/' + fileURLToPath(new URL("../../src/ui/reliability125.css", import.meta.url)).replaceAll("\\", "/") + '"></head>');
           if (ui.variant === "modern")
             html = html.replace(
               "</head>",
@@ -83,6 +84,8 @@ export default defineConfig(({ mode }) => ({
               /((?:href|src)="|(?:href|src)=')\/(?!\/|src\/|@fs\/|local-services\/)([^"']*)/g,
               (_, a, b) => a + "/map/" + b,
             );
+          if (safe || x01 || context.filename.endsWith('index.html'))
+            html = html.replace('</body>', '<noscript><section aria-label="Map without JavaScript"><h1>Location reference</h1><p>Interactive markers and route editing need JavaScript. Read the <a href="' + (unified ? '/catalog/?type=location' : servicePath('guide','/catalog/?type=location')) + '">location catalog</a> for the guide’s recorded places. Private workspace points and live source captures are not included in that public catalog.</p></section></noscript></body>');
           html = html.replace(
             /<body\b[^>]*>/,
             (body) =>

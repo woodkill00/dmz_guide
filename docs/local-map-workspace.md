@@ -231,6 +231,12 @@ Combined map categories and every website section each have their own Show all /
 Click a marker, then choose **Edit** beside **Back** in the left panel. Edit the name, type/category, image X/Y, notes, evidence, floor/build, verification, icon and available gameplay/screenshot/geometry fields, then choose **Save changes**. Cancel leaves stored data unchanged; unsaved edits retain the existing departure guard.
 
 Imported and reviewed markers save as a linked private override in My points. Their original capture/review data remains unchanged, and the original marker is suppressed while the override exists. Re-editing updates the same point. Deleting the override through My points restores the source representation. Overrides follow the My points toggle and their original website/category (or reviewed-map) toggle. Source IDs/capture attribution are retained as provenance, not editable claim fields. Backups from this updated app retain the link and edited fields; older apps may reject the new optional origin field.
+# Overview groups and route candidate lists (feature125)
+
+At overview zoom, **Group nearby** combines nearby source symbols for display. Select a numbered group with the mouse, Enter or Space to zoom into its markers. Switch the checkbox off for individual symbols. Website/category masks still apply; source totals count original records. Selected points and active route stops remain individual, and private/reviewed points keep their editing controls. This preference does not merge or rewrite captured data.
+
+Safe Run and Loot Run show40 candidate rows per page. Previous/Next and search expose the complete list; paging never changes the chosen route. Selected checkboxes stay in place during updates. With JavaScript disabled, map shells link to the readable public location catalog; it does not contain private workspace points or every current source capture.
+
 # DMZHub comparison and source checks (feature117)
 
 Open the map's **DMZHub · source status** disclosure in map updates, or above either X01 view. **Check maps** uses a fresh normal Edge session to collect public map data. **Check references** checks the finite public catalog directories. A visible Edge window is intentional; no personal browser profile is used. Cancellation stops the owned check and retains previous successful data. Source challenges remain blocked; no challenge bypass is attempted.

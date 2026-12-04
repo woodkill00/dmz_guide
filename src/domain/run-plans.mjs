@@ -1,6 +1,7 @@
 import { CURRENCY_STOCK_LIMIT } from "./quantity-limits.mjs";
 import { readRecord, commitRecord } from "../storage/store.mjs";
 import { publishSaveReceipt } from "../storage/save-events.mjs";
+import { personalTypes, goalKey } from "./workflow-goals.mjs";
 
 const MAX_PLANS = 8;
 const MAX_REFS = 32;
@@ -77,13 +78,20 @@ export function validateRunPlans(doc) {
     for (const ref of plan.objectives) {
       check(
         plain(ref) &&
-          ["mission", "upgrade", "objective", "item", "key"].includes(
-            ref.type,
-          ) &&
-          validId(ref.id),
+          [
+            "mission",
+            "upgrade",
+            "objective",
+            "item",
+            "key",
+            ...personalTypes,
+          ].includes(ref.type) &&
+          validId(ref.id) &&
+          (ref.type !== "camo" || validId(ref.ownerId)) &&
+          (ref.ownerId === undefined || ref.type === "camo"),
         "Invalid plan objective",
       );
-      const key = `${ref.type}:${ref.id}`;
+      const key = goalKey(ref);
       check(!objectives.has(key), "Duplicate plan objective");
       objectives.add(key);
     }

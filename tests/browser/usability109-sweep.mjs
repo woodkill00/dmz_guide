@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { mkdir, writeFile } from "node:fs/promises";
+import { installSidebarMapFixture } from "./sidebar-map-fixture.mjs";
 const base = process.env.DMZ_SITE_URL || "http://127.0.0.1:4173",
   tag = process.env.UI_SWEEP_TAG || "verified";
 const browser = await chromium.launch(),
@@ -28,6 +29,8 @@ const routes = [
 ];
 try {
   const context = await browser.newContext();
+  if (process.env.DMZ_FIXED_MAP_FIXTURE === "1")
+    await installSidebarMapFixture(context, base);
   const p = await context.newPage();
   await p.goto(base + "/");
   await p.waitForSelector('[data-weapon-save-state="ready"]');

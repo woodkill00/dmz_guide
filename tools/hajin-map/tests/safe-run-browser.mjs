@@ -888,6 +888,8 @@ try {
       await page.waitForFunction(
         () => document.querySelectorAll("#visit-order li").length === 64,
       );
+      // The bounded candidate list keeps all65 identities; reveal the last page.
+      await page.locator('[data-candidate-page="next"]').click();
       await page.locator('[data-safe="official:safe-64"]').click();
       assert.equal(
         await page.locator('[data-safe="official:safe-64"]').isChecked(),

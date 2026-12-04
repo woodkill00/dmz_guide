@@ -23,7 +23,15 @@ const saved = (page) =>
   );
 let failure;
 try {
-  for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
+  for (const [name, engine] of Object.entries({
+    chromium,
+    firefox,
+    webkit,
+  }).filter(
+    ([engineName]) =>
+      !process.env.DMZ_TEST_ENGINE ||
+      process.env.DMZ_TEST_ENGINE === engineName,
+  )) {
     const browser = await engine.launch(),
       health = monitorBrowser(browser);
     try {
@@ -36,6 +44,13 @@ try {
         9,
       );
       assert.equal(await root.locator("[data-dashboard-manual]").count(), 35);
+      assert.ok(
+        (await root.locator("[data-weapon-card]:visible").count()) <= 8,
+      );
+      // Existing full-roster mutation/recovery cases explicitly expand the preview.
+      while (await root.locator("[data-dashboard-weapon-more]").isVisible())
+        await root.locator("[data-dashboard-weapon-more]").click();
+
       const dbs = await page.evaluate(async () =>
         (await indexedDB.databases()).map((d) => d.name),
       );
@@ -310,12 +325,38 @@ try {
               (document.documentElement.style.fontSize = z === 2 ? "200%" : ""),
             zoom,
           );
-          assert(
-            await page.evaluate(
-              () => document.documentElement.scrollWidth <= innerWidth + 1,
-            ),
-            `${name} ${width} ${zoom}`,
+          const fits = await page.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth + 1,
           );
+          if (!fits)
+            console.log(
+              "LAYOUT DIAGNOSTIC",
+              name,
+              width,
+              zoom,
+              await page.evaluate(() => ({
+                body: document.documentElement.scrollWidth,
+                viewport: innerWidth,
+                overflow: [...document.querySelectorAll("body *")]
+                  .map((n) => ({
+                    tag: n.tagName,
+                    id: n.id,
+                    cls: n.className,
+                    right: n.getBoundingClientRect().right,
+                    width: n.getBoundingClientRect().width,
+                    scroll: n.scrollWidth,
+                    client: n.clientWidth,
+                    text: n.textContent.slice(0, 90),
+                  }))
+                  .filter(
+                    (n) =>
+                      n.width &&
+                      (n.right > innerWidth + 1 || n.scroll > n.client + 1),
+                  )
+                  .slice(0, 15),
+              })),
+            );
+          assert(fits, `${name} ${width} ${zoom}`);
         }
       if (name === "chromium") {
         await page.evaluate(

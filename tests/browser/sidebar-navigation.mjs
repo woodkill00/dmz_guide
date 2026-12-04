@@ -400,12 +400,38 @@ export async function runSidebarTests({
               (slot) => !slot.textContent.startsWith("Loading "),
             ),
         );
-      if (path === "/map/")
+      if (path === "/map/") {
+        // Overview groups intentionally replace individual DOM markers. Exercise
+        // the existing complete-payload assertion in its explicit detail mode,
+        // then restore the default grouping before measuring sidebar repaint.
+        const grouping = page.locator("#group-nearby-markers");
+        await grouping.uncheck();
+        await page.waitForFunction(
+          (count) =>
+            document.querySelectorAll('[data-source-id="official"]').length ===
+            count,
+          mapFixture.locations,
+        );
         assert.equal(
           await page.locator('[data-source-id="official"]').count(),
           mapFixture.locations,
           "Loaded synthetic marker payload",
         );
+        assert.deepEqual(
+          await page
+            .locator('[data-source-id="official"]')
+            .evaluateAll((nodes) =>
+              nodes.map((node) => node.dataset.sourceMarkerId).sort(),
+            ),
+          Array.from(
+            { length: mapFixture.locations },
+            (_, i) => `sidebar-synthetic-${i}`,
+          ).sort(),
+          "Every synthetic marker identity remains available in detail mode",
+        );
+        await grouping.check();
+        await page.locator("[data-display-group]").first().waitFor();
+      }
       if (path === "/map/safes/" || path === "/map/loot/")
         assert.match(
           await page.locator("#data-status").textContent(),

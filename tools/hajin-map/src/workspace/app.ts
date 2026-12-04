@@ -1,4 +1,7 @@
 import { mapURL, mapMarkup } from '../site-paths.ts';
+import {projectMarkerDisplay} from '../map/display-projection.ts';
+import {individualMarkers} from '../map/display-mode.ts';
+import {decorateDisplayGroup} from '../map/display-group.ts';
 import {createCollectionImport} from "./collection-import.ts";
 import {mountItemAreaHighlight} from "../map/item-area-highlight.ts";
 import {markerDraft,overridden,overrideVisible,markerOrigins} from "./marker-overrides.ts";
@@ -1852,6 +1855,7 @@ export function mountWorkspace(
       ),
     );
     let visibleRaw = 0;
+    const eligible:typeof latest=[];
     for (const p of latest) {
       const entry = entries.get(JSON.stringify([p.sourceId, p.snapshotId]))!;
       if (entry.legacy || overridden(state,"source",p.sourceId,p.recordId,localEdits)) continue;
@@ -1867,7 +1871,15 @@ export function mountWorkspace(
         )
       ) {
         visibleRaw++;
-        marker(
+        eligible.push(p);
+      }
+    }
+    const zoomLevel=viewer.map.getZoom(),pixelBounds=viewer.map.getPixelBounds();
+    const pinnedKeys=new Set(plannerUI?.currentRoute()?.waypoints.filter(w=>w.kind==='record').map(w=>w.key)??[]);
+    const projected=projectMarkerDisplay(eligible.map(p=>{const screen=viewer.map.project([p.y,p.x],zoomLevel);return{id:p.key,x:screen.x,y:screen.y,floor:p.applicability.floor,point:p};}),{zoom:zoomLevel,detailZoom:individualMarkers()?-100:3,pinnedIds:new Set(eligible.filter(p=>pinnedKeys.has(JSON.stringify([p.sourceId,p.recordId]))).map(p=>p.key)),bounds:{minX:pixelBounds.min!.x,minY:pixelBounds.min!.y,maxX:pixelBounds.max!.x,maxY:pixelBounds.max!.y}});
+    for(const {point:p} of projected.singles){
+      const category=rawCategories.get(p.key)!;
+      marker(
           p,
           sourceLayer,
           "#9bb6dc",
@@ -1878,7 +1890,11 @@ export function mountWorkspace(
             ? markerSources[0].labelCategories[category]
             : undefined,
         );
-      }
+    }
+    for(const group of projected.groups){
+      const cluster=L.marker(viewer.map.unproject([group.x,group.y],zoomLevel),{keyboard:true,title:`${group.members.length} markers · zoom to inspect`,icon:L.divIcon({className:'density-marker',html:'<span class="density-count">'+String(group.members.length)+'</span>',iconSize:[44,44]})}).addTo(sourceLayer);
+      decorateDisplayGroup(cluster,group.id,group.members.length);
+      cluster.on('click',()=>{viewer.map.fitBounds(group.members.map(({point:p})=>[p.y,p.x] as [number,number]),{maxZoom:Math.max(3,viewer.map.getZoom()+1),animate:false});if(viewer.map.getZoom()<3)viewer.map.setZoom(3,{animate:false});viewer.map.getContainer().focus({preventScroll:true});});
     }
     const activeEntries = new Map<string, (typeof state.snapshots)[number]>();
     for (const entry of state.snapshots)
@@ -2596,6 +2612,7 @@ export function mountWorkspace(
         if (keySlot) keySlot.hidden = replaced;
         if (layerSlot) layerSlot.hidden = replaced;
         source.setFilters({
+          pinnedIds:new Set((plannerUI?.currentRoute()?.waypoints??[]).flatMap(w=>{if(w.kind!=='record')return[];try{const pair=JSON.parse(w.key);return Array.isArray(pair)&&pair[0]===id&&typeof pair[1]==='string'?[pair[1]]:[];}catch{return[];}})),
           suppressed: new Set(
             (source.getSnapshot()?.records.filter(r=>r.x!==null&&r.y!==null) ?? [])
               .filter((r) => duplicatePlan.suppressed.has(loadedKey(id, r.id)) || overridden(state,"source",id,r.id,localEdits))
@@ -2657,6 +2674,7 @@ export function mountWorkspace(
 
   const zoom = () => { if(selectionOpen) deferredMapRedraw=true; else renderMarkers(); };
   viewer.map.on("zoomend moveend", zoom);
+  document.addEventListener('map-display-mode-change',zoom);
   const beforeUnload = (event: BeforeUnloadEvent) => {
     const preferenceSave =
       !!failedLabel &&
@@ -2770,6 +2788,7 @@ export function mountWorkspace(
       document.removeEventListener('keydown',cancelMapTool,true);cancelPress();viewer.map.getContainer().removeEventListener('pointerdown',press);viewer.map.getContainer().removeEventListener('pointermove',movePress);viewer.map.getContainer().removeEventListener('pointerup',cancelPress);viewer.map.getContainer().removeEventListener('pointercancel',cancelPress);
       viewer.map.off("contextmenu", rightClickPoint);
       viewer.map.off("zoomend moveend", zoom);
+      document.removeEventListener('map-display-mode-change',zoom);
       viewer.map.off("popupopen", popupOpened);
       viewer.map.off("popupclose", popupClosed);
       document.removeEventListener("workspace-error", errorListener);

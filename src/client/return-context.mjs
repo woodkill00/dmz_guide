@@ -24,6 +24,7 @@ const directories = new Set([
   "/track/items/",
   "/inventory/",
   "/quick-collect/",
+  "/needed/",
 ]);
 const ids = [
   "key-search",
@@ -47,6 +48,8 @@ const ids = [
   "reference-map",
   "reference-floor",
   "collect-query",
+  "collect-scope",
+  "collect-crafting",
   "inventory-query",
   "inventory-section",
   "inventory-view",
@@ -55,6 +58,11 @@ const ids = [
   "inventory-density",
   "track-items-query",
   "track-items-pack",
+  "needed-query",
+  "needed-category",
+  "needed-scope",
+  "needed-hide-covered",
+  "needed-page",
 ];
 const context = new URL(location.href).searchParams.get("pack") || "default",
   key = "dmz-list-context:" + location.pathname,
@@ -75,7 +83,11 @@ let edited = false,
   disposed = false,
   restored = false;
 const identity = (n) =>
-  n.id || n.dataset.keyGroup || n.dataset.upgradeFamily || "";
+  n.id ||
+  n.dataset.keyGroup ||
+  n.dataset.upgradeFamily ||
+  n.dataset.neededGroupKey ||
+  "";
 function save() {
   if (!directories.has(location.pathname)) return;
   const fields = {};
@@ -95,7 +107,9 @@ function save() {
   } catch {}
   for (const id of ids) {
     const el = document.getElementById(id);
-    if (el) fields[id] = el.value.slice(0, 200);
+    if (el)
+      fields[id] =
+        el.type === "checkbox" ? String(el.checked) : el.value.slice(0, 200);
   }
   const value = {
     version: 1,
@@ -105,7 +119,7 @@ function save() {
     fields,
     groups: [
       ...document.querySelectorAll(
-        "details[data-key-group],details[data-upgrade-family]",
+        "details[data-key-group],details[data-upgrade-family],details[data-needed-group-key]",
       ),
     ]
       .slice(0, 128)
@@ -189,7 +203,10 @@ function restore() {
       (el.tagName === "SELECT" && ![...el.options].some((o) => o.value === val))
     )
       continue;
-    el.value = val;
+    if (el.type === "checkbox") {
+      if (!["true", "false"].includes(val)) continue;
+      el.checked = val === "true";
+    } else el.value = val;
   }
   const form = document.querySelector(
     "#key-filters,#catalog-filters,#progress-filters,#unified-search",
@@ -204,6 +221,8 @@ function restore() {
       document.getElementById("feature-query")
     )?.dispatchEvent(new Event("input", { bubbles: true }));
   for (const id of [
+    "collect-scope",
+    "collect-crafting",
     "inventory-sort",
     "inventory-section",
     "inventory-view",
@@ -216,13 +235,18 @@ function restore() {
         .getElementById(id)
         ?.dispatchEvent(new Event("change", { bubbles: true }));
   }
+  document.dispatchEvent(
+    new CustomEvent("dmz-list-context-restored", {
+      detail: { fields: v.fields },
+    }),
+  );
   for (const pair of v.groups) {
     if (!Array.isArray(pair) || pair.length !== 2) continue;
     const [id, open] = pair;
     if (typeof id !== "string" || id.length > 200 || typeof open !== "boolean")
       continue;
     for (const n of document.querySelectorAll(
-      "details[data-key-group],details[data-upgrade-family]",
+      "details[data-key-group],details[data-upgrade-family],details[data-needed-group-key]",
     ))
       if (identity(n) === id) n.open = open;
   }

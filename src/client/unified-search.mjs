@@ -1,4 +1,5 @@
 import { readPublicJSON } from "./public-data.mjs";
+import { mountSearchPersonal } from "./search-personal.mjs";
 import {
   searchEntries,
   validateSearchIndex,
@@ -15,6 +16,13 @@ if (form) {
     offset = 0;
   let controller = new AbortController();
   let inputTimer;
+  const personal = mountSearchPersonal(
+    document.querySelector("#search-personal"),
+    () => {
+      offset = 0;
+      render();
+    },
+  );
   window.addEventListener("pagehide", () => controller.abort());
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) {
@@ -52,11 +60,23 @@ if (form) {
   };
   function render() {
     if (!index) return;
-    let { rows, total } = searchEntries(index, query.value, type.value, offset);
+    let { rows, total } = searchEntries(
+      index,
+      query.value,
+      type.value,
+      offset,
+      personal.accept,
+    );
     const last = Math.max(0, Math.ceil(total / 100) - 1) * 100;
     if (offset > last) {
       offset = last;
-      ({ rows, total } = searchEntries(index, query.value, type.value, offset));
+      ({ rows, total } = searchEntries(
+        index,
+        query.value,
+        type.value,
+        offset,
+        personal.accept,
+      ));
     }
     results.replaceChildren();
     status.textContent = `${total} matching records/tools · showing ${Math.min(offset + 1, total)}–${Math.min(offset + 100, total)}. ${index.limited ? `Limited index: ${index.indexedCount} of ${index.eligibleCount} eligible public records. Missing results may be outside this index.` : "Public index loaded; source coverage remains incomplete."}`;
@@ -73,6 +93,8 @@ if (form) {
           actions = document.createElement("div");
         title.append(a(r.url, r.title));
         p.textContent = r.summary;
+        const progress = personal.label(r);
+        if (progress) p.append(document.createTextNode(` · ${progress}`));
         actions.className = "actions";
         actions.append(a(r.url, "Open details"));
         if (r.mapUrl) actions.append(a(r.mapUrl, "Show grid on map ↗"));

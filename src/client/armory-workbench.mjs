@@ -998,11 +998,20 @@ if (weaponContext) {
       `/armory/${encodeURIComponent(selected)}/${location.hash || "#acquisition"}`,
     );
   });
+  let countIntent = 0;
+  const countStatus = (message) => {
+    const node = $("#weapon-count-save-status");
+    if (node) node.textContent = message;
+  };
   $("#weapon-extractions [name=count]").addEventListener("input", (event) => {
+    countIntent++;
     event.target.dataset.dirty = "true";
     dirtyForms.add("weapon-extractions");
+    countStatus("Unsaved count · select Save count.");
   });
   const saveCount = async (count) => {
+    const intent = ++countIntent;
+    countStatus("Saving count…");
     try {
       await mutate((value) => {
         value.acquisition = editAcquisition(value, weaponContext.weapon, {
@@ -1010,12 +1019,18 @@ if (weaponContext) {
           value: count,
         }).acquisition;
       });
+      if (intent !== countIntent) return;
       delete $("#weapon-extractions [name=count]").dataset.dirty;
       dirtyForms.delete("weapon-extractions");
       tracker();
+      countStatus("Count saved on this device.");
     } catch (error) {
       failure(error);
       tracker();
+      if (intent === countIntent)
+        countStatus(
+          "Count not saved · your draft is retained. Review the save error.",
+        );
     }
   };
   $("#weapon-extractions").addEventListener("submit", (event) => {

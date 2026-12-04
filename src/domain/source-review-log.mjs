@@ -1,4 +1,5 @@
 import { ID, assert, boundedWalk } from "../content/limits.mjs";
+import { qualityFingerprint } from "./site-quality.mjs";
 
 const digest = (value) =>
   typeof value === "string" && /^[a-f0-9]{64}$/.test(value);
@@ -88,23 +89,48 @@ export function recordSourceDecision(log, row) {
   return validateSourceReviewLog(next, log.packId);
 }
 
-export function verifySourceDecisions(log, pack) {
+// Hash the complete validated claim, not a truncated value/status snapshot.
+export async function proposalForClaim(claim) {
+  boundedWalk(claim ?? null, { depth: 16, nodes: 10000, string: 65536 });
+  return JSON.stringify({
+    kind: "dmz-claim-proposal",
+    version: 1,
+    sha256: await qualityFingerprint(claim ?? null),
+  });
+}
+function fullProposal(raw) {
+  try {
+    const value = JSON.parse(raw);
+    return (
+      exact(value, ["kind", "version", "sha256"]) &&
+      value.kind === "dmz-claim-proposal" &&
+      value.version === 1 &&
+      digest(value.sha256)
+    );
+  } catch {
+    return false;
+  }
+}
+export async function verifySourceDecisions(log, pack) {
   validateSourceReviewLog(log, pack.id);
   const next = structuredClone(log);
   let changed = false;
   for (const row of next.entries) {
-    if (row.decision !== "opened-studio") continue;
-    const current = pack.claims?.find((claim) => claim.id === row.claimId);
-    if (
-      JSON.stringify({
-        value: current?.value ?? null,
-        status: current?.status ?? null,
-      }) !== row.proposed
-    )
-      continue;
-    row.decision = "verified-in-catalog";
-    row.verifiedAt = new Date().toISOString();
-    changed = true;
+    if (row.decision === "rejected") continue;
+    const current =
+      pack.claims?.find((claim) => claim.id === row.claimId) ?? null;
+    const matches =
+      fullProposal(row.proposed) &&
+      (await proposalForClaim(current)) === row.proposed;
+    if (matches && row.decision === "opened-studio") {
+      row.decision = "verified-in-catalog";
+      row.verifiedAt = new Date().toISOString();
+      changed = true;
+    } else if (!matches && row.decision === "verified-in-catalog") {
+      row.decision = "opened-studio";
+      row.verifiedAt = null;
+      changed = true;
+    }
   }
   return { log: validateSourceReviewLog(next, pack.id), changed };
 }

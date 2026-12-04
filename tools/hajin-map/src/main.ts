@@ -1,4 +1,5 @@
 import { mapMarkup } from './site-paths.ts';
+import {mountDisplayMode} from './map/display-mode.ts';
 import {mountSelectionDiagnostics} from './map/selection-diagnostics.ts';
 import {mountMapWorkspaceLayout} from './map/workspace-layout.ts';
 import {mountSidebarSections} from './map/sidebar-sections.ts';
@@ -156,6 +157,7 @@ const modernLayout=mountMapWorkspaceLayout();
 const gridToggle=document.querySelector<HTMLInputElement>('#show-coordinate-grid')!;
 gridToggle.checked=viewer.coordinateGrid.isVisible();gridToggle.disabled=!viewer.coordinateGrid.supported;
 gridToggle.addEventListener('change',()=>viewer.coordinateGrid.setVisible(gridToggle.checked));
+const disposeDisplayMode=mountDisplayMode(gridToggle.closest('.key-quick-controls')??document.querySelector<HTMLElement>('#key-controls')!);
 
 const sourceStatus = new Map<string, { visible: number; total: number; state: string }>();
 async function startSources() {
@@ -246,6 +248,6 @@ if(requestedTool)void authorWorkspace.ready.then(()=>{
   document.querySelector('.map-workspace')?.append(message);message.focus();
 });
 
-if (import.meta.hot) import.meta.hot.dispose(() => { disposeKeyMarkerTarget(); disposeSelectionDiagnostics(); modernLayout?.destroy(); disposeFieldToolbar(); disposeMenuLayout(); authorWorkspace.destroy(); sources.forEach(source => source.destroy()); viewer.destroy(); });
+if (import.meta.hot) import.meta.hot.dispose(() => {disposeDisplayMode(); disposeKeyMarkerTarget(); disposeSelectionDiagnostics(); modernLayout?.destroy(); disposeFieldToolbar(); disposeMenuLayout(); authorWorkspace.destroy(); sources.forEach(source => source.destroy()); viewer.destroy(); });
 }
 void startSources();

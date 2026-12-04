@@ -33,7 +33,10 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "22.x"
-          package-manager-cache: false
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            tools/hajin-map/package-lock.json
       - name: Check repository contracts and provenance
         run: python scripts/check.py
       - name: Run positive and negative tests
@@ -68,7 +71,10 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "22.x"
-          package-manager-cache: false
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            tools/hajin-map/package-lock.json
       - name: Report selected Node
         run: node --version
       - run: npm ci --ignore-scripts
@@ -104,7 +110,10 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: "22.x"
-          package-manager-cache: false
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            tools/hajin-map/package-lock.json
       - run: npm ci --ignore-scripts
       - run: npm run map:install
       - run: npm run build
@@ -113,6 +122,25 @@ jobs:
       - run: npx playwright install --with-deps ${{ matrix.engine }}
       - run: node tests/browser/field-reference-run.mjs --engine=${{ matrix.engine }}
       - run: node tests/browser/connected-workflows-run.mjs --engine=${{ matrix.engine }}
+      - name: Feature125 saved-state and workflow acceptance
+        env:
+          DMZ_TEST_ENGINE: ${{ matrix.engine }}
+        run: |
+          npm run test:reliability125
+          node tests/browser/collection125-run.mjs
+          node tests/browser/overview125-run.mjs
+          node tests/browser/goals125-run.mjs
+          node tests/browser/dom125-run.mjs
+          node tests/browser/map125-selection.mjs
+      - run: npm --prefix tools/hajin-map exec -- playwright install --with-deps ${{ matrix.engine }}
+      - name: Feature125 standalone map display acceptance
+        working-directory: tools/hajin-map
+        env:
+          DMZ_TEST_ENGINE: ${{ matrix.engine }}
+        run: node tests/display125-browser.mjs
+      - name: Feature125 historical affected-map DOM gate
+        if: matrix.engine == 'chromium'
+        run: node tests/browser/map125-performance.mjs
       - name: Save synthetic reference evidence
         if: always() && matrix.engine != 'webkit'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -144,7 +172,10 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: "22.x"
-          package-manager-cache: false
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            tools/hajin-map/package-lock.json
       - run: npm ci --ignore-scripts
       - run: npm run map:install
       - run: npm run build
@@ -227,7 +258,10 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: "22.x"
-          package-manager-cache: false
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            tools/hajin-map/package-lock.json
       - run: npm ci --ignore-scripts
       - run: npm run map:install
       - run: npm run build
@@ -295,7 +329,10 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: "22.x"
-          package-manager-cache: false
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            tools/hajin-map/package-lock.json
       - run: npm ci --ignore-scripts
       - run: npm run map:install
       - run: npm run build
@@ -330,7 +367,10 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: "22.x"
-          package-manager-cache: false
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            tools/hajin-map/package-lock.json
       - run: node scripts/ci-suite-gate.mjs
         env:
           DMZ_SUITE_RESULTS: ${{ toJSON(needs) }}
@@ -346,7 +386,10 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "24.x"
-          package-manager-cache: false
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            tools/hajin-map/package-lock.json
       - run: node --version
       - run: npm ci --ignore-scripts
       - run: npm run map:install
@@ -366,7 +409,10 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: "22.x"
-          package-manager-cache: false
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            tools/hajin-map/package-lock.json
       - run: npm ci --ignore-scripts
       - run: npm run map:install
       - run: bash scripts/ci-browser-mirror.sh
@@ -398,6 +444,21 @@ jobs:
 
   browser-engines:
     name: Firefox and WebKit smoke (Ubuntu)
+    needs: [browser-engine-shards]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require both engine shards
+        env:
+          ENGINE_RESULT: ${{ needs.browser-engine-shards.result }}
+        run: node --input-type=module -e "if (process.env.ENGINE_RESULT !== 'success') process.exit(1)"
+
+  browser-engine-shards:
+    name: Engine smoke (${{ matrix.engine }})
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [firefox, webkit]
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     steps:
@@ -407,24 +468,27 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "22.x"
-          package-manager-cache: false
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            tools/hajin-map/package-lock.json
       - run: npm ci --ignore-scripts
       - run: npm run map:install
       - run: npm run build
       - run: npm run build:maps
       - run: bash scripts/ci-browser-mirror.sh
         if: runner.os == 'Linux'
-      - run: npx playwright install --with-deps firefox webkit
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
         timeout-minutes: 25
-      - run: node tests/browser/measured-scale-runner.mjs --engines
-      - run: node tests/browser/contributor-workflows.mjs --engines
-      - run: npm run test:engines
-      - run: npm run test:studio -- --engines
+      - run: node tests/browser/measured-scale-runner.mjs --engine=${{ matrix.engine }}
+      - run: node tests/browser/contributor-workflows.mjs --engine=${{ matrix.engine }}
+      - run: npm run test:engines -- --engine=${{ matrix.engine }}
+      - run: npm run test:studio -- --engine=${{ matrix.engine }}
       - name: Save compact upgrade inventory firefox evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: upgrade023-evidence-firefox-inventory
+          name: upgrade023-evidence-firefox-inventory-${{ matrix.engine }}
           path: |
             test-results/upgrade023-independent/*firefox*.json
             test-results/upgrade023-independent/*firefox*-inventory-*.png
@@ -434,7 +498,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: upgrade023-evidence-firefox-progression
+          name: upgrade023-evidence-firefox-progression-${{ matrix.engine }}
           path: |
             test-results/upgrade023-independent/*firefox*.json
             test-results/upgrade023-independent/*firefox*-progression-*.png
@@ -444,7 +508,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: upgrade023-evidence-firefox-other
+          name: upgrade023-evidence-firefox-other-${{ matrix.engine }}
           path: |
             test-results/upgrade023-independent/*firefox*.json
             test-results/upgrade023-independent/*firefox*.png
@@ -456,7 +520,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: upgrade023-evidence-webkit
+          name: upgrade023-evidence-webkit-${{ matrix.engine }}
           path: test-results/upgrade023-independent/*webkit*
           retention-days: 14
           if-no-files-found: warn
@@ -464,7 +528,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: upgrade023-spending-firefox
+          name: upgrade023-spending-firefox-${{ matrix.engine }}
           path: |
             test-results/upgrade023-spending/*firefox*
           retention-days: 14
@@ -473,7 +537,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: upgrade023-spending-webkit
+          name: upgrade023-spending-webkit-${{ matrix.engine }}
           path: |
             test-results/upgrade023-spending/*webkit*
           retention-days: 14
@@ -482,7 +546,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: browser-evidence-engines-ubuntu
+          name: browser-evidence-engines-ubuntu-${{ matrix.engine }}
           path: test-results/
           retention-days: 14
           if-no-files-found: warn

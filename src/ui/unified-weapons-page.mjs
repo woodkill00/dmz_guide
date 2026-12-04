@@ -39,7 +39,7 @@ export async function unifiedWeaponsPages(packs) {
       editorStart = body.indexOf('<details id="acquisition-editor">');
     body =
       body.slice(0, acquisitionStart) +
-      `<section id="acquisition" data-workbench-panel><h2>Your acquisition</h2><p class="weapon-small-note">Manual ownership and successful manual extractions are separate records. Changes save automatically.</p>` +
+      `<section id="acquisition" data-workbench-panel><h2>Your acquisition</h2><p class="weapon-small-note">Manual ownership and successful manual extractions are separate records. Checkboxes and +/− buttons save immediately. Typed extraction counts stay unsaved until you select Save count.</p>` +
       body.slice(editorStart);
     body = body
       .replace(
@@ -58,7 +58,7 @@ export async function unifiedWeaponsPages(packs) {
       '<label class="check-label"><input id="tracker-manual" type="checkbox">Weapon manual acquired (your record)</label>';
     body = body.replace(
       manual,
-      `${manual}<form id="weapon-extractions" class="weapon-extractions"><label>Manuals extracted <input name="count" type="number" min="0" max="9999" step="1" inputmode="numeric" placeholder="Not recorded"></label><button type="button" data-extraction-step="-1" aria-label="Remove one manual extraction">−</button><output id="weapon-extraction-count">Not recorded / 3</output><button type="button" data-extraction-step="1" aria-label="Add one manual extraction">+</button><button type="submit">Save count</button></form><small>Reported goal: 3 extracted manuals. Ownership alone does not complete this goal or a camo. <a href="https://dmzhub.gg/weapons/manuals" target="_blank" rel="noopener noreferrer">Reference</a></small><h3>Known blueprints</h3><div id="weapon-known-blueprints">${known.length ? known.map((b) => `<label class="weapon-blueprint"><span><input type="checkbox" data-unified-blueprint="${b.id}"> ${e(blueprintOwnedName(b))}</span><small>${e(b.method)} · ${sourceLinks(b.sourceIds)}</small></label>`).join("") : "<p>No named blueprints catalogued for this weapon. Record an unlisted one below.</p>"}</div><h3>Owned attachments</h3>`,
+      `${manual}<form id="weapon-extractions" class="weapon-extractions"><label>Manuals extracted <input name="count" type="number" min="0" max="9999" step="1" inputmode="numeric" placeholder="Not recorded"></label><button type="button" data-extraction-step="-1" aria-label="Remove one manual extraction">−</button><output id="weapon-extraction-count">Not recorded / 3</output><button type="button" data-extraction-step="1" aria-label="Add one manual extraction">+</button><button type="submit">Save count</button><span id="weapon-count-save-status" role="status">Type a count, then select Save count.</span></form><small>Reported goal: 3 extracted manuals. Ownership alone does not complete this goal or a camo. <a href="https://dmzhub.gg/weapons/manuals" target="_blank" rel="noopener noreferrer">Reference</a></small><h3>Known blueprints</h3><div id="weapon-known-blueprints">${known.length ? known.map((b) => `<label class="weapon-blueprint"><span><input type="checkbox" data-unified-blueprint="${b.id}"> ${e(blueprintOwnedName(b))}</span><small>${e(b.method)} · ${sourceLinks(b.sourceIds)}</small></label>`).join("") : "<p>No named blueprints catalogued for this weapon. Record an unlisted one below.</p>"}</div><h3>Owned attachments</h3>`,
     );
     // The selected context replaces the legacy editor's independent weapon picker.
     body = body.replace(

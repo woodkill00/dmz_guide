@@ -1,3 +1,5 @@
+import { renderCollectionContributors } from "../ui/collection-contributors.mjs";
+import { mountCollectionContributors } from "./collection-contributors.mjs";
 import { renderItemIcon } from "../ui/item-card.mjs";
 import { renderCraftPreview } from "../ui/crafting-preview.mjs";
 import { init, state, esc, error, persist } from "./common.mjs";
@@ -29,7 +31,19 @@ const $ = (s) => document.querySelector(s),
   n = (v) => (v == null ? "Review" : Number(v).toLocaleString("en-US"));
 let focusedItem = new URL(location.href).searchParams.get("item");
 const focusedScope = new URL(location.href).searchParams.get("scope");
+if (focusedScope === "all-goals") {
+  document.querySelector("#collect-scope").value = "all-goals";
+  document.querySelector("#collect-crafting").checked = true;
+}
+document.addEventListener("dmz-list-context-restored", () => {
+  if (focusedScope === "all-goals") {
+    $("#collect-scope").value = "all-goals";
+    $("#collect-crafting").checked = true;
+    fresh();
+  }
+});
 let identity = null,
+  draftCatalog = null,
   ids = [],
   lastRows = new Map(),
   amounts = new Map(),
@@ -42,7 +56,6 @@ let buildsPack = null,
 function fresh() {
   identity = null;
   undo = null;
-  amounts.clear();
   render();
 }
 function render() {
@@ -64,15 +77,30 @@ function render() {
     );
     $("#collect-query").closest(".filter-bar").append(actions);
   }
+  const includeBuildTargets = $("#collect-scope").value === "all-goals";
+  const catalogIdentity = state.pack.id + ":" + state.pack.contentVersion;
+  if (draftCatalog !== catalogIdentity) {
+    draftCatalog = catalogIdentity;
+    amounts.clear();
+  }
   const key =
     state.pack.id +
     ":" +
     state.pack.contentVersion +
     ":" +
-    $("#collect-crafting").checked;
+    $("#collect-crafting").checked +
+    ":" +
+    includeBuildTargets;
   const model = quickCollect(state.pack, state.profile, {
     crafting: $("#collect-crafting").checked,
+    includeBuildTargets,
   });
+  $("#collect-scope-note").textContent = includeBuildTargets
+    ? "Shared upgrade, mission and additional Want to build requirements. Stock is counted once. Crafting inputs are alternatives to finding outputs. Planner one-off goals and saved reference-plan targets are excluded."
+    : "Upgrade and mission requirements. Want to build estimates are separate; switch requirements to combine them.";
+  if (model.unavailableTargets)
+    $("#collect-scope-note").textContent +=
+      " Some saved build targets are unavailable in this catalog or spoiler setting; these totals do not cover them.";
   renderBudgetSummary(state, upgradeBudget(state.pack, state.profile));
   let buildRoot = $("#build-collect");
   if (!buildRoot) {
@@ -140,11 +168,12 @@ function render() {
       }
     else if (id !== "build-ingredients-summary") mountBuildSummary(root);
   }
+  buildRoot.hidden = includeBuildTargets;
+  $("#build-ingredients-summary").hidden = includeBuildTargets;
   if (identity !== key) {
     identity = key;
     ids = model.items.filter((r) => r.remaining !== 0).map((r) => r.id);
     lastRows = new Map();
-    amounts.clear();
     undo = null;
   }
   const current = new Map(model.items.map((r) => [r.id, r]));
@@ -170,6 +199,7 @@ function render() {
   const buildFocused =
     focusedItem && builds.combined.find((row) => row.id === focusedItem);
   if (
+    !includeBuildTargets &&
     model.status === "ok" &&
     buildFocused &&
     (focusedScope === "build" || !rows.length)
@@ -211,11 +241,12 @@ function render() {
     focusNotice.append(clear);
   }
   $("#collect-empty").hidden = model.status !== "ok" || rows.length > 0;
+  disposeContributorDetails?.reset();
   $("#collect-list").innerHTML = rows
     .slice(0, 200)
     .map(
       (r) =>
-        `<li data-collect-row="${esc(r.id)}" class="collect-row" data-covered="${r.remaining === 0}">${renderItemIcon(state.pack.items.find((item) => item.id === r.id) || r, { packId: state.pack.id, size: "compact", className: "collect-icon", tag: "div", reveal: state.profile.spoilers })}<div class="collect-name"><a href="/local/?pack=${encodeURIComponent(state.pack.id)}&amp;id=${encodeURIComponent(r.id)}">${esc(r.name)}</a><small>Owned ${r.held == null ? "not entered" : n(r.held)}${r.alternative ? " · Crafting alternative" : ""}${r.partial ? " · Listed / provisional" : ""}</small>${renderCraftPreview(state.pack, r.id)}</div><div class="collect-remaining"><small>Remaining</small><strong data-collect-remaining>${r.minimum && r.remaining != null ? "At least " : ""}${n(r.remaining)}</strong>${r.assumedZero ? "<small>Assumes 0 owned</small>" : ""}</div><form data-collect-add="${esc(r.id)}"><label class="sr-only" for="collect-amount-${esc(r.id)}">Found amount for ${esc(r.name)}</label><input id="collect-amount-${esc(r.id)}" type="text" inputmode="numeric" value="${esc(amounts.get(r.id) ?? "1")}" data-found-amount="${esc(r.id)}" aria-label="Found amount for ${esc(r.name)}"><button type="submit" aria-label="Add found ${esc(r.name)}"${busy ? " disabled" : ""}>+ Add</button></form></li>`,
+        `<li data-collect-row="${esc(r.id)}" class="collect-row" data-covered="${r.remaining === 0}">${renderItemIcon(state.pack.items.find((item) => item.id === r.id) || r, { packId: state.pack.id, size: "compact", className: "collect-icon", tag: "div", reveal: state.profile.spoilers })}<div class="collect-name"><a href="/local/?pack=${encodeURIComponent(state.pack.id)}&amp;id=${encodeURIComponent(r.id)}">${esc(r.name)}</a><small>Owned ${r.held == null ? "not entered" : n(r.held)}${r.alternative ? " · Crafting alternative" : ""}${r.partial ? " · Listed / provisional" : ""}</small>${renderCraftPreview(state.pack, r.id)}${renderCollectionContributors(r, { defer: true })}</div><div class="collect-remaining"><small>Remaining</small><strong data-collect-remaining>${r.minimum && r.remaining != null ? "At least " : ""}${n(r.remaining)}</strong>${r.assumedZero ? "<small>Assumes 0 owned</small>" : ""}</div><form data-collect-add="${esc(r.id)}"><label class="sr-only" for="collect-amount-${esc(r.id)}">Found amount for ${esc(r.name)}</label><input id="collect-amount-${esc(r.id)}" type="text" inputmode="numeric" value="${esc(amounts.get(r.id) ?? "1")}" data-found-amount="${esc(r.id)}" aria-label="Found amount for ${esc(r.name)}"><button type="submit" aria-label="Add found ${esc(r.name)}"${busy ? " disabled" : ""}>+ Add</button></form></li>`,
     )
     .join("");
   $("#collect-undo").hidden = false;
@@ -226,7 +257,7 @@ function render() {
 function lock(value) {
   busy = value;
   for (const el of document.querySelectorAll(
-    "#collect-list input,#collect-list button,#build-collect input,#build-collect button,#collect-refresh,#collect-hide,#collect-crafting,#collect-undo",
+    "#collect-list input,#collect-list button:not([data-ref-previous]):not([data-ref-next]),#build-collect input,#build-collect button,#collect-refresh,#collect-hide,#collect-crafting,#collect-scope,#collect-undo",
   ))
     el.disabled = value;
 }
@@ -292,6 +323,11 @@ $("main").addEventListener("submit", async (event) => {
 });
 $("#collect-query").addEventListener("input", render);
 $("#collect-crafting").addEventListener("change", fresh);
+$("#collect-scope").addEventListener("change", (event) => {
+  if (event.isTrusted && $("#collect-scope").value === "all-goals")
+    $("#collect-crafting").checked = true;
+  fresh();
+});
 $("#collect-hide").addEventListener("click", () => {
   identity = null;
   render();
@@ -392,5 +428,16 @@ subscribeSaveReceipts((receipt) => {
     receipt.key === state.pack?.id
   )
     refreshReferenceTargets().catch(error);
+});
+let disposeContributorDetails = mountCollectionContributors($("#collect-list"));
+window.addEventListener("pagehide", () => {
+  disposeContributorDetails?.();
+  disposeContributorDetails = null;
+});
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted)
+    disposeContributorDetails ??= mountCollectionContributors(
+      $("#collect-list"),
+    );
 });
 init(refreshReferenceTargets).catch(error);

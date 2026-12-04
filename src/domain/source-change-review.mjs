@@ -24,6 +24,7 @@ export function sourceClaimChanges(current, candidate, limit = 500) {
   const oldGuard = spoilerGuard(current);
   const newGuard = spoilerGuard(candidate);
   const changes = [];
+  let eligibleCount = 0;
   for (const id of new Set([...old.keys(), ...next.keys()])) {
     const before = old.get(id) || null;
     const after = next.get(id) || null;
@@ -35,7 +36,8 @@ export function sourceClaimChanges(current, candidate, limit = 500) {
     )
       continue;
     if (signature(before) === signature(after)) continue;
-    if (changes.length >= limit) break;
+    eligibleCount++;
+    if (changes.length >= limit) continue;
     const source = sources.get(after?.sourceId) || null;
     changes.push({
       id,
@@ -59,6 +61,8 @@ export function sourceClaimChanges(current, candidate, limit = 500) {
   }
   return {
     changes,
-    truncated: changes.length === limit && old.size + next.size > limit,
+    truncated: eligibleCount > limit,
+    eligibleCount,
+    limit,
   };
 }

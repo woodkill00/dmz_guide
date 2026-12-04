@@ -1,3 +1,5 @@
+import { renderCollectionContributors } from "./collection-contributors.mjs";
+import { activityPanel } from "./activity-journal.mjs";
 import { itemMapAreas } from "../domain/item-map-areas.mjs";
 import { itemOverview } from "./item-summary.mjs";
 import {
@@ -48,7 +50,26 @@ export function dashboardQualifiers(row) {
   return `${row.alternative ? "Crafting alternative. " : ""}${row.minimum ? "Incomplete scope; this is a minimum estimate. " : ""}${row.assumedZero ? "Missing quantity estimates assume 0 owned. " : ""}`;
 }
 export function dashboardShell() {
-  return `<nav class="site-task-launchpad" aria-label="Start a task">${taskWorkflows.map(([id, label]) => `<a href="${workflowLink(id)}">${e(label)}</a>`).join("")}</nav><section id="dashboard" aria-label="Your progress dashboard"><div class="dash-toolbar"><label>Catalog<select id="hub-pack" aria-label="Dashboard catalog"><option>Loading catalogs…</option></select></label><button id="hub-refresh" type="button">Refresh</button><button id="dashboard-reset" type="button">Reset dashboard</button><a href="/settings/">Backups & recovery</a></div><p id="hub-progress" role="status">Reading existing local records…</p><p id="dashboard-action-status" role="status" aria-live="polite"></p><div id="dashboard-summary" class="dash-summary" role="group" aria-label="At a glance"></div><nav class="dash-section-links" aria-label="Dashboard sections">${dashboardSections.map((id) => `<a href="#dashboard-${id}">${e(dashboardTitles[id])}</a>`).join("")}</nav><div id="dashboard-grid" class="dash-grid">${dashboardSections.map((id) => `<section id="dashboard-${id}" class="dash-section" data-dashboard-section="${id}"><header><h2>${dashboardHeading(id)}</h2><button type="button" data-dash-collapse="${id}" aria-expanded="true" aria-controls="dash-body-${id}">Collapse</button></header><div id="dash-body-${id}">${id === "recipes" ? '<div id="dashboard-blueprint-feedback" class="dash-upgrade-feedback" role="status" tabindex="-1" hidden></div>' : ""}${id === "orders" ? '<div id="dashboard-order-feedback" class="dash-upgrade-feedback" role="status" tabindex="-1" hidden></div>' : ""}${id === "upgrades" ? '<div id="dashboard-upgrade-feedback" class="dash-upgrade-feedback" role="status" tabindex="-1" hidden></div>' : ""}<div data-dash-content="${id}">${id === "x01" ? runPlannerShell({ compact: true }) : "<p>Loading...</p>"}</div><div id="dash-detail-${id}" data-dash-detail="${id}" class="dash-detail" hidden></div><div class="dash-section-footer"><a data-dash-view-all="${id}" href="${dashboardDestinations[id]}">View all</a><details><summary>Section options</summary><button type="button" data-dash-move="${id}" data-direction="-1" aria-label="Move up: ${e(dashboardTitles[id])}">Move up</button><button type="button" data-dash-move="${id}" data-direction="1" aria-label="Move down: ${e(dashboardTitles[id])}">Move down</button></details></div></div></section>`).join("")}</div><noscript><p>Dashboard summaries need JavaScript. <a href="/features/">Browse all features</a>.</p></noscript></section>`;
+  return dashboardShellContent() + activityPanel();
+}
+function dashboardShellContent() {
+  return `<nav class="site-task-launchpad" aria-label="Start a task">${taskWorkflows
+    .filter(([id]) =>
+      [
+        "quick-collect",
+        "inventory",
+        "upgrades",
+        "missions",
+        "hajin-map",
+      ].includes(id),
+    )
+    .map(
+      ([id, label]) =>
+        `<a href="${workflowLink(id)}" data-feature-id="${id}" aria-label="${e(id === "hajin-map" ? "Open map ↗" : label)}"${id === "hajin-map" ? ' target="_blank" rel="noopener noreferrer"' : ""}>${e({ "quick-collect": "Collect", inventory: "Inventory", upgrades: "Upgrades", missions: "Orders", "hajin-map": "Map" }[id])}</a>`,
+    )
+    .join(
+      "",
+    )}<a id="hub-continue" href="${workflowLink("run-plan")}">Continue run</a></nav><section id="dashboard" aria-label="Your progress dashboard"><div class="dash-toolbar"><label>Catalog<select id="hub-pack" aria-label="Dashboard catalog"><option>Loading catalogs…</option></select></label><button id="hub-refresh" type="button">Refresh</button><button id="dashboard-reset" type="button">Reset dashboard</button><a href="/settings/">Backups & recovery</a></div><p id="hub-progress" role="status">Reading existing local records…</p><p id="dashboard-action-status" role="status" aria-live="polite"></p><div id="dashboard-summary" class="dash-summary" role="group" aria-label="At a glance"></div><nav class="dash-section-links" aria-label="Dashboard sections">${dashboardSections.map((id) => `<a href="#dashboard-${id}">${e(dashboardTitles[id])}</a>`).join("")}</nav><div id="dashboard-grid" class="dash-grid">${dashboardSections.map((id) => `<section id="dashboard-${id}" class="dash-section" data-dashboard-section="${id}"><header><h2>${dashboardHeading(id)}</h2><button type="button" data-dash-collapse="${id}" aria-expanded="true" aria-controls="dash-body-${id}">Collapse</button></header><div id="dash-body-${id}">${id === "recipes" ? '<div id="dashboard-blueprint-feedback" class="dash-upgrade-feedback" role="status" tabindex="-1" hidden></div>' : ""}${id === "orders" ? '<div id="dashboard-order-feedback" class="dash-upgrade-feedback" role="status" tabindex="-1" hidden></div>' : ""}${id === "upgrades" ? '<div id="dashboard-upgrade-feedback" class="dash-upgrade-feedback" role="status" tabindex="-1" hidden></div>' : ""}<div data-dash-content="${id}">${id === "x01" ? runPlannerShell({ compact: true }) : "<p>Loading...</p>"}</div><div id="dash-detail-${id}" data-dash-detail="${id}" class="dash-detail" hidden></div><div class="dash-section-footer"><a data-dash-view-all="${id}" href="${dashboardDestinations[id]}">View all</a><details><summary>Section options</summary><button type="button" data-dash-move="${id}" data-direction="-1" aria-label="Move up: ${e(dashboardTitles[id])}">Move up</button><button type="button" data-dash-move="${id}" data-direction="1" aria-label="Move down: ${e(dashboardTitles[id])}">Move down</button></details></div></div></section>`).join("")}</div><noscript><p>Dashboard summaries need JavaScript. <a href="/features/">Browse all features</a>.</p></noscript></section>`;
 }
 export function dashboardTile(row, pack, section, key) {
   const item = pack.items.find((i) => i.id === row.id),
@@ -105,7 +126,7 @@ export function dashboardItemPanel(
   pack,
   { draft = "", disabled = false } = {},
 ) {
-  return `<div class="dash-detail-heading"><h3>${e(row.name)}</h3><button type="button" data-dash-close aria-label="Close item details">Close</button></div><p data-dash-facts>${dashboardFacts(row)}</p><p data-dash-qualifiers>${dashboardQualifiers(row)}</p><form data-dashboard-found="${e(row.id)}"><label>Found amount<input name="amount" type="text" inputmode="numeric" maxlength="16" value="${e(draft)}" required aria-label="Found amount for ${e(row.name)}"></label><button type="submit"${disabled ? " disabled" : ""}>Add found</button></form><p data-dash-error role="alert"></p><a href="${e(dashboardItemLink(pack.id, row.id))}">Item details & sources</a>`;
+  return `<div class="dash-detail-heading"><h3>${e(row.name)}</h3><button type="button" data-dash-close aria-label="Close item details">Close</button></div><p data-dash-facts>${dashboardFacts(row)}</p><p data-dash-qualifiers>${dashboardQualifiers(row)}</p>${renderCollectionContributors(row)}<form data-dashboard-found="${e(row.id)}"><label>Found amount<input name="amount" type="text" inputmode="numeric" maxlength="16" value="${e(draft)}" required aria-label="Found amount for ${e(row.name)}"></label><button type="submit"${disabled ? " disabled" : ""}>Add found</button></form><p data-dash-error role="alert"></p><a href="${e(dashboardItemLink(pack.id, row.id))}">Item details & sources</a>`;
 }
 export function dashboardProgressRows(
   rows,
