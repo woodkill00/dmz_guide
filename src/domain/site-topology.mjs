@@ -425,7 +425,9 @@ export function buildSiteTopology(pages, renderedPages) {
   };
   const bytes = JSON.stringify(result);
   if (new TextEncoder().encode(bytes).byteLength > 12 * 1024 * 1024)
-    throw Error("Topology snapshot exceeds byte limit");
+    throw Error(
+      `Topology snapshot exceeds byte limit (${new TextEncoder().encode(bytes).byteLength} bytes; limit${12 * 1024 * 1024})`,
+    );
   parseBounded(bytes, 12582912, {
     depth: 20,
     nodes: TOPOLOGY_JSON_NODES,

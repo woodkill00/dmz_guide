@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dmz-guide.invalid/schemas/verification-v1",
+  "title": "Private verification notes v1; additional semantic checks are enforced by verification-decisions.mjs",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "version", "partition", "value"],
+  "properties": {
+    "format": { "const": "dmz-verification-notes" },
+    "version": { "const": 1 },
+    "partition": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "value": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "decisions", "drafts"],
+      "properties": {
+        "version": { "const": 1 },
+        "decisions": {
+          "type": "array",
+          "maxItems": 2000,
+          "items": { "$ref": "#/$defs/decision" }
+        },
+        "drafts": {
+          "type": "array",
+          "maxItems": 50,
+          "items": { "type": "object" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-f0-9]{32}$" },
+    "hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "caseId",
+        "subjectKey",
+        "field",
+        "binding",
+        "protocolVersion",
+        "previousEventId",
+        "recordedAt",
+        "workflow",
+        "conclusion",
+        "reason",
+        "evidence"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "caseId": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "subjectKey": { "type": "string", "minLength": 1, "maxLength": 1800 },
+        "field": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "binding": { "$ref": "#/$defs/hash" },
+        "protocolVersion": { "const": 1 },
+        "previousEventId": {
+          "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/id" }]
+        },
+        "recordedAt": { "type": "string", "format": "date-time" },
+        "workflow": { "enum": ["reviewed", "deferred", "blocked"] },
+        "conclusion": {
+          "enum": [
+            "unassessed",
+            "source-reported",
+            "source-corroborated",
+            "gameplay-observed",
+            "disputed",
+            "rejected",
+            "not-applicable"
+          ]
+        },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "evidence": {
+          "type": "array",
+          "maxItems": 100,
+          "items": { "$ref": "#/$defs/evidence" }
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "url",
+        "origin",
+        "observedAt",
+        "capturedAt",
+        "mode",
+        "build",
+        "method",
+        "notes",
+        "images",
+        "conditions"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "type": { "enum": ["source-capture", "gameplay-observation"] },
+        "url": { "type": "string", "maxLength": 2000 },
+        "origin": { "type": "string", "maxLength": 200 },
+        "observedAt": {
+          "type": "string",
+          "anyOf": [{ "format": "date" }, { "format": "date-time" }]
+        },
+        "capturedAt": { "type": "string", "format": "date-time" },
+        "mode": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "build": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "method": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "notes": { "type": "string", "maxLength": 4000 },
+        "images": {
+          "type": "array",
+          "maxItems": 9,
+          "items": { "$ref": "#/$defs/image" }
+        },
+        "conditions": {
+          "type": "object",
+          "maxProperties": 32,
+          "additionalProperties": { "type": "string", "maxLength": 1000 }
+        }
+      }
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hash", "name", "role", "caption", "private", "rights"],
+      "properties": {
+        "hash": { "$ref": "#/$defs/hash" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "role": { "enum": ["item-art", "category-glyph", "context"] },
+        "caption": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "private": { "const": true },
+        "rights": { "type": "string", "maxLength": 1000 }
+      }
+    }
+  }
+}

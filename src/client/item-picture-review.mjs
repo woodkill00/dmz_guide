@@ -1,4 +1,5 @@
 import { parseBounded } from "../content/limits.mjs";
+import { verificationHref } from "../domain/verification-cases.mjs";
 const available = (p) =>
   ["downloaded", "verified-existing"].includes(p.outcome);
 const node = (tag, text) => {
@@ -119,6 +120,18 @@ function renderItem(block, data) {
     link.href = editURL;
     link.className = "button";
     editor.replaceWith(link);
+    const reader = new URL(url || "/", location.origin),
+      packId = reader.searchParams.get("pack"),
+      recordId = reader.searchParams.get("id");
+    if (packId && recordId) {
+      const verify = node("a", "Verify picture");
+      verify.className = "button";
+      verify.href = verificationHref(
+        { owner: "catalog", packId, collection: "items", recordId },
+        "picture",
+      );
+      link.after(verify);
+    }
   }
   block.replaceChildren(fragment);
   block.dataset.loaded = "true";

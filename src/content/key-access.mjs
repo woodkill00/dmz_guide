@@ -146,6 +146,7 @@ export function validateKeyAccess(value, keys) {
     exact(
       u,
       "id keyId locationName grid groupId requiredUses possibleUses status sources note" +
+        (Object.hasOwn(u, "alternativeUses") ? " alternativeUses" : "") +
         (Object.hasOwn(u, "ownerReport") ? " ownerReport" : ""),
     );
     const e = expected.get(u.id);
@@ -167,17 +168,40 @@ export function validateKeyAccess(value, keys) {
           new Set(u[field]).size === u[field].length,
       );
     requireValue(!u.requiredUses.some((id) => u.possibleUses.includes(id)));
+    const alternatives = u.alternativeUses || [];
+    requireValue(
+      Array.isArray(alternatives) &&
+        alternatives.length <= 8 &&
+        alternatives.every(
+          (route) =>
+            Array.isArray(route) &&
+            route.length > 0 &&
+            route.length <= 8 &&
+            new Set(route).size === route.length &&
+            route.every((id) => typeof id === "string"),
+        ),
+    );
     if (u.status === "unknown")
       requireValue(
-        !u.requiredUses.length && !u.possibleUses.length && !u.sources.length,
+        !u.requiredUses.length &&
+          !u.possibleUses.length &&
+          !alternatives.length &&
+          !u.sources.length,
       );
     else if (u.status === "community-reported")
-      requireValue(u.requiredUses.length > 0 && !u.possibleUses.length);
+      requireValue(
+        (u.requiredUses.length > 0 || alternatives.length > 0) &&
+          !u.possibleUses.length,
+      );
     else if (u.status === "unconfirmed-identity")
-      requireValue(!u.requiredUses.length && u.possibleUses.length > 0);
+      requireValue(
+        !u.requiredUses.length &&
+          !alternatives.length &&
+          u.possibleUses.length > 0,
+      );
     else if (u.status === "player-reported") {
       requireValue(
-        u.requiredUses.length > 0 &&
+        (u.requiredUses.length > 0 || alternatives.length > 0) &&
           !u.possibleUses.length &&
           Object.hasOwn(u, "ownerReport"),
       );
@@ -203,7 +227,11 @@ export function validateKeyAccess(value, keys) {
     const u = byId.get(id);
     requireValue(!!u);
     active.add(id);
-    for (const next of [...u.requiredUses, ...u.possibleUses]) {
+    for (const next of [
+      ...u.requiredUses,
+      ...u.possibleUses,
+      ...(u.alternativeUses || []).flat(),
+    ]) {
       requireValue(byId.has(next) && byId.get(next).keyId !== u.keyId);
       visit(next);
     }
@@ -229,7 +257,11 @@ export function requiredKeyChain(use, uses) {
   return result;
 }
 export function requiredBy(useId, uses) {
-  return uses.filter((u) => u.requiredUses.includes(useId));
+  return uses.filter(
+    (u) =>
+      u.requiredUses.includes(useId) ||
+      (u.alternativeUses || []).flat().includes(useId),
+  );
 }
 export const supplementalKeys = validateSupplemental(supplement).keys;
 export const allKeys = [...keyGuide.keys, ...supplementalKeys];

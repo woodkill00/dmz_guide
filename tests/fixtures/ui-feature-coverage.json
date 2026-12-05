@@ -1,12 +1,12 @@
 {
   "source": "src/ui/feature-registry.mjs",
-  "head": "62ff56304ee25f3ecdd2482f3ef04d5d61b3df82",
+  "head": "0a3242afaf2109ef48379ed8154116885a4d6ca8",
   "hashes": {
-    "src/ui/feature-registry.mjs": "06d0c62415e3550d4db1c5f8c410c22bae52676bec68617cb37cf6653a2619f6",
+    "src/ui/feature-registry.mjs": "b690a712d304bf21baeacb04719c5943dcdb99b25ef1d9b25cb7a5bbc33efba5",
     "src/ui/map-destinations.json": "7eda40618c784083b520f1ad9c356fe3d284ce83a394389f9d6527beb7da85f0",
     "specs/071-ui-ux-implementation/feature-coverage.md": "3d4511eb0781dfc70cfddac5d2423913ec442a109c6dc84306e5e8f9e9b16add"
   },
-  "count": 101,
+  "count": 102,
   "features": [
     {
       "id": "reference-changes",
@@ -363,6 +363,13 @@
       "label": "Content quality",
       "kind": "guide",
       "path": "/quality/",
+      "group": "Manage"
+    },
+    {
+      "id": "verification",
+      "label": "Verify data",
+      "kind": "guide",
+      "path": "/quality/verify/",
       "group": "Manage"
     },
     {

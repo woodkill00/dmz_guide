@@ -11,6 +11,10 @@ export type PrivatePoint = {
   y: number;
   notes: string;
   createdAt: string;
+  sourceOrigin?: {
+    provider: "dmzhub-x01" | "codcentral-x01";
+    recordId: string;
+  };
 };
 export type PrivatePhoto = {
   id: string;
@@ -99,6 +103,13 @@ export function validatePrivateState(value: unknown): PrivateState {
   const ids = new Set<string>();
   for (const row of state.points) {
     if (
+      row.sourceOrigin &&
+      (!["dmzhub-x01", "codcentral-x01"].includes(row.sourceOrigin.provider) ||
+        !identifier(row.sourceOrigin.recordId) ||
+        Object.keys(row.sourceOrigin).sort().join() !== "provider,recordId")
+    )
+      throw Error("Invalid X01 correction source identity");
+    if (
       !identifier(row.id) ||
       !row.id.startsWith("mine_") ||
       ids.has(row.id) ||
@@ -174,21 +185,63 @@ export function validatePrivateState(value: unknown): PrivateState {
     throw Error("X01 workspace metadata exceeds 1 MB");
   return state;
 }
-type StoredPhoto = Omit<PrivatePhoto, 'blob'> & {bytes: Uint8Array};
-type StoredEnvelope = {kind:'dmz-x01-storage';version:1;state:Omit<PrivateState,'photos'> & {photos:StoredPhoto[]}};
-export function decodeStoredState(value:unknown):PrivateState {
-  if(!value || typeof value!=='object' || !Object.hasOwn(value,'kind'))return validatePrivateState(value);
-  const packed=value as StoredEnvelope;
-  if(Object.keys(packed).sort().join()!=='kind,state,version'||packed.kind!=='dmz-x01-storage'||packed.version!==1||!packed.state||Object.keys(packed.state).sort().join()!==Object.keys(emptyState()).sort().join()||!Array.isArray(packed.state.photos)||packed.state.photos.length>20)throw Error('Invalid X01 storage envelope');
-  let total=0;
-  for(const photo of packed.state.photos){if(!photo||Object.keys(photo).sort().join()!=='bytes,id,mime,name,pointId'||!(photo.bytes instanceof Uint8Array)||photo.bytes.byteLength>2*1024*1024||(total+=photo.bytes.byteLength)>20*1024*1024)throw Error('Invalid X01 stored photo bytes');}
-  return validatePrivateState({...packed.state,photos:packed.state.photos.map(({bytes,...photo})=>({...photo,blob:new Blob([new Uint8Array(bytes)],{type:photo.mime})}))});
+type StoredPhoto = Omit<PrivatePhoto, "blob"> & { bytes: Uint8Array };
+type StoredEnvelope = {
+  kind: "dmz-x01-storage";
+  version: 1;
+  state: Omit<PrivateState, "photos"> & { photos: StoredPhoto[] };
+};
+export function decodeStoredState(value: unknown): PrivateState {
+  if (!value || typeof value !== "object" || !Object.hasOwn(value, "kind"))
+    return validatePrivateState(value);
+  const packed = value as StoredEnvelope;
+  if (
+    Object.keys(packed).sort().join() !== "kind,state,version" ||
+    packed.kind !== "dmz-x01-storage" ||
+    packed.version !== 1 ||
+    !packed.state ||
+    Object.keys(packed.state).sort().join() !==
+      Object.keys(emptyState()).sort().join() ||
+    !Array.isArray(packed.state.photos) ||
+    packed.state.photos.length > 20
+  )
+    throw Error("Invalid X01 storage envelope");
+  let total = 0;
+  for (const photo of packed.state.photos) {
+    if (
+      !photo ||
+      Object.keys(photo).sort().join() !== "bytes,id,mime,name,pointId" ||
+      !(photo.bytes instanceof Uint8Array) ||
+      photo.bytes.byteLength > 2 * 1024 * 1024 ||
+      (total += photo.bytes.byteLength) > 20 * 1024 * 1024
+    )
+      throw Error("Invalid X01 stored photo bytes");
+  }
+  return validatePrivateState({
+    ...packed.state,
+    photos: packed.state.photos.map(({ bytes, ...photo }) => ({
+      ...photo,
+      blob: new Blob([new Uint8Array(bytes)], { type: photo.mime }),
+    })),
+  });
 }
-export async function encodeStoredState(value:PrivateState):Promise<StoredEnvelope>{
-  const snapshot=structuredClone(validatePrivateState(value));
-  const photos=await Promise.all(snapshot.photos.map(async({blob,...photo})=>({...photo,bytes:new Uint8Array(await blob.arrayBuffer())})));
-  const packed:StoredEnvelope={kind:'dmz-x01-storage',version:1,state:{...snapshot,photos}};
-  decodeStoredState(packed);return packed;
+export async function encodeStoredState(
+  value: PrivateState,
+): Promise<StoredEnvelope> {
+  const snapshot = structuredClone(validatePrivateState(value));
+  const photos = await Promise.all(
+    snapshot.photos.map(async ({ blob, ...photo }) => ({
+      ...photo,
+      bytes: new Uint8Array(await blob.arrayBuffer()),
+    })),
+  );
+  const packed: StoredEnvelope = {
+    kind: "dmz-x01-storage",
+    version: 1,
+    state: { ...snapshot, photos },
+  };
+  decodeStoredState(packed);
+  return packed;
 }
 const dbName = "dmz-x01-workbench-v1";
 async function database(): Promise<IDBDatabase> {
@@ -214,7 +267,9 @@ export async function readPrivateState(): Promise<PrivateState> {
       request.onsuccess = () => {
         try {
           resolve(
-            request.result.length === 0 ? emptyState() : decodeStoredState(request.result[0]),
+            request.result.length === 0
+              ? emptyState()
+              : decodeStoredState(request.result[0]),
           );
         } catch (error) {
           reject(error);
@@ -229,7 +284,8 @@ export async function readPrivateState(): Promise<PrivateState> {
 export async function savePrivateState(
   next: PrivateState,
 ): Promise<PrivateState> {
-  const durable = await encodeStoredState(next), expectedRevision=durable.state.revision;
+  const durable = await encodeStoredState(next),
+    expectedRevision = durable.state.revision;
   const db = await database();
   try {
     return await new Promise((resolve, reject) => {
@@ -239,12 +295,15 @@ export async function savePrivateState(
       let saved: PrivateState;
       request.onsuccess = () => {
         try {
-          const current = request.result.length === 0 ? emptyState() : decodeStoredState(request.result[0]);
+          const current =
+            request.result.length === 0
+              ? emptyState()
+              : decodeStoredState(request.result[0]);
           if (current.revision !== expectedRevision)
             throw Error(
               "X01 workspace changed in another tab. Reload before saving.",
             );
-          durable.state.revision=expectedRevision+1;
+          durable.state.revision = expectedRevision + 1;
           saved = decodeStoredState(durable);
           store.put(durable, "current");
         } catch (error) {

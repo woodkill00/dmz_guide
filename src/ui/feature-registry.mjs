@@ -402,6 +402,13 @@ const rows = [
     "/quality/",
     "Review field-level reference gaps and exact editor links",
   ],
+  [
+    "verification",
+    "Verify data",
+    "Manage",
+    "/quality/verify/",
+    "Guided evidence and corrections for items, maps, Orders, upgrades and weapons",
+  ],
   ["sitemap", "Site map", "Manage", "/sitemap/", "All pages and records"],
   [
     "map-help",

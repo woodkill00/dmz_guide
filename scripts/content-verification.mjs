@@ -112,6 +112,7 @@ export function reconcileFindings(before, after, resolutions = []) {
   };
 }
 export async function verifyContent(args = process.argv.slice(2)) {
+  if (args.length === 1 && args[0] === "--desk") return verifyDesk();
   const allowed = new Set(["--baseline", "--current", "--resolutions"]),
     options = new Map();
   for (let i = 0; i < args.length; i += 2) {
@@ -142,6 +143,108 @@ export async function verifyContent(args = process.argv.slice(2)) {
     JSON.stringify(report, null, 2) + "\n",
   );
   console.log(JSON.stringify(report.counts));
+  return report;
+}
+export async function verifyDesk(root = process.cwd()) {
+  const { readCatalog } = await import("./catalog.mjs");
+  const { projectVerificationSubjects } = await import(
+    "./verification-documents.mjs"
+  );
+  const { subjectKey, verificationHref, resolveVerificationTarget } =
+    await import("../src/domain/verification-cases.mjs");
+  const { spoilerGuard } = await import("../src/domain/progression.mjs");
+  const schema = JSON.parse(
+    new TextDecoder().decode(
+      await readCatalogFile(root, "schemas/pack.schema.json", 2097152),
+    ),
+  );
+  const catalog = await readCatalog({ root, schema }),
+    staticScope = await projectVerificationSubjects({ root, catalog });
+  const local = await projectVerificationSubjects({
+    root,
+    catalog,
+    localMaps: true,
+  });
+  const keys = new Set(staticScope.subjects.map((s) => s.key));
+  if (keys.size !== staticScope.subjects.length)
+    throw Error("Duplicate verification identity.");
+  const orderRosters = staticScope.subjects.filter(
+    (s) => s.ref.collection === "order-pages",
+  );
+  if (catalog.entries.some((e) => e.pack.id === "official:mw4-dmz-starter"))
+    for (const [map, count] of [
+      ["hajin", 24],
+      ["x01", 5],
+    ]) {
+      const ids = new Set(
+        orderRosters.filter((s) => s.mapId === map).map((s) => s.ref.recordId),
+      );
+      if (
+        ids.size !== count ||
+        Array.from({ length: count }, (_, i) => `${map}-${i + 1}`).some(
+          (id) => !ids.has(id),
+        )
+      )
+        throw Error("Order page roster mismatch: " + map);
+    }
+  let eligible = 0;
+  for (const { pack } of catalog.entries) {
+    if (staticScope.excluded.includes(pack.id)) continue;
+    const guard = spoilerGuard(pack);
+    for (const collection of [
+      "items",
+      "recipes",
+      "objectives",
+      "guides",
+      "maps",
+      "locations",
+    ])
+      for (const record of pack[collection] || []) {
+        if (record.spoiler || guard.contains(JSON.stringify(record))) continue;
+        const key = subjectKey({
+          owner: "catalog",
+          packId: pack.id,
+          collection,
+          recordId: record.id,
+        });
+        if (!keys.has(key))
+          throw Error("Catalog record absent from verification desk: " + key);
+        eligible++;
+      }
+  }
+  for (const row of staticScope.subjects) {
+    const params = new URL(verificationHref(row.key), "https://example.invalid")
+      .searchParams;
+    if (resolveVerificationTarget(params, staticScope.subjects) !== row.key)
+      throw Error("Unresolved verification link.");
+  }
+  const counts = (subjects) =>
+    Object.fromEntries(
+      [...new Set(subjects.map((s) => s.kind))]
+        .sort()
+        .map((kind) => [kind, subjects.filter((s) => s.kind === kind).length]),
+    );
+  const report = {
+    format: "dmz-verification-coverage",
+    version: 1,
+    generatedAt: new Date().toISOString(),
+    scope:
+      "Admitted records and configured local captures only; no complete-game or gameplay accuracy claim.",
+    eligibleCatalogRecords: eligible,
+    staticSubjects: staticScope.subjects.length,
+    localSubjects: local.subjects.length,
+    orderPageRosters: orderRosters.map((s) => s.ref.recordId),
+    staticKinds: counts(staticScope.subjects),
+    localKinds: counts(local.subjects),
+    excluded: staticScope.excluded,
+    warnings: local.sourceWarnings,
+  };
+  await mkdir("test-results/verification", { recursive: true });
+  await writeFile(
+    "test-results/verification/coverage.json",
+    JSON.stringify(report, null, 2) + "\n",
+  );
+  console.log(JSON.stringify(report));
   return report;
 }
 if (

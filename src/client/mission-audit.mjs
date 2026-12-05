@@ -1,4 +1,5 @@
 import { servicePath } from "../domain/local-services.mjs";
+import { verificationHref } from "../domain/verification-cases.mjs";
 import {
   init,
   state,
@@ -112,7 +113,7 @@ function renderList(rows, selector, emptyText) {
             (target.spoiler && !state.profile?.spoilers)
           )
             return button;
-          return `<div class="mission-audit-entry">${button}<a href="${esc(selectedMissionHref(target.objectiveId))}">Open mission page ↗</a></div>`;
+          return `<div class="mission-audit-entry">${button}<a href="${esc(selectedMissionHref(target.objectiveId))}">Open mission page ↗</a> <a href="${esc(verificationHref({ owner: "catalog", packId: state.pack.id, collection: "objectives", recordId: target.objectiveId }, "steps"))}">Verify instructions</a></div>`;
         })
         .join("")}</div>`
     : `<p>${esc(emptyText)}</p>`;

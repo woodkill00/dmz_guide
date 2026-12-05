@@ -1,4 +1,10 @@
 import { validatePageRecovery } from "../domain/page-recovery.mjs";
+import { mountKeyAccessEditor } from "./verification-key-access.mjs";
+import {
+  mountVerificationReturn,
+  recordVerificationCorrection,
+} from "./verification-return.mjs";
+mountVerificationReturn();
 import { createGuidedEditor } from "./guided-editor.mjs";
 import { ITEM_FIELDS } from "../domain/item-update-policy.mjs";
 import { installItemAudit } from "./item-audit.mjs";
@@ -894,6 +900,15 @@ function fields() {
   experience?.fieldHints();
 }
 function providerFields(panel) {
+  if (state.target.adapter === "key-access") {
+    void mountKeyAccessEditor(panel, {
+      record: state.record,
+      changed,
+      render: recordFields,
+      api,
+    });
+    return;
+  }
   const text = node(
     "p",
     "Source fields use their own strict schema. Stable identities and downloaded image registrations stay read-only. Private ownership, extraction counts and camo completion are separate.",
@@ -1492,6 +1507,12 @@ async function review() {
       `${result.semanticChange ? "Canonical facts changed; normal explicit profile version rebind may be needed." : "Layout / presentation change."} Verification: ${result.record.status || "source-specific"}. ${result.canonicalMetadataChange ? "Canonical catalog metadata/version changed; review profile binding." : ""} Content version: ${result.contentVersion}. ${result.review}`;
     $("#pe-affected").replaceChildren(
       ...result.affected.map((r) => node("li", `${r.name} · ${r.id}`)),
+      ...(result.requirementImpact || []).map((r) =>
+        node(
+          "li",
+          `${r.id}: total required ${r.before?.required ?? "unknown"} → ${r.after?.required ?? "unknown"}; missing ${r.before?.missing ?? "unknown"} → ${r.after?.missing ?? "unknown"} (empty reference stock, unfinished upgrades; your inventory is unchanged)`,
+        ),
+      ),
     );
     status("Reviewed · ready to save to repository");
     experience?.reviewed(result);
@@ -1542,6 +1563,7 @@ async function reconcile() {
           : `/preview?packKey=${encodeURIComponent(state.target.scope.packKey)}&id=${encodeURIComponent(state.target.recordId)}`;
       await persist();
       experience?.saved(result);
+      recordVerificationCorrection(result, state.target);
     } else if (result.state === "not-committed") {
       pendingOperation = null;
       blocked = false;

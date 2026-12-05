@@ -21,6 +21,7 @@ Historical milestones retain their exact evidence: [baseline guide](specs/008-co
 - **Building the project?** Follow the [developer quickstart](docs/developer-quickstart.md), then the [first-feature tutorial](docs/tutorials/first-feature.md).
 - **Editing repository JSON and media?** See the [Content Studio guide](docs/content-studio.md) and its explicit local-only scope.
 - **Reporting a wrong fact or contributing a guide?** Start with [contributing](CONTRIBUTING.md) and the [content guide](docs/content-contributing.md). Coding is not required to submit evidence.
+- **Verifying item, mission, map or weapon information?** Open `/quality/verify/` and follow the [guided verification workflow](docs/guided-verification.md). Evidence, repository facts and player progress are tracked separately.
 - **Understanding the direction?** Read the [roadmap](docs/roadmap.md), [decision summary](decision-summary.md), and [foundation specification](specs/001-guide-foundation/spec.md).
 - **Reviewing or editing missions?** Open the [mission directory and editing guide](docs/mission-directory.md) for Hajin/X01 page lists, individual records and audit links.
 - **Maintaining the repository?** Read the [maintainer runbook](docs/maintainer-runbook.md) and [Spec Kit lifecycle](docs/spec-kit-cycle.md).

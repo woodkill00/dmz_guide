@@ -1,4 +1,5 @@
 import { buildBatch } from "./build-batch.mjs";
+import { writeVerificationAssets } from "./verification-documents.mjs";
 import { servicePath } from "../src/domain/local-services.mjs";
 import { chapterOverrides } from "./page-adapters.mjs";
 import { missionChapterPages } from "../src/ui/mission-chapter-page.mjs";
@@ -352,6 +353,7 @@ async function generate(dist) {
     "trait-builder-page",
     "craftable-now-page",
     "reference-changes-page",
+    "verification-page",
   ]) {
     const file = join(root, `src/ui/${moduleName}.mjs`);
     try {
@@ -472,6 +474,7 @@ async function generate(dist) {
   const copyFilter = (path) =>
     !authorOnly.has(relative(root, path).replaceAll("\\", "/")) &&
     !path.endsWith(".d.mts");
+  await writeVerificationAssets({ root, dist, catalog, emit, mkdir });
   for (const folder of ["src", "schemas"]) {
     await copyInventory(
       join(root, folder),

@@ -1,5 +1,5 @@
 import { mountDMZHubStatus } from "./dmzhub-status.ts";
-import { mapMarkup, mapURL } from '../site-paths.ts';
+import { mapMarkup, mapURL } from "../site-paths.ts";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "./style.css";
@@ -82,7 +82,9 @@ const refreshAlignment = () => {
 };
 refreshAlignment();
 const app = document.querySelector<HTMLElement>("#app")!;
-app.innerHTML = mapMarkup(`<main class="x01-workbench"><header class="wb-head"><div><p class="x01-eyebrow">DMZ FIELD GUIDE · X01</p><h1>X01 planning workbench</h1><p>Compare sources · mark discoveries · plan schematic routes</p></div><nav aria-label="X01 views"><a href="/x01-dmzhub.html">DMZHub source map</a><a href="/x01.html">COD Central source map</a><a href="/">Hajin map</a></nav></header><div class="wb-grid"><aside id="workbench-controls" class="wb-panel" aria-label="X01 source and location controls"><h2>Explore</h2><div class="wb-row" role="group" aria-label="Floor"><label><input type="radio" name="wb-floor" value="1" checked>First floor</label><label><input type="radio" name="wb-floor" value="2">Second floor</label></div><div class="wb-row" role="group" aria-label="Visible sources"><label><input id="wb-show-hub" type="checkbox" checked>DMZHub</label><label><input id="wb-show-cod" type="checkbox" checked>COD Central</label><label><input id="wb-show-custom" type="checkbox" checked>Mine</label></div><div class="wb-row"><label><input id="wb-compare" type="checkbox">Side-by-side source maps</label></div><label>Find a place or marker<input id="wb-search" type="search" maxlength="100" placeholder="safe, printer, room"></label><p id="wb-count" class="wb-stats" role="status"></p><div id="wb-nearby" class="wb-nearby" hidden><strong>Markers here</strong><div id="wb-nearby-list" class="wb-list"></div><button id="wb-nearby-close" type="button">Close list</button></div><div id="wb-results" class="wb-list" aria-label="X01 locations"></div><details id="wb-review-panel"><summary>Source review</summary><p id="wb-alignment" class="wb-stats"></p><p>Matching names and positions are candidates only. Choose Same or Separate to record your review.</p><div id="wb-candidates"></div></details></aside><section class="wb-map-panel" aria-label="X01 workbench maps"><div class="wb-mapbar"><button id="wb-zoom-in" type="button" aria-label="Zoom in">+</button><button id="wb-zoom-out" type="button" aria-label="Zoom out">−</button><button id="wb-fit" type="button">Fit</button><button id="wb-add" type="button">Add my POI</button><span id="wb-map-status"></span></div><div id="wb-maps" class="wb-maps"><div id="wb-map" role="region" aria-label="X01 DMZHub floor with optional calibrated COD Central markers" tabindex="0"></div><div id="wb-cod-map" role="region" aria-label="COD Central X01 floor comparison" tabindex="0"></div></div><p class="wb-caption">COD Central overlay uses a measured display alignment. Dashed route legs are schematic; access and travel time are unverified. Right-click to add your own point.</p></section><aside class="wb-panel" aria-label="X01 planning tools"><h2>Selected location</h2><div id="wb-detail">Choose a map marker or result.</div><p id="wb-message" class="wb-status" role="status"></p><details id="wb-custom-panel"><summary>My POI</summary><form id="wb-point-form" class="wb-form"><input id="wb-point-id" type="hidden"><label>Name<input id="wb-point-name" maxlength="100" required></label><label>Type<input id="wb-point-kind" maxlength="50" value="Place"></label><div class="wb-inline"><label>Floor<select id="wb-point-floor"><option value="1">First</option><option value="2">Second</option></select></label><label>Photo (PNG/JPEG/WebP, ≤2 MiB)<input id="wb-point-photo" type="file" accept="image/png,image/jpeg,image/webp"></label></div><div class="wb-inline"><label>X (0–1)<input id="wb-point-x" type="number" min="0" max="1" step="0.000001" required></label><label>Y (0–1)<input id="wb-point-y" type="number" min="0" max="1" step="0.000001" required></label></div><label>Notes<textarea id="wb-point-notes" maxlength="2000"></textarea></label><div class="wb-row"><button type="submit">Save POI</button><button id="wb-point-delete" type="button">Delete POI</button><button id="wb-point-clear" type="button">New</button></div></form></details><details id="wb-route-panel"><summary>Waypoints and route</summary><p class="wb-stats">Select a marker, then Add waypoint. Move stops with buttons. Lines are straight schematic segments through possible floor connectors inferred from nearby markers.</p><div class="wb-row"><button id="wb-route-add" type="button">Add selected</button><button id="wb-route-clear" type="button">Clear route</button></div><div id="wb-route-list"></div><div id="wb-route-legs"></div></details><details id="wb-observe-panel"><summary>Gameplay observations</summary><form id="wb-observe-form" class="wb-form"><p id="wb-observe-target">Select a location first.</p><label>Date<input id="wb-observe-date" type="date" required></label><label>Game build<input id="wb-observe-build" maxlength="80" placeholder="e.g. Season 1 build"></label><label>Outcome<select id="wb-observe-outcome"><option value="confirmed">Confirmed in my match</option><option value="absent">Absent in my match</option><option value="uncertain">Uncertain</option></select></label><label>Notes<textarea id="wb-observe-notes" maxlength="2000"></textarea></label><button type="submit">Save observation</button></form><div id="wb-observations"></div></details><details id="wb-update-panel"><summary>Review source update</summary><p>Capture a source snapshot locally, then choose its JSON draft. Nothing is applied until you review the diff.</p><label>Source<select id="wb-update-source"><option value="hub">DMZHub</option><option value="cod">COD Central</option></select></label><label>Snapshot JSON<input id="wb-update-file" type="file" accept="application/json,.json"></label><button id="wb-update-review" type="button">Review file</button><div id="wb-update-preview"></div><button id="wb-update-apply" type="button" disabled>Apply reviewed update</button></details><details id="wb-backup-panel"><summary>Backup and restore</summary><button id="wb-export" type="button">Download private backup</button><label>Backup JSON<input id="wb-import-file" type="file" accept="application/json,.json"></label><button id="wb-import-review" type="button">Preview restore</button><div id="wb-import-preview"></div><button id="wb-import-apply" type="button" disabled>Replace private workspace</button></details></aside></div></main>`);
+app.innerHTML = mapMarkup(
+  `<main class="x01-workbench"><header class="wb-head"><div><p class="x01-eyebrow">DMZ FIELD GUIDE · X01</p><h1>X01 planning workbench</h1><p>Compare sources · mark discoveries · plan schematic routes</p></div><nav aria-label="X01 views"><a href="/x01-dmzhub.html">DMZHub source map</a><a href="/x01.html">COD Central source map</a><a href="/">Hajin map</a></nav></header><div class="wb-grid"><aside id="workbench-controls" class="wb-panel" aria-label="X01 source and location controls"><h2>Explore</h2><div class="wb-row" role="group" aria-label="Floor"><label><input type="radio" name="wb-floor" value="1" checked>First floor</label><label><input type="radio" name="wb-floor" value="2">Second floor</label></div><div class="wb-row" role="group" aria-label="Visible sources"><label><input id="wb-show-hub" type="checkbox" checked>DMZHub</label><label><input id="wb-show-cod" type="checkbox" checked>COD Central</label><label><input id="wb-show-custom" type="checkbox" checked>Mine</label></div><div class="wb-row"><label><input id="wb-compare" type="checkbox">Side-by-side source maps</label></div><label>Find a place or marker<input id="wb-search" type="search" maxlength="100" placeholder="safe, printer, room"></label><p id="wb-count" class="wb-stats" role="status"></p><div id="wb-nearby" class="wb-nearby" hidden><strong>Markers here</strong><div id="wb-nearby-list" class="wb-list"></div><button id="wb-nearby-close" type="button">Close list</button></div><div id="wb-results" class="wb-list" aria-label="X01 locations"></div><details id="wb-review-panel"><summary>Source review</summary><p id="wb-alignment" class="wb-stats"></p><p>Matching names and positions are candidates only. Choose Same or Separate to record your review.</p><div id="wb-candidates"></div></details></aside><section class="wb-map-panel" aria-label="X01 workbench maps"><div class="wb-mapbar"><button id="wb-zoom-in" type="button" aria-label="Zoom in">+</button><button id="wb-zoom-out" type="button" aria-label="Zoom out">−</button><button id="wb-fit" type="button">Fit</button><button id="wb-add" type="button">Add my POI</button><span id="wb-map-status"></span></div><div id="wb-maps" class="wb-maps"><div id="wb-map" role="region" aria-label="X01 DMZHub floor with optional calibrated COD Central markers" tabindex="0"></div><div id="wb-cod-map" role="region" aria-label="COD Central X01 floor comparison" tabindex="0"></div></div><p class="wb-caption">COD Central overlay uses a measured display alignment. Dashed route legs are schematic; access and travel time are unverified. Right-click to add your own point.</p></section><aside class="wb-panel" aria-label="X01 planning tools"><h2>Selected location</h2><div id="wb-detail">Choose a map marker or result.</div><p id="wb-message" class="wb-status" role="status"></p><details id="wb-custom-panel"><summary>My POI</summary><form id="wb-point-form" class="wb-form"><input id="wb-point-id" type="hidden"><label>Name<input id="wb-point-name" maxlength="100" required></label><label>Type<input id="wb-point-kind" maxlength="50" value="Place"></label><div class="wb-inline"><label>Floor<select id="wb-point-floor"><option value="1">First</option><option value="2">Second</option></select></label><label>Photo (PNG/JPEG/WebP, ≤2 MiB)<input id="wb-point-photo" type="file" accept="image/png,image/jpeg,image/webp"></label></div><div class="wb-inline"><label>X (0–1)<input id="wb-point-x" type="number" min="0" max="1" step="0.000001" required></label><label>Y (0–1)<input id="wb-point-y" type="number" min="0" max="1" step="0.000001" required></label></div><label>Notes<textarea id="wb-point-notes" maxlength="2000"></textarea></label><div class="wb-row"><button type="submit">Save POI</button><button id="wb-point-delete" type="button">Delete POI</button><button id="wb-point-clear" type="button">New</button></div></form></details><details id="wb-route-panel"><summary>Waypoints and route</summary><p class="wb-stats">Select a marker, then Add waypoint. Move stops with buttons. Lines are straight schematic segments through possible floor connectors inferred from nearby markers.</p><div class="wb-row"><button id="wb-route-add" type="button">Add selected</button><button id="wb-route-clear" type="button">Clear route</button></div><div id="wb-route-list"></div><div id="wb-route-legs"></div></details><details id="wb-observe-panel"><summary>Gameplay observations</summary><form id="wb-observe-form" class="wb-form"><p id="wb-observe-target">Select a location first.</p><label>Date<input id="wb-observe-date" type="date" required></label><label>Game build<input id="wb-observe-build" maxlength="80" placeholder="e.g. Season 1 build"></label><label>Outcome<select id="wb-observe-outcome"><option value="confirmed">Confirmed in my match</option><option value="absent">Absent in my match</option><option value="uncertain">Uncertain</option></select></label><label>Notes<textarea id="wb-observe-notes" maxlength="2000"></textarea></label><button type="submit">Save observation</button></form><div id="wb-observations"></div></details><details id="wb-update-panel"><summary>Review source update</summary><p>Capture a source snapshot locally, then choose its JSON draft. Nothing is applied until you review the diff.</p><label>Source<select id="wb-update-source"><option value="hub">DMZHub</option><option value="cod">COD Central</option></select></label><label>Snapshot JSON<input id="wb-update-file" type="file" accept="application/json,.json"></label><button id="wb-update-review" type="button">Review file</button><div id="wb-update-preview"></div><button id="wb-update-apply" type="button" disabled>Apply reviewed update</button></details><details id="wb-backup-panel"><summary>Backup and restore</summary><button id="wb-export" type="button">Download private backup</button><label>Backup JSON<input id="wb-import-file" type="file" accept="application/json,.json"></label><button id="wb-import-review" type="button">Preview restore</button><div id="wb-import-preview"></div><button id="wb-import-apply" type="button" disabled>Replace private workspace</button></details></aside></div></main>`,
+);
 const $ = <T extends Element = HTMLElement>(selector: string) =>
   document.querySelector<T>(selector)!;
 const message = (value: string, error = false) => {
@@ -385,7 +387,8 @@ function select(id: string) {
 }
 function setFloor(next: Floor) {
   floor = next;
-  if (selectedId && allStops().get(selectedId)?.floor !== floor) selectedId = "";
+  if (selectedId && allStops().get(selectedId)?.floor !== floor)
+    selectedId = "";
   refreshAlignment();
   showImages();
   render();
@@ -423,9 +426,9 @@ function renderResults() {
 }
 function renderAlignment() {
   const host = $("#wb-alignment");
-  const heldOut = crossValidateAlignment(hub,cod,floor);
+  const heldOut = crossValidateAlignment(hub, cod, floor);
   host.textContent = alignment.accepted
-    ? `${alignment.anchors.length} named anchors · training fit ${(alignment.rmse * 100).toFixed(2)}% of image. Omitted-landmark check: ${heldOut.accepted ? "passed" : "insufficient"} (${heldOut.evaluated}/${heldOut.landmarks})${heldOut.rmse===null ? "" : ` · prediction error ${(heldOut.rmse*100).toFixed(2)}%, largest ${(heldOut.maxError!*100).toFixed(2)}%`}. Cross-source alignment only; positions and routes are not gameplay-verified.`
+    ? `${alignment.anchors.length} named anchors · training fit ${(alignment.rmse * 100).toFixed(2)}% of image. Omitted-landmark check: ${heldOut.accepted ? "passed" : "insufficient"} (${heldOut.evaluated}/${heldOut.landmarks})${heldOut.rmse === null ? "" : ` · prediction error ${(heldOut.rmse * 100).toFixed(2)}%, largest ${(heldOut.maxError! * 100).toFixed(2)}%`}. Cross-source alignment only; positions and routes are not gameplay-verified.`
     : "Alignment quality is insufficient; COD Central overlay is unavailable.";
 }
 function render() {
@@ -539,6 +542,15 @@ function renderDetails() {
     ),
   );
   const own = state.points.find((row) => row.id === selectedId);
+  if (!own)
+    host.append(
+      mapVerificationAction(
+        selectedId.startsWith("dmzhub-") ? "dmzhub-x01" : "codcentral-x01",
+        selectedId,
+        "x01",
+        stop.floor,
+      ),
+    );
   if (own) {
     host.append(node("p", own.notes || "No notes."));
     const edit = node("button", "Edit my POI");
@@ -555,15 +567,58 @@ function renderDetails() {
     }
   } else {
     const codRow = cod.markers.find((row) => row.id === selectedId);
+    const correction = node("button", "Draft my corrected location");
+    correction.type = "button";
+    correction.onclick = () => {
+      const existing = state.points.find(
+        (p) =>
+          p.sourceOrigin?.recordId === selectedId &&
+          p.sourceOrigin.provider ===
+            (selectedId.startsWith("dmzhub-")
+              ? "dmzhub-x01"
+              : "codcentral-x01"),
+      );
+      if (existing) {
+        fillPoint(existing);
+        return;
+      }
+      fillPoint(undefined, { x: stop.x, y: stop.y });
+      correctionOrigin = {
+        provider: selectedId.startsWith("dmzhub-")
+          ? "dmzhub-x01"
+          : "codcentral-x01",
+        recordId: selectedId,
+      };
+      $<HTMLInputElement>("#wb-point-name").value = stop.name;
+      $<HTMLInputElement>("#wb-point-floor").value = String(stop.floor);
+      $<HTMLTextAreaElement>("#wb-point-notes").value =
+        "Owner correction draft for source marker " +
+        selectedId +
+        ". Source capture retained unchanged; verify floor, landmarks and access before saving.";
+    };
+    host.append(correction);
     if (codRow) host.append(node("p", codRow.description));
     const hubRow = hub.markers.find((row) => row.id === selectedId);
     if (hubRow) {
       host.append(node("p", hubCategory(hub, hubRow.categoryId).name));
-      const sourceLink=node("a","Open exact DMZHub marker");sourceLink.href=hubFeatureURL(hub,hubRow);sourceLink.target="_blank";sourceLink.rel="noopener noreferrer";host.append(sourceLink);for(const context of hubContextReferences(hub,hubRow)){const a=node("a",context.label);a.href=context.url;a.target="_blank";a.rel="noopener noreferrer";host.append(node("p",""),a);}
+      const sourceLink = node("a", "Open exact DMZHub marker");
+      sourceLink.href = hubFeatureURL(hub, hubRow);
+      sourceLink.target = "_blank";
+      sourceLink.rel = "noopener noreferrer";
+      host.append(sourceLink);
+      for (const context of hubContextReferences(hub, hubRow)) {
+        const a = node("a", context.label);
+        a.href = context.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        host.append(node("p", ""), a);
+      }
     }
   }
   const link = document.createElement("a");
-  link.href = mapURL(`/x01-workspace.html?floor=${stop.floor}&marker=${encodeURIComponent(stop.id)}`);
+  link.href = mapURL(
+    `/x01-workspace.html?floor=${stop.floor}&marker=${encodeURIComponent(stop.id)}`,
+  );
   link.textContent = "Link to this marker";
   host.append(link);
 }
@@ -672,7 +727,9 @@ function renderObservations() {
     host.append(box);
   }
 }
+let correctionOrigin: PrivatePoint["sourceOrigin"];
 function fillPoint(row?: PrivatePoint, coordinates?: { x: number; y: number }) {
+  correctionOrigin = row?.sourceOrigin;
   const value = <
     T extends HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement,
   >(
@@ -746,6 +803,7 @@ $<HTMLFormElement>("#wb-point-form").onsubmit = async (event) => {
         $<HTMLInputElement>("#wb-point-id").value ||
         `mine_${crypto.randomUUID().replaceAll("-", "")}`,
       previous = state.points.find((row) => row.id === id),
+      beforeVerificationState = state,
       row: PrivatePoint = {
         id,
         name: $<HTMLInputElement>("#wb-point-name").value.trim(),
@@ -755,6 +813,7 @@ $<HTMLFormElement>("#wb-point-form").onsubmit = async (event) => {
         y: Number($<HTMLInputElement>("#wb-point-y").value),
         notes: $<HTMLTextAreaElement>("#wb-point-notes").value,
         createdAt: previous?.createdAt || new Date().toISOString(),
+        ...(correctionOrigin ? { sourceOrigin: correctionOrigin } : {}),
       };
     const file = $<HTMLInputElement>("#wb-point-photo").files?.[0];
     if (file) await validatePhoto(file);
@@ -779,6 +838,21 @@ $<HTMLFormElement>("#wb-point-form").onsubmit = async (event) => {
         photos,
       })
     ) {
+      try {
+        await recordMapVerificationSave(
+          "x01",
+          beforeVerificationState,
+          state,
+          state.revision,
+          id,
+        );
+      } catch (error) {
+        message(
+          "Point saved, but verification receipt could not be retained: " +
+            String(error),
+          true,
+        );
+      }
       selectedId = id;
       $<HTMLInputElement>("#wb-point-photo").value = "";
       render();
@@ -871,9 +945,12 @@ function snapshotChanges(
 async function verifyCodFloorImages(snapshot: X01Snapshot) {
   for (const row of snapshot.floors) {
     if (cod.floors[row.id - 1].sha256 === row.sha256) continue;
-    const response = await fetch(mapURL(`/maps/x01/codcentral/floor-${row.id}.webp`), {
-      cache: "no-store",
-    });
+    const response = await fetch(
+      mapURL(`/maps/x01/codcentral/floor-${row.id}.webp`),
+      {
+        cache: "no-store",
+      },
+    );
     const bytes = await boundedBytes(response, 8_000_000);
     if (
       String.fromCharCode(...bytes.slice(0, 4)) !== "RIFF" ||
@@ -1092,12 +1169,18 @@ $("#wb-import-apply").addEventListener("click", async () => {
 readPrivateState()
   .then((saved) => {
     try {
-      assertUsableSources(saved.hubOverride || validateHubSnapshot(hubRaw), saved.codOverride || validateSnapshot(codRaw));
+      assertUsableSources(
+        saved.hubOverride || validateHubSnapshot(hubRaw),
+        saved.codOverride || validateSnapshot(codRaw),
+      );
     } catch (error) {
       state = saved;
       showImages();
       render();
-      message(`Saved X01 source alignment is invalid: ${String(error)}. Restore a valid backup to recover.`, true);
+      message(
+        `Saved X01 source alignment is invalid: ${String(error)}. Restore a valid backup to recover.`,
+        true,
+      );
       return;
     }
     state = saved;
@@ -1118,4 +1201,12 @@ loadSharedHajinIcons().then((icons) => {
   render();
 });
 
-const hubStatusParent=document.querySelector(".wb-head");if(hubStatusParent)mountDMZHubStatus(hubStatusParent);
+const hubStatusParent = document.querySelector(".wb-head");
+if (hubStatusParent) mountDMZHubStatus(hubStatusParent);
+import {
+  mapVerificationAction,
+  recordMapVerificationSave,
+  mapVerificationReturnLink,
+} from "../workspace/verification.ts";
+if (new URLSearchParams(location.search).get("verification-edit") === "1")
+  document.querySelector("main")?.prepend(mapVerificationReturnLink());

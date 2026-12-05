@@ -179,6 +179,7 @@ export const sidebarConfig = {
         "data-review",
         "reference-changes",
         "quality",
+        "verification",
         "tool-health",
         "tool-updates",
         "tool-sources",

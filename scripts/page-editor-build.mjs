@@ -1,4 +1,5 @@
 import { servicePath } from "../src/domain/local-services.mjs";
+import { verificationHref } from "../src/domain/verification-cases.mjs";
 import { assertSafePath, readCatalogFile } from "./catalog.mjs";
 import {
   SOURCE_ADAPTERS,
@@ -26,6 +27,7 @@ export async function attachSpecialEditors({
   catalog,
 }) {
   for (const [adapter, config] of Object.entries(SOURCE_ADAPTERS)) {
+    if (config.sourceOnly) continue;
     const chapter = adapter === "mission-chapter";
     if (
       !chapter &&
@@ -79,7 +81,18 @@ export async function attachSpecialEditors({
       const compose = saved
         ? `<aside class="notice">This source includes local edits. Original source references do not independently verify those edits.</aside>${renderPageComposition(saved.document, { projections: specialProjections(saved.record), imageURL: (id) => bundledAssetURL(saved.entry.pack, id, bundled.manifest), referenceURL: (t) => referenceRoutes[stableJSON(t)] || null, anchorPrefix: unifiedWeapon && adapter !== "weapon-intel" ? `${adapter}-` : "" })}`
         : "";
-      const action = `${correctionTable}<p class="record-author-actions"><a class="button" href="${e(servicePath("author", specialEditorURL(target)))}" data-compose-source="${adapter}">Edit ${adapter === "weapon-acquisition" ? e(record.name) + " reference" : "page"}</a><small>Local repository editor · private player progress stays separate. Start with <code>npm run author</code> if the editor is offline.</small></p>${chapter ? "" : compose}`;
+      const verify = [
+        "weapon-intel",
+        "weapon-acquisition",
+        "key-reference",
+      ].includes(adapter)
+        ? verificationHref({
+            owner: adapter === "key-reference" ? "key-access" : "weapon-intel",
+            collection: adapter === "key-reference" ? "keys" : "weapons",
+            recordId: record.id,
+          })
+        : null;
+      const action = `${correctionTable}<p class="record-author-actions">${verify ? `<a class="button" href="${e(verify)}">Verify information</a>` : ""}<a class="button" href="${e(servicePath("author", specialEditorURL(target)))}" data-compose-source="${adapter}">Edit ${adapter === "weapon-acquisition" ? e(record.name) + " reference" : "page"}</a><small>Local repository editor · private player progress stays separate. Start with <code>npm run author</code> if the editor is offline.</small></p>${chapter ? "" : compose}`;
       if (chapter && saved)
         page.body = page.body.replace(
           /<div data-chapter-report>[\s\S]*?<\/div>/,

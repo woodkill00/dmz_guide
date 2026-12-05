@@ -426,6 +426,7 @@ jobs:
       - run: node tests/browser/capture-settlement.mjs
       - run: node tests/browser/page-editor-experience.mjs
       - run: node tests/browser/page-editor-experience-adverse.mjs
+      - run: npm run test:verification
       - run: npm run build
       - run: node tests/browser/optional-artwork.mjs
       - run: node tests/browser/health-failures.mjs
@@ -443,6 +444,7 @@ jobs:
             test-results/page-editor-*.png
             test-results/114-audit-*.png
             test-results/card-reflow/
+            test-results/verification/
           retention-days: 14
           if-no-files-found: warn
 

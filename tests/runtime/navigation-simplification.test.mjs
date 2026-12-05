@@ -55,9 +55,10 @@ test("122 simplified global menus retain core destinations with bounded static l
   assert(ids("manage").includes("map-workspace"));
   assert.equal(
     model.sections.flatMap((s) => s.groups.flatMap((g) => g.items)).length,
-    40,
+    41,
   );
-  assert.equal(model.covered.size, 101);
+  assert.equal(model.covered.size, 102);
+  assert(ids("manage").includes("verification"));
   for (const legacy of [
     "maps.workspace",
     "maps.map-tools",
@@ -77,7 +78,8 @@ test("122 simplified global menus retain core destinations with bounded static l
 test("122 canonical directory retains every map target and historical alias search terms", () => {
   const body = featurePages().find((p) => p.page === "features").body;
   const cards = [...body.matchAll(/data-feature-card/g)];
-  assert.equal(cards.length, 94);
+  assert.equal(cards.length, 95);
+  assert(body.includes('data-feature-id="verification"'));
   for (const [id] of [...destinations.tools, ...destinations.planner]) {
     const f = features.find(
       (f) => f.id === (id === "boss-checklist" ? id : "tool-" + id),

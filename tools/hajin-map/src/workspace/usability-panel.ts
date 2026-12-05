@@ -1,3 +1,4 @@
+import { mapVerificationAction } from "./verification.ts";
 import { mapURL } from '../site-paths.ts';
 import {markerPopup} from '../map/marker-popup.ts';
 import {createSearchPanel} from './search-panel.ts';
@@ -109,6 +110,7 @@ export function createUsabilityUI(h: UsabilityHost) {
   }
   function popup(r: ExplorerRecord) {
     const {root,details,actions}=markerPopup(r.title);
+    if(r.kind==="source")actions.append(mapVerificationAction(r.sourceId,r.id,"hajin",r.floor));
     details.append(note(`${r.sourceName} · ${r.category}`),note(position(r)),note(r.status),note(r.notes || "No notes supplied."));
     if(h.editRecord){const edit=button("Edit",()=>{if(allowed())h.editRecord!(r);},"edit-selected-marker");edit.disabled=r.x===null||r.y===null;root.insertBefore(edit,details);}
     actions.append(button(r.kind === "custom" ? "Details / edit point" : "Details / flag discrepancy",()=>showRecord(r)));

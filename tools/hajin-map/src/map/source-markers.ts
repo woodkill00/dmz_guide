@@ -1,3 +1,4 @@
+import { mapVerificationAction } from "../workspace/verification.ts";
 import { mapURL, mapMarkup } from '../site-paths.ts';
 import {markerPopup,markerPopupOptions} from './marker-popup.ts';
 import L from 'leaflet';
@@ -233,6 +234,7 @@ export function createSourceMarkers(source: MarkerSource, map: L.Map, container:
         element?.setAttribute('aria-label', `${record.name}, ${category.name}, ${source.name}`);
       });
       const {root:popup,details,actions}=markerPopup(record.name);
+      actions.append(mapVerificationAction(source.id,record.id,"hajin",record.floor??null));
       const detail = document.createElement('p'); detail.textContent = `${category.name} · ${source.name}`;
       const location = document.createElement('p'); location.textContent = `Image position: ${Math.round(x)}, ${Math.round(y)}`;
       const link = document.createElement('a'); link.href = mapURL(source.recordLink(record.id)); link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = `View on ${source.website} ↗`;
