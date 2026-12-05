@@ -4,6 +4,12 @@ import { parseSpecialTarget, registerSpecialTarget } from "./page-adapters.mjs";
 import { renderPageEditor } from "../src/ui/page-editor-page.mjs";
 import { renderItemMaintenance } from "../src/ui/item-maintenance.mjs";
 import { createPageEditorStore } from "./page-editor-store.mjs";
+import {
+  createVerificationDocuments,
+  verificationIndex,
+  projectVerificationSubjects,
+} from "./verification-documents.mjs";
+import { renderVerificationAuthor } from "../src/ui/verification-page.mjs";
 import { createPageEditorTools } from "./page-editor-tools.mjs";
 import { resolvePresentation } from "../src/ui/presentation-config.mjs";
 import {
@@ -31,6 +37,22 @@ import { renderStudioPage } from "../src/ui/studio-page.mjs";
 
 const sourceRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const staticFiles = new Set([
+  "src/client/verification.mjs",
+  "src/client/verification-key-access.mjs",
+  "src/client/verification-return.mjs",
+  "src/client/verification-map-owner.mjs",
+  "src/ui/verification.css",
+  "src/domain/verification-protocols.mjs",
+  "src/domain/verification-cases.mjs",
+  "src/domain/verification-decisions.mjs",
+  "src/domain/verification-impact.mjs",
+  "src/domain/verification-adapters.mjs",
+  "src/storage/verification-store.mjs",
+  "src/storage/quality-review-store.mjs",
+  "src/storage/summary-read.mjs",
+  "src/domain/site-quality.mjs",
+  "src/domain/quality-recovery.mjs",
+  "src/domain/progression.mjs",
   ...workspaceAssets,
   "src/ui/key-directory-flow.css",
   "src/domain/key-item-links.mjs",
@@ -195,6 +217,11 @@ export async function createAuthorServer({
   root = resolve(root);
   const store = await createAuthorStore({ root });
   const pageStore = createPageEditorStore({ root, store });
+  const verificationDocuments = createVerificationDocuments({
+    root,
+    store,
+    pageStore,
+  });
   const editorTools = createPageEditorTools({
     root,
     pageStore,
@@ -278,6 +305,34 @@ export async function createAuthorServer({
         const head = req.method === "HEAD";
         if (["GET", "HEAD"].includes(req.method)) {
           if (url.pathname === "/") {
+            if (url.searchParams.has("verification")) {
+              if (
+                [...url.searchParams.keys()].some(
+                  (k) =>
+                    ![
+                      "verification",
+                      "subject",
+                      "field",
+                      "ref",
+                      "pack",
+                      "record",
+                    ].includes(k),
+                ) ||
+                url.searchParams.get("verification") !== "1"
+              )
+                throw new AuthorError(
+                  "INVALID_TARGET",
+                  "Invalid verification desk link",
+                  400,
+                );
+              return respond(
+                res,
+                200,
+                renderVerificationAuthor(),
+                "text/html; charset=utf-8",
+                head,
+              );
+            }
             if (editorNavigation && (!url.search || url.hash))
               throw new AuthorError(
                 "INVALID_TARGET",
@@ -473,6 +528,60 @@ export async function createAuthorServer({
               expiresAt,
               limits: AUTHOR_LIMITS,
             });
+          if (url.pathname.startsWith("/api/verification/")) {
+            if (
+              !tokenMatches(req.headers["x-author-token"], token) ||
+              Date.now() >= expiresAt
+            )
+              throw new AuthorError(
+                "FORBIDDEN",
+                "Current local author session required",
+                403,
+              );
+            if (url.pathname === "/api/verification/index" && !url.search) {
+              const data = await verificationIndex({
+                root,
+                catalog: await store.read(),
+                localMaps: true,
+              });
+              const { records, ...index } = data;
+              return respond(res, 200, index);
+            }
+            if (
+              url.pathname === "/api/verification/subject" &&
+              [...url.searchParams.keys()].join() === "key"
+            ) {
+              const projection = await projectVerificationSubjects({
+                root,
+                catalog: await store.read(),
+                localMaps: true,
+              });
+              const subject = projection.subjects.find(
+                (s) => s.key === url.searchParams.get("key"),
+              );
+              if (!subject)
+                throw new AuthorError(
+                  "NOT_FOUND",
+                  "Verification subject unavailable",
+                  404,
+                );
+              return respond(res, 200, subject);
+            }
+            if (
+              url.pathname === "/api/verification/document" &&
+              [...url.searchParams.keys()].join() === "key"
+            )
+              return respond(
+                res,
+                200,
+                await verificationDocuments.read(url.searchParams.get("key")),
+              );
+            throw new AuthorError(
+              "NOT_FOUND",
+              "Unknown verification route",
+              404,
+            );
+          }
           if (url.pathname === "/api/catalog" && !url.search)
             return respond(res, 200, await store.read());
           if (url.pathname === "/api/item-audit" && !url.search) {
@@ -515,6 +624,8 @@ export async function createAuthorServer({
           req.method !== "POST" ||
           !(
             url.pathname === "/api/save" ||
+            url.pathname === "/api/verification/save" ||
+            url.pathname === "/api/verification/impact" ||
             /^\/api\/page-edits\/(?:preview|commit|tools|operations\/[a-f0-9]{32}\/cancel)$/.test(
               url.pathname,
             )
@@ -550,6 +661,18 @@ export async function createAuthorServer({
           );
         activeWrites++;
         try {
+          if (url.pathname === "/api/verification/impact")
+            return respond(
+              res,
+              200,
+              await verificationDocuments.impact(await readJSON(req)),
+            );
+          if (url.pathname === "/api/verification/save")
+            return respond(
+              res,
+              200,
+              await verificationDocuments.save(await readJSON(req)),
+            );
           if (url.pathname === "/api/page-edits/tools")
             return respond(
               res,

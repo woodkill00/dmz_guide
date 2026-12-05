@@ -26,6 +26,21 @@ export async function validatePageRecovery(value) {
     "Unsupported recovery draft version",
   );
   validatePageTarget(value.target);
+  const recoveryRecordId =
+    value.target.adapter === "key-access" &&
+    typeof value.record?.id === "string"
+      ? "use-" +
+        [
+          ...new Uint8Array(
+            await crypto.subtle.digest(
+              "SHA-256",
+              new TextEncoder().encode(value.record.id),
+            ),
+          ),
+        ]
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("")
+      : value.record?.id;
   assert(
     [value.checkoutId, value.baseRevision, value.fingerprint].every(
       (v) => typeof v === "string" && /^[a-f0-9]{64}$/.test(v),
@@ -35,7 +50,7 @@ export async function validatePageRecovery(value) {
   assert(
     Number.isSafeInteger(value.baseDocumentRevision) &&
       value.baseDocumentRevision >= 0 &&
-      value.record?.id === value.target.recordId &&
+      recoveryRecordId === value.target.recordId &&
       typeof value.contentVersion === "string" &&
       value.contentVersion.length <= 100,
     "Invalid recovery record",

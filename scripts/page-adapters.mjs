@@ -28,6 +28,22 @@ const escape = (v) =>
       ],
   );
 export const SOURCE_ADAPTERS = {
+  "weapon-attachments": {
+    catalogId: "weapon-attachments",
+    path: "content/weapon-intel.json",
+    collection: "attachments",
+    route: () => "/armory/workbench/#attachments",
+    validate: validateWeaponIntel,
+    sourceOnly: true,
+  },
+  "key-access": {
+    catalogId: "key-access",
+    path: "src/ui/key-access.json",
+    collection: "uses",
+    route: () => "/keys/",
+    targetID: (id) => "use-" + createHash("sha256").update(id).digest("hex"),
+    sourceOnly: true,
+  },
   "field-reference": {
     catalogId: "field-reference",
     path: "content/references/field-reference.json",
@@ -146,7 +162,8 @@ export async function registerSpecialTarget(
         : await json(root, config.path, 8388608, overlay),
     path = config.path,
     index = source.data[config.collection].findIndex(
-      (r) => r.id === target.recordId,
+      (r) =>
+        (config.targetID ? config.targetID(r.id) : r.id) === target.recordId,
     ),
     validate = config.validate;
   if (target.adapter === "weapon-camos") {
@@ -168,6 +185,14 @@ export async function registerSpecialTarget(
       index = source.data.keys.findIndex((r) => r.id === target.recordId);
       validate = (v) => validateSupplemental(v, base.keys);
     } else validate = (v) => validateKeyGuide(v, images);
+  }
+  if (target.adapter === "key-access") {
+    const base = (await json(root, "src/ui/keys.json", 1048576, overlay)).data;
+    const supplemental = (
+      await json(root, "src/ui/key-supplemental.json", 1048576, overlay)
+    ).data;
+    validate = (value) =>
+      validateKeyAccess(value, [...base.keys, ...supplemental.keys]);
   }
   if (target.adapter === "mission-chapter") {
     validateChapterOverrides(source.data);
@@ -306,3 +331,4 @@ export async function validateJoinedSources(root, overlay = new Map()) {
       );
   }
 }
+import { createHash } from "node:crypto";

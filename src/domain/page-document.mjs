@@ -9,6 +9,8 @@ export const PAGE_LIMITS = Object.freeze({
   anchors: 256,
 });
 export const PAGE_ADAPTERS = [
+  "key-access",
+  "weapon-attachments",
   "field-reference",
   "catalog",
   "weapon-intel",

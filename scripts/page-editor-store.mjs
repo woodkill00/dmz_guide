@@ -1,4 +1,5 @@
 import { mergeSourceEdits } from "../src/domain/page-source-edits.mjs";
+import { verificationCatalogImpact } from "../src/domain/verification-impact.mjs";
 import {
   captureEditorRevision,
   prepareRevisionPlan,
@@ -74,7 +75,8 @@ function validateReceipt(r, id) {
     r,
     r.state === "committed"
       ? fields +
-          " transactionId documentRevision documentHash canonicalFingerprint repositoryRevision assetHashes"
+          " transactionId documentRevision documentHash canonicalFingerprint repositoryRevision assetHashes" +
+          (r.canonicalChangedFields ? " canonicalChangedFields" : "")
       : fields,
   );
   validatePageTarget(r.target);
@@ -87,6 +89,15 @@ function validateReceipt(r, id) {
     "Invalid operation base",
   );
   if (r.state === "committed") {
+    if (r.canonicalChangedFields)
+      assert(
+        Array.isArray(r.canonicalChangedFields) &&
+          r.canonicalChangedFields.length <= 200 &&
+          r.canonicalChangedFields.every(
+            (k) => typeof k === "string" && k.length <= 100,
+          ),
+        "Invalid canonical field receipt",
+      );
     assert(
       /^[a-f0-9]{32}$/.test(r.transactionId) &&
         [r.documentHash, r.canonicalFingerprint, r.repositoryRevision].every(
@@ -381,6 +392,13 @@ export function createPageEditorStore({ root, store }) {
         afterSnapshot,
       );
       const digestValue = digest(catalogJSON({ input, document, manifest }));
+      const canonicalChangedFields = [
+        ...new Set([...Object.keys(resolved.record), ...Object.keys(record)]),
+      ].filter(
+        (k) =>
+          stableJSON(resolved.record[k] ?? null) !==
+          stableJSON(record[k] ?? null),
+      );
       if (candidates.size >= 8)
         candidates.delete(candidates.keys().next().value);
       candidates.set(digestValue, {
@@ -395,6 +413,7 @@ export function createPageEditorStore({ root, store }) {
         expectedPages: pages.revision,
         revisionPlan,
         created: Date.now(),
+        canonicalChangedFields,
       });
       const refs = catalog.entries.flatMap((e) =>
         [...e.pack.recipes, ...e.pack.objectives]
@@ -435,6 +454,9 @@ export function createPageEditorStore({ root, store }) {
         semanticChange: factual(resolved.record) !== factual(record),
         canonicalMetadataChange: changed,
         affected: refs,
+        requirementImpact: sourceChange
+          ? []
+          : verificationCatalogImpact(resolved.entry.pack, pack),
         review:
           "Repository files will change only after Save. Player quantities and completion are unchanged. Rebuild the reader after saving.",
       };
@@ -589,6 +611,7 @@ export function createPageEditorStore({ root, store }) {
               documentRevision: candidate.document.revision,
               documentHash: digest(candidate.data),
               canonicalFingerprint: candidate.document.baseFingerprint,
+              canonicalChangedFields: candidate.canonicalChangedFields,
               repositoryRevision: resultingRevision,
               assetHashes: candidate.pack.assets.map(({ id, sha256 }) => ({
                 id,

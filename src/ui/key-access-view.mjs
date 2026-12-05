@@ -46,6 +46,35 @@ export function renderKeyMapCoverage() {
   return `<details id="key-map-coverage" class="panel"><summary>Map coverage · ${missing.length} keys without a matching captured marker</summary><p>${allKeys.length} canonical keys · ${matched} named key-room markers compared. No marker is not evidence that a key does not exist. Grid-only links identify an area, not a verified door.</p><ul>${missing.map((r) => `<li>${keyLink(byKey(r.keyId), true)} · ${r.mapId === "x01" ? "X01" : "Hajin"} · source-only / not matched in current captures</li>`).join("")}</ul><p>Encoder choices Engineering Access, Audit Officer Access, Executive Access and Maintenance Access are aliases of their output room cards. Generic “Police Station Key” remains an unresolved source label, not a second invented item.</p><ul>${keyMapRoster.sources.map((s) => `<li>${external(s.url, s.mapId === "x01" ? "DMZHub X01" : "COD Central Hajin")} · capture ${e(s.capturedAt.slice(0, 10))} · ${s.markers.length} named markers</li>`).join("")}</ul><p>Other Hajin providers in our current snapshots have no dedicated named-key category. Coverage describes these captures, not every possible in-game key.</p></details>`;
 }
 export function renderAccessCell(use, model = keyAccess) {
+  if (use.alternativeUses?.length) {
+    const plain = { ...use };
+    delete plain.alternativeUses;
+    const mandatory = use.requiredUses.length
+      ? renderAccessCell(plain, model)
+      : "";
+    return (
+      mandatory +
+      '<span class="key-access-state">Choose one entrance route · ' +
+      (use.status === "player-reported"
+        ? "player-reported"
+        : "source-reported") +
+      "</span><ul>" +
+      use.alternativeUses
+        .map(
+          (route) =>
+            "<li>" +
+            route
+              .map((id) => {
+                const target = model.uses.find((u) => u.id === id);
+                return keyLink(byKey(target.keyId), true);
+              })
+              .join(" + ") +
+            "</li>",
+        )
+        .join("") +
+      "</ul>"
+    );
+  }
   if (use.requiredUses.length)
     return `<span class="key-access-state">Bring first · ${use.status === "player-reported" ? "player-reported" : "source-reported"}</span>${requiredKeyChain(
       use,

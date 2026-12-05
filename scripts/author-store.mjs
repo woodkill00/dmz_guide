@@ -34,7 +34,8 @@ const groups =
 const categories =
   "items|weapons|recipes|objectives|guides|maps|locations|other";
 const paths = [
-  /^(?:content\/(?:weapon-intel|weapon-acquisition|mission-chapter-overrides)\.json|content\/references\/field-reference\.json|src\/ui\/(?:weapon-camos|keys|key-supplemental)\.json)$/,
+  /^content\/verification\/[a-f0-9]{64}\.json$/,
+  /^(?:content\/(?:weapon-intel|weapon-acquisition|mission-chapter-overrides)\.json|content\/references\/field-reference\.json|src\/ui\/(?:weapon-camos|keys|key-supplemental|key-access)\.json)$/,
   /^content\/page-documents\/manifest\.json$/,
   /^content\/page-documents\/[a-f0-9]{2}\/[a-f0-9]{64}\.json$/,
   /^\.author-state\/page-operations\/(?:[a-f0-9]{32}|active)\.json$/,
@@ -409,7 +410,11 @@ async function applyPlanLocked({
   markerPath = "content/catalog/manifest.json",
   failpoint,
   transactionId: suppliedTransactionId,
+  preflight,
 }) {
+  // Internal owner adapters may revalidate their subject under this same
+  // writer lock before any recovery bytes or canonical files are changed.
+  if (preflight) await preflight();
   check(
     !(await bytesAt(root, JOURNAL)),
     "An interrupted save requires author:recover before writing",

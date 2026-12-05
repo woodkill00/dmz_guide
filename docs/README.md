@@ -33,6 +33,7 @@
 - [Compact interface and navigation](compact-interface.md)
 
 ## Get started
+
 - [Collection workbench](collection-workbench.md): shopping priorities, why-needed chains, recipe choices, safe local crafting, progress/data review and calibrated collection routes.
 - [Local map workspace](local-map-workspace.md): opt-in Hajin viewer, interactive key/source layers, local-only asset boundaries and synthetic validation.
 - [Reader and author quickstart](quickstart.md): read the guide, distinguish private editing from repository authoring, and diagnose startup.
@@ -42,6 +43,7 @@
 - [Spec Kit lifecycle](spec-kit-cycle.md): command order, gates and optional capabilities.
 
 ## Contribute and maintain
+
 - [Content contribution](content-contributing.md): evidence and proposed JSON records.
 - [Patch and coverage review](content-maintenance.md): stale facts, conflicts and coverage.
 - [Maintainer runbook](maintainer-runbook.md): roles, upgrades, verification and rollback.
@@ -53,6 +55,7 @@
 - [Roundtable delivery ledger](roundtable-delivery.md): accepted workpackages, exact test and merge receipts, conditional decisions and documented limits.
 
 ## Product planning, not implementation claims
+
 - [UI/UX implementation-ready feature plan](../specs/071-ui-ux-implementation/plan.md): final stress roundtable,70future tasks, feature/state contracts and completed analysis/fix/reanalysis gates; production implementation remains future work.
 - [Fluid UI/UX redesign proposal](ui-ux-redesign.md): current audit, researched design direction, multi-agent roundtable, interactive synthetic concept and phased implementation gates.
 - [Roadmap](roadmap.md), [decision summary](../decision-summary.md), [overview](../EXECUTIVE-OVERVIEW.md).
@@ -77,3 +80,7 @@ The [visual site map](site-map.md) inventories all built pages, companion destin
 - [Weapon camo reference](weapon-camos.md): per-gun requirements, unlock order, local swatches and source maintenance.
 
 - [Collapsible navigation and controls](sidebar-navigation.md)
+
+## Guided verification
+
+Use the [verification desk instructions](guided-verification.md) and [five-case owner walkthrough](../user-tasks/guided-verification-walkthrough.md) to review item, recipe, Order, upgrade, map/access and weapon information with evidence.

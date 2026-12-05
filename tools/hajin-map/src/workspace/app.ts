@@ -1,3 +1,4 @@
+import { recordMapVerificationSave,mapVerificationReturnLink } from "./verification.ts";
 import { mapURL, mapMarkup } from '../site-paths.ts';
 import {projectMarkerDisplay} from '../map/display-projection.ts';
 import {individualMarkers} from '../map/display-mode.ts';
@@ -501,7 +502,21 @@ export function mountWorkspace(
         issues.clear('map-workspace','write-pending');issues.clear('map-workspace','write');
         backgroundRequest++;
         validateWorkspace(saved.data);
+        const beforeVerificationState = state;
         state = saved.data;
+        try {
+          await recordMapVerificationSave(
+            "hajin",
+            beforeVerificationState,
+            state,
+            saved.revision,
+          );
+        } catch (cause) {
+          notice(
+            "Map saved, but verification receipt could not be retained: " +
+              String(cause),
+          );
+        }
 
         if (
           label.startsWith("Backup restored") ||
@@ -2719,6 +2734,32 @@ export function mountWorkspace(
       applyLegacyFilters();
       refresh();
       void plannerUI?.loadLocalGraph();plannerUI?.initialShare();
+      const verificationQuery = new URLSearchParams(location.search),
+        verificationSource = verificationQuery.get("verification-source"),
+        verificationMarker = verificationQuery.get("marker");
+      if (verificationQuery.get("verification-edit") === "1")
+        openButton.parentElement?.append(mapVerificationReturnLink());
+      if (
+        verificationSource &&
+        verificationMarker &&
+        verificationSource.length <= 40 &&
+        verificationMarker.length <= 200
+      ) {
+        const target = getExplorerRecords().find(
+          (r) =>
+            r.kind === "source" &&
+            r.sourceId === verificationSource &&
+            r.id === verificationMarker,
+        );
+        if (target) {
+          if (verificationQuery.get("verification-edit") === "1")
+            openRecordEditing(target);
+          else usabilityUI.jump(target);
+        } else
+          notice(
+            "The requested verification marker is not in the loaded captures. Check its source in Find locations; no other marker was substituted.",
+          );
+      }
     } catch (e) {
       openButton.disabled = false;
       if(paneHost){document.documentElement.dataset.uiMounted='071-v1';document.documentElement.dataset.uiAdapter='map-pane';}
