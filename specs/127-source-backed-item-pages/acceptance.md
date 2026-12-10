@@ -13,6 +13,10 @@ Local validation complete on December 10. Hosted CI and merge are the remaining 
 
 ## Final local results
 
+### Hosted fixture convergence
+
+Initial PR56 checks on 71c8bc2 exposed two remaining browser expectations of 35 weapons and the static item's superseded guidance URL. The application correctly rendered 37 and the direct exact-record author handoff. Tests now assert the current roster and full pack/record/intent destination. Item Images retains keyboard guidance coverage; non-item Edit and no-automatic-local-request checks remain. Independent review accepted these changes. The repaired Home overview passes Chromium/Firefox/WebKit; broader engine/Studio checks and hosted results remain actual PR gates.
+
 - `npm test`: all 1,405 tests passed; no skipped/cancelled tests.
 - Full Python discovery: 87/88 passed initially; the independent release comparison failed while source files were being edited between its two copies. With build inputs frozen, `py -3 -m unittest discover -s tests -p test_release_reproducibility.py -v` passed: independent payload/manifest hashes and full ZIP bytes match, and changing a source changes the archive. No assertion or production safeguard weakened. Hosted discovery will validate immutable checkout inputs together.
 - `node tests/browser/unified-weapons-run.mjs`: Chromium, Firefox and WebKit passed shared manuals/camos/blueprints/attachments, recovery/quota/stale writes, legacy routes and 128 layouts per engine.

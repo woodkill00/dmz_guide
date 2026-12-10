@@ -86,7 +86,7 @@ export async function runCodmunityTests({ browser, base }) {
     new URL("../../content/weapon-intel.json", import.meta.url),
   );
   const weaponCount = JSON.parse(original).weapons.length;
-  assert.equal(weaponCount, 35);
+  assert.equal(weaponCount, 37);
   await writeFile(join(root, "content/weapon-intel.json"), original);
   let checks = 0;
   const app = await createWeaponManager({

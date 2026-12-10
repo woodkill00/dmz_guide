@@ -1,5 +1,7 @@
 # Tasks
 
+- [ ] T023 FR002/004/008 hosted convergence: Reconcile the remaining overview/CODMunity browser counts with the reviewed 37-weapon roster. Static item edit targets now use direct author handoff; assert that exact target and retain keyboard guidance navigation via Images, without removing no-automatic-request or editor-save coverage. Rerun affected browser journeys, independently review and require green hosted CI before merge.
+
 - [x] T022 FR004/009 merge convergence: Replace obsolete sidebar-only map audit readiness with the existing visible tool-owner contract; reproduce false positives/negatives in an isolated browser. Start optional local services, rerun all registered companion destinations and runtime/Python/browser checks, and review public commit contents. Local results and the initial/repaired reproducibility comparison are in acceptance.md. Publishing/merge remains gated by the actual hosted checks and PR delivery receipt.
 
 - [x] T017 FR009: Check all six configured Hajin providers, both X01 floors, item/upgrade feeds and weapon comparators; retain dated local receipts and compare changed source records.

@@ -28,7 +28,7 @@ try {
         )
         .waitFor();
       const root = page.locator('[data-dash-content="weapons"]');
-      assert.equal(await root.locator("[data-weapon-card]").count(), 35);
+      assert.equal(await root.locator("[data-weapon-card]").count(), 37);
       assert.ok(
         (await root.locator("[data-weapon-card]:visible").count()) <= 8,
         "Home defaults to a bounded weapon preview",
