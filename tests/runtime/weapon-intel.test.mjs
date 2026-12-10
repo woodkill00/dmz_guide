@@ -24,9 +24,9 @@ test("112 Season 1 weapon identities expose unknown official fields rather than 
   );
 });
 test("048 FR001/002 actual roster and compatibility/effect coverage", () => {
-  assert.equal(db.weapons.length, 35);
+  assert.equal(db.weapons.length, 37);
   assert.equal(db.attachments.filter((a) => a.kind === "standard").length, 615);
-  assert.equal(db.attachments.filter((a) => a.kind === "apex").length, 28);
+  assert.equal(db.attachments.filter((a) => a.kind === "apex").length, 29);
   assert.equal(
     db.attachments
       .flatMap((a) => Object.values(a.effects))
@@ -34,7 +34,7 @@ test("048 FR001/002 actual roster and compatibility/effect coverage", () => {
     991,
   );
   const pack = loadFixturePack("official-starter");
-  assert.equal(pack.items.filter((i) => i.kind === "weapon").length, 33);
+  assert.equal(pack.items.filter((i) => i.kind === "weapon").length, 35);
   const profile = newProfile(pack);
   for (const id of ["mw4:m4", "mw4:han-86", "mw4:axion", "mw4:kastov-762"])
     assert(pack.items.some((i) => i.id === id));

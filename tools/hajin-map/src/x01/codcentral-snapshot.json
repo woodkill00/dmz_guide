@@ -3,7 +3,7 @@
   "mapId": "x01",
   "coordinateVersion": "codcentral-x01-v4",
   "source": "https://codcentral.net/blog/mw4-dmz-map/",
-  "capturedAt": "2026-11-28T02:40:53.424Z",
+  "capturedAt": "2026-12-09T00:11:00.978Z",
   "floors": [
     {
       "id": 1,
@@ -170,14 +170,164 @@
       "description": "South end of the Main Warehouse floor, with the exfil icon at its south edge."
     },
     {
-      "id": "x01-spawn",
-      "name": "Spawn: Data Center",
+      "id": "x01-spawn-supply-depot",
+      "name": "Spawn: Supply Depot",
       "floor": 1,
       "layer": "spawn",
-      "grid": "H5",
-      "x": 0.7386400000000001,
-      "y": 0.59933,
-      "description": "One of the X01 spawns. We have also spawned on the Main Warehouse floor and in a storeroom in the Supply Depot, so the spawn is not fixed. Anyone who was too far from the freight elevator when travel started stays behind on Hajin."
+      "grid": "F2",
+      "x": 0.50826,
+      "y": 0.2862,
+      "description": "X01 spawn in a dark storeroom in the Supply Depot, on the Data Center floor. A 10-second countdown runs before the door opens. Every X01 spawn we have found sits on the outer edge of the facility, usually in front of a set of double doors, and the game picks one for your whole squad."
+    },
+    {
+      "id": "x01-spawn-data-center-east",
+      "name": "Spawn: Data Center (east)",
+      "floor": 1,
+      "layer": "spawn",
+      "grid": "I4",
+      "x": 0.87652,
+      "y": 0.54167,
+      "description": "X01 spawn at the east end of the Data Center, on the Data Center floor. Every X01 spawn we have found sits on the outer edge of the facility, usually in front of a set of double doors, and the game picks one for your whole squad."
+    },
+    {
+      "id": "x01-spawn",
+      "name": "Spawn: Data Center (south)",
+      "floor": 1,
+      "layer": "spawn",
+      "grid": "H6",
+      "x": 0.72455,
+      "y": 0.7117,
+      "description": "X01 spawn at the south end of the Data Center, on the Data Center floor. Every X01 spawn we have found sits on the outer edge of the facility, usually in front of a set of double doors, and the game picks one for your whole squad. Anyone who was too far from the freight elevator when travel started stays behind on Hajin."
+    },
+    {
+      "id": "x01-spawn-logistics-tunnel",
+      "name": "Spawn: Logistics Tunnel (west)",
+      "floor": 1,
+      "layer": "spawn",
+      "grid": "D6",
+      "x": 0.36932000000000004,
+      "y": 0.67845,
+      "description": "X01 spawn at the west end of the Logistics Tunnel, south of Production Assembly, on the Data Center floor. Every X01 spawn we have found sits on the outer edge of the facility, usually in front of a set of double doors, and the game picks one for your whole squad."
+    },
+    {
+      "id": "x01-spawn-medical-wing-south",
+      "name": "Spawn: Medical Wing (south)",
+      "floor": 1,
+      "layer": "spawn",
+      "grid": "D5",
+      "x": 0.3275,
+      "y": 0.61288,
+      "description": "X01 spawn at the south edge of the Medical Wing, on the Data Center floor. Every X01 spawn we have found sits on the outer edge of the facility, usually in front of a set of double doors, and the game picks one for your whole squad."
+    },
+    {
+      "id": "x01-spawn-medical-wing-west",
+      "name": "Spawn: Medical Wing (west)",
+      "floor": 1,
+      "layer": "spawn",
+      "grid": "C5",
+      "x": 0.20681999999999998,
+      "y": 0.55623,
+      "description": "X01 spawn at the west end of the Medical Wing, on the Data Center floor. Every X01 spawn we have found sits on the outer edge of the facility, usually in front of a set of double doors, and the game picks one for your whole squad."
+    },
+    {
+      "id": "x01-spawn-pump-station",
+      "name": "Spawn: Pump Station",
+      "floor": 1,
+      "layer": "spawn",
+      "grid": "H2",
+      "x": 0.73962,
+      "y": 0.32726999999999995,
+      "description": "X01 spawn at the north-east corner of the Pump Station, on the Data Center floor. Every X01 spawn we have found sits on the outer edge of the facility, usually in front of a set of double doors, and the game picks one for your whole squad."
+    },
+    {
+      "id": "x01-spawn-cargo-bay-west",
+      "name": "Spawn: Cargo Bay (west)",
+      "floor": 2,
+      "layer": "spawn",
+      "grid": "E2",
+      "x": 0.45879,
+      "y": 0.22896,
+      "description": "X01 spawn on the west side of the Cargo Bay, on the Main Warehouse floor. Every X01 spawn we have found sits on the outer edge of the facility, usually in front of a set of double doors, and the game picks one for your whole squad."
+    },
+    {
+      "id": "x01-spawn-cargo-bay-east",
+      "name": "Spawn: Cargo Bay (east)",
+      "floor": 2,
+      "layer": "spawn",
+      "grid": "F1",
+      "x": 0.57553,
+      "y": 0.21532,
+      "description": "X01 spawn at the north edge of the Cargo Bay, east side, on the Main Warehouse floor. Every X01 spawn we have found sits on the outer edge of the facility, usually in front of a set of double doors, and the game picks one for your whole squad."
+    },
+    {
+      "id": "x01-spawn-main-warehouse",
+      "name": "Spawn: Main Warehouse",
+      "floor": 2,
+      "layer": "spawn",
+      "grid": "E5",
+      "x": 0.45704999999999996,
+      "y": 0.65825,
+      "description": "X01 spawn at the south-west corner of the Main Warehouse, on the Main Warehouse floor. Every X01 spawn we have found sits on the outer edge of the facility, usually in front of a set of double doors, and the game picks one for your whole squad."
+    },
+    {
+      "id": "x01-spawn-admin-offices-south",
+      "name": "Spawn: Admin Offices (south)",
+      "floor": 2,
+      "layer": "spawn",
+      "grid": "C5",
+      "x": 0.20076,
+      "y": 0.62896,
+      "description": "X01 spawn at the south edge of the Admin Offices, on the Main Warehouse floor. Every X01 spawn we have found sits on the outer edge of the facility, usually in front of a set of double doors, and the game picks one for your whole squad."
+    },
+    {
+      "id": "x01-spawn-admin-offices-north",
+      "name": "Spawn: Admin Offices (north)",
+      "floor": 2,
+      "layer": "spawn",
+      "grid": "B4",
+      "x": 0.16727,
+      "y": 0.4537,
+      "description": "X01 spawn at the north-west corner of the Admin Offices, on the Main Warehouse floor. Every X01 spawn we have found sits on the outer edge of the facility, usually in front of a set of double doors, and the game picks one for your whole squad."
+    },
+    {
+      "id": "x01-spawn-admin-offices-east",
+      "name": "Spawn: Admin Offices (east)",
+      "floor": 2,
+      "layer": "spawn",
+      "grid": "D5",
+      "x": 0.35606000000000004,
+      "y": 0.61641,
+      "description": "X01 spawn at the south edge of the Admin Offices, east side, on the Main Warehouse floor. Every X01 spawn we have found sits on the outer edge of the facility, usually in front of a set of double doors, and the game picks one for your whole squad."
+    },
+    {
+      "id": "x01-spawn-control-room",
+      "name": "Spawn: Control Room",
+      "floor": 2,
+      "layer": "spawn",
+      "grid": "H3",
+      "x": 0.75591,
+      "y": 0.38728999999999997,
+      "description": "X01 spawn on the east side of the Control Room, on the Main Warehouse floor. Every X01 spawn we have found sits on the outer edge of the facility, usually in front of a set of double doors, and the game picks one for your whole squad."
+    },
+    {
+      "id": "x01-spawn-logistics-tunnel-east",
+      "name": "Spawn: Logistics Tunnel (east)",
+      "floor": 2,
+      "layer": "spawn",
+      "grid": "G6",
+      "x": 0.6403,
+      "y": 0.7356900000000001,
+      "description": "X01 spawn at the east end of the Logistics Tunnel, on the Main Warehouse floor. Every X01 spawn we have found sits on the outer edge of the facility, usually in front of a set of double doors, and the game picks one for your whole squad."
+    },
+    {
+      "id": "x01-spawn-motor-pool",
+      "name": "Spawn: Motor Pool",
+      "floor": 2,
+      "layer": "spawn",
+      "grid": "F8",
+      "x": 0.57576,
+      "y": 0.9075799999999999,
+      "description": "X01 spawn at the south edge of the Motor Pool, just east of the Motor Pool exfil, on the Main Warehouse floor. Every X01 spawn we have found sits on the outer edge of the facility, usually in front of a set of double doors, and the game picks one for your whole squad."
     },
     {
       "id": "x01-exfil-production-assembly",
@@ -468,6 +618,16 @@
       "x": 0.33787999999999996,
       "y": 0.34007,
       "description": "Keycard. Opens Room 406 on level 4 of the X01 Deep Vault, grid D2, in the middle of the wing and right under Room 106 on the tac map (the card opens the round Deep Vault gate first and is not used up there). Take the elevator behind the gate down and the stairwell down past the painted 3 to the landing with the big painted 4, then go around the corner and along the hall with the railing. Room 406 is the double door with the 406 plate on the wall to its left and the card reader to its right."
+    },
+    {
+      "id": "x01-key-vault-drc-locker",
+      "name": "X01 Vault DRC Locker",
+      "floor": 1,
+      "layer": "key",
+      "grid": "C2",
+      "x": 0.25227,
+      "y": 0.26431,
+      "description": "Key. Opens the DRC weapons locker in the Core Room of the X01 Deep Vault, grid C2, at the northwest end of the Deep Vault wing. The Core Room is locked. Press Unlock Core Room on the console in the red control room on level 4 of the Deep Vault and hold out against waves of guards, then take the stairwell up past the painted 3, 2 and 1 to the Core Room. The locker is the tall white locker with the DRC logo against the wall of the Core Room hall."
     },
     {
       "id": "x01-hidden-room-202",

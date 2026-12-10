@@ -160,7 +160,11 @@ export function renderLayout({
     page === "local" ||
     page === "items"
   ) {
-    styles = [...styles, "/assets/src/ui/item-workspace.css"];
+    styles = [
+      ...styles,
+      "/assets/src/ui/item-workspace.css",
+      "/assets/src/ui/inline-item-editor.css",
+    ];
     scripts = [...scripts, "/assets/src/client/item-workspace.mjs"];
   }
   if (body.includes("data-build-auto"))
@@ -392,7 +396,7 @@ export function renderDetail(
         omitCoveredRecipes: true,
         mapAreas,
       }) ||
-      `<section id="item-find" tabindex="-1" class="panel"><h2>Where to find</h2><p>No loot source recorded. No location has been inferred.</p>${mapAreas}</section>`;
+      `<section id="item-find" tabindex="-1" class="panel"><h2>Where to find</h2>${record.lootSources?.length ? `<h3>Where it can be looted</h3><div class="loot-type-buttons">${record.lootSources.map((source) => `<span>${e(source)}</span>`).join("")}</div>` : "<p>No loot source recorded. No location has been inferred.</p>"}${mapAreas}</section>`;
     const uses = records.filter(
       (r) =>
         !r.spoiler &&

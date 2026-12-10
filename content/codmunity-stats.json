@@ -6,14 +6,14 @@
     "mw4": {
       "sourceURL": "https://codmunity.gg/weapon-stats/mw4",
       "mode": "multiplayer",
-      "fetchedAt": "2026-11-28T02:35:03.086Z",
-      "sourceDate": "2026-11-21",
-      "sourceHash": "0cb9d8741f7dd7c0f0d977c1af3d5fcf06dfa357990d74407ef4d173e73c31a1",
+      "fetchedAt": "2026-12-09T00:10:02.606Z",
+      "sourceDate": "2026-12-02",
+      "sourceHash": "1fcc104c0c1661a45c786279b2e7e6cec9dc841e20365fa30237cacc1c199e5f",
       "warning": "",
       "weapons": {
         "m4": {
           "name": "M4",
-          "sourceUpdated": "2026-11-21T11:17:59.021Z",
+          "sourceUpdated": "2026-12-02T18:43:18.375Z",
           "stats": {
             "movement": 4.7,
             "ads_movement": 2.51,
@@ -92,7 +92,7 @@
         },
         "hyeon-burst": {
           "name": "Hyeon Burst",
-          "sourceUpdated": "2026-11-21T11:23:08.243Z",
+          "sourceUpdated": "2026-12-02T18:58:20.782Z",
           "stats": {
             "movement": 4.58,
             "ads_movement": 2.36,
@@ -131,14 +131,14 @@
             "burst_delay_ms": 179,
             "tac_sprint_duration": 6,
             "avgTtk1": 143,
-            "avgTtk2": 247,
-            "avgTtk3": 410,
-            "avgTtk4": 472
+            "avgTtk2": 206,
+            "avgTtk3": 349,
+            "avgTtk4": 401
           },
           "damage": [
             {
               "from": 0,
-              "to": 23,
+              "to": 29.21,
               "unit": "source-unspecified",
               "values": {
                 "head": 40,
@@ -154,7 +154,7 @@
               "shotsToKill": 3
             },
             {
-              "from": 23,
+              "from": 29.21,
               "to": 46,
               "unit": "source-unspecified",
               "values": {
@@ -175,17 +175,17 @@
               "to": null,
               "unit": "source-unspecified",
               "values": {
-                "head": 28,
-                "neck": 24,
-                "chest": 24,
-                "stomach": 22,
-                "upperarm": 22,
-                "upperleg": 22,
-                "lowerarm": 22,
-                "lowerleg": 22
+                "head": 29,
+                "neck": 25,
+                "chest": 25,
+                "stomach": 23,
+                "upperarm": 23,
+                "upperleg": 23,
+                "lowerarm": 23,
+                "lowerleg": 23
               },
-              "providerTTK": 402.6405529953918,
-              "shotsToKill": 5
+              "providerTTK": 331.2119815668203,
+              "shotsToKill": 4
             }
           ]
         },
@@ -287,7 +287,7 @@
         },
         "patriot-xmr": {
           "name": "Patriot XMR",
-          "sourceUpdated": "2026-11-21T11:21:57.730Z",
+          "sourceUpdated": "2026-12-02T19:03:10.926Z",
           "stats": {
             "movement": 4.54,
             "ads_movement": 2.26,
@@ -333,7 +333,7 @@
               "to": 36,
               "unit": "source-unspecified",
               "values": {
-                "head": 39,
+                "head": 40,
                 "neck": 30,
                 "chest": 30,
                 "stomach": 30,
@@ -350,7 +350,7 @@
               "to": null,
               "unit": "source-unspecified",
               "values": {
-                "head": 32,
+                "head": 33,
                 "neck": 25,
                 "chest": 25,
                 "stomach": 25,
@@ -366,7 +366,7 @@
         },
         "oden": {
           "name": "Oden",
-          "sourceUpdated": "2026-11-21T11:21:21.327Z",
+          "sourceUpdated": "2026-12-02T19:02:32.225Z",
           "stats": {
             "movement": 4.46,
             "ads_movement": 2.18,
@@ -412,7 +412,7 @@
               "to": 37,
               "unit": "source-unspecified",
               "values": {
-                "head": 57,
+                "head": 60,
                 "neck": 45,
                 "chest": 45,
                 "stomach": 41,
@@ -429,7 +429,7 @@
               "to": 58,
               "unit": "source-unspecified",
               "values": {
-                "head": 50,
+                "head": 53,
                 "neck": 40,
                 "chest": 40,
                 "stomach": 36,
@@ -446,7 +446,7 @@
               "to": null,
               "unit": "source-unspecified",
               "values": {
-                "head": 47,
+                "head": 50,
                 "neck": 37,
                 "chest": 37,
                 "stomach": 34,
@@ -462,7 +462,7 @@
         },
         "axion": {
           "name": "Axion",
-          "sourceUpdated": "2026-11-13T18:12:24.709Z",
+          "sourceUpdated": "2026-12-02T18:56:55.957Z",
           "stats": {
             "movement": 4.62,
             "ads_movement": 2.41,
@@ -498,20 +498,20 @@
             "pre_fire_delay": 0,
             "tac_sprint_duration": 6,
             "avgTtk1": 255,
-            "avgTtk2": 307,
+            "avgTtk2": 293,
             "avgTtk3": 410,
             "avgTtk4": 490
           },
           "damage": [
             {
               "from": 0,
-              "to": 25,
+              "to": 29.21,
               "unit": "source-unspecified",
               "values": {
                 "head": 32,
                 "neck": 26,
                 "chest": 26,
-                "stomach": 24,
+                "stomach": 26,
                 "upperarm": 24,
                 "upperleg": 24,
                 "lowerarm": 24,
@@ -521,20 +521,20 @@
               "shotsToKill": 4
             },
             {
-              "from": 25,
+              "from": 29.21,
               "to": 40,
               "unit": "source-unspecified",
               "values": {
                 "head": 29,
                 "neck": 24,
                 "chest": 24,
-                "stomach": 22,
+                "stomach": 24,
                 "upperarm": 22,
                 "upperleg": 22,
                 "lowerarm": 22,
                 "lowerleg": 22
               },
-              "providerTTK": 339.94334277620396,
+              "providerTTK": 348.363342776204,
               "shotsToKill": 5
             },
             {
@@ -545,7 +545,7 @@
                 "head": 27,
                 "neck": 22,
                 "chest": 22,
-                "stomach": 20,
+                "stomach": 22,
                 "upperarm": 20,
                 "upperleg": 20,
                 "lowerarm": 20,
@@ -558,7 +558,7 @@
         },
         "cronen-squall": {
           "name": "Cronen Squall",
-          "sourceUpdated": "2026-11-21T11:19:01.605Z",
+          "sourceUpdated": "2026-12-02T19:01:45.864Z",
           "stats": {
             "movement": 4.55,
             "ads_movement": 2.24,
@@ -604,14 +604,14 @@
               "to": 31,
               "unit": "source-unspecified",
               "values": {
-                "head": 37,
-                "neck": 30,
-                "chest": 30,
-                "stomach": 28,
-                "upperarm": 28,
-                "upperleg": 28,
-                "lowerarm": 28,
-                "lowerleg": 28
+                "head": 42,
+                "neck": 31,
+                "chest": 31,
+                "stomach": 31,
+                "upperarm": 29,
+                "upperleg": 29,
+                "lowerarm": 29,
+                "lowerleg": 29
               },
               "providerTTK": 267.06231454005933,
               "shotsToKill": 4
@@ -621,10 +621,10 @@
               "to": 47,
               "unit": "source-unspecified",
               "values": {
-                "head": 35,
+                "head": 37,
                 "neck": 28,
                 "chest": 28,
-                "stomach": 26,
+                "stomach": 28,
                 "upperarm": 26,
                 "upperleg": 26,
                 "lowerarm": 26,
@@ -638,10 +638,10 @@
               "to": null,
               "unit": "source-unspecified",
               "values": {
-                "head": 32,
+                "head": 34,
                 "neck": 26,
                 "chest": 26,
-                "stomach": 24,
+                "stomach": 26,
                 "upperarm": 24,
                 "upperleg": 24,
                 "lowerarm": 24,
@@ -1055,7 +1055,7 @@
         },
         "x-58-nyx": {
           "name": "X-58 Nyx",
-          "sourceUpdated": "2026-11-13T18:59:44.515Z",
+          "sourceUpdated": "2026-12-02T16:32:29.286Z",
           "stats": {
             "movement": 4.74,
             "ads_movement": 3.26,
@@ -1091,14 +1091,14 @@
             "pre_fire_delay": 0,
             "tac_sprint_duration": 6,
             "avgTtk1": 300,
-            "avgTtk2": 454,
+            "avgTtk2": 450,
             "avgTtk3": 608,
             "avgTtk4": 697
           },
           "damage": [
             {
               "from": 0,
-              "to": 12,
+              "to": 13.97,
               "unit": "source-unspecified",
               "values": {
                 "head": 28,
@@ -1114,7 +1114,7 @@
               "shotsToKill": 5
             },
             {
-              "from": 12,
+              "from": 13.97,
               "to": 22,
               "unit": "source-unspecified",
               "values": {
@@ -1205,9 +1205,105 @@
           },
           "damage": []
         },
+        "type-73": {
+          "name": "Type 73",
+          "sourceUpdated": "2026-12-02T19:18:53.579Z",
+          "stats": {
+            "movement": 4.33,
+            "ads_movement": 1.81,
+            "sprint": 5.71,
+            "tac_sprint": 6.55,
+            "crouch_movement": 1.8,
+            "strafe_movement": 3.32,
+            "firing_movement": 3.45,
+            "ads": 460,
+            "ads_out": 460,
+            "stf": 245,
+            "reload": 6767,
+            "raise_speed": 1033,
+            "drop_speed": 733,
+            "vert_recoil": 42.1,
+            "horiz_recoil": 10.5,
+            "vert_gun_kick": 18,
+            "horiz_gun_kick": 1.6,
+            "ads_idle_sway": 0.54,
+            "ads_gun_bob": 0.09,
+            "bv": 690,
+            "bullet_penetration": 27,
+            "hip_idle_sway": 1.63,
+            "hip_gun_bob": 1.09,
+            "hip_turn_sway": 30.1,
+            "flinch_received": 0.18,
+            "rpm": 821,
+            "mag_size": 60,
+            "reserve_ammo": 60,
+            "head_multiplier": 1.3,
+            "hip_strafe_accuracy": -3.8,
+            "hitscan_range": 34.5,
+            "pre_fire_delay": 57,
+            "tac_sprint_duration": 6,
+            "avgTtk1": 219,
+            "avgTtk2": 255,
+            "avgTtk3": 329,
+            "avgTtk4": 387
+          },
+          "damage": [
+            {
+              "from": 0,
+              "to": 26,
+              "unit": "source-unspecified",
+              "values": {
+                "head": 29,
+                "neck": 25,
+                "chest": 25,
+                "stomach": 25,
+                "upperarm": 23,
+                "upperleg": 23,
+                "lowerarm": 23,
+                "lowerleg": 23
+              },
+              "providerTTK": 219.2448233861145,
+              "shotsToKill": 4
+            },
+            {
+              "from": 26,
+              "to": 47,
+              "unit": "source-unspecified",
+              "values": {
+                "head": 27,
+                "neck": 23,
+                "chest": 23,
+                "stomach": 21,
+                "upperarm": 21,
+                "upperleg": 21,
+                "lowerarm": 21,
+                "lowerleg": 21
+              },
+              "providerTTK": 292.326431181486,
+              "shotsToKill": 5
+            },
+            {
+              "from": 47,
+              "to": null,
+              "unit": "source-unspecified",
+              "values": {
+                "head": 26,
+                "neck": 22,
+                "chest": 22,
+                "stomach": 22,
+                "upperarm": 20,
+                "upperleg": 20,
+                "lowerarm": 20,
+                "lowerleg": 20
+              },
+              "providerTTK": 310.4423732104715,
+              "shotsToKill": 5
+            }
+          ]
+        },
         "mosin-nagant": {
           "name": "Mosin-Nagant",
-          "sourceUpdated": "2026-11-21T11:34:58.511Z",
+          "sourceUpdated": "2026-12-02T16:31:45.773Z",
           "stats": {
             "movement": 4.57,
             "ads_movement": 2.1,
@@ -1244,13 +1340,13 @@
             "tac_sprint_duration": 6,
             "avgTtk1": 0,
             "avgTtk2": 1,
-            "avgTtk3": 1300,
+            "avgTtk3": 1366,
             "avgTtk4": 1456
           },
           "damage": [
             {
               "from": 0,
-              "to": 43,
+              "to": 40.64,
               "unit": "source-unspecified",
               "values": {
                 "head": 154,
@@ -1266,7 +1362,7 @@
               "shotsToKill": 1
             },
             {
-              "from": 43,
+              "from": 40.64,
               "to": 58,
               "unit": "source-unspecified",
               "values": {
@@ -1279,7 +1375,7 @@
                 "lowerarm": 86,
                 "lowerleg": 86
               },
-              "providerTTK": 1375.064935064935,
+              "providerTTK": 1371.6935064935067,
               "shotsToKill": 2
             },
             {
@@ -1782,7 +1878,7 @@
         },
         "csg-35": {
           "name": "CSG-35",
-          "sourceUpdated": "2026-11-21T11:25:05.063Z",
+          "sourceUpdated": "2026-12-02T19:07:23.698Z",
           "stats": {
             "movement": 4.8,
             "ads_movement": 3.28,
@@ -1817,14 +1913,14 @@
             "pre_fire_delay": 0,
             "tac_sprint_duration": 6,
             "avgTtk1": 250,
-            "avgTtk2": 333,
+            "avgTtk2": 325,
             "avgTtk3": 411,
             "avgTtk4": 485
           },
           "damage": [
             {
               "from": 0,
-              "to": 11,
+              "to": 12.7,
               "unit": "source-unspecified",
               "values": {
                 "head": 23,
@@ -1832,16 +1928,16 @@
                 "chest": 17,
                 "stomach": 17,
                 "upperarm": 17,
-                "upperleg": 16,
+                "upperleg": 17,
                 "lowerarm": 17,
-                "lowerleg": 16
+                "lowerleg": 17
               },
               "providerTTK": 250,
               "shotsToKill": 6
             },
             {
-              "from": 11,
-              "to": 23,
+              "from": 12.7,
+              "to": 25.4,
               "unit": "source-unspecified",
               "values": {
                 "head": 21,
@@ -1849,15 +1945,15 @@
                 "chest": 15,
                 "stomach": 15,
                 "upperarm": 15,
-                "upperleg": 14,
+                "upperleg": 15,
                 "lowerarm": 15,
-                "lowerleg": 14
+                "lowerleg": 15
               },
               "providerTTK": 300,
               "shotsToKill": 7
             },
             {
-              "from": 23,
+              "from": 25.4,
               "to": null,
               "unit": "source-unspecified",
               "values": {
@@ -1866,14 +1962,53 @@
                 "chest": 14,
                 "stomach": 14,
                 "upperarm": 14,
-                "upperleg": 13,
+                "upperleg": 14,
                 "lowerarm": 14,
-                "lowerleg": 13
+                "lowerleg": 14
               },
               "providerTTK": 350,
               "shotsToKill": 8
             }
           ]
+        },
+        "jak-12": {
+          "name": "JAK 12",
+          "sourceUpdated": null,
+          "stats": {
+            "movement": 4.72,
+            "ads_movement": 3.09,
+            "sprint": 6.26,
+            "tac_sprint": 7.34,
+            "crouch_movement": 2.26,
+            "strafe_movement": 3.61,
+            "firing_movement": 4.34,
+            "ads": 320,
+            "ads_out": 320,
+            "stf": 210,
+            "reload": 3000,
+            "raise_speed": 1067,
+            "drop_speed": 800,
+            "vert_recoil": 77.7,
+            "horiz_recoil": 20.1,
+            "vert_gun_kick": 25.9,
+            "horiz_gun_kick": 2.2,
+            "ads_idle_sway": 0.54,
+            "ads_gun_bob": 0.09,
+            "bv": 320,
+            "bullet_penetration": 9,
+            "hip_idle_sway": 1.63,
+            "hip_gun_bob": 1.09,
+            "hip_turn_sway": 20.9,
+            "flinch_received": 0.31,
+            "rpm": 324,
+            "mag_size": 8,
+            "reserve_ammo": 16,
+            "hip_strafe_accuracy": -1.1,
+            "hitscan_range": 16,
+            "pre_fire_delay": 100,
+            "tac_sprint_duration": 6
+          },
+          "damage": []
         }
       },
       "unknownCount": 0
@@ -1881,9 +2016,9 @@
     "dmz": {
       "sourceURL": "https://codmunity.gg/weapon-stats/dmz",
       "mode": "dmz",
-      "fetchedAt": "2026-11-28T02:35:03.086Z",
+      "fetchedAt": "2026-12-09T00:10:02.606Z",
       "sourceDate": "2026-10-21",
-      "sourceHash": "5072f413909fc6ed8411b3aff3fa95e8ed5447f26afac4d80c83631ceaadcb1b",
+      "sourceHash": "4832f96bf40df2912337c7c4cd5d8b1f66e9bd6ed429ca3acb1ebebbec73158c",
       "warning": "NOT TESTED YET IN GAME",
       "weapons": {
         "han-86": {

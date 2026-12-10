@@ -39,7 +39,7 @@ try {
       const badge = card.locator("[data-picker-prestiged]");
       const firstKey = `weapon:m4:${rows[0].id}`,
         secondKey = `weapon:m4:${rows[1].id}`;
-      assert.equal(await page.locator("[data-picker-prestiged]").count(), 35);
+      assert.equal(await page.locator("[data-picker-prestiged]").count(), 37);
       assert(!(await badge.isChecked()));
       await badge.focus();
       await page.keyboard.press("Space");
@@ -149,7 +149,7 @@ try {
       await denied.close();
       health();
       console.log(
-        `${name}:35 status controls, header↔first Prestige/full tracker, undo preserves later, reload, failed save/retry, unavailable state and6 layouts PASS`,
+        `${name}:37 status controls, header↔first Prestige/full tracker, undo preserves later, reload, failed save/retry, unavailable state and6 layouts PASS`,
       );
     } finally {
       await browser.close();

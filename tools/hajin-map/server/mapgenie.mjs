@@ -150,7 +150,9 @@ export function validateMapgenieMetadata(bindings) {
       "call-of-duty-modern-warfare-4/hajin-dmz/v5/{z}/{y}/{x}.jpg" ||
     tile.extension !== "jpg" ||
     tile.min_zoom !== 8 ||
-    tile.max_zoom !== 14 ||
+    // Reviewed December9: display overzoom now reaches16; source tiles,
+    // bounds, projection and all16fingerprints remain pinned to the same frame.
+    ![14, 16].includes(tile.max_zoom) ||
     tile.tiles_max_zoom !== 14 ||
     !tile.bounds ||
     Object.keys(tile.bounds).length !== 7

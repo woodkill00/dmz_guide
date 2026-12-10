@@ -33,7 +33,7 @@ export async function runWeaponCamoTests({ browser, base, name = "chromium" }) {
     await page.waitForSelector(
       'main[data-armory-ready="true"][data-armory-busy="false"]',
     );
-    assert.equal(await page.locator("[data-weapon-context]").count(), 35);
+    assert.equal(await page.locator("[data-weapon-context]").count(), 37);
     await page.locator("#weapon-context-search").fill("osprey");
     await page.waitForFunction(
       () =>
@@ -51,9 +51,9 @@ export async function runWeaponCamoTests({ browser, base, name = "chromium" }) {
     await page.waitForFunction(
       () =>
         document.querySelectorAll("[data-weapon-card]:not([hidden])").length ===
-        35,
+        37,
     );
-    assert.equal(await page.locator("[data-weapon-context]").count(), 35);
+    assert.equal(await page.locator("[data-weapon-context]").count(), 37);
     const category = page.locator('[data-picker-category="assault-rifle"]');
     if (!(await category.evaluate((node) => node.open)))
       await category.locator(":scope > summary").click();
@@ -153,8 +153,8 @@ export async function runWeaponCamoTests({ browser, base, name = "chromium" }) {
         );
         return count;
       }, urls);
-      assert.equal(decoded, 875);
-      console.log("089 decoded875 real local camo swatches PASS");
+      assert.equal(decoded, 925);
+      console.log("089 decoded925 real local camo swatches PASS");
     }
     for (const width of [320, 390, 768, 1280, 1920]) {
       await page.setViewportSize({ width, height: 900 });
@@ -304,7 +304,7 @@ export async function runWeaponCamoTests({ browser, base, name = "chromium" }) {
     assert.deepEqual(errors, []);
     assert.deepEqual(external, []);
     console.log(
-      `089 ${name}:35directory/25detail,filters,keyboard,5sizes,200%text,dark/light axe,localart/fallback,navigation,private preservation PASS; artwork ${cached ? "verified" : "absent fallback"}`,
+      `089 ${name}:37directory/25detail,filters,keyboard,5sizes,200%text,dark/light axe,localart/fallback,navigation,private preservation PASS; artwork ${cached ? "verified" : "absent fallback"}`,
     );
   } finally {
     await context.close();

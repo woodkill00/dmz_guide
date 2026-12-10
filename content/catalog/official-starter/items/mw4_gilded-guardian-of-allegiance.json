@@ -1,0 +1,16 @@
+{
+  "aliases": [],
+  "category": "Sellable items",
+  "description": "Sellable item. Announced among Resupply Run: X01 rewards for December 15 to January 5. Sale value is not recorded.",
+  "id": "mw4:gilded-guardian-of-allegiance",
+  "kind": "item",
+  "name": "Gilded Guardian of Allegiance",
+  "sourceIds": [
+    "source:owner-item-classifications-20261208",
+    "source:codex-gilded-guardian-of-allegiance-20261208",
+    "source:official-reloaded-items-20261208"
+  ],
+  "stats": [],
+  "status": "observed",
+  "unit": "count"
+}

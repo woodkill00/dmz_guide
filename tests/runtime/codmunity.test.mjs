@@ -111,7 +111,7 @@ test("051 parses only inert source literals, preserves mode/signed units/body un
   const dmz = parseComparator(codFixture("dmz"), "dmz", db, definitions);
   assert.equal(codCoverage(dmz, db).status, "reachable-untested");
   assert.equal(codCoverage(dmz, db).damage, 0);
-  assert.equal(codCoverage(dmz, db).total, 35);
+  assert.equal(codCoverage(dmz, db).total, 37);
   assert.equal(
     codCoverage(
       parseComparator(

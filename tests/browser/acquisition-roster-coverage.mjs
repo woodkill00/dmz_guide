@@ -64,7 +64,7 @@ for (const [name, type] of Object.entries({ chromium, firefox, webkit })) {
         ),
       expected,
     );
-    assert.equal(await page.locator("#tracker-weapon option").count(), 35);
+    assert.equal(await page.locator("#tracker-weapon option").count(), 37);
     for (const id of ["cronen-osprey", "csg-35"]) {
       assert.equal(
         await page.locator(`#build-weapon option[value="${id}"]`).count(),

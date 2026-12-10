@@ -190,6 +190,12 @@ jobs:
       - run: node tests/browser/measured-scale-runner.mjs
       - run: node tests/browser/contributor-workflows.mjs
       - run: npm run test:browser
+      - name: Verify inline item saves
+        run: node tests/browser/inline-item-editor.mjs
+      - name: Verify expanded weapon roster with synthetic artwork
+        run: node tests/browser/reloaded-weapons-run.mjs --synthetic-artwork
+      - name: Verify topology observer readiness
+        run: node tests/browser/site-topology-readiness.mjs
       - run: node tests/browser/reliability.mjs
       - run: node tests/browser/content-touch.mjs
       - name: Save compact upgrade inventory ${{ matrix.os }} evidence

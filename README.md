@@ -2,7 +2,7 @@
 
 A community field guide being built around trustworthy game data and explainable “what should I collect next?” planning.
 
-**Status: runnable local guide, tracking dashboard, unified maps and repository editing tools.** With Node22.x or24.x, install dependencies using `npm ci` and `npm run map:install`, then run `npm run local` for the guide and maps at one address. Repository editing is optional: `npm run author`. No public deployment or complete verified game catalog is claimed. See the [quickstart](docs/quickstart.md), [unified local service](docs/unified-local-site.md) and [current reliability work](docs/reliability.md).
+**Status: runnable local guide, tracking dashboard, unified maps and repository editing tools.** With Node22.x or24.x, install dependencies using `npm ci` and `npm run map:install`, then run `npm run local` for the guide, maps and same-page item editing at one local address. Advanced Content Studio remains optional: `npm run author`. Static builds stay read-only. No public deployment or complete verified game catalog is claimed. See the [quickstart](docs/quickstart.md), [unified local service](docs/unified-local-site.md) and [current reliability work](docs/reliability.md).
 
 ## Current product and historical evidence
 
@@ -30,7 +30,7 @@ Historical milestones retain their exact evidence: [baseline guide](specs/008-co
 
 ## Current implementation and boundaries
 
-- Contextual edit and image actions on every public content detail lead to explicit local Studio startup; saved local previews open the exact record directly. Location records support primary/additional pictures too.
+- Item facts edit in place on the owner-enabled local guide. Other content, new-picture uploads and page composition use explicit local Studio startup; saved previews identify the exact record. Location records support primary/additional pictures too. Static releases remain read-only.
 - Opt-in local Content Studio saves guided records, sourced weapon stats and categorized pictures directly to the checkout, with saved previews, conflict recovery and manual Git review.
 - Native searchable catalog/detail routes, typed weapon stats, recipes and guides.
 - Shared single/multi-goal planning with reserves, prerequisites, retained tools, now/later shortages and executable-now trials.

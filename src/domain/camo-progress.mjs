@@ -60,7 +60,7 @@ export function validateProgressCatalog(c) {
     new TextEncoder().encode(JSON.stringify(c)).length <= 160 * 1024 &&
       c.version === 1 &&
       Array.isArray(c.weapons) &&
-      c.weapons.length === 35,
+      [35, 37].includes(c.weapons.length),
     "Invalid camo progress catalog",
   );
   const ids = new Set();

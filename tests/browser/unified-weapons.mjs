@@ -35,7 +35,7 @@ export async function runUnifiedWeaponsTests({
   try {
     await page.goto(base + "/armory/");
     await ready(page);
-    assert.equal(await page.locator("[data-weapon-context]").count(), 35);
+    assert.equal(await page.locator("[data-weapon-context]").count(), 37);
     assert.equal(
       await page.locator("[data-workbench-panel]:visible").count(),
       0,

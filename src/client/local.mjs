@@ -1,4 +1,5 @@
 import { servicePath } from "../domain/local-services.mjs";
+import { renderAuthorActions } from "../ui/record-author-actions.mjs";
 import { enhanceItemWorkspace } from "./item-workspace.mjs";
 import { repositoryEditTarget } from "../domain/repository-edit-target.mjs";
 import { adviceMarkup } from "./upgrade-advice-view.mjs";
@@ -119,12 +120,33 @@ async function render() {
   if (focusedItem)
     markup = `<p class="item-local-context">Saved catalog view · <a href="/local/?pack=${encodeURIComponent(state.pack.id)}">All local records</a></p>`;
   if (chosen) {
+    const itemActions =
+      focusedItem && repositoryTarget
+        ? renderAuthorActions(chosen, {
+            edit: servicePath(
+              "author",
+              "/?" +
+                new URLSearchParams({ ...repositoryTarget, intent: "edit" }),
+            ),
+            images: servicePath(
+              "author",
+              "/?" +
+                new URLSearchParams({ ...repositoryTarget, intent: "images" }),
+            ),
+            compose: servicePath(
+              "author",
+              "/?" + new URLSearchParams(repositoryTarget),
+            ),
+          }) +
+          `<p><a data-repository-reference href="${esc(recordUrl(chosen))}">Repository item page</a> · <a data-private-edit href="/editor/?pack=${encodeURIComponent(state.pack.id)}&amp;record=${encodeURIComponent(chosen.id)}">Edit private item &amp; pictures</a></p>`
+        : "";
     const detailMarkup = renderDetail(chosen, [state.pack], {
       referenceURL: link,
       authorActions:
-        !chosen.spoiler || state.profile.spoilers
+        itemActions ||
+        (!chosen.spoiler || state.profile.spoilers
           ? `<aside class="record-author-actions" aria-label="Page editing">${repositoryTarget ? `<a class="button primary" data-compose-record href="${esc(servicePath("author", "/?" + new URLSearchParams(repositoryTarget)))}">Edit page</a><a class="button" data-repository-reference href="${esc(recordUrl(chosen))}">${focusedItem ? "Repository item &amp; photo actions" : "Repository reference page"}</a>` : "<p>Private-only record · no repository editor target.</p>"}<a class="button" data-private-edit href="/editor/?pack=${encodeURIComponent(state.pack.id)}&amp;record=${encodeURIComponent(chosen.id)}">${focusedItem ? "Edit private item &amp; pictures" : "Edit private copy"}</a><small>${repositoryTarget ? "Edit page saves repository content through the local author service. " : ""}Private-copy edits and player progress stay separate.</small></aside>`
-          : "",
+          : ""),
     });
     markup +=
       `${focusedItem ? "" : `<p class="notice">PRIVATE PACK PREVIEW · ${esc(state.pack.contentVersion)}. This is not the published snapshot.</p>`}<div id="private-picture"></div>` +

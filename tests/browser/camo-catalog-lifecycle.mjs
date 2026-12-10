@@ -47,7 +47,7 @@ try {
             await page.locator("[data-overview-camo]:enabled").count(),
             0,
           );
-          assert.equal(await page.locator("[data-camo-weapon]").count(), 35);
+          assert.equal(await page.locator("[data-camo-weapon]").count(), 37);
           const databases = await page.evaluate(async () =>
             typeof indexedDB.databases === "function"
               ? (await indexedDB.databases()).map((d) => d.name)

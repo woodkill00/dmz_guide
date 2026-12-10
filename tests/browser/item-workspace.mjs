@@ -203,17 +203,12 @@ try {
   await page.locator(".item-row:visible h3 a").first().click();
   await ready();
   assert.match(await page.locator("h1").innerText(), /Ballistic Fabric/);
-  await page.locator(".item-edit-actions summary").click();
   const edit = page.locator("[data-edit-record]");
-  assert.match(
-    await edit.getAttribute("href"),
-    /official-starter\/mw4--ingredient-ballistic-fabric\/#edit/,
+  assert(
+    await edit.isVisible(),
+    "Edit item is visible without expanding actions",
   );
-  await edit.click();
-  const authorLink = new URL(
-    await page.locator('[data-open-local="edit"]').getAttribute("href"),
-    base,
-  );
+  const authorLink = new URL(await edit.getAttribute("href"), base);
   assert.equal(authorLink.pathname, "/local-services/author/");
   const destination = new URL(authorLink.searchParams.get("destination"), base);
   assert.equal(

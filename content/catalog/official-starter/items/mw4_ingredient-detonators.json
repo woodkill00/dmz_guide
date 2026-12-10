@@ -4,6 +4,19 @@
   "description": "GameRant reports: Military and industrial loot. Rarity and location are secondary reports, not independently gameplay-tested.",
   "id": "mw4:ingredient-detonators",
   "kind": "item",
+  "lootSources": [
+    "Loose loot",
+    "Computers",
+    "Duffel bags",
+    "First aid boxes",
+    "Hidden caches",
+    "Lockers",
+    "Medicine cabinets",
+    "Refrigerators",
+    "Tool boxes",
+    "Tool chests",
+    "Weapons lockers"
+  ],
   "name": "Detonators",
   "rarity": "Uncommon",
   "sourceIds": [
@@ -12,6 +25,6 @@
     "source:tcno-items-20261110"
   ],
   "stats": [],
-  "status": "observed",
+  "status": "verified",
   "unit": "count"
 }

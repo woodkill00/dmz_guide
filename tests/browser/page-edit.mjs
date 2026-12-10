@@ -18,6 +18,7 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { allRecords, recordUrl } from "../../src/ui/render.mjs";
 import { guidancePath } from "../../src/ui/author-actions.mjs";
+import { servicePath } from "../../src/domain/local-services.mjs";
 import {
   authorPath,
   previewPath,
@@ -691,13 +692,23 @@ export async function runPageEditTests({
         assert(await action.isVisible());
         assert.equal(
           await action.getAttribute("href"),
-          `${guidancePath(key, record.id)}#${intent}`,
+          group === "items" && intent === "edit"
+            ? servicePath("author", authorPath(target(record.id, intent)))
+            : `${guidancePath(key, record.id)}#${intent}`,
         );
       }
-      await page.locator("[data-edit-record]").focus();
+      // Static item facts use the direct exact-record handoff; the dedicated
+      // inline fixture verifies its owner-enabled save path. Keep this static
+      // fixture's guidance/navigation/no-automatic-local-request checks intact.
+      const guidanceIntent = group === "items" ? "images" : "edit";
+      await page
+        .locator(
+          group === "items" ? "[data-edit-images]" : "[data-edit-record]",
+        )
+        .focus();
       await page.keyboard.press("Enter");
       await page.waitForURL(
-        reader.url + guidancePath(key, record.id) + "#edit",
+        reader.url + guidancePath(key, record.id) + "#" + guidanceIntent,
       );
       assert.match(await page.locator("main").textContent(), /Node\.js 22/);
       for (const intent of ["edit", "images"]) {

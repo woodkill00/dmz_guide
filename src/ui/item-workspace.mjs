@@ -33,7 +33,12 @@ export function renderItemWorkspace({
   const pack = encodeURIComponent(record.pack.id),
     id = encodeURIComponent(record.id);
   const category = itemSection(record);
+  const recordStatus = String(record.status || "unknown");
+  const statusTitle =
+    recordStatus.charAt(0).toUpperCase() + recordStatus.slice(1);
+  const build = (record.scope || record.pack.game)?.build || "not recorded";
   const primaryEdit =
+    actions?.match(/<a\b[^>]*data-edit-record\b[^>]*>[\s\S]*?<\/a>/)?.[0] ||
     actions?.match(/<a\b[^>]*data-compose-record\b[^>]*>[\s\S]*?<\/a>/)?.[0] ||
     "";
   const secondaryActions = primaryEdit
@@ -42,7 +47,7 @@ export function renderItemWorkspace({
   return `<article class="item-workspace" data-item-workspace data-item-id="${e(record.id)}">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="${e(catalogURL)}">All items</a><span aria-hidden="true">/</span><span>${e(category)}</span></nav>
     ${fixture ? '<aside class="notice fixture-notice"><strong>FICTIONAL FIXTURE · NOT GAME DATA</strong></aside>' : ""}
-    <header class="item-workspace-heading">${itemIcon(record)}<div><p class="eyebrow">ITEM REFERENCE</p><h1>${e(title)}</h1><div class="item-tags"><span>${e(category)}</span><span data-item-rarity="${e(rarity)}">${e(rarity)}</span></div><p class="item-summary">${e(overview.summary)}</p><p class="item-trust">${e(status)} · Current-build verification varies.</p></div></header>
+    <header class="item-workspace-heading">${itemIcon(record)}<div><p class="eyebrow">ITEM REFERENCE</p><h1>${e(title)}</h1><div class="item-tags"><span>${e(category)}</span><span data-item-rarity="${e(rarity)}">${e(rarity)}</span></div><p class="item-summary">${e(overview.summary)}</p><p class="item-trust"><span data-item-status="${e(recordStatus)}">Record status: ${e(statusTitle)}</span> · Game build: ${e(build)}</p></div></header>
     <nav class="item-section-nav" aria-label="Item sections">${[
       ["overview", "Overview"],
       ["find", "Where to find"],

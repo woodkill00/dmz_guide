@@ -64,12 +64,12 @@ export function validateCamoCatalog(value, roster) {
   date(value.provider.date);
   text(value.coverage, 1000);
   assert(
-    Array.isArray(value.weapons) && value.weapons.length === 35,
+    Array.isArray(value.weapons) && [35, 37].includes(value.weapons.length),
     "Camo snapshot roster drift",
   );
   const known = new Map(roster.map((w) => [w.id, w]));
   assert(
-    known.size === 35,
+    [35, 37].includes(known.size) && known.size === value.weapons.length,
     "Review released camo coverage before roster change",
   );
   const seen = new Set();
@@ -131,7 +131,7 @@ export function validateCamoCatalog(value, roster) {
     );
     total += w.rows.length;
   }
-  assert(total === 875, "Camo snapshot total drift");
+  assert(total === 25 * known.size, "Camo snapshot total drift");
   return value;
 }
 export const parseCamoCatalog = (raw, roster) =>

@@ -242,6 +242,18 @@ else {
       ),
     ),
   );
+  const feature127Budget = JSON.parse(
+    await fs.readFile(
+      path.join(root, "specs/127-source-backed-item-pages/css-budget.json"),
+      "utf8",
+    ),
+  );
+  Object.assign(
+    additions,
+    Object.fromEntries(
+      feature127Budget.files.map((row) => [row.path, row.maxBytes]),
+    ),
+  );
   const feature125Budget = JSON.parse(
     await fs.readFile(
       path.join(root, "specs/125-sitewide-reliability/css-budget.json"),

@@ -16,7 +16,17 @@ const root = await mkdtemp(join(tmpdir(), "dmz-item-workspace-studio-")),
   ),
   pack = loadFixturePack("official-starter"),
   id = "mw4:ingredient-ballistic-fabric";
-assert.equal(pack.assets.length, 0);
+// This disposable fixture tests uploading new synthetic pixels, independently
+// of game pictures subsequently added to the bundled catalog.
+for (const rows of Object.values(pack))
+  if (Array.isArray(rows))
+    for (const row of rows)
+      if (row && typeof row === "object") {
+        delete row.assetId;
+        delete row.assetIds;
+        delete row.imageDescriptions;
+      }
+pack.assets = [];
 const files = serializeCatalog({
   entries: [{ key: "official-starter", pack, assetSources: {} }],
   schema,

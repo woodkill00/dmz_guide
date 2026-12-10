@@ -1,0 +1,16 @@
+{
+  "id": "source:official-reloaded-weapons-20261208",
+  "provenance": {
+    "buildStatus": "unknown",
+    "captureDate": "2026-12-08",
+    "kind": "web",
+    "lineageKey": "official-reloaded-weapons",
+    "observationKey": "official-reloaded-weapons-20261208"
+  },
+  "publishedAt": "2026-12-01",
+  "reviewedAt": "2026-12-08",
+  "supports": "JAK 12 shotgun and ZLR Talonhawk melee identities and Event Pass acquisition. Official weapon sheets are shared references, not independently tested DMZ damage.",
+  "title": "Official Season 1 Reloaded weapon identities",
+  "type": "official",
+  "url": "https://www.callofduty.com/blog/2026/12/call-of-duty-modern-warfare-4-warzone-season-1-reloaded-announcement"
+}

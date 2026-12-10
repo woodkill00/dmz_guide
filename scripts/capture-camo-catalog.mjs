@@ -29,7 +29,8 @@ export function captureCamoRows(html, roster, previous) {
       /<section class="dcm-weapon"([\s\S]*?)(?=<section class="dcm-weapon"|$)/g,
     ),
   ];
-  if (sections.length !== 35) throw Error("Review camo source roster drift");
+  if (![35, 37].includes(roster.length) || sections.length !== roster.length)
+    throw Error("Review camo source roster drift");
   const seen = new Set();
   return sections.map((section) => {
     const s = section[0],

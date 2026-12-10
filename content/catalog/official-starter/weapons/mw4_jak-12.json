@@ -1,0 +1,14 @@
+{
+  "aliases": [],
+  "category": "shotgun",
+  "description": "Fully automatic shotgun introduced in Season 1 Reloaded. Unlocked through the War on Christmas Event Pass. Live DMZ damage is not independently verified.",
+  "id": "mw4:jak-12",
+  "kind": "weapon",
+  "name": "JAK 12",
+  "sourceIds": [
+    "source:official-reloaded-weapons-20261208"
+  ],
+  "stats": [],
+  "status": "observed",
+  "unit": "count"
+}

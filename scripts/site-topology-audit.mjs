@@ -8,6 +8,7 @@ import { validateTopology } from "../src/domain/site-topology.mjs";
 import { chromium } from "playwright";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { e } from "../src/ui/render.mjs";
+import { mapToolReadiness } from "./lib/map-tool-readiness.mjs";
 const base =
   process.env.DMZ_SITE_URL || serviceOrigin("guide", "http://127.0.0.1");
 const site = new URL(base);
@@ -110,15 +111,9 @@ try {
           .waitFor({ timeout: remaining() });
         const tool = u.searchParams.get("tool");
         if (tool)
-          await page.waitForFunction(
-            (tool) =>
-              !!document.querySelector("#tool-navigation-error") ||
-              [...document.querySelectorAll('nav a[aria-current="page"]')].some(
-                (a) => new URL(a.href).searchParams.get("tool") === tool,
-              ),
-            tool,
-            { timeout: remaining() },
-          );
+          await page.waitForFunction(mapToolReadiness, tool, {
+            timeout: remaining(),
+          });
         if (await page.locator("#tool-navigation-error").count())
           throw Error("Requested tool did not open");
       }
