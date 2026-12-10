@@ -1,0 +1,14 @@
+{
+  "aliases": [],
+  "category": "melee",
+  "description": "Melee survival axe introduced in Season 1 Reloaded. Unlocked through the War on Christmas Event Pass. Live DMZ damage and manual applicability are not independently verified.",
+  "id": "mw4:zlr-talonhawk",
+  "kind": "weapon",
+  "name": "ZLR Talonhawk",
+  "sourceIds": [
+    "source:official-reloaded-weapons-20261208"
+  ],
+  "stats": [],
+  "status": "observed",
+  "unit": "count"
+}

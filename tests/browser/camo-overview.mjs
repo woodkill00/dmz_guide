@@ -30,9 +30,9 @@ async function main(browser, base, name) {
       () => document.querySelector("#camo-overview").dataset.busy === "false",
     );
     assert.equal(await page.locator(".camo-class").count(), 9);
-    assert.equal(await page.locator("[data-camo-weapon]").count(), 35);
+    assert.equal(await page.locator("[data-camo-weapon]").count(), 37);
     assert.equal(await page.locator(".camo-class[open]").count(), 0);
-    assert.equal(await metric("gold").textContent(), "0 / 35");
+    assert.equal(await metric("gold").textContent(), "0 / 37");
     assert.equal(await metric("divergence").textContent(), "0 / 1");
     await ar.locator("summary").click();
     await smg.locator("summary").click();
@@ -74,14 +74,14 @@ async function main(browser, base, name) {
     );
     await page.locator("[data-camo-query]").fill("osprey");
     assert.equal(await page.locator("[data-camo-weapon]:visible").count(), 1);
-    assert.equal(await metric("gold").textContent(), "0 / 35");
+    assert.equal(await metric("gold").textContent(), "0 / 37");
     await page.locator("[data-camo-class]").selectOption("shotgun");
     assert(await page.locator("[data-camo-empty]").isVisible());
     await page.locator('.camo-search button[type="reset"]').click();
     await page.waitForFunction(
       () =>
         document.querySelector("[data-camo-count]").textContent ===
-        "35 weapons",
+        "37 weapons",
     );
     assert.equal(await ar.getAttribute("open"), "");
     assert.equal(await smg.getAttribute("open"), null);
@@ -120,7 +120,7 @@ async function main(browser, base, name) {
       await page
         .locator('[data-overview-camo="divergence"][data-state="completed"]')
         .count(),
-      35,
+      37,
     );
     await page.locator('[data-camo-weapon="han-86"]').click();
     await page.waitForFunction(
@@ -330,7 +330,7 @@ async function main(browser, base, name) {
     await p.goto(base + path);
     await p.locator(".camo-class summary").first().click();
     assert(await p.locator("[data-camo-weapon]").first().isVisible());
-    assert.equal(await p.locator("[data-camo-weapon]").count(), 35);
+    assert.equal(await p.locator("[data-camo-weapon]").count(), 37);
   } finally {
     await nojs.close();
   }

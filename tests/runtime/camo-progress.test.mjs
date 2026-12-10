@@ -23,11 +23,11 @@ const source = await readWeaponCamos(),
 const set = (s, id, yes = true, w = weapon.id) =>
   editCamoCompletion(s, catalog, w, id, yes);
 const group = (g) => weapon.rows.filter((r) => r.group === g);
-test("090 every weapon has four primary tiers, correct source gates and637 canonical identities", () => {
+test("090 every weapon has four primary tiers, correct source gates and673 canonical identities", () => {
   const keys = new Set(
     catalog.weapons.flatMap((w) => w.rows.map((r) => camoKey(w.id, r))),
   );
-  assert.equal(keys.size, 637);
+  assert.equal(keys.size, 673);
   assert.deepEqual(classGoldRequired, {
     "assault-rifle": 8,
     smg: 5,

@@ -30,6 +30,55 @@ const fixture = () => {
     ),
   };
 };
+
+test("shared weapon picker controls are inventoried once without hiding local controls or route link failures", () => {
+  const picker =
+    '<details id="weapon-picker"><summary>Choose weapon</summary><details><summary>Class</summary><button id="shared-camo">Track camo</button></details><a href="/missing-weapon/">Missing reference</a></details>';
+  const pages = [
+    { path: "/armory/", title: "Weapons", page: "armory", body: picker },
+    {
+      path: "/armory/jak-12/",
+      title: "JAK12",
+      page: "armory",
+      body: picker + '<label>Local notes<input id="local-notes"></label>',
+    },
+    {
+      path: "/armory/variant/",
+      title: "Different selector",
+      page: "armory",
+      body: picker.replace("Track camo", "Different control"),
+    },
+  ];
+  const graph = buildSiteTopology(
+    pages,
+    new Map(pages.map((p) => [p.path, `<main>${p.body}</main>`])),
+  );
+  const root = graph.nodes.find((n) => n.href === "/armory/");
+  const detail = graph.nodes.find((n) => n.href === "/armory/jak-12/");
+  const variant = graph.nodes.find((n) => n.href === "/armory/variant/");
+  assert(root.controls.some((c) => c.id === "shared-camo"));
+  assert(!detail.controls.some((c) => c.id === "shared-camo"));
+  assert(detail.controls.some((c) => c.id === "local-notes"));
+  assert(
+    variant.controls.some(
+      (c) => c.id === "shared-camo" && c.label === "Different control",
+    ),
+  );
+  assert(
+    graph.issues.some(
+      (issue) => issue.from === detail.id && issue.href === "/missing-weapon/",
+    ),
+  );
+  const solo = buildSiteTopology(
+    pages.slice(1, 2),
+    new Map([[pages[1].path, pages[1].body]]),
+  );
+  assert(
+    solo.nodes
+      .find((n) => n.href === pages[1].path)
+      .controls.some((c) => c.id === "shared-camo"),
+  );
+});
 test("059 scanner reads actual public anchors/IDs/controls, ignores executable and comment content", () => {
   const s = scanPublicHTML(
     `<a href='/items/?q=a&amp;b#stock'><span>Item</span> details</a><h2 id='stock'>Materials</h2><button role='tab' id='details'>Details</button><select aria-label='Sort list'><option>Name</option></select><!-- <a href='/fake/'>fake</a> --><script>"<a href='/private/'>secret</a>"</script>`,

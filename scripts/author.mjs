@@ -66,6 +66,8 @@ const staticFiles = new Set([
   "src/client/studio.mjs",
   "src/client/studio-media.mjs",
   "src/client/guided-editor.mjs",
+  "src/client/inline-item-editor.mjs",
+  "src/ui/inline-item-editor.css",
   "src/client/raster-editor.mjs",
   "src/client/theme.mjs",
   "src/client/navigation.mjs",

@@ -1,5 +1,9 @@
 # Tracking list — 2026-11-30
 
+## December 9 engineering follow-up
+
+- [x] Reconcile companion-tool runtime observation with unified navigation and optional service startup (December 10). The old observer waited for removed sidebar links. It now checks visible exact tool ownership; legacy grid/update links open their enclosing sections before focus. Optional author/manager services started locally for observation. All 52 destinations passed, with zero static route/fragment findings. Synthetic readiness tests and independent review passed. Evidence: `.local/site-topology-audit/audit.json`; feature 127 delivery evidence. This supersedes the December 9 incomplete 6/52 observation.
+
 This is a work-order snapshot, not a completion or release claim. Deferred tasks resume only when the owner requests them.
 
 ## Completed software checks

@@ -1,0 +1,9 @@
+# Owner-classified item additions
+
+Bounded content change,2026-12-08. The owner explicitly classifies Agentic Targeting Core as an event item and Gilded Guardian of Allegiance, R-18 Grade3Bio-Toxin and Rex's Goggles as sellable items. Save four distinct item records; no weapon, backpack, key, map or recipe import is included.
+
+Use Event items and Sellable items categories, which existing inventory grouping handles without a schema or UI change. Attribute the classification to a dated owner observation. Preserve source identity/detail references gathered in the December8check: https://dmzcodex.com/items/ and https://www.callofduty.com/blog/2026/12/call-of-duty-modern-warfare-4-warzone-season-1-reloaded-announcement . Gilded Guardian remains an announced December15X01event reward; its sellable classification does not imply current availability. No source provides a confirmed sale price or rarity for these additions here; leave those absent.
+
+Written through the existing author store using the current expected revision, with content version2026.12.08.1. Catalog validation passed before mutation. Initial validation rejected incomplete new-source provenance and an overlong appended coverage note; corrected provenance and retained the original coverage note before the successful transaction. All376existing item objects compare equal after saving; four new records bring the starter catalog to380. The owner's verified Detonators remains unchanged.
+
+Seventeen focused classification/item-shell/rarity-directory/FOB tests pass. Expected current catalog counts now include the four records in Not recorded rarity (48to52) and the noncrafting column (343to347); no rarity or recipe is fabricated. Historical captured source receipts keep their original counts. Guide build and live-page checks are recorded with feature evidence.

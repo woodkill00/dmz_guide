@@ -18,14 +18,13 @@ const catalog = await readWeaponAcquisition();
 const exportArmory = (workspace) =>
   JSON.stringify({ format: "dmz-armory-backup", version: 1, workspace });
 test("088 released roster and named blueprint snapshot are source-backed and collision-free", () => {
-  assert.equal(catalog.weapons.length, 35);
-  assert.equal(catalog.blueprints.length, 85);
+  assert.equal(catalog.weapons.length, 37);
+  assert.equal(catalog.blueprints.length, 86);
   assert(catalog.weapons.some((w) => w.id === "cronen-osprey"));
   assert(catalog.weapons.some((w) => w.id === "csg-35"));
-  assert(
-    !catalog.weapons.some((w) => w.id === "jak-12" || w.id === "talonhawk"),
-  );
-  assert.equal(catalog.weapons.filter((w) => w.category === "melee").length, 1);
+  for (const id of ["jak-12", "zlr-talonhawk"])
+    assert(catalog.weapons.some((w) => w.id === id));
+  assert.equal(catalog.weapons.filter((w) => w.category === "melee").length, 2);
   assert.match(catalog.coverage, /incomplete/);
   assert(catalog.blueprints.some((b) => b.variant === "BlackCell"));
   assert(catalog.sources.some((s) => s.status === "reported"));
@@ -35,7 +34,7 @@ test("088 released roster and named blueprint snapshot are source-backed and col
         (b) => b.weapon + "|" + normalizeBlueprintName(blueprintOwnedName(b)),
       ),
     ).size,
-    85,
+    86,
   );
 });
 test("088 public admission rejects malformed, oversized, unsafe, dangling and colliding facts", () => {

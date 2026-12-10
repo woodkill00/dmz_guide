@@ -22,7 +22,7 @@ test("FR01/03: every recorded weapon/camo has a compact scoped button and exact 
     );
     count += weapon.rows.length;
   }
-  assert.equal(count, 875);
+  assert.equal(count, 925);
   assert.equal(acquisitionCamoIcons(null), "");
 });
 

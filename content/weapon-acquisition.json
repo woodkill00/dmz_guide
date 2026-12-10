@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-17",
-  "coverage": "35 released weapon identities (33 launch + 2 Season 1); 85 researched blueprint ownership entries. Named blueprint coverage is incomplete; announced bundles are not verified currently for sale. BlackCell labels distinguish documented variants, not an invented in-game name. Checked dates are research dates. Manual/camo applicability is unverified for melee. No looted LT loadout is treated as a permanent blueprint.",
+  "updatedAt": "2026-12-08",
+  "coverage": "37 released weapon identities, including JAK 12 and ZLR Talonhawk; 86 source-researched blueprint entries. Blueprint coverage and DMZ combat verification remain incomplete. Event Pass availability/unlocks are official reports; ownership and extracted manuals remain player-entered. Melee manual applicability remains unverified.",
   "sources": [
     {
       "id": "source-1",
@@ -65,6 +65,13 @@
       "url": "https://www.windowscentral.com/gaming/call-of-duty/call-of-duty-warzones-new-zodiac-map-secret-challenges-calling-cards-weapon-blueprints-and-how-to-get-them",
       "date": "2026-11-17",
       "status": "reported"
+    },
+    {
+      "id": "official-reloaded-20261208",
+      "title": "Official Season 1 Reloaded weapons and Event Pass",
+      "url": "https://www.callofduty.com/blog/2026/12/call-of-duty-modern-warfare-4-warzone-season-1-reloaded-announcement",
+      "date": "2026-12-08",
+      "status": "official"
     }
   ],
   "weapons": [
@@ -346,6 +353,22 @@
       "category": "smg",
       "sourceIds": [
         "source-2"
+      ]
+    },
+    {
+      "id": "jak-12",
+      "name": "JAK 12",
+      "category": "shotgun",
+      "sourceIds": [
+        "official-reloaded-20261208"
+      ]
+    },
+    {
+      "id": "zlr-talonhawk",
+      "name": "ZLR Talonhawk",
+      "category": "melee",
+      "sourceIds": [
+        "official-reloaded-20261208"
       ]
     }
   ],
@@ -1198,6 +1221,16 @@
       "method": "Warzone Zodiac Trackline rooftop drone orange-crate secret; author firsthand report",
       "sourceIds": [
         "source-9"
+      ]
+    },
+    {
+      "id": "blixem-jak-12",
+      "weapon": "jak-12",
+      "name": "Blixem",
+      "variant": "",
+      "method": "War on Christmas Event Pass Premium Track; includes JAK Barrage Apex Attachment.",
+      "sourceIds": [
+        "official-reloaded-20261208"
       ]
     }
   ]

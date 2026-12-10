@@ -175,6 +175,7 @@ test("033 FR-004: intermediary navigation carries only a bounded pack to same-or
       setupNavigationMenu: () => {},
       mountLayoutSystem: () => {},
       rememberFeature: () => {},
+      window: { addEventListener: () => {} },
       URL,
       location: {
         href: "https://guide.test/sitemap/" + search,

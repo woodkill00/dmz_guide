@@ -54,8 +54,8 @@ const fake = () => {
 };
 const rawPath = "/local-camo-images/han-86/military-camo-1.webp";
 test("089 all released weapons have 25 ordered core camo rows and fixed media associations", () => {
-  assert.equal(catalog.weapons.length, 35);
-  assert.equal(catalog.weapons.flatMap((w) => w.rows).length, 875);
+  assert.equal(catalog.weapons.length, 37);
+  assert.equal(catalog.weapons.flatMap((w) => w.rows).length, 925);
   assert.deepEqual(
     new Set(catalog.weapons.map((w) => w.id)),
     new Set(roster.map((w) => w.id)),
@@ -132,7 +132,7 @@ test("089 published guidance retains correct non-linear gates and reported label
 });
 test("089 every route and native gun/acquisition linkage is present without combat inventions", async () => {
   const pages = await featurePages();
-  assert.equal(pages.length, 36);
+  assert.equal(pages.length, 38);
   for (const w of catalog.weapons)
     assert(pages.some((p) => p.path === `/armory/camos/${w.id}/`));
   assert(

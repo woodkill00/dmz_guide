@@ -20,7 +20,7 @@ export async function runWeaponsDirectoryTests({
       await page.locator("[data-workbench-panel]:visible").count(),
       0,
     );
-    assert.equal(await page.locator("[data-weapon-card]").count(), 35);
+    assert.equal(await page.locator("[data-weapon-card]").count(), 37);
     assert.equal(await page.locator("[data-selected-weapon]").count(), 0);
     assert(
       !(await page
@@ -42,7 +42,7 @@ export async function runWeaponsDirectoryTests({
       state: "attached",
     });
     assert.equal(new URL(page.url()).pathname, "/armory/camos/");
-    assert.equal(await page.locator("[data-overview-weapon]").count(), 35);
+    assert.equal(await page.locator("[data-overview-weapon]").count(), 37);
     await page.locator("[data-camo-query]").fill("m4");
     const row = page.locator('[data-overview-weapon="m4"]');
     const tile = row

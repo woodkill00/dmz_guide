@@ -1,0 +1,18 @@
+{
+  "aliases": [
+    "Rex's Goggles",
+    "Rex Goggles"
+  ],
+  "category": "Sellable items",
+  "description": "Sellable collectible. Community sources report it near the Hajin campaign site in grid B6. Sale value is not recorded.",
+  "id": "mw4:rex-goggles",
+  "kind": "item",
+  "name": "Rex’s Goggles",
+  "sourceIds": [
+    "source:owner-item-classifications-20261208",
+    "source:codex-rex-goggles-20261208"
+  ],
+  "stats": [],
+  "status": "observed",
+  "unit": "count"
+}

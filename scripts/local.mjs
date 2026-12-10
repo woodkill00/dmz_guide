@@ -105,7 +105,7 @@ async function main() {
   try {
     child = spawn(
       process.execPath,
-      ["scripts/serve.mjs", "--maps", "--port", String(port)],
+      ["scripts/serve.mjs", "--maps", "--item-editing", "--port", String(port)],
       {
         cwd: root,
         env: {

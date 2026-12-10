@@ -51,6 +51,19 @@ import { allowedURL } from "../server/source-network.mjs";
 import { displayDuplicates } from "../src/map/display-duplicates.ts";
 import { localProviderSources } from "../src/map/local-providers.ts";
 import { sourceAdmission } from "../src/map/source-admission.ts";
+test('December9 display overzoom preserves the pinned source-tile frame', () => {
+  const overzoom = metadata();
+  overzoom.mapData.mapConfig.tile_sets[0].max_zoom = 16;
+  assert.equal(validateMapgenieMetadata(overzoom).mapData.mapConfig.tile_sets[0].tiles_max_zoom, 14);
+  for (const max of [15, 17, '16']) {
+    const invalid = metadata();
+    invalid.mapData.mapConfig.tile_sets[0].max_zoom = max;
+    assert.throws(() => validateMapgenieMetadata(invalid), /frame changed/);
+  }
+  overzoom.mapData.mapConfig.tile_sets[0].tiles_max_zoom = 16;
+  assert.throws(() => validateMapgenieMetadata(overzoom), /frame changed/);
+});
+
 function metadata() {
   return {
     mapData: {

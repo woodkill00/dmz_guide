@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "checkedAt": "2026-11-18",
+  "checkedAt": "2026-12-08",
   "provider": {
     "url": "https://codcentral.net/blog/mw4-dmz-camo-challenges/",
     "date": "2026-11-10",
     "status": "reported"
   },
-  "coverage": "35 released weapons; 875 core DMZ, Prestige and MP/DMZ mastery source rows. Shared unlocks repeat as reference associations, not separate goals. Seasonal, event, storefront and future camo coverage is incomplete.",
+  "coverage": "37 released weapons; 925 source-reported core/Prestige/mode-mastery rows. The previous 35 records are retained unchanged; JAK 12 and ZLR Talonhawk guides (updated December 6) were captured December 8. Shared challenges remain shared; seasonal/event camo coverage and gameplay verification are incomplete.",
   "weapons": [
     {
       "id": "han-86",
@@ -13406,6 +13406,772 @@
           "image": {
             "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/fss-carbon-edge-1095/swatch-helio.webp",
             "sha256": "2b173b4911cf6a867013a3f53feb0dfa2461f4b0106dc9552d727bc4bb2946c8",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        }
+      ]
+    },
+    {
+      "id": "jak-12",
+      "name": "JAK 12",
+      "category": "shotgun",
+      "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/jak-12/",
+      "rows": [
+        {
+          "id": "military-camo-1",
+          "name": "Military Camo 1",
+          "group": "military",
+          "order": 1,
+          "requirement": "Earn weapon unlocks using the JAK 12",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/jak-12/#military-camo-1",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/jak-12/swatch-military-camo-1.webp",
+            "sha256": "cc38156a58d21f9793e07755a65b91d478a646ce9c3247c827e8891b58487a57",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "military-camo-2",
+          "name": "Military Camo 2",
+          "group": "military",
+          "order": 2,
+          "requirement": "Earn weapon unlocks using the JAK 12",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/jak-12/#military-camo-2",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/jak-12/swatch-military-camo-2.webp",
+            "sha256": "4777a04fec6050bf19c8ae8d7f098a973feaa6f3ff63f7ad141e151370e0d657",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "military-camo-3",
+          "name": "Military Camo 3",
+          "group": "military",
+          "order": 3,
+          "requirement": "Earn weapon unlocks using the JAK 12",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/jak-12/#military-camo-3",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/jak-12/swatch-military-camo-3.webp",
+            "sha256": "9d0a2bde9d08f4b4db5a41345ad1d7809f1cb1fd14e82874204b3d250ecdba85",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "military-camo-4",
+          "name": "Military Camo 4",
+          "group": "military",
+          "order": 4,
+          "requirement": "Earn weapon unlocks using the JAK 12",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/jak-12/#military-camo-4",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/jak-12/swatch-military-camo-4.webp",
+            "sha256": "834d5164f39776f7d16784d753eccc0730bb8d11fa1a0ec81140805485ca26e0",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "military-camo-5",
+          "name": "Military Camo 5",
+          "group": "military",
+          "order": 5,
+          "requirement": "Earn weapon unlocks using the JAK 12",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/jak-12/#military-camo-5",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/jak-12/swatch-military-camo-5.webp",
+            "sha256": "bf59c61a882323c89cf64efa540f05e820bc305bdb6fcb24f1385be7e8ce44fa",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "military-camo-6",
+          "name": "Military Camo 6",
+          "group": "military",
+          "order": 6,
+          "requirement": "Earn weapon unlocks using the JAK 12",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/jak-12/#military-camo-6",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/jak-12/swatch-military-camo-6.webp",
+            "sha256": "51621f9b223035cd4740bfd3c4ddaed200cf45d08d04f15c249bb0070456643b",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "military-camo-7",
+          "name": "Military Camo 7",
+          "group": "military",
+          "order": 7,
+          "requirement": "Earn weapon unlocks using the JAK 12",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/jak-12/#military-camo-7",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/jak-12/swatch-military-camo-7.webp",
+            "sha256": "b3f1cb07ec4d3798ba8e0f565311a31386ae590c123b711f47608850ad13c702",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "military-camo-8",
+          "name": "Military Camo 8",
+          "group": "military",
+          "order": 8,
+          "requirement": "Earn weapon unlocks using the JAK 12",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/jak-12/#military-camo-8",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/jak-12/swatch-military-camo-8.webp",
+            "sha256": "f30ce8d0f519d61a42b124e360954e669257fc5d63ae4155f78fcae983696944",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "landfall",
+          "name": "Landfall",
+          "group": "special",
+          "order": 9,
+          "requirement": "Earn 20 more weapon unlocks, then get 75 Enemy Kills while Jumping",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/jak-12/#landfall",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/jak-12/swatch-landfall.webp",
+            "sha256": "62b3b1aab0c2718341b0a9b8adce70e456d891e4e588423ca066564719f37d79",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "highwoods",
+          "name": "Highwoods",
+          "group": "special",
+          "order": 10,
+          "requirement": "Earn 40 more weapon unlocks, then get 150 Kills while Not Moving against Enemies",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/jak-12/#highwoods",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/jak-12/swatch-highwoods.webp",
+            "sha256": "47b5ec8c74e664efdb0617c92e0e5402098be34746a126d43111bb631b6af5f2",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "lowtac",
+          "name": "Lowtac",
+          "group": "special",
+          "order": 11,
+          "requirement": "Earn 60 more weapon unlocks, then get 100 Enemy Kills while Jumping",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/jak-12/#lowtac",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/jak-12/swatch-lowtac.webp",
+            "sha256": "30540acb657ffe9e1b543f7c9ffaed9eb494cb0ade3cc1906df2ae8dc8c4ae89",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "gold",
+          "name": "Gold",
+          "group": "completionist",
+          "order": 12,
+          "requirement": "Complete the 3 Weapon Specific Camo Challenges, then get 100 Enemy Kills in a single match in DMZ",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/jak-12/#gold",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/jak-12/swatch-gold.webp",
+            "sha256": "762b83ab39365f710b85b3b2bb174af59b7ca3e69993baebcaf29943e292dda7",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "platinum",
+          "name": "Platinum",
+          "group": "completionist",
+          "order": 13,
+          "requirement": "Complete 2 Gold Camo Challenges using Shotguns, then get 125 Hipfire Kills against Enemies",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/jak-12/#platinum",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/jak-12/swatch-platinum.webp",
+            "sha256": "4040bbbd586494e6048ecdac2a6ca385658c4a61218ba48cc51fbe3508c52b1f",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "harmonic-break",
+          "name": "Harmonic Break",
+          "group": "completionist",
+          "order": 14,
+          "requirement": "Complete 33 Platinum Camo Challenges, then get 2 Enemy Kills without Reloading 50 times",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/jak-12/#harmonic-break",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/jak-12/swatch-harmonic-break.webp",
+            "sha256": "7a76611bbfc821eb8d99c9b378f514c1a951929b9788b22d0526887b220321ba",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "divergence",
+          "name": "Divergence",
+          "group": "completionist",
+          "order": 15,
+          "requirement": "Complete 33 Harmonic Break Camo Challenges",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/jak-12/#divergence",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/jak-12/swatch-divergence.webp",
+            "sha256": "28a344cc92141418706ca33fe494904320691bdbd759c581c3d703d90fde79d4",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "pyroclast",
+          "name": "Pyroclast",
+          "group": "prestige",
+          "order": 16,
+          "requirement": "Prestige The JAK 12 - Shotgun",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/jak-12/#pyroclast",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/jak-12/swatch-pyroclast.webp",
+            "sha256": "2229345e8250e872fd75d15dc10efb6fb653b7321532022edd65500b155d143a",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "pyroclast-terminus",
+          "name": "Pyroclast Terminus",
+          "group": "prestige",
+          "order": 17,
+          "requirement": "Prestige The JAK 12 - Shotgun, then reach Prestige Master Level 62 to unlock",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/jak-12/#pyroclast-terminus",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/jak-12/swatch-pyroclast-terminus.webp",
+            "sha256": "fdbe8dc04bdf5cc5ee7141ffd9b8d6c8ac735f3d4fed73420962ce33110b4576",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "pyroclast-scatter",
+          "name": "Pyroclast Scatter",
+          "group": "prestige",
+          "order": 18,
+          "requirement": "Prestige The JAK 12 - Shotgun, then reach Prestige Master Level 150 to unlock",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/jak-12/#pyroclast-scatter",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/jak-12/swatch-pyroclast-scatter.webp",
+            "sha256": "00b6782ec47bdda6c7d56df2628d78ee305a454edc4fef6c1976027ef9e31251",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "pyroclast-cascade",
+          "name": "Pyroclast Cascade",
+          "group": "prestige",
+          "order": 19,
+          "requirement": "Prestige The JAK 12 - Shotgun, then reach Prestige Master Level 250 to unlock",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/jak-12/#pyroclast-cascade",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/jak-12/swatch-pyroclast-cascade.webp",
+            "sha256": "f01f3cd3286621b695470c0b22f9111626e178125d33ef8fc81d502ba31fb4f5",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "mercurial-drift",
+          "name": "Mercurial Drift",
+          "group": "modeMastery",
+          "order": 20,
+          "requirement": "Complete 33 Harmonic Break Camo Challenges, then get 10 Kills in a match 250 times",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/jak-12/#mercurial-drift",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/jak-12/swatch-mercurial-drift.webp",
+            "sha256": "bf882382d20faeaacc215c1bcbbf0adf6b592a51cc4e9822ff9a274ad08e037b",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "polyatomic-reforged",
+          "name": "Polyatomic Reforged",
+          "group": "modeMastery",
+          "order": 21,
+          "requirement": "Get 10 Kills in a match 250 times, then get 3 Kills without taking Damage 300 times",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/jak-12/#polyatomic-reforged",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/jak-12/swatch-polyatomic-reforged.webp",
+            "sha256": "d7c7ae006e65d5b90e8edd15b684d5c091a91cf35f1a8f24dbf7dc3ce1e9622b",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "orion-reforged",
+          "name": "Orion Reforged",
+          "group": "modeMastery",
+          "order": 22,
+          "requirement": "Get 3 Kills without taking Damage 300 times, then get 5 Kills without dying 500 times",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/jak-12/#orion-reforged",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/jak-12/swatch-orion-reforged.webp",
+            "sha256": "c9ad1dc4d57edc4216271c8b393d1e5b0a51e338c030d759a444f32cd13a22ec",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "chiral",
+          "name": "Chiral",
+          "group": "modeMastery",
+          "order": 23,
+          "requirement": "Complete 33 Harmonic Break Camo Challenges, then get 2500 Tier 3+ enemy kills",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/jak-12/#chiral",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/jak-12/swatch-chiral.webp",
+            "sha256": "d2269858877f218633a68980a1dd6a71fc769694fc70d790964c27dc8c7ac849",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "ripple-tide",
+          "name": "Ripple Tide",
+          "group": "modeMastery",
+          "order": 24,
+          "requirement": "Get 2500 Tier 3+ enemy kills, then exfil 2 LT dog tags in a single deployment 50 times",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/jak-12/#ripple-tide",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/jak-12/swatch-ripple-tide.webp",
+            "sha256": "ec8bddef76c956378f841b5ab604f682d5200951584c3b806df5be37f89bb849",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "helio",
+          "name": "Helio",
+          "group": "modeMastery",
+          "order": 25,
+          "requirement": "Exfil 2 LT dog tags in a single deployment 50 times, then get 25000 Kills using a Legendary Weapon on a Max Level Operator",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/jak-12/#helio",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/jak-12/swatch-helio.webp",
+            "sha256": "91614279a507a68b8a33a4b54c0c37269911e9afe0c0aca764564f73e6f314a3",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        }
+      ]
+    },
+    {
+      "id": "zlr-talonhawk",
+      "name": "ZLR Talonhawk",
+      "category": "melee",
+      "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/zlr-talonhawk/",
+      "rows": [
+        {
+          "id": "military-camo-1",
+          "name": "Military Camo 1",
+          "group": "military",
+          "order": 1,
+          "requirement": "Reach Weapon Level 6",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/zlr-talonhawk/#military-camo-1",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/zlr-talonhawk/swatch-military-camo-1.webp",
+            "sha256": "0aaba96f032e642be005f951dd0e6fa0c9e25b11e4502a772610252128c4d8ab",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "military-camo-2",
+          "name": "Military Camo 2",
+          "group": "military",
+          "order": 2,
+          "requirement": "Reach Weapon Level 11",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/zlr-talonhawk/#military-camo-2",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/zlr-talonhawk/swatch-military-camo-2.webp",
+            "sha256": "4995876e3f04886485de7e772487e2b196413d369148421c015bf50dacf9289a",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "military-camo-3",
+          "name": "Military Camo 3",
+          "group": "military",
+          "order": 3,
+          "requirement": "Reach Weapon Level 16",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/zlr-talonhawk/#military-camo-3",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/zlr-talonhawk/swatch-military-camo-3.webp",
+            "sha256": "08acf863d4fb2d934db384e8ee2466dc9dd01a1689ef0274c7b65bf198143418",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "military-camo-4",
+          "name": "Military Camo 4",
+          "group": "military",
+          "order": 4,
+          "requirement": "Reach Weapon Level 21",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/zlr-talonhawk/#military-camo-4",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/zlr-talonhawk/swatch-military-camo-4.webp",
+            "sha256": "05b86ca96845102b05a6eaef020ba80f80d73aaa763455352e6cbb4dec8c894d",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "military-camo-5",
+          "name": "Military Camo 5",
+          "group": "military",
+          "order": 5,
+          "requirement": "Reach Weapon Level 26",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/zlr-talonhawk/#military-camo-5",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/zlr-talonhawk/swatch-military-camo-5.webp",
+            "sha256": "1d04f56cbdf2cac036dcf2f485c0fc7291ea1482c29dc7b6ac0bbedd5535ec8c",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "military-camo-6",
+          "name": "Military Camo 6",
+          "group": "military",
+          "order": 6,
+          "requirement": "Reach Weapon Level 31",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/zlr-talonhawk/#military-camo-6",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/zlr-talonhawk/swatch-military-camo-6.webp",
+            "sha256": "40cdd7768c714ba6a44ee6be68ffab32627141834aa51e2bba175373a5e97147",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "military-camo-7",
+          "name": "Military Camo 7",
+          "group": "military",
+          "order": 7,
+          "requirement": "Reach Weapon Level 36",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/zlr-talonhawk/#military-camo-7",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/zlr-talonhawk/swatch-military-camo-7.webp",
+            "sha256": "fb7961436d4d53662c7b582976f36910d6d28a810c46ea9e1bebf51737c427e1",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "military-camo-8",
+          "name": "Military Camo 8",
+          "group": "military",
+          "order": 8,
+          "requirement": "Reach Weapon Level 41",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/zlr-talonhawk/#military-camo-8",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/zlr-talonhawk/swatch-military-camo-8.webp",
+            "sha256": "949a9b9be9820e07b336435de613251b95f49b6d4f6076b9fdb1d746d0bb1f6b",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "chemical-remix",
+          "name": "Chemical Remix",
+          "group": "special",
+          "order": 9,
+          "requirement": "Reach Weapon Level 16, then get 100 Enemy Kills while Jumping",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/zlr-talonhawk/#chemical-remix",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/zlr-talonhawk/swatch-chemical-remix.webp",
+            "sha256": "0db2f6bb0e461d34fb3a8d8c8ecd162ed2e9fb738e5f6bba1abda2c9d1314e14",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "peat",
+          "name": "Peat",
+          "group": "special",
+          "order": 10,
+          "requirement": "Reach Weapon Level 31, then get 75 Enemy Kills using the Heavy Melee Finisher",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/zlr-talonhawk/#peat",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/zlr-talonhawk/swatch-peat.webp",
+            "sha256": "9e22d52abff4b4b2767c6e9a09b8d7864b17c91366e6bb83c7def2858d6bc411",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "reef-wash",
+          "name": "Reef Wash",
+          "group": "special",
+          "order": 11,
+          "requirement": "Reach Weapon Level 46, then get 2 Kills in 5 seconds against Enemies 50 times",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/zlr-talonhawk/#reef-wash",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/zlr-talonhawk/swatch-reef-wash.webp",
+            "sha256": "5dc310e60df79538dba30cde6a371901bc97b91e5461392578813351509bd187",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "gold",
+          "name": "Gold",
+          "group": "completionist",
+          "order": 12,
+          "requirement": "Complete the 3 Weapon Specific Camo Challenges, then get 100 Enemy Kills in a single match in DMZ",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/zlr-talonhawk/#gold",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/zlr-talonhawk/swatch-gold.webp",
+            "sha256": "4c472df05af9b59ad632ac4400c22eecdfcc5bf660b21804ab6cf064a14dbb63",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "platinum",
+          "name": "Platinum",
+          "group": "completionist",
+          "order": 13,
+          "requirement": "Complete the Gold Camo Challenge, then get 3 Kills without taking Damage against Enemies 50 times",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/zlr-talonhawk/#platinum",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/zlr-talonhawk/swatch-platinum.webp",
+            "sha256": "835d3e312fab5e8b0399471c53167ef29d6ed45226337ba41f96b70fd9b8198e",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "harmonic-break",
+          "name": "Harmonic Break",
+          "group": "completionist",
+          "order": 14,
+          "requirement": "Complete 33 Platinum Camo Challenges, then get 75 Enemy Kills from Behind",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/zlr-talonhawk/#harmonic-break",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/zlr-talonhawk/swatch-harmonic-break.webp",
+            "sha256": "0a06d4aeca54f97568500e48c3eade51b1abe62e7d460b028510ae95e989d6c5",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "divergence",
+          "name": "Divergence",
+          "group": "completionist",
+          "order": 15,
+          "requirement": "Complete 33 Harmonic Break Camo Challenges",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/zlr-talonhawk/#divergence",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/zlr-talonhawk/swatch-divergence.webp",
+            "sha256": "fcc1de5e0ab892b01d31fe1899fe6499cfaec7da508b2a688d73647682040eb3",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "pyroclast",
+          "name": "Pyroclast",
+          "group": "prestige",
+          "order": 16,
+          "requirement": "Prestige The ZLR Talonhawk - Knife",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/zlr-talonhawk/#pyroclast",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/zlr-talonhawk/swatch-pyroclast.webp",
+            "sha256": "129804cbd1540a321559824d9728b9bde60fe2240ed1e8f04c59df0e8ad2ba2d",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "pyroclast-terminus",
+          "name": "Pyroclast Terminus",
+          "group": "prestige",
+          "order": 17,
+          "requirement": "Prestige The ZLR Talonhawk - Knife, then reach Prestige Master Level 47 to unlock",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/zlr-talonhawk/#pyroclast-terminus",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/zlr-talonhawk/swatch-pyroclast-terminus.webp",
+            "sha256": "f6a8da10526377ec5d262d64c2903e514d5d0bc847e7460a9919526abe028efa",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "pyroclast-scatter",
+          "name": "Pyroclast Scatter",
+          "group": "prestige",
+          "order": 18,
+          "requirement": "Prestige The ZLR Talonhawk - Knife, then reach Prestige Master Level 150 to unlock",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/zlr-talonhawk/#pyroclast-scatter",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/zlr-talonhawk/swatch-pyroclast-scatter.webp",
+            "sha256": "c60250f56904e5d9a36a3ff495ef36bf6740f4d80e905d3abbcc899ab349b246",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "pyroclast-cascade",
+          "name": "Pyroclast Cascade",
+          "group": "prestige",
+          "order": 19,
+          "requirement": "Prestige The ZLR Talonhawk - Knife, then reach Prestige Master Level 250 to unlock",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/zlr-talonhawk/#pyroclast-cascade",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/zlr-talonhawk/swatch-pyroclast-cascade.webp",
+            "sha256": "9558670d15232ee7ff4bc56baab0bcab78e34c42a4cfa46fedaa4c3b17758c6f",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "mercurial-drift",
+          "name": "Mercurial Drift",
+          "group": "modeMastery",
+          "order": 20,
+          "requirement": "Complete 33 Harmonic Break Camo Challenges, then get 10 Kills in a match 250 times",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/zlr-talonhawk/#mercurial-drift",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/zlr-talonhawk/swatch-mercurial-drift.webp",
+            "sha256": "dc230dc509ec6be261287684747c8d216aa4ee1cd9ec01d8ea9d05788c073a7c",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "polyatomic-reforged",
+          "name": "Polyatomic Reforged",
+          "group": "modeMastery",
+          "order": 21,
+          "requirement": "Get 10 Kills in a match 250 times, then get 3 Kills without taking Damage 300 times",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/zlr-talonhawk/#polyatomic-reforged",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/zlr-talonhawk/swatch-polyatomic-reforged.webp",
+            "sha256": "c6368b18e892cee7ae94c42f9d61da86ee6029c831668dcff73055157a81771f",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "orion-reforged",
+          "name": "Orion Reforged",
+          "group": "modeMastery",
+          "order": 22,
+          "requirement": "Get 3 Kills without taking Damage 300 times, then get 5 Kills without dying 500 times",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/zlr-talonhawk/#orion-reforged",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/zlr-talonhawk/swatch-orion-reforged.webp",
+            "sha256": "6dc8a094cb54c4cdd5726ac9b73394a3986fddbd700d8f167f2104f82b01c201",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "chiral",
+          "name": "Chiral",
+          "group": "modeMastery",
+          "order": 23,
+          "requirement": "Complete 33 Harmonic Break Camo Challenges, then get 2500 Tier 3+ enemy kills",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/zlr-talonhawk/#chiral",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/zlr-talonhawk/swatch-chiral.webp",
+            "sha256": "c2aa13d8e35fe16f0e29376a5540e5299d2859c2ceb023847b7584568e0099cb",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "ripple-tide",
+          "name": "Ripple Tide",
+          "group": "modeMastery",
+          "order": 24,
+          "requirement": "Get 2500 Tier 3+ enemy kills, then exfil 2 LT dog tags in a single deployment 50 times",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/zlr-talonhawk/#ripple-tide",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/zlr-talonhawk/swatch-ripple-tide.webp",
+            "sha256": "e31ee58c38994b3ebef993a7a08c651e9bf8785eb18bb0bbf7367791d8f49cf1",
+            "mime": "image/webp",
+            "width": 128,
+            "height": 128
+          }
+        },
+        {
+          "id": "helio",
+          "name": "Helio",
+          "group": "modeMastery",
+          "order": 25,
+          "requirement": "Exfil 2 LT dog tags in a single deployment 50 times, then get 25000 Kills using a Legendary Weapon on a Max Level Operator",
+          "sourceURL": "https://codcentral.net/blog/mw4-dmz-camo-challenges/zlr-talonhawk/#helio",
+          "image": {
+            "sourceURL": "https://codcentral.net/assets/library/mw4/dmz/camos/zlr-talonhawk/swatch-helio.webp",
+            "sha256": "66cbf31999e90be151b26ccb798fd5a310a75d5d545798f9e9fd5868fd137990",
             "mime": "image/webp",
             "width": 128,
             "height": 128

@@ -1,5 +1,17 @@
 # Item audit workspace
 
+## Normal item editing
+
+For everyday use, open the item's page and choose **Edit item**. Fields open directly on that page; edit them and choose **Save item** or **Cancel**. No separate editor is required. The form includes optional fields, aliases, statistics, source/loot information and existing picture references. Stable identity stays protected. Linked recipe/upgrade/order definitions and computed tracking counts belong to their own records.
+
+Start the local site with `npm run local` to enable the in-page writer (`--item-editing`). Static releases stay read-only. Save uses the existing repository transaction/revision protections and updates the factual sections on the current page after confirmation. Inventory and progress remain unchanged. Rebuild the guide to update other pages and future static loads. A saved player catalog remains a snapshot until explicitly updated. **Edit page layout** and new-picture upload tools remain separate advanced actions; existing picture references can be edited in the inline fields.
+
+Item pages retain the descriptions, loot hints, recipes, pictures and source links already gathered. There is no prerequisite verification desk or evidence questionnaire. Missing source facts can be entered manually; source coverage does not imply complete game coverage. The unmerged feature 126 verification workflow has been superseded by this simpler approach (feature 127).
+
+The audit workspace below is optional, for bulk catalog maintenance.
+
+Loading and saving can take several seconds on a large checkout. The inline form reports loading, saving and errors. A failure retains the draft. Cancel discards the draft; leaving with unsaved changes asks first. Captured provider snapshots remain intact when loot hints are manually overridden.
+
 Open `/items/audit/`, or use **Reference → Add or edit items**. The existing `/items/manage/` entry opens the same audit workspace.
 
 Each catalog is divided into independently expandable categories. Search matches names, aliases, category and rarity. Use **Missing category, rarity or description only** to focus on those basic gaps. This filter does not certify that an item is complete or correct.

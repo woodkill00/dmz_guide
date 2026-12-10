@@ -12,13 +12,13 @@ test("104 workbench admits every acquisition identity without inventing combat c
   const expected = await readWeaponAcquisition(),
     combat = await readWeaponIntel();
   assert.deepEqual(data.acquisitionWeapons, expected.weapons);
-  assert.equal(new Set(data.acquisitionWeapons.map((w) => w.id)).size, 35);
+  assert.equal(new Set(data.acquisitionWeapons.map((w) => w.id)).size, 37);
   assert.deepEqual(data.db.weapons, combat.weapons);
-  assert.equal(data.db.weapons.length, 35);
+  assert.equal(data.db.weapons.length, 37);
   const picker = page.body.match(/id="tracker-weapon">([\s\S]*?)<\/select>/)[1];
   const builder = page.body.match(/id="build-weapon">([\s\S]*?)<\/select>/)[1];
-  assert.equal((picker.match(/<option/g) || []).length, 35);
-  assert.equal((builder.match(/<option/g) || []).length, 35);
+  assert.equal((picker.match(/<option/g) || []).length, 37);
+  assert.equal((builder.match(/<option/g) || []).length, 37);
   for (const id of ["cronen-osprey", "csg-35"]) {
     assert.ok(picker.includes(`value="${id}"`));
     assert.ok(builder.includes(`value="${id}"`));

@@ -99,11 +99,11 @@ test("R8 bounded UI selections reject malformed, foreign, duplicate and excessiv
 test("R8 picker groups every identity once in source class order with distinct interactive controls", async () => {
   const acquisition = await readWeaponAcquisition();
   const html = renderWeaponPicker(acquisition, "m4");
-  assert.equal((html.match(/data-weapon-card=/g) || []).length, 35);
-  assert.equal((html.match(/data-picker-manual /g) || []).length, 35);
-  assert.equal((html.match(/data-picker-prestiged /g) || []).length, 35);
-  assert.equal((html.match(/data-picker-camo-select /g) || []).length, 35);
-  assert.equal((html.match(/data-picker-complete /g) || []).length, 35);
+  assert.equal((html.match(/data-weapon-card=/g) || []).length, 37);
+  assert.equal((html.match(/data-picker-manual /g) || []).length, 37);
+  assert.equal((html.match(/data-picker-prestiged /g) || []).length, 37);
+  assert.equal((html.match(/data-picker-camo-select /g) || []).length, 37);
+  assert.equal((html.match(/data-picker-complete /g) || []).length, 37);
   assert.equal(
     (html.match(/data-picker-category=/g) || []).length,
     weaponClasses.length,

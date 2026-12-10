@@ -1,0 +1,16 @@
+{
+  "aliases": [],
+  "category": "Event items",
+  "description": "Event item collected from Deathstalker for the Threat Briefing event. Extract with the core to advance the event.",
+  "id": "mw4:agentic-targeting-core",
+  "kind": "item",
+  "name": "Agentic Targeting Core",
+  "sourceIds": [
+    "source:owner-item-classifications-20261208",
+    "source:codex-agentic-targeting-core-20261208",
+    "source:official-reloaded-items-20261208"
+  ],
+  "stats": [],
+  "status": "observed",
+  "unit": "count"
+}

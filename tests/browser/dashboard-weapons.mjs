@@ -43,7 +43,7 @@ try {
         await root.locator("[data-dashboard-weapon-type]").count(),
         9,
       );
-      assert.equal(await root.locator("[data-dashboard-manual]").count(), 35);
+      assert.equal(await root.locator("[data-dashboard-manual]").count(), 37);
       assert.ok(
         (await root.locator("[data-weapon-card]:visible").count()) <= 8,
       );
@@ -416,7 +416,7 @@ try {
       await denied.close();
       health();
       console.log(
-        `${name}:9 types/35 cards, pending/completed/alphabetic/colors, count+camo synchronization, profile draft, quota/export/retry,CAS,reload, held-ack persisted resume without replay and6 layouts PASS`,
+        `${name}:9 types/37 cards, pending/completed/alphabetic/colors, count+camo synchronization, profile draft, quota/export/retry,CAS,reload, held-ack persisted resume without replay and6 layouts PASS`,
       );
     } finally {
       await browser.close();

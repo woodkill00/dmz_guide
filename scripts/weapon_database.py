@@ -384,6 +384,24 @@ def parse_patches(raw, url, db):
                 # not the table header. "Adusments" is the observed publisher
                 # typo; unrelated headings must never inherit the last gun.
                 candidate = re.sub(r'\s+(?:Weapon )?(?:Adjustments|Adusments|Adjustements)$', '', value, flags=re.I)
+                # Exact December2 publisher typo, scoped to its correct parent.
+                # Never accept this alias for standalone or unrelated headings.
+                if value == 'Cronent Squall Weapon Adusments' and base_subject == 'Cronen Squall':
+                    candidate = 'Cronen Squall'
+                december_headings = {
+                    ('Rezi 12', 'Rezi 12 Enforcement Apex Attachment Adjustments'): 'Rezi 12 - Enforcer Apex Attachment',
+                    ('Mar-9', 'Mar-9E1 Apex Attachment Adjustments'): 'Mar-9 - Mar-9E1 Apex Attachment',
+                    ('FiNN LMG', 'FiNN Adverse Apex Attachment Adjustments'): 'FiNN LMG - FiNN LMG Adverse Apex Attachment',
+                }
+                candidate = december_headings.get((base_subject, value), candidate)
+                # December tables also use the full weapon + known Apex name
+                # without the database separator. Require the matching parent
+                # and validate compatibility through the existing exact matcher.
+                if base_subject and candidate.startswith(base_subject + ' ') and not candidate.startswith(base_subject + ' - ') and re.search(r' Apex Attachments?$', candidate, re.I):
+                    suffix = candidate[len(base_subject) + 1:]
+                    separated = base_subject + ' - ' + re.sub(r' Apex Attachments?$', ' Apex Attachment', suffix, flags=re.I)
+                    if match_subject(separated, db):
+                        candidate = separated
                 if value and tag == 'h3':
                     base_subject = candidate if match_subject(candidate, db) else ''
                 if value and match_subject(candidate, db):

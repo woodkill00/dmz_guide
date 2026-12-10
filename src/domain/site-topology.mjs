@@ -156,6 +156,22 @@ export function scanPublicHTML(html) {
     .filter((a) => a.href);
   return { ids: [...ids], links, auditLinks, controls, sections };
 }
+
+// The same complete selector appears on every unified weapon page. Extract a
+// balanced block so nested disclosures do not truncate its control inventory.
+function weaponPickerBlock(html) {
+  const start = /<details\b[^>]*\bid="weapon-picker"[^>]*>/.exec(html || "");
+  if (!start) return "";
+  const tags = /<\/?details\b[^>]*>/g;
+  tags.lastIndex = start.index;
+  let depth = 0,
+    tag;
+  while ((tag = tags.exec(html))) {
+    depth += tag[0].startsWith("</") ? -1 : 1;
+    if (depth === 0) return html.slice(start.index, tags.lastIndex);
+  }
+  return "";
+}
 export function buildSiteTopology(pages, renderedPages) {
   if (pages.length > 5000) throw Error("Topology route limit exceeded");
   const nodes = [],
@@ -175,6 +191,14 @@ export function buildSiteTopology(pages, renderedPages) {
       throw Error("Topology connection limit exceeded");
     edges.push({ from, to, kind, href, label });
   };
+  const canonicalPicker = pages.some((page) => page.path === "/armory/")
+    ? weaponPickerBlock(renderedPages.get("/armory/") || "")
+    : "";
+  const canonicalPickerControls =
+    canonicalPicker && scanPublicHTML(canonicalPicker).controls;
+  const canonicalPickerKey = canonicalPickerControls?.length
+    ? JSON.stringify(canonicalPickerControls)
+    : "";
   for (const page of pages) {
     const feature = features.find(
         (f) => f.kind === "guide" && f.path === page.path,
@@ -357,11 +381,27 @@ export function buildSiteTopology(pages, renderedPages) {
     const sidebar = html.match(
       /<nav\b[^>]*data-navigation-presentation="sidebar"[^>]*>[^]*?<\/nav>/,
     );
+    let controlsHTML = html;
     if (sidebar) {
       for (const control of scanPublicHTML(sidebar[0]).controls)
         sharedSidebarControls.set(JSON.stringify(control), control);
-      node.controls = scanPublicHTML(html.replace(sidebar[0], "")).controls;
-    } else node.controls = scan.controls;
+      controlsHTML = controlsHTML.replace(sidebar[0], "");
+    }
+    if (
+      canonicalPickerKey &&
+      page.path.startsWith("/armory/") &&
+      page.path !== "/armory/"
+    ) {
+      const picker = weaponPickerBlock(controlsHTML);
+      if (
+        picker &&
+        JSON.stringify(scanPublicHTML(picker).controls) === canonicalPickerKey
+      )
+        controlsHTML = controlsHTML.replace(picker, "");
+    }
+    // Shared picker controls live at /armory/. Only exact matching inventories
+    // are deduplicated; local controls, sections, IDs and all link audits remain.
+    node.controls = scanPublicHTML(controlsHTML).controls;
     node.sections = scan.sections;
   }
   // Contextual links exclude the shared shell by scanning the owning body only.

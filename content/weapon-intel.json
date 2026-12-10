@@ -21490,6 +21490,24 @@
       "weapons": [
         "mojave-357"
       ]
+    },
+    {
+      "about": "Adhesive explosives conversion for JAK 12. Blocks Laser Attachments. Numeric effects are not recorded.",
+      "effects": {
+        "jak-12": {}
+      },
+      "id": "apex-jak-12",
+      "kind": "apex",
+      "name": "JAK Barrage",
+      "operation": "multiply",
+      "slot": "apex",
+      "sources": [
+        "official-reloaded-20261208"
+      ],
+      "unlock": "Specific unlock requirement not recorded; official Season 1 Reloaded reference.",
+      "weapons": [
+        "jak-12"
+      ]
     }
   ],
   "communityStats": {
@@ -22497,7 +22515,7 @@
       "vert_recoil": 36
     }
   },
-  "importedAt": "2026-11-01",
+  "importedAt": "2026-12-08",
   "metrics": [
     {
       "better": "higher",
@@ -22713,6 +22731,19 @@
   "patchHistory": [],
   "patches": [
     {
+      "after": "5.33 m",
+      "before": "5.08 m",
+      "date": "2026-11-06",
+      "id": "01193009342cff773e47394e60b122654604ddaf13a1ed33908e6dff034007dc",
+      "metric": "Medium Damage Range 1",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Rezi 12 - Enforcer Apex Attachment",
+      "weapon": "rezi-12"
+    },
+    {
       "after": "50.01 m",
       "before": "50.01 m",
       "date": "2026-11-23",
@@ -22724,6 +22755,19 @@
       "unit": "unspecified",
       "variant": "Cronen Osprey",
       "weapon": "cronen-osprey"
+    },
+    {
+      "after": "100",
+      "before": "100",
+      "date": "2026-12-02",
+      "id": "0200431deaa663c52166fc218d2fb0e518f60b4e0e6effc44b79a4644534e2e2",
+      "metric": "Max Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Rezi 12 - Enforcer Apex Attachment",
+      "weapon": "rezi-12"
     },
     {
       "after": "68",
@@ -22817,6 +22861,19 @@
       "weapon": "krait-p68"
     },
     {
+      "after": "24.13 m",
+      "before": "22.23 m",
+      "date": "2026-11-06",
+      "id": "048d79598c030ee4607d1acf684e212deb8c80773ce27324a224902efcd2c6e7",
+      "metric": "Maximum Damage Range",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Type 73 - Assault Apex Attachment",
+      "weapon": "type-73"
+    },
+    {
       "after": "13",
       "before": "12",
       "date": "2026-11-06",
@@ -22869,6 +22926,19 @@
       "weapon": "x-58-nyx"
     },
     {
+      "after": "30",
+      "before": "30",
+      "date": "2026-12-02",
+      "id": "06c200b6e241463fb933b167dcd66c5f0927ebf26b2201c282fec8d1f5559118",
+      "metric": "Max Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Patriot XMR",
+      "weapon": "patriot-xmr"
+    },
+    {
       "after": "46.99 m",
       "before": "46.99 m",
       "date": "2026-11-19",
@@ -22880,6 +22950,19 @@
       "unit": "unspecified",
       "variant": "Type 73",
       "weapon": "type-73"
+    },
+    {
+      "after": "3.05 m",
+      "before": "3.05 m",
+      "date": "2026-11-06",
+      "id": "0818710f6f8238a256271c02ba15fc7fbdc647ff899e845cd7b4956d4c7ec2e8",
+      "metric": "Maximum Damage Range",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Rezi 12 - Enforcer Apex Attachment",
+      "weapon": "rezi-12"
     },
     {
       "after": "61.98 m",
@@ -23038,6 +23121,19 @@
       "weapon": "patriot-xmr"
     },
     {
+      "after": "58.42 m",
+      "before": "58.42 m",
+      "date": "2026-12-02",
+      "id": "0c04f90e37709e103575fe7d95293827f1acf624d3e0f17c9ce6a96976f71cb3",
+      "metric": "Mid Damage Range 1",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Oden",
+      "weapon": "oden"
+    },
+    {
       "after": "22.99 m",
       "before": "22.99 m",
       "date": "2026-11-19",
@@ -23051,6 +23147,19 @@
       "weapon": "iso-nightshade"
     },
     {
+      "after": "25.4 m",
+      "before": "22.61 m",
+      "date": "2026-12-02",
+      "id": "0d407f77aca1c97cbd21661f2b61a4c44f1982b264046b6b9cb5a381306961b1",
+      "metric": "Mid Damage Range 1",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "CSG-35",
+      "weapon": "csg-35"
+    },
+    {
       "after": "60.02 m",
       "before": "60.02 m",
       "date": "2026-11-23",
@@ -23062,6 +23171,19 @@
       "unit": "unspecified",
       "variant": "Hyeon Burst",
       "weapon": "hyeon-burst"
+    },
+    {
+      "after": "58.42 m",
+      "before": "58.42 m",
+      "date": "2026-12-02",
+      "id": "0e2c0bac2d3a04b65e455264cc2788bea88111badf10c1ccc533936b946b4b49",
+      "metric": "Mid Damage Range 1",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Mosin-Nagant",
+      "weapon": "mosin-nagant"
     },
     {
       "after": "21",
@@ -23103,6 +23225,32 @@
       "weapon": "finn-lmg"
     },
     {
+      "after": "21.34 m",
+      "before": "21.34 m",
+      "date": "2026-12-02",
+      "id": "10840dc25d23c9d7d8e4a82adb102259cce852592967b0b2d2773722f00bc202",
+      "metric": "Max Damage Range",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "FiNN LMG - FiNN LMG Adverse Apex Attachment",
+      "weapon": "finn-lmg"
+    },
+    {
+      "after": "1",
+      "before": "0.95",
+      "date": "2026-12-02",
+      "id": "1088bd080e8433e2c1df4b7b2227efeca80e22a29ed443f98565aa91a5c502ca",
+      "metric": "Right Foot",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "CSG-35",
+      "weapon": "csg-35"
+    },
+    {
       "after": "25",
       "before": "24",
       "date": "2026-11-06",
@@ -23140,6 +23288,19 @@
       "unit": "unspecified",
       "variant": "X-58 Nyx - Void Apex Attachment",
       "weapon": "x-58-nyx"
+    },
+    {
+      "after": "25",
+      "before": "25",
+      "date": "2026-11-06",
+      "id": "120d0a2528b1992043394839cce48638015e282bfae69f9f418b5d0c4ad38ced",
+      "metric": "Medium Damage 2",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Rezi 12 - Enforcer Apex Attachment",
+      "weapon": "rezi-12"
     },
     {
       "after": "1 ⇧",
@@ -23181,6 +23342,32 @@
       "weapon": "kastov-762"
     },
     {
+      "after": "29.72 m",
+      "before": "29.72 m",
+      "date": "2026-12-02",
+      "id": "14ae585cc4ba25b42dd8be1329c1f7702deb47057828e6cbc5057fb4b2adf41d",
+      "metric": "Mid Damage Range 2",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "X-58 Nyx",
+      "weapon": "x-58-nyx"
+    },
+    {
+      "after": "2.54 m",
+      "before": "2.54 m",
+      "date": "2026-12-02",
+      "id": "14e1db8440b2a7c78b50bf1e440e8ca5288b96ad43a4867fcb0e4274483f9f63",
+      "metric": "Max Damage Range",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Warlord",
+      "weapon": "warlord"
+    },
+    {
       "after": "22",
       "before": "22",
       "date": "2026-11-06",
@@ -23192,6 +23379,32 @@
       "unit": "unspecified",
       "variant": "Patriot XMR",
       "weapon": "patriot-xmr"
+    },
+    {
+      "after": "68",
+      "before": "68",
+      "date": "2026-12-02",
+      "id": "160f70693a39bef8640704836d18121b2460ecc306907b9cb4eef812ebd06f1a",
+      "metric": "Min Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Mosin-Nagant",
+      "weapon": "mosin-nagant"
+    },
+    {
+      "after": "34",
+      "before": "34",
+      "date": "2026-12-02",
+      "id": "167cf852bbfedcdfa17af3186706fc7e697e05f37323509365ba1246b09913a0",
+      "metric": "Mid Damage 1",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Rezi 12",
+      "weapon": "rezi-12"
     },
     {
       "after": "9.4 m",
@@ -23233,6 +23446,19 @@
       "weapon": "sang-9mm"
     },
     {
+      "after": "75",
+      "before": "75",
+      "date": "2026-11-19",
+      "id": "179dce191ef6e0f3432dda6f676540f39c909dfebf5bc79e45f47ab4d9dbfb0a",
+      "metric": "Min Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Rezi 12 - Enforcer Apex Attachment",
+      "weapon": "rezi-12"
+    },
+    {
       "after": "41.15 m",
       "before": "41.15 m",
       "date": "2026-11-19",
@@ -23259,6 +23485,19 @@
       "weapon": "m4"
     },
     {
+      "after": "5.08 m",
+      "before": "5.08 m",
+      "date": "2026-11-19",
+      "id": "19c31c7e37e244e424a2c924b8590d17e22cab2fb143287f0a3342076de3f655",
+      "metric": "Max Damage Range",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Rezi 12 - Enforcer Apex Attachment",
+      "weapon": "rezi-12"
+    },
+    {
       "after": "20",
       "before": "20",
       "date": "2026-11-06",
@@ -23270,6 +23509,19 @@
       "unit": "unspecified",
       "variant": "Type 73 - Type 73 Assault Apex Attachment",
       "weapon": "type-73"
+    },
+    {
+      "after": "29",
+      "before": "28",
+      "date": "2026-12-02",
+      "id": "1b4909487a2abefc04f6e80fd65c8f5fc97bb170e91693b1cf52d73b6969e976",
+      "metric": "Max Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Cronen Squall",
+      "weapon": "cronen-squall"
     },
     {
       "after": "100",
@@ -23337,6 +23589,19 @@
       "weapon": "vel-46"
     },
     {
+      "after": "63",
+      "before": "63",
+      "date": "2026-12-02",
+      "id": "1eaab464c536376622bf95f88a8f58cdcfe032bbb94219c1892606c75c23f84b",
+      "metric": "Min Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Oris 8.6",
+      "weapon": "oris-8-6"
+    },
+    {
       "after": "24.13 m",
       "before": "22.23 m",
       "date": "2026-11-06",
@@ -23361,6 +23626,19 @@
       "unit": "unspecified",
       "variant": "X-58 Nyx",
       "weapon": "x-58-nyx"
+    },
+    {
+      "after": "1",
+      "before": "0.9",
+      "date": "2026-12-02",
+      "id": "1f74b941d7fdd603f5217318f5c095d9e513fb8cc73fbd674b4702ea85ecddf2",
+      "metric": "Right Foot",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "FiNN LMG - FiNN LMG Adverse Apex Attachment",
+      "weapon": "finn-lmg"
     },
     {
       "after": "1.3",
@@ -23532,6 +23810,19 @@
       "weapon": "oris-8-6"
     },
     {
+      "after": "17",
+      "before": "16",
+      "date": "2026-12-02",
+      "id": "26edf40d57653bd2a1a6b5edf6f0a1d2037c6a0966f7685379f5feeb6d2a666a",
+      "metric": "Min Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "FiNN LMG - FiNN LMG Adverse Apex Attachment",
+      "weapon": "finn-lmg"
+    },
+    {
       "after": "16",
       "before": "14",
       "date": "2026-11-06",
@@ -23556,6 +23847,19 @@
       "unit": "unspecified",
       "variant": "Mar-9 - Mar-9E1 Apex Attachment",
       "weapon": "mar-9"
+    },
+    {
+      "after": "1",
+      "before": "0.9",
+      "date": "2026-12-02",
+      "id": "27868d405da7a700ec995c47c5f38702a43463ccdb66d4f2748c40bf9f9ede4b",
+      "metric": "Left Lower Leg",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "FiNN LMG - FiNN LMG Adverse Apex Attachment",
+      "weapon": "finn-lmg"
     },
     {
       "after": "1.35",
@@ -23621,6 +23925,19 @@
       "unit": "unspecified",
       "variant": "Krait P68",
       "weapon": "krait-p68"
+    },
+    {
+      "after": "22",
+      "before": "22",
+      "date": "2026-11-06",
+      "id": "29ea16e124adf497a643956af5eb76d6f3d25c800e4e00b4cf7dbb621a9bc34e",
+      "metric": "Medium Damage 1",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "M4 - Hurricane Apex Attachment",
+      "weapon": "m4"
     },
     {
       "after": "25.53 m",
@@ -23699,6 +24016,32 @@
       "unit": "unspecified",
       "variant": "Kastov 762",
       "weapon": "kastov-762"
+    },
+    {
+      "after": "1",
+      "before": "0.95",
+      "date": "2026-12-02",
+      "id": "2b9f63b527f1e0c20dcc1e791d534b6face9726aeb89f419d19c46b1c9cdab9b",
+      "metric": "Right Upper Leg",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "CSG-35",
+      "weapon": "csg-35"
+    },
+    {
+      "after": "20",
+      "before": "19",
+      "date": "2026-12-02",
+      "id": "2bf77b0b610c5bee93e3168e1356400f71c52ca32b332135f33a6492bdaedab1",
+      "metric": "Mid Damage 1",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "FiNN LMG - FiNN LMG Adverse Apex Attachment",
+      "weapon": "finn-lmg"
     },
     {
       "after": "50.01 m",
@@ -23792,6 +24135,19 @@
       "weapon": "axion"
     },
     {
+      "after": "15",
+      "before": "14",
+      "date": "2026-12-02",
+      "id": "2e01ad4d3943930fa953b56e4e3c11b626d785e5da86f6dbae87eff5be63c58a",
+      "metric": "Min Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Rezi 12",
+      "weapon": "rezi-12"
+    },
+    {
       "after": "18",
       "before": "18",
       "date": "2026-11-13",
@@ -23883,6 +24239,19 @@
       "weapon": "han-86"
     },
     {
+      "after": "1",
+      "before": "0.95",
+      "date": "2026-12-02",
+      "id": "31b6d7982b4e5569aca4230360fe45d9de1b7c0e0f800f4c16d5cef436a59be5",
+      "metric": "Right Lower Leg",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "CSG-35",
+      "weapon": "csg-35"
+    },
+    {
       "after": "28",
       "before": "30",
       "date": "2026-11-23",
@@ -23894,6 +24263,19 @@
       "unit": "unspecified",
       "variant": "X-58 Nyx",
       "weapon": "x-58-nyx"
+    },
+    {
+      "after": "18",
+      "before": "18",
+      "date": "2026-11-06",
+      "id": "320066767de916af80a975aeb54443e7960bab918a5211a21e53aea49f0e545e",
+      "metric": "Minimum Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "M4 - Hurricane Apex Attachment",
+      "weapon": "m4"
     },
     {
       "after": "21.34 m",
@@ -23948,6 +24330,19 @@
       "weapon": "wz-55-striga"
     },
     {
+      "after": "6.1 m",
+      "before": "5.33 m",
+      "date": "2026-12-02",
+      "id": "34802ceb587a82db161c266d03e7c635280af9f48617d481110c3c9a380e5235",
+      "metric": "Mid Damage Range 1",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Rezi 12 - Enforcer Apex Attachment",
+      "weapon": "rezi-12"
+    },
+    {
       "after": "31",
       "before": "35",
       "date": "2026-11-23",
@@ -23975,6 +24370,32 @@
     },
     {
       "after": "1",
+      "before": "0.9",
+      "date": "2026-12-02",
+      "id": "34cffef0e238bbf252d3b298a1d592af4e3f50d14f6c891d91e5b7bc3c0ad4d9",
+      "metric": "Right Upper Leg",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "FiNN LMG - FiNN LMG Adverse Apex Attachment",
+      "weapon": "finn-lmg"
+    },
+    {
+      "after": "16",
+      "before": "16",
+      "date": "2026-12-02",
+      "id": "3539b609e4aa341323e2603e49ed737f639b0e104d13c7445214f3ea99dd49cf",
+      "metric": "Mid Damage 2",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "X-58 Nyx",
+      "weapon": "x-58-nyx"
+    },
+    {
+      "after": "1",
       "before": "0.86",
       "date": "2026-11-13",
       "id": "3566694a8319a4cb27df8c2860b0b5c2570654bf7d032be6f2557bad9b39653c",
@@ -23985,6 +24406,19 @@
       "unit": "unspecified",
       "variant": "FiNN LMG - FiNN LMG Adverse Apex Attachment",
       "weapon": "finn-lmg"
+    },
+    {
+      "after": "100",
+      "before": "100",
+      "date": "2026-11-06",
+      "id": "35952d58d2546e034070c9fe8c29c48b6b00fc2188bd8dc1fd7440cc14c90873",
+      "metric": "Maximum Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Rezi 12 - Enforcer Apex Attachment",
+      "weapon": "rezi-12"
     },
     {
       "after": "0.9",
@@ -24104,6 +24538,45 @@
       "weapon": "type-73"
     },
     {
+      "after": "84",
+      "before": "84",
+      "date": "2026-12-02",
+      "id": "37e6921f4e6f3dd5b01a9c5e044221a567316cd4f1d6612b3db1af13fa692968",
+      "metric": "Mid Damage 1",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Oris 8.6",
+      "weapon": "oris-8-6"
+    },
+    {
+      "after": "7.87 m",
+      "before": "7.37 m",
+      "date": "2026-11-06",
+      "id": "38200d42878a91a154849afb8f75518be914f4eeeac3684648039c0b8b4a68a6",
+      "metric": "Medium Damage Range 2",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Rezi 12 - Enforcer Apex Attachment",
+      "weapon": "rezi-12"
+    },
+    {
+      "after": "22",
+      "before": "22",
+      "date": "2026-12-02",
+      "id": "383ea05d863580aec5406079eac5dee87322234c5e00fcbdb8de39d457f3ac94",
+      "metric": "Max Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "X-58 Nyx",
+      "weapon": "x-58-nyx"
+    },
+    {
       "after": "32",
       "before": "32",
       "date": "2026-11-13",
@@ -24156,6 +24629,19 @@
       "weapon": "mosin-nagant"
     },
     {
+      "after": "13.97 m",
+      "before": "12.45 m",
+      "date": "2026-12-02",
+      "id": "393f84960cec55cbb61d0d39b148ae025b026932f4746810d57351ed858a0936",
+      "metric": "Max Damage Range",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "X-58 Nyx",
+      "weapon": "x-58-nyx"
+    },
+    {
       "after": "1",
       "before": "0.86",
       "date": "2026-11-13",
@@ -24180,6 +24666,19 @@
       "unit": "unspecified",
       "variant": "PPSh-41",
       "weapon": "ppsh-41"
+    },
+    {
+      "after": "43.13 m",
+      "before": "41.91 m",
+      "date": "2026-11-06",
+      "id": "3a79887565e61decf4e91cf0ea2177391d2ed9c056fbfa5ba0f54a3d09ca4650",
+      "metric": "Medium Damage Range 1",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Type 73 - Assault Apex Attachment",
+      "weapon": "type-73"
     },
     {
       "after": "28",
@@ -24232,6 +24731,19 @@
       "unit": "unspecified",
       "variant": "CSG-35",
       "weapon": "csg-35"
+    },
+    {
+      "after": "14",
+      "before": "14",
+      "date": "2026-12-02",
+      "id": "3d2c59fdc6638e916a01e2f58bdd68f53d8d04ff763fdf2e10893145c2bf1ddf",
+      "metric": "Min Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "X-58 Nyx",
+      "weapon": "x-58-nyx"
     },
     {
       "after": "4 ⇩",
@@ -24312,6 +24824,19 @@
       "weapon": "hyeon-burst"
     },
     {
+      "after": "1.45",
+      "before": "1.35",
+      "date": "2026-12-02",
+      "id": "41103a9cdcbe8449029e3e4f16b027818bfffb1afeb2c13134840a34238da565",
+      "metric": "Head",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Cronen Squall",
+      "weapon": "cronen-squall"
+    },
+    {
       "after": "1 ⇧",
       "before": "0.95",
       "date": "2026-10-28",
@@ -24349,6 +24874,19 @@
       "unit": "unspecified",
       "variant": "CSG-35",
       "weapon": "csg-35"
+    },
+    {
+      "after": "25",
+      "before": "25",
+      "date": "2026-12-02",
+      "id": "42f1f059b791a2d5fde682bcb4c8cdc10e74e595362318a547588ccb172c43ad",
+      "metric": "Min Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Patriot XMR",
+      "weapon": "patriot-xmr"
     },
     {
       "after": "1.3",
@@ -24390,6 +24928,32 @@
       "weapon": "mosin-nagant"
     },
     {
+      "after": "25",
+      "before": "25",
+      "date": "2026-12-02",
+      "id": "43e45c7dd639c66e2a0d602366d69c93a4724166385adf169f7f3cfde04ca48e",
+      "metric": "Mid Damage 2",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Warlord",
+      "weapon": "warlord"
+    },
+    {
+      "after": "34",
+      "before": "34",
+      "date": "2026-12-02",
+      "id": "44009aefe98d35b6e6cec70048c5c743092236c58ccf9b90250e300e6fb6167a",
+      "metric": "Mid Damage 1",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Rezi 12 - Enforcer Apex Attachment",
+      "weapon": "rezi-12"
+    },
+    {
       "after": "20",
       "before": "23",
       "date": "2026-11-23",
@@ -24414,6 +24978,19 @@
       "unit": "unspecified",
       "variant": "VEL 46",
       "weapon": "vel-46"
+    },
+    {
+      "after": "31",
+      "before": "31",
+      "date": "2026-12-02",
+      "id": "44c3bc3c948f56df75085cd1730418f9ecc48466053f1badfc8cfaa771fd95af",
+      "metric": "Max Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Hyeon Burst",
+      "weapon": "hyeon-burst"
     },
     {
       "after": "1 ⇧",
@@ -24466,6 +25043,19 @@
       "unit": "unspecified",
       "variant": "Mar-9 - Mar-9E1 Apex Attachment",
       "weapon": "mar-9"
+    },
+    {
+      "after": "1",
+      "before": "0.95",
+      "date": "2026-12-02",
+      "id": "46c025e8112efa5859eb6fb8a63c10d8e32c7ee00d4e0b057796a9ac853228e1",
+      "metric": "Left Upper Leg",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "CSG-35",
+      "weapon": "csg-35"
     },
     {
       "after": "20.45 m",
@@ -24559,6 +25149,19 @@
       "weapon": "oden"
     },
     {
+      "after": "31.24 m",
+      "before": "31.24 m",
+      "date": "2026-12-02",
+      "id": "495db5136b83868de88578580a411a2683f36d3e164e59d07b0c89cd54a2da10",
+      "metric": "Max Damage Range",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Cronen Squall",
+      "weapon": "cronen-squall"
+    },
+    {
       "after": "23",
       "before": "23",
       "date": "2026-11-13",
@@ -24598,6 +25201,19 @@
       "weapon": "ppsh-41"
     },
     {
+      "after": "22",
+      "before": "22",
+      "date": "2026-12-02",
+      "id": "4b0eeabcd5e3aa28c5195b9af24a1ad24a3ddf436b2a34bbd94e977fce93c755",
+      "metric": "Mid Damage 1",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Axion",
+      "weapon": "axion"
+    },
+    {
       "after": "43.18 m",
       "before": "37.34 m",
       "date": "2026-11-13",
@@ -24622,6 +25238,19 @@
       "unit": "unspecified",
       "variant": "VEL 46",
       "weapon": "vel-46"
+    },
+    {
+      "after": "70",
+      "before": "70",
+      "date": "2026-12-02",
+      "id": "4dbe351b6bd26b7b64523ac83431a808ee3dc0caaa4a29064044b58e4fd8a776",
+      "metric": "Max Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Warlord",
+      "weapon": "warlord"
     },
     {
       "after": "235",
@@ -24676,6 +25305,19 @@
       "weapon": "iso-nightshade"
     },
     {
+      "after": "25",
+      "before": "25",
+      "date": "2026-12-02",
+      "id": "4f255cd8e5755024372d462a3bfed1d68a0f9aae056062172fdd8ded79dd6a65",
+      "metric": "Mid Damage 2",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Rezi 12 - Enforcer Apex Attachment",
+      "weapon": "rezi-12"
+    },
+    {
       "after": "-",
       "before": "28.83 m",
       "date": "2026-11-13",
@@ -24702,6 +25344,19 @@
       "weapon": "mar-9"
     },
     {
+      "after": "29.21 m",
+      "before": "22.86 m",
+      "date": "2026-12-02",
+      "id": "4ffd26ff623d4bb1faf799ce3f3719071b9ca602a88adaad20a51576269c52bd",
+      "metric": "Max Damage Range",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Hyeon Burst",
+      "weapon": "hyeon-burst"
+    },
+    {
       "after": "Removed",
       "before": "30.23 m",
       "date": "2026-11-06",
@@ -24713,6 +25368,19 @@
       "unit": "unspecified",
       "variant": "Wz.55 Striga",
       "weapon": "wz-55-striga"
+    },
+    {
+      "after": "20.07 m",
+      "before": "20.07 m",
+      "date": "2026-11-06",
+      "id": "513ee390bc3912e4a45f0ad54b147d9700971c421a7f48b2254fd12dcf084bc1",
+      "metric": "Medium Damage Range 1",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "M4 - Hurricane Apex Attachment",
+      "weapon": "m4"
     },
     {
       "after": "95",
@@ -24858,6 +25526,19 @@
       "weapon": "sang-9mm"
     },
     {
+      "after": "100",
+      "before": "100",
+      "date": "2026-12-02",
+      "id": "548746a1a1bdd6a7507a70ed474c5d7b854095d750e8d802c571ca6003bcfb21",
+      "metric": "Max Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Rezi 12",
+      "weapon": "rezi-12"
+    },
+    {
       "after": "35.56 m",
       "before": "33.53 m",
       "date": "2026-11-13",
@@ -24921,6 +25602,19 @@
       "unit": "unspecified",
       "variant": "Cronen Squall",
       "weapon": "cronen-squall"
+    },
+    {
+      "after": "29.59 m",
+      "before": "27.69 m",
+      "date": "2026-11-19",
+      "id": "5740fbc59047737eff4d2dfc7afcdbf060c23cd82e0b6156c41a089b124dbb97",
+      "metric": "Mid Damage Range 1",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Rezi 12 - Enforcer Apex Attachment",
+      "weapon": "rezi-12"
     },
     {
       "after": "100",
@@ -25079,6 +25773,19 @@
       "weapon": "vel-46"
     },
     {
+      "after": "11.68 m",
+      "before": "10.49 m",
+      "date": "2026-11-06",
+      "id": "5e3e281c414b972def7076602565a7fd81d732220b99fd413e8210b3e0c0e151",
+      "metric": "Maximum Damage Range",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "M4 - Hurricane Apex Attachment",
+      "weapon": "m4"
+    },
+    {
       "after": "16",
       "before": "15",
       "date": "2026-11-06",
@@ -25116,6 +25823,32 @@
       "unit": "unspecified",
       "variant": "CSG-35",
       "weapon": "csg-35"
+    },
+    {
+      "after": "2.54 m",
+      "before": "2.54 m",
+      "date": "2026-12-02",
+      "id": "5ea99edc76cca3273553a425ced1b9fda607d40f764f5186e2f2bb6d9d0b8686",
+      "metric": "Max Damage Range",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Rezi 12",
+      "weapon": "rezi-12"
+    },
+    {
+      "after": "95",
+      "before": "95",
+      "date": "2026-12-02",
+      "id": "5eb7adfe65c7f404d4e061e5ce7d1a2265bc92f976646436dec147838621147a",
+      "metric": "Max Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Oris 8.6",
+      "weapon": "oris-8-6"
     },
     {
       "after": "3.05 m",
@@ -25287,6 +26020,45 @@
       "weapon": "type-73"
     },
     {
+      "after": "24",
+      "before": "24",
+      "date": "2026-12-02",
+      "id": "633fe14962825653478efda8007f95f5f4a2a6abdd756bbc8e5f1f07ce3f6804",
+      "metric": "Mid Damage 1",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Type 73 - Assault Apex Attachment",
+      "weapon": "type-73"
+    },
+    {
+      "after": "91",
+      "before": "91",
+      "date": "2026-12-02",
+      "id": "634048d0e8b0ab479564966d0788b7c47f560fe0280138182c74bdecc67cb079",
+      "metric": "Max Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Mosin-Nagant",
+      "weapon": "mosin-nagant"
+    },
+    {
+      "after": "15",
+      "before": "15",
+      "date": "2026-12-02",
+      "id": "6353d3dbab307881c3860624e608a1662bb0d0bde5ba2de57f0ac513fd1ec297",
+      "metric": "Mid Damage 1",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "CSG-35",
+      "weapon": "csg-35"
+    },
+    {
       "after": "11.94 m",
       "before": "11.94 m",
       "date": "2026-11-06",
@@ -25456,6 +26228,19 @@
       "weapon": "csg-35"
     },
     {
+      "after": "24",
+      "before": "24",
+      "date": "2026-12-02",
+      "id": "68a7c54c23fb63952c1b70846e88d35d686545d9c47af043f9de03373b9325ed",
+      "metric": "Max Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Axion",
+      "weapon": "axion"
+    },
+    {
       "after": "1 ⇩",
       "before": "1.1",
       "date": "2026-10-28",
@@ -25534,6 +26319,19 @@
       "weapon": "mosin-nagant"
     },
     {
+      "after": "46 m",
+      "before": "46 m",
+      "date": "2026-12-02",
+      "id": "6b5f3da1174ab35ca3459eb9c96dccef210df06711bd9c407ba6429094c41278",
+      "metric": "Mid Damage Range 2",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Oris 8.6",
+      "weapon": "oris-8-6"
+    },
+    {
       "after": "13.21 m",
       "before": "13.21 m",
       "date": "2026-11-13",
@@ -25584,6 +26382,32 @@
       "unit": "unspecified",
       "variant": "Axion",
       "weapon": "axion"
+    },
+    {
+      "after": "14",
+      "before": "14",
+      "date": "2026-12-02",
+      "id": "6c9427289dc51584526a7433baed2bb8898e711d5ba97015897a716de3029336",
+      "metric": "Min Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "CSG-35",
+      "weapon": "csg-35"
+    },
+    {
+      "after": "70",
+      "before": "70",
+      "date": "2026-12-02",
+      "id": "6caa9fd8a56506228f142f5c75c8f6744d29169751da04504677b0dfb4a999da",
+      "metric": "Mid Damage 2",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Oris 8.6",
+      "weapon": "oris-8-6"
     },
     {
       "after": "43.18 m",
@@ -25755,6 +26579,19 @@
       "weapon": "kastov-762"
     },
     {
+      "after": "38.61 m",
+      "before": "38.61 m",
+      "date": "2026-12-02",
+      "id": "7567a88f1344056c2a22f66a5c8088d11a37a07cd3d970abfea84ddf13c97d60",
+      "metric": "Mid Damage Range 1",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "FiNN LMG - FiNN LMG Adverse Apex Attachment",
+      "weapon": "finn-lmg"
+    },
+    {
       "after": "30",
       "before": "30",
       "date": "2026-11-06",
@@ -25768,6 +26605,58 @@
       "weapon": "kastov-762"
     },
     {
+      "after": "29.97 m",
+      "before": "33.53 m",
+      "date": "2026-12-02",
+      "id": "75ceb898f4aa76134166b87d11d1e7bada5a5957acda793a732818266d8fdaa0",
+      "metric": "Max Damage Range",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Hyeon Burst - Hyeon Auto Apex Attachment",
+      "weapon": "hyeon-burst"
+    },
+    {
+      "after": "58.42 m",
+      "before": "58.42 m",
+      "date": "2026-12-02",
+      "id": "7645561763131d3fe232063a0d2813ca33cf25a16870203f5722211cba701623",
+      "metric": "Mid Damage Range 1",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Type 73 - Assault Apex Attachment",
+      "weapon": "type-73"
+    },
+    {
+      "after": "40.64 m",
+      "before": "43.18 m",
+      "date": "2026-12-02",
+      "id": "768208ee906aa970228ac1f9143fc943d095dd72eea3fb98fd20787258c275c3",
+      "metric": "Max Damage Range",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Mosin-Nagant",
+      "weapon": "mosin-nagant"
+    },
+    {
+      "after": "45.72 m",
+      "before": "45.72 m",
+      "date": "2026-12-02",
+      "id": "76a2c8e8916639008ade7a918c9fd38a76cda5fac0ccc74daa65650134b94c41",
+      "metric": "Mid Damage Range 1",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Hyeon Burst",
+      "weapon": "hyeon-burst"
+    },
+    {
       "after": "1",
       "before": "0.95",
       "date": "2026-11-19",
@@ -25779,6 +26668,19 @@
       "unit": "unspecified",
       "variant": "ISO Nightshade",
       "weapon": "iso-nightshade"
+    },
+    {
+      "after": "30",
+      "before": "30",
+      "date": "2026-12-02",
+      "id": "773307addcaad9628e3d5bd6e9335ad6d89bf280766894b729e7395e8e325e3f",
+      "metric": "Max Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Mar-9 - Mar-9E1 Apex Attachment",
+      "weapon": "mar-9"
     },
     {
       "after": "Removed",
@@ -25989,6 +26891,32 @@
       "weapon": "rezi-12"
     },
     {
+      "after": "24",
+      "before": "24",
+      "date": "2026-11-06",
+      "id": "7efc630df3c9c1f4975d139df6817fa384e841d9be3c19d91cc2db4ff1ba8e1a",
+      "metric": "Maximum Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Type 73 - Assault Apex Attachment",
+      "weapon": "type-73"
+    },
+    {
+      "after": "1.1",
+      "before": "1",
+      "date": "2026-12-02",
+      "id": "7f1160ce067daed5e0d41e37cc88de18ed7981635dbf9d61dbca6bf96b227fc7",
+      "metric": "Lower Torso",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Hyeon Burst - Hyeon Auto Apex Attachment",
+      "weapon": "hyeon-burst"
+    },
+    {
       "after": "19",
       "before": "19",
       "date": "2026-11-06",
@@ -26080,6 +27008,32 @@
       "weapon": "finn-lmg"
     },
     {
+      "after": "41",
+      "before": "41",
+      "date": "2026-12-02",
+      "id": "81c84bd048c0c5c6b06c2e68ad5369f33750405b1fec5fb023dfe1b7f01ec907",
+      "metric": "Max Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Oden",
+      "weapon": "oden"
+    },
+    {
+      "after": "20",
+      "before": "19",
+      "date": "2026-11-06",
+      "id": "82625c84bd8c56d4c9d3c3f96c80b615bef41d593a22273a1847a112776d056c",
+      "metric": "Minimum Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Rezi 12 - Enforcer Apex Attachment",
+      "weapon": "rezi-12"
+    },
+    {
       "after": "19",
       "before": "19",
       "date": "2026-11-13",
@@ -26119,6 +27073,19 @@
       "weapon": "mar-9"
     },
     {
+      "after": "7.62 m",
+      "before": "7.11 m",
+      "date": "2026-12-02",
+      "id": "836a1b7e10fa36c61b0983c3c8ffe08316eeb27cbf2e19c7de614fa5363e830a",
+      "metric": "Mid Damage Range 2",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Rezi 12",
+      "weapon": "rezi-12"
+    },
+    {
       "after": "20",
       "before": "20",
       "date": "2026-11-13",
@@ -26145,6 +27112,19 @@
       "weapon": "oris-8-6"
     },
     {
+      "after": "25",
+      "before": "20",
+      "date": "2026-12-02",
+      "id": "8459aee896cba8fe5c62ece5f630d9ee198e9c06dab690c51224b3be60787521",
+      "metric": "Max Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "FiNN LMG - FiNN LMG Adverse Apex Attachment",
+      "weapon": "finn-lmg"
+    },
+    {
       "after": "20.07 m",
       "before": "18.54 m",
       "date": "2026-11-13",
@@ -26169,6 +27149,19 @@
       "unit": "unspecified",
       "variant": "ISO Nightshade",
       "weapon": "iso-nightshade"
+    },
+    {
+      "after": "1",
+      "before": "0.95",
+      "date": "2026-12-02",
+      "id": "851a5bb91544e557721badaede35fc54c9e14b279a5506e7e516a670a6025794",
+      "metric": "Left Foot",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "CSG-35",
+      "weapon": "csg-35"
     },
     {
       "after": "22",
@@ -26221,6 +27214,32 @@
       "unit": "unspecified",
       "variant": "Rezi 12",
       "weapon": "rezi-12"
+    },
+    {
+      "after": "7.37 m",
+      "before": "6.86 m",
+      "date": "2026-12-02",
+      "id": "894fcc6a4aea26af13ee27a6e0872e696db5e168750c8c0d3d3f59c5864652cb",
+      "metric": "Mid Damage Range 2",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Warlord",
+      "weapon": "warlord"
+    },
+    {
+      "after": "1.1",
+      "before": "1",
+      "date": "2026-12-02",
+      "id": "89dc223d90fc3342962cf9802f59602391532b9bf032ef06316524d0ea5514a0",
+      "metric": "Lower Torso",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Axion",
+      "weapon": "axion"
     },
     {
       "after": "34",
@@ -26457,6 +27476,19 @@
       "weapon": "wz-55-striga"
     },
     {
+      "after": "18",
+      "before": "18",
+      "date": "2026-12-02",
+      "id": "910ae7ef2cfbe0d5268f7758ca4ea86d0bbbc79a5cf105e24810b83140663d5e",
+      "metric": "Mid Damage 1",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "X-58 Nyx",
+      "weapon": "x-58-nyx"
+    },
+    {
       "after": "37",
       "before": "42",
       "date": "2026-11-23",
@@ -26509,6 +27541,19 @@
       "weapon": "axion"
     },
     {
+      "after": "24.13 m",
+      "before": "24.13 m",
+      "date": "2026-12-02",
+      "id": "93f57fb3ee886170514ff80234488ae5780a8dd7e7240c9f20a064fa8c3b0d29",
+      "metric": "Max Damage Range",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Type 73 - Assault Apex Attachment",
+      "weapon": "type-73"
+    },
+    {
       "after": "43",
       "before": "50",
       "date": "2026-11-23",
@@ -26546,6 +27591,19 @@
       "unit": "unspecified",
       "variant": "Krait P68",
       "weapon": "krait-p68"
+    },
+    {
+      "after": "27",
+      "before": "27",
+      "date": "2026-11-06",
+      "id": "959c1152e818ee808f9677d05ec3ff02eea42034f34c30d27a8dd53412355e88",
+      "metric": "Maximum Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "M4 - Hurricane Apex Attachment",
+      "weapon": "m4"
     },
     {
       "after": "180",
@@ -26613,6 +27671,19 @@
       "weapon": "oden"
     },
     {
+      "after": "14",
+      "before": "14",
+      "date": "2026-12-02",
+      "id": "99df643f2f3d2854d237770e726ea89d5974a921bf225d31b30863f84d7241e0",
+      "metric": "Min Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Warlord",
+      "weapon": "warlord"
+    },
+    {
       "after": "13.34 m",
       "before": "10.8 m",
       "date": "2026-11-13",
@@ -26624,6 +27695,19 @@
       "unit": "unspecified",
       "variant": "PPSh-41",
       "weapon": "ppsh-41"
+    },
+    {
+      "after": "18",
+      "before": "18",
+      "date": "2026-12-02",
+      "id": "9aef2f46d9d4facaf690f5038ad2c2fde65bacd0a2446501aa2d4bffc2d93f35",
+      "metric": "Mid Damage 3",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Warlord",
+      "weapon": "warlord"
     },
     {
       "after": "91",
@@ -27029,6 +28113,19 @@
       "weapon": "patriot-xmr"
     },
     {
+      "after": "12.7 m",
+      "before": "11.18 m",
+      "date": "2026-12-02",
+      "id": "a5343ba6e745f39be4809c8bf0f4d03632bf0cd183ead73620fae2e34de6b1f8",
+      "metric": "Max Damage Range",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "CSG-35",
+      "weapon": "csg-35"
+    },
+    {
       "after": "1 ⇧",
       "before": "0.95",
       "date": "2026-10-28",
@@ -27120,6 +28217,19 @@
       "weapon": "mosin-nagant"
     },
     {
+      "after": "34",
+      "before": "34",
+      "date": "2026-12-02",
+      "id": "a7e2c66f8b4ad321380de58545f66ba4fdfefdf2632720866bae0da4563ee650",
+      "metric": "Min Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Oden",
+      "weapon": "oden"
+    },
+    {
       "after": "21",
       "before": "24",
       "date": "2026-11-23",
@@ -27131,6 +28241,32 @@
       "unit": "unspecified",
       "variant": "CSG-35",
       "weapon": "csg-35"
+    },
+    {
+      "after": "17",
+      "before": "17",
+      "date": "2026-12-02",
+      "id": "a83e51a96ccbdbe0b9d6d28131b49ac2331b7cad82952598cec3c203e466d3bb",
+      "metric": "Max Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "CSG-35",
+      "weapon": "csg-35"
+    },
+    {
+      "after": "21",
+      "before": "21",
+      "date": "2026-12-02",
+      "id": "a8ee56f7b8d96196faa2b85400a651f0e43948d96e7a2587582dd15090d0d20f",
+      "metric": "Min Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Mar-9 - Mar-9E1 Apex Attachment",
+      "weapon": "mar-9"
     },
     {
       "after": "41",
@@ -27183,6 +28319,19 @@
       "unit": "unspecified",
       "variant": "Axion",
       "weapon": "axion"
+    },
+    {
+      "after": "47.24 m",
+      "before": "47.24 m",
+      "date": "2026-12-02",
+      "id": "aad40c4e97a2652617552a5995900394f8794b9df2ea0b458b2757fe16f280f0",
+      "metric": "Mid Damage Range 1",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Cronen Squall",
+      "weapon": "cronen-squall"
     },
     {
       "after": "28",
@@ -27250,6 +28399,19 @@
       "weapon": "rezi-12"
     },
     {
+      "after": "4.32 m",
+      "before": "4.06 m",
+      "date": "2026-12-02",
+      "id": "aba5bf93b8621becc99d8208233b009372e67cb2ade34bfe9bafd5c8b5bb3bbc",
+      "metric": "Mid Damage Range 1",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Warlord",
+      "weapon": "warlord"
+    },
+    {
       "after": "15",
       "before": "15",
       "date": "2026-11-06",
@@ -27276,6 +28438,32 @@
       "weapon": "oden"
     },
     {
+      "after": "1.1",
+      "before": "1",
+      "date": "2026-12-02",
+      "id": "ac5bd876b66f643681b40f3f68554733d8d62fe0fd39f0b95c16bf25a7111157",
+      "metric": "Neck",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Hyeon Burst - Hyeon Auto Apex Attachment",
+      "weapon": "hyeon-burst"
+    },
+    {
+      "after": "25",
+      "before": "22",
+      "date": "2026-12-02",
+      "id": "ac6a8346cc5db57dd06f99c496fc484036b9a5d7515dd76c45cd09f1e9621208",
+      "metric": "Min Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Hyeon Burst",
+      "weapon": "hyeon-burst"
+    },
+    {
       "after": "24",
       "before": "23",
       "date": "2026-11-19",
@@ -27287,6 +28475,32 @@
       "unit": "unspecified",
       "variant": "Type 73 - Assault Apex Attachment",
       "weapon": "type-73"
+    },
+    {
+      "after": "34",
+      "before": "34",
+      "date": "2026-11-06",
+      "id": "acd601618d538e74c42c58312e8c8788a4e7442876ce868d7c59753439b10a6f",
+      "metric": "Medium Damage 1",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Rezi 12 - Enforcer Apex Attachment",
+      "weapon": "rezi-12"
+    },
+    {
+      "after": "29",
+      "before": "30",
+      "date": "2026-12-02",
+      "id": "acd9a98ca204786dfdc01260db765735fe9223425561e032d66b299d4063ca48",
+      "metric": "Min Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Hyeon Burst - Hyeon Auto Apex Attachment",
+      "weapon": "hyeon-burst"
     },
     {
       "after": "20",
@@ -27367,6 +28581,19 @@
       "weapon": "iso-nightshade"
     },
     {
+      "after": "25",
+      "before": "25",
+      "date": "2026-12-02",
+      "id": "aec248891c7fa758d640822c763892b7e286c327137646845fea1b72d1b7060f",
+      "metric": "Mid Damage 2",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Rezi 12",
+      "weapon": "rezi-12"
+    },
+    {
       "after": "32 m",
       "before": "30.48 m",
       "date": "2026-11-13",
@@ -27391,6 +28618,19 @@
       "unit": "unspecified",
       "variant": "Warlord",
       "weapon": "warlord"
+    },
+    {
+      "after": "5.59 m",
+      "before": "4.57 m",
+      "date": "2026-12-02",
+      "id": "b00a4ea1bef3d2dea31eccdd99aadb96a793ea1e8d603a96c4c3b9bb4242534d",
+      "metric": "Mid Damage Range 1",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Rezi 12",
+      "weapon": "rezi-12"
     },
     {
       "after": "70",
@@ -27458,6 +28698,32 @@
       "weapon": "hyeon-burst"
     },
     {
+      "after": "1.1",
+      "before": "1",
+      "date": "2026-12-02",
+      "id": "b2134d1eacc5493f11e8c301d6306fdb03eab5ae0d13882ef1e3b648d918697d",
+      "metric": "Lower Torso",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Cronen Squall",
+      "weapon": "cronen-squall"
+    },
+    {
+      "after": "1.48",
+      "before": "1.4",
+      "date": "2026-12-02",
+      "id": "b2262c5af7b4c1bcc867fe665ab3d9fb6e5f84eb7f7e436e8794248b594cd71d",
+      "metric": "Head",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Oden",
+      "weapon": "oden"
+    },
+    {
       "after": "55",
       "before": "55",
       "date": "2026-11-13",
@@ -27523,6 +28789,19 @@
       "weapon": "patriot-xmr"
     },
     {
+      "after": "1.1",
+      "before": "1",
+      "date": "2026-12-02",
+      "id": "b58f8a1aa5d5d10227c9b798aadcc2de4cc23ea714691e8e502d7d463c99b99d",
+      "metric": "Upper Torso",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Hyeon Burst - Hyeon Auto Apex Attachment",
+      "weapon": "hyeon-burst"
+    },
+    {
       "after": "815 ⇧",
       "before": "788",
       "date": "2026-10-28",
@@ -27534,6 +28813,19 @@
       "unit": "unspecified",
       "variant": "X-58 Nyx - Void Apex Attachment",
       "weapon": "x-58-nyx"
+    },
+    {
+      "after": "35.56 m",
+      "before": "35.56 m",
+      "date": "2026-12-02",
+      "id": "b60321505456b9931e8438bdcb720f83a4edb7364aa4a674efaeac3053581a78",
+      "metric": "Max Damage Range",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Patriot XMR",
+      "weapon": "patriot-xmr"
     },
     {
       "after": "68.02 m",
@@ -27560,6 +28852,19 @@
       "unit": "unspecified",
       "variant": "Kastov 762",
       "weapon": "kastov-762"
+    },
+    {
+      "after": "100",
+      "before": "100",
+      "date": "2026-11-19",
+      "id": "b79456b21c5f5afa226928443cd3cd92350353245d857dc237c0bf4c0fd13471",
+      "metric": "Max Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Rezi 12 - Enforcer Apex Attachment",
+      "weapon": "rezi-12"
     },
     {
       "after": "34",
@@ -27716,6 +29021,19 @@
       "unit": "unspecified",
       "variant": "ISO Nightshade",
       "weapon": "iso-nightshade"
+    },
+    {
+      "after": "40.89 m",
+      "before": "40.89 m",
+      "date": "2026-12-02",
+      "id": "bcb0fab1f4dac20ad8163d57a2e4b887f21288ab6b49822ea3bea0e7375dc996",
+      "metric": "Mid Damage Range 1",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Mar-9 - Mar-9E1 Apex Attachment",
+      "weapon": "mar-9"
     },
     {
       "after": "14",
@@ -27926,6 +29244,19 @@
       "weapon": "finn-lmg"
     },
     {
+      "after": "1",
+      "before": "0.9",
+      "date": "2026-12-02",
+      "id": "c1486989611575659f6802ea9c4b38b4b99b5c4799f54e99a6fba64b1f3bdbdc",
+      "metric": "Left Foot",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "FiNN LMG - FiNN LMG Adverse Apex Attachment",
+      "weapon": "finn-lmg"
+    },
+    {
       "after": "1620 ⇩",
       "before": "1720",
       "date": "2026-10-28",
@@ -28095,6 +29426,19 @@
       "weapon": "cronen-squall"
     },
     {
+      "after": "40.13 m",
+      "before": "40.13 m",
+      "date": "2026-12-02",
+      "id": "c9e558fc61085a22b6f0626a951f0582497bbf63c7ef54b9e1c0bacc4ac1b7af",
+      "metric": "Mid Damage Range 1",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Axion",
+      "weapon": "axion"
+    },
+    {
       "after": "26",
       "before": "26",
       "date": "2026-11-19",
@@ -28147,6 +29491,19 @@
       "weapon": "patriot-xmr"
     },
     {
+      "after": "29.21 m",
+      "before": "24.89 m",
+      "date": "2026-12-02",
+      "id": "cb94c190aae154a180bbb4b247c760b577e5810c226a1c09fc3d635ac2789aff",
+      "metric": "Max Damage Range",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Axion",
+      "weapon": "axion"
+    },
+    {
       "after": "1.35",
       "before": "1.3",
       "date": "2026-11-19",
@@ -28158,6 +29515,32 @@
       "unit": "unspecified",
       "variant": "M4",
       "weapon": "m4"
+    },
+    {
+      "after": "31",
+      "before": "34",
+      "date": "2026-12-02",
+      "id": "cc9e62912a36b098a93545aeff4f5ad8faf7296ddeb22d637948aa63b4d9b4e0",
+      "metric": "Max Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Hyeon Burst - Hyeon Auto Apex Attachment",
+      "weapon": "hyeon-burst"
+    },
+    {
+      "after": "25",
+      "before": "25",
+      "date": "2026-12-02",
+      "id": "cca33d51bb79bfa641b0733ad80fbff03fadfe7a2b3e80e1516eda0dfb52b271",
+      "metric": "Mid Damage 1",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Hyeon Burst",
+      "weapon": "hyeon-burst"
     },
     {
       "after": "1 ⇧",
@@ -28199,6 +29582,32 @@
       "weapon": "mosin-nagant"
     },
     {
+      "after": "20",
+      "before": "20",
+      "date": "2026-12-02",
+      "id": "cde3c10babc0db8bdd7dafb25b75015eea0c0704ca0837b19781916c188854cb",
+      "metric": "Min Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Type 73 - Assault Apex Attachment",
+      "weapon": "type-73"
+    },
+    {
+      "after": "90",
+      "before": "90",
+      "date": "2026-11-19",
+      "id": "ce143f16324f2dcf3bbdabf7297560147e590ae4a2d5c56bcfa60523e0052536",
+      "metric": "Mid Damage 1",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Rezi 12 - Enforcer Apex Attachment",
+      "weapon": "rezi-12"
+    },
+    {
       "after": "1",
       "before": "0.86",
       "date": "2026-11-13",
@@ -28223,6 +29632,19 @@
       "unit": "unspecified",
       "variant": "Patriot XMR",
       "weapon": "patriot-xmr"
+    },
+    {
+      "after": "3.05 m",
+      "before": "3.05 m",
+      "date": "2026-12-02",
+      "id": "cf5bf577730fa08bbd5ae6c01ca69b67caf04a77d54b246982e55c4e51204e54",
+      "metric": "Max Damage Range",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Rezi 12 - Enforcer Apex Attachment",
+      "weapon": "rezi-12"
     },
     {
       "after": "15",
@@ -28290,6 +29712,32 @@
       "weapon": "mojave-357"
     },
     {
+      "after": "21.59 m",
+      "before": "21.59 m",
+      "date": "2026-12-02",
+      "id": "d2969e376a8dc583272732cedea1aa373a9a785e8cd82047384260c9d9fbb389",
+      "metric": "Mid Damage Range 1",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "X-58 Nyx",
+      "weapon": "x-58-nyx"
+    },
+    {
+      "after": "24",
+      "before": "24",
+      "date": "2026-12-02",
+      "id": "d2a6107d643f3c38d8ff8f59ba67de8302e5b690d401749df3ffce80c1f05cab",
+      "metric": "Min Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Cronen Squall",
+      "weapon": "cronen-squall"
+    },
+    {
       "after": "1.1",
       "before": "1",
       "date": "2026-11-19",
@@ -28303,6 +29751,19 @@
       "weapon": "type-73"
     },
     {
+      "after": "36",
+      "before": "36",
+      "date": "2026-12-02",
+      "id": "d3c0cd479d55a1b94b5501760bd040f9f2f606f753c0a3fb269633707feee153",
+      "metric": "Mid Damage 1",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Oden",
+      "weapon": "oden"
+    },
+    {
       "after": "23",
       "before": "23",
       "date": "2026-11-06",
@@ -28314,6 +29775,19 @@
       "unit": "unspecified",
       "variant": "M4",
       "weapon": "m4"
+    },
+    {
+      "after": "20",
+      "before": "20",
+      "date": "2026-11-06",
+      "id": "d47d4fd78d3c905328c43d7aa430a2aeb432a3cc01eb6f26f7bf44c6bdff0373",
+      "metric": "Minimum Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Type 73 - Assault Apex Attachment",
+      "weapon": "type-73"
     },
     {
       "after": "33.53 m",
@@ -28355,6 +29829,32 @@
       "weapon": "rezi-12"
     },
     {
+      "after": "20",
+      "before": "20",
+      "date": "2026-12-02",
+      "id": "d74edbc1aed211fb4b8d8cfcb311872865cd52a3ef6042dd95ce7fefd03540ac",
+      "metric": "Min Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Axion",
+      "weapon": "axion"
+    },
+    {
+      "after": "23",
+      "before": "22",
+      "date": "2026-11-06",
+      "id": "d79acd1b28a2a4f52039e95a21069f9c52416361641f35b56bf05a1db85b5cc2",
+      "metric": "Medium Damage 1",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Type 73 - Assault Apex Attachment",
+      "weapon": "type-73"
+    },
+    {
       "after": "75",
       "before": "75",
       "date": "2026-11-19",
@@ -28379,6 +29879,19 @@
       "unit": "unspecified",
       "variant": "M4",
       "weapon": "m4"
+    },
+    {
+      "after": "10.41 m",
+      "before": "9.14 m",
+      "date": "2026-12-02",
+      "id": "d8a83c46ed51129e56d1fa98abe7a1c0c39ae54e4eaf1fa43eb6654f0adb8497",
+      "metric": "Mid Damage Range 3",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Rezi 12",
+      "weapon": "rezi-12"
     },
     {
       "after": "38.61 m",
@@ -28472,6 +29985,19 @@
       "weapon": "warlord"
     },
     {
+      "after": "26",
+      "before": "26",
+      "date": "2026-12-02",
+      "id": "daf5000b50c7467ba4689486c89e6d4c6a77f383980101e2141fdd20dbaf753d",
+      "metric": "Mid Damage 1",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Cronen Squall",
+      "weapon": "cronen-squall"
+    },
+    {
       "after": "100",
       "before": "100",
       "date": "2026-11-06",
@@ -28509,6 +30035,19 @@
       "unit": "unspecified",
       "variant": "ISO Nightshade",
       "weapon": "iso-nightshade"
+    },
+    {
+      "after": "34",
+      "before": "34",
+      "date": "2026-12-02",
+      "id": "dd862bc602ee8580ee83345b2c1fc056055c56115451836f265697432818458b",
+      "metric": "Mid Damage 1",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Warlord",
+      "weapon": "warlord"
     },
     {
       "after": "38.02 m",
@@ -28589,6 +30128,19 @@
       "weapon": "axion"
     },
     {
+      "after": "30.48 m",
+      "before": "30.48 m",
+      "date": "2026-12-02",
+      "id": "e086d16a96762d480984c241422ea6fa5f7286b320641484b4c45fc539dc724e",
+      "metric": "Mid Damage Range 1",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Oris 8.6",
+      "weapon": "oris-8-6"
+    },
+    {
       "after": "15",
       "before": "15",
       "date": "2026-11-06",
@@ -28600,6 +30152,19 @@
       "unit": "unspecified",
       "variant": "VEL 46",
       "weapon": "vel-46"
+    },
+    {
+      "after": "20",
+      "before": "20",
+      "date": "2026-12-02",
+      "id": "e108595fac26bf3b4449ce66ba0f2738b35ca635472cdd795909474b775ad0e3",
+      "metric": "Mid Damage 3",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Rezi 12",
+      "weapon": "rezi-12"
     },
     {
       "after": "20.07 m",
@@ -28769,6 +30334,19 @@
       "unit": "unspecified",
       "variant": "X-58 Nyx",
       "weapon": "x-58-nyx"
+    },
+    {
+      "after": "1",
+      "before": "0.9",
+      "date": "2026-12-02",
+      "id": "e68ae2a31cc5fbd3df69bb5fd3c63080f88e9d24d403134711507832b240360a",
+      "metric": "Right Lower Leg",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "FiNN LMG - FiNN LMG Adverse Apex Attachment",
+      "weapon": "finn-lmg"
     },
     {
       "after": "19",
@@ -28992,6 +30570,32 @@
       "weapon": "rezi-12"
     },
     {
+      "after": "33",
+      "before": "25",
+      "date": "2026-12-02",
+      "id": "ebef0df7c78a92f04fde276bd94442facaef3bfc983cfc8c73ff40322b5d4662",
+      "metric": "Max Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Type 73 - Assault Apex Attachment",
+      "weapon": "type-73"
+    },
+    {
+      "after": "8.64 m",
+      "before": "7.87 m",
+      "date": "2026-12-02",
+      "id": "ec1149ef9ab519410346b5c869e6f318fcbb6504b31e851c0cf601c70f06a043",
+      "metric": "Mid Damage Range 2",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Rezi 12 - Enforcer Apex Attachment",
+      "weapon": "rezi-12"
+    },
+    {
       "after": "58.01 m",
       "before": "58.01 m",
       "date": "2026-11-23",
@@ -29109,6 +30713,19 @@
       "weapon": "cronen-squall"
     },
     {
+      "after": "1.35",
+      "before": "1.3",
+      "date": "2026-12-02",
+      "id": "ee31b976a067da50225771f3c4ca3339d139761043a5913f06fba580cd2317c8",
+      "metric": "Head",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Patriot XMR",
+      "weapon": "patriot-xmr"
+    },
+    {
       "after": "70",
       "before": "70",
       "date": "2026-11-13",
@@ -29200,6 +30817,19 @@
       "weapon": "x-58-nyx"
     },
     {
+      "after": "27.94 m",
+      "before": "27.94 m",
+      "date": "2026-12-02",
+      "id": "f45e6fe018a9e30bd4f68070eb74a3d2155acc0147b12edf927d1d27eb1e47a3",
+      "metric": "Max Damage Range",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Mar-9 - Mar-9E1 Apex Attachment",
+      "weapon": "mar-9"
+    },
+    {
       "after": "34",
       "before": "34",
       "date": "2026-11-13",
@@ -29211,6 +30841,19 @@
       "unit": "unspecified",
       "variant": "Warlord",
       "weapon": "warlord"
+    },
+    {
+      "after": "1",
+      "before": "0.95",
+      "date": "2026-12-02",
+      "id": "f4bd0d6302b4778c0c51dc20f6282c600a044649a999e8c3cc65ff753d03a4bc",
+      "metric": "Left Lower Leg",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "CSG-35",
+      "weapon": "csg-35"
     },
     {
       "after": "-",
@@ -29239,6 +30882,19 @@
       "weapon": "hyeon-burst"
     },
     {
+      "after": "21.59 m",
+      "before": "22.61 m",
+      "date": "2026-12-02",
+      "id": "f5868afb2e2fe6d562178e4e7ed42ebe7889d81fafb8e72e6faa1aca707f3b18",
+      "metric": "Max Damage Range",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Oris 8.6",
+      "weapon": "oris-8-6"
+    },
+    {
       "after": "24",
       "before": "28",
       "date": "2026-11-23",
@@ -29263,6 +30919,19 @@
       "unit": "unspecified",
       "variant": "Mosin-Nagant",
       "weapon": "mosin-nagant"
+    },
+    {
+      "after": "13.21 m",
+      "before": "13.21 m",
+      "date": "2026-12-02",
+      "id": "f7d14fc8e7b97f9b4e9d9e43b4e3a7158618948c585c50d0d62d861e3a491252",
+      "metric": "Mid Damage Range 3",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Warlord",
+      "weapon": "warlord"
     },
     {
       "after": "46",
@@ -29330,6 +30999,19 @@
       "weapon": "rezi-12"
     },
     {
+      "after": "25",
+      "before": "24",
+      "date": "2026-12-02",
+      "id": "fa1483ae6f3e055a90cb484b8bfe54f647211d6af3cdfc2bb21d6b48141f06ea",
+      "metric": "Mid Damage 1",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Mar-9 - Mar-9E1 Apex Attachment",
+      "weapon": "mar-9"
+    },
+    {
       "after": "40.13 m",
       "before": "36.83 m",
       "date": "2026-11-06",
@@ -29341,6 +31023,19 @@
       "unit": "unspecified",
       "variant": "Mosin-Nagant",
       "weapon": "mosin-nagant"
+    },
+    {
+      "after": "1",
+      "before": "0.9",
+      "date": "2026-12-02",
+      "id": "fa8e96299db0e7b8817059294d06def008e854c56dd48b8a2c26181da06dff4e",
+      "metric": "Left Upper Leg",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "FiNN LMG - FiNN LMG Adverse Apex Attachment",
+      "weapon": "finn-lmg"
     },
     {
       "after": "21.34 m",
@@ -29460,6 +31155,32 @@
       "weapon": "cronen-squall"
     },
     {
+      "after": "36.83 m",
+      "before": "36.83 m",
+      "date": "2026-12-02",
+      "id": "fe3f05783217e3fa2b833353a6d20f49a6213a40e44ce579e35cea14793d1c43",
+      "metric": "Max Damage Range",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Oden",
+      "weapon": "oden"
+    },
+    {
+      "after": "20",
+      "before": "20",
+      "date": "2026-12-02",
+      "id": "fe6ba871f76edc6ed03a3b924419ea0802a3b8b31fa80464f776f568e58fb96d",
+      "metric": "Min Damage",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Rezi 12 - Enforcer Apex Attachment",
+      "weapon": "rezi-12"
+    },
+    {
       "after": "2.54 m",
       "before": "2.54 m",
       "date": "2026-11-06",
@@ -29510,6 +31231,19 @@
       "unit": "unspecified",
       "variant": "Hyeon Burst - Hyperburst Apex Attachment",
       "weapon": "hyeon-burst"
+    },
+    {
+      "after": "86",
+      "before": "86",
+      "date": "2026-12-02",
+      "id": "ffe7639b3ef346cb8321e5d4001dcc57032fe8fdde09251217490e818cb40e56",
+      "metric": "Mid Damage 1",
+      "mode": "multiplayer",
+      "sourceURL": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+      "status": "official-reported",
+      "unit": "unspecified",
+      "variant": "Mosin-Nagant",
+      "weapon": "mosin-nagant"
     }
   ],
   "sources": {
@@ -29541,6 +31275,13 @@
       "status": "official-reported",
       "upstream": [],
       "url": "https://www.callofduty.com/blog/2026/10/call-of-duty-modern-warfare-4-launch-multiplayer-operators-weapons-equipment-create-a-class"
+    },
+    "official-reloaded-20261208": {
+      "date": "2026-12-01",
+      "mode": "shared-season1-reloaded-reference; DMZ combat untested",
+      "status": "official-reported",
+      "upstream": [],
+      "url": "https://www.callofduty.com/blog/2026/12/call-of-duty-modern-warfare-4-warzone-season-1-reloaded-announcement"
     },
     "season1-weapon-identities": {
       "date": "2026-11-23",
@@ -30066,6 +31807,52 @@
       "unlockReports": [
         "MP weapon sheet: Unlocked at Player Level 4.",
         "MP progression table: Level 4"
+      ]
+    },
+    {
+      "apex": "JAK Barrage",
+      "blockedSlots": [
+        "Laser"
+      ],
+      "category": "shotgun",
+      "id": "jak-12",
+      "name": "JAK 12",
+      "official": {
+        "levels": {
+          "applicability": "reported",
+          "unit": "levels",
+          "value": 60
+        },
+        "magazine": {
+          "applicability": "reported",
+          "unit": "rounds",
+          "value": 8
+        },
+        "reserve": {
+          "applicability": "reported",
+          "unit": "rounds",
+          "value": 16
+        },
+        "rpm": {
+          "applicability": "reported",
+          "unit": "RPM",
+          "value": 323
+        }
+      },
+      "slots": [
+        "Optic",
+        "Muzzle",
+        "Barrel",
+        "Underbarrel",
+        "Magazine",
+        "Rear Grip",
+        "Stock",
+        "Laser",
+        "Ammunition"
+      ],
+      "unlockReports": [
+        "Official Season 1 Reloaded announcement: unlocked via the War on Christmas Event Pass.",
+        "Official shared-mode weapon sheet; live DMZ damage and mode-specific behavior are not independently tested."
       ]
     },
     {
@@ -31079,6 +32866,40 @@
       "unlockReports": [
         "MP weapon sheet: Unlocked at Player Level 34.",
         "MP progression table: Level 46"
+      ]
+    },
+    {
+      "apex": "",
+      "blockedSlots": [],
+      "category": "melee",
+      "id": "zlr-talonhawk",
+      "name": "ZLR Talonhawk",
+      "official": {
+        "levels": {
+          "applicability": "reported",
+          "unit": "levels",
+          "value": 46
+        },
+        "magazine": {
+          "applicability": "not-applicable",
+          "unit": "rounds",
+          "value": null
+        },
+        "reserve": {
+          "applicability": "not-applicable",
+          "unit": "rounds",
+          "value": null
+        },
+        "rpm": {
+          "applicability": "not-applicable",
+          "unit": "RPM",
+          "value": null
+        }
+      },
+      "slots": [],
+      "unlockReports": [
+        "Official Season 1 Reloaded announcement: unlocked via the War on Christmas Event Pass.",
+        "Melee manual/extraction applicability remains unverified; no damage value is inferred."
       ]
     }
   ]

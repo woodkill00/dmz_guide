@@ -1,0 +1,15 @@
+{
+  "aliases": [],
+  "category": "Sellable items",
+  "description": "Sellable item. Community sources report it in the X01 Deep Vault end room. Sale value is not recorded.",
+  "id": "mw4:r-18-grade-3-bio-toxin",
+  "kind": "item",
+  "name": "R-18 Grade 3 Bio-Toxin",
+  "sourceIds": [
+    "source:owner-item-classifications-20261208",
+    "source:codex-r-18-grade-3-bio-toxin-20261208"
+  ],
+  "stats": [],
+  "status": "observed",
+  "unit": "count"
+}

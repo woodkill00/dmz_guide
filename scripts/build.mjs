@@ -302,7 +302,18 @@ async function generate(dist) {
                 intent: "compose",
               }),
             ),
-            edit: guidance + "#edit",
+            edit:
+              record.recordType === "item"
+                ? servicePath(
+                    "author",
+                    authorPath({
+                      packKey: entry.key,
+                      packId: record.pack.id,
+                      id: record.id,
+                      intent: "edit",
+                    }),
+                  )
+                : guidance + "#edit",
             images: guidance + "#images",
           }),
         }) + missionActions,

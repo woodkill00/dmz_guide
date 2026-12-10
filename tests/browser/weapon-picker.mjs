@@ -143,7 +143,7 @@ async function prestigeCases(browser) {
     await open(page);
     const card = page.locator('[data-weapon-card="m4"]');
     const rows = weapon.rows.filter((row) => row.group === "prestige");
-    assert.equal(await page.locator("[data-prestige-name]").count(), 35);
+    assert.equal(await page.locator("[data-prestige-name]").count(), 37);
     for (const gun of catalog.weapons) {
       const item = page.locator(`[data-weapon-card="${gun.id}"]`);
       for (const prestige of [false, true]) {
@@ -250,7 +250,7 @@ try {
       );
       assert.equal(
         await page.locator("[data-weapon-card]:visible").count(),
-        35,
+        37,
       );
       const card = page.locator('[data-weapon-card="m4"]'),
         han = page.locator('[data-weapon-card="han-86"]');
@@ -477,7 +477,7 @@ try {
         }
       }
       console.log(
-        `${name} R8 PASS:35 cards/9 types, manual independence, keyboard next, selected camo/session/detail sync, shared goal refresh, filters, quota export/retry, stale CAS/reload, completed state and ${layouts} expanded-picker layouts`,
+        `${name} R8 PASS:37 cards/9 types, manual independence, keyboard next, selected camo/session/detail sync, shared goal refresh, filters, quota export/retry, stale CAS/reload, completed state and ${layouts} expanded-picker layouts`,
       );
     } finally {
       await context.close();

@@ -1,0 +1,16 @@
+{
+  "id": "source:owner-item-classifications-20261208",
+  "provenance": {
+    "buildStatus": "unknown",
+    "captureDate": null,
+    "kind": "private-observation",
+    "lineageKey": "owner-item-classifications",
+    "observationKey": "owner-item-classifications-20261208"
+  },
+  "publishedAt": "Reported 2026-12-08",
+  "reviewedAt": "2026-12-08",
+  "supports": "The owner classifies Agentic Targeting Core as an event item, and Gilded Guardian of Allegiance, R-18 Grade 3 Bio-Toxin and Rex's Goggles as sellable items. This does not establish rarity, sale values, recipes, stack limits or current availability.",
+  "title": "Owner-reported item classifications / 2026-12-08",
+  "type": "observation",
+  "url": null
+}

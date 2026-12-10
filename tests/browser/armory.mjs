@@ -9,7 +9,7 @@ export async function runArmoryTests({
   try {
     await page.goto(base + "/armory/#reference");
     await page.waitForSelector('main[data-armory-ready="true"]');
-    assert.equal(await page.locator("[data-weapon-context]").count(), 35);
+    assert.equal(await page.locator("[data-weapon-context]").count(), 37);
     if (!(await page.locator(".weapon-picker").evaluate((node) => node.open)))
       if (!(await page.locator(".weapon-picker").evaluate((node) => node.open)))
         await page.locator(".weapon-picker > summary").click();
@@ -104,7 +104,7 @@ export async function runArmoryTests({
     try {
       const p = await native.newPage();
       await p.goto(base + "/armory/");
-      assert.equal(await p.locator("[data-weapon-context]").count(), 35);
+      assert.equal(await p.locator("[data-weapon-context]").count(), 37);
       if (!(await p.locator(".weapon-picker").evaluate((node) => node.open)))
         if (!(await p.locator(".weapon-picker").evaluate((node) => node.open)))
           await p.locator(".weapon-picker > summary").click();

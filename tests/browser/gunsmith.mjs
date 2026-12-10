@@ -17,7 +17,7 @@ export async function runGunsmithTests({
     if (!(await page.locator(".weapon-picker").evaluate((node) => node.open)))
       if (!(await page.locator(".weapon-picker").evaluate((node) => node.open)))
         await page.locator(".weapon-picker > summary").click();
-    assert.equal(await page.locator("[data-weapon-context]").count(), 35);
+    assert.equal(await page.locator("[data-weapon-context]").count(), 37);
     await page.locator("#weapon-context-search").fill("smg");
     assert.equal(
       await page.locator("[data-weapon-context]:visible").count(),
@@ -224,7 +224,7 @@ export async function runGunsmithTests({
     try {
       const p = await native.newPage();
       await p.goto(base + "/armory/");
-      assert.equal(await p.locator("[data-weapon-context]").count(), 35);
+      assert.equal(await p.locator("[data-weapon-context]").count(), 37);
       if (!(await p.locator(".weapon-picker").evaluate((node) => node.open)))
         if (!(await p.locator(".weapon-picker").evaluate((node) => node.open)))
           await p.locator(".weapon-picker > summary").click();

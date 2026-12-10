@@ -128,7 +128,7 @@ const types = {
   ".wasm": "application/wasm",
   ".gz": "application/gzip",
 };
-let mapHandler, serviceLinks;
+let mapHandler, serviceLinks, inlineItems;
 let serviceSources = () => "";
 const server = createServer(async (req, res) => {
   if (args.includes("--maps")) {
@@ -164,6 +164,7 @@ const server = createServer(async (req, res) => {
       serviceSources(req) +
       "; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
   );
+  if (inlineItems && (await inlineItems(req, res))) return;
   if (mapHandler && (await mapHandler(req, res))) return;
   if (!mapHandler && req.url === "/local-site/status.json") {
     const allowed = ["GET", "HEAD"].includes(req.method);
@@ -391,6 +392,13 @@ try {
   };
 } catch (error) {
   if (error.code !== "ERR_MODULE_NOT_FOUND") throw error;
+}
+if (args.includes("--item-editing")) {
+  const { createInlineItemHandler } = await import("./inline-item-editor.mjs");
+  inlineItems = createInlineItemHandler({
+    root: resolve(root, ".."),
+    enabled: true,
+  });
 }
 if (args.includes("--maps")) {
   const { createMapHandler } = await import("./unified-map-server.mjs");

@@ -1,0 +1,38 @@
+.inline-item-editor {
+  min-width: 0;
+  max-width: 100%;
+}
+.inline-item-editor .field {
+  min-width: 0;
+  margin-block: calc(var(--ui-space-unit) * 2);
+}
+.inline-item-editor fieldset {
+  min-width: 0;
+  max-width: 100%;
+  padding: calc(var(--ui-space-unit) * 3);
+}
+.inline-item-editor label {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.inline-item-editor input:not([type="checkbox"]),
+.inline-item-editor textarea,
+.inline-item-editor select {
+  box-sizing: border-box;
+  max-width: 100%;
+  width: 100%;
+}
+.inline-item-editor textarea {
+  min-height: calc(var(--ui-space-unit) * 24);
+  resize: vertical;
+}
+.inline-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--ui-space-unit) * 2);
+  margin-block: calc(var(--ui-space-unit) * 3);
+}
+.inline-item-editor [role="alert"] {
+  color: var(--ui-color-danger, #ffb4b4);
+  overflow-wrap: anywhere;
+}

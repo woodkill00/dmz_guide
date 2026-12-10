@@ -1,3 +1,4 @@
+import "./inline-item-editor.mjs";
 import { mountItemBlueprint } from "./item-blueprint-controls.mjs";
 import { upgradeNeeds } from "../domain/upgrade-needs.mjs";
 import { collectionNeedsValues } from "./upgrade-needs-view.mjs";

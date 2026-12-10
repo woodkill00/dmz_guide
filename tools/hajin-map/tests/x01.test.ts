@@ -17,11 +17,14 @@ test("112 hidden rooms have an explicit category and never imply a key requireme
 
 test("X01 source snapshot uses one coordinate frame and separate floor identities",()=>{
   const value=validateSnapshot(snapshot);
-  assert.equal(value.markers.length,52);
-  assert.equal(value.markers.filter(row=>row.floor===1).length,31);
-  assert.equal(value.markers.filter(row=>row.floor===2).length,21);
+  assert.equal(value.markers.length,68);
+  assert.equal(value.markers.filter(row=>row.floor===1).length,38);
+  assert.equal(value.markers.filter(row=>row.floor===2).length,30);
   assert.equal(value.markers.filter(row=>row.layer==='hidden').length,4);
   assert.equal(new Set(value.markers.map(row=>row.id)).size,value.markers.length);
+  assert.equal(value.markers.filter(row=>row.layer==='spawn').length,16);
+  assert.equal(value.markers.find(row=>row.id==='x01-key-vault-drc-locker')?.floor,1);
+  assert.equal(value.markers.find(row=>row.id==='x01-spawn-motor-pool')?.floor,2);
   assert(value.markers.every(row=>!!layerNames[row.layer]));
   assert.equal(filteredMarkers(value,1,new Set(["printer"]),"").length,1);
   assert.equal(filteredMarkers(value,2,new Set(["printer"]),"").length,0);

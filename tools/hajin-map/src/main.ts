@@ -239,8 +239,12 @@ if(requestedTool)void authorWorkspace.ready.then(()=>{
   else if(requestedTool==='key'||requestedTool==='grid'||requestedTool==='updates'){
     if(modernLayout)authorWorkspace.showLayers(requestedTool);else setKeyOpen(true);
     const target=document.querySelector<HTMLElement>(requestedTool==='grid'?'#show-coordinate-grid':requestedTool==='updates'?'#map-source-updates':'#key-show-all');
-    if(target){if(requestedTool==='updates')target.tabIndex=-1;target.focus();target.scrollIntoView({block:'center'});}
+    if(target){for(let parent=target.parentElement;parent&&parent!==keyPanel;parent=parent.parentElement)if(parent instanceof HTMLDetailsElement)parent.open=true;if(requestedTool==='updates')target.tabIndex=-1;target.focus();target.scrollIntoView({block:'center'});}
   }else document.querySelector<HTMLElement>('#map')?.focus();
+  if(!modernLayout&&['key','layers','grid','updates'].includes(requestedTool)){
+    const owner=requestedTool==='layers'?layersDialog:keyPanel;
+    owner.dataset.uiToolTarget=requestedTool;
+  }
   markToolNavigation();
 }).catch(error=>{
   const message=document.createElement('p');message.id='tool-navigation-error';message.className='tool-navigation-error';message.setAttribute('role','alert');message.tabIndex=-1;

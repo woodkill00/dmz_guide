@@ -1,0 +1,17 @@
+{
+  "documents": [
+    {
+      "key": "4d23be41fe0aa40e43de3716fda84268f611f676330a015f84c75a32dae27b32",
+      "sha256": "0fb27756816d6e6c437a27a5fb93c5520d2aacb6407d6c834cc3ef4afbfe1ebc",
+      "target": {
+        "adapter": "catalog",
+        "recordId": "mw4:ingredient-detonators",
+        "scope": {
+          "packId": "official:mw4-dmz-starter",
+          "packKey": "official-starter"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

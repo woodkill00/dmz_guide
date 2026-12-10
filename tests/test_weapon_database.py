@@ -13,6 +13,37 @@ spec.loader.exec_module(w)
 
 
 class WeaponUpdates(unittest.TestCase):
+    def test_december_cronent_typo_requires_exact_matching_parent(self):
+        prefix = '<h1>Modern Warfare 4 Patch Notes</h1><h2>December 2, 2026</h2><h2>MULTIPLAYER</h2>'
+        table = '<h4>Cronent Squall Weapon Adusments</h4><table><tr><th>Damage Profiles</th><th>Pre-patch</th><th>Post-patch</th></tr><tr><td>Synthetic Damage</td><td>28</td><td>29</td></tr></table>'
+        rows, _ = w.parse_patches((prefix + '<h3>Cronen Squall</h3>' + table).encode(), w.PATCH, self.db)
+        self.assertEqual([(r['weapon'], r['mode'], r['before'], r['after']) for r in rows], [('cronen-squall', 'multiplayer', '28', '29')])
+        for parent in ('', '<h3>M4</h3>', '<h3>Unreviewed weapon</h3>'):
+            with self.assertRaises(ValueError):
+                w.parse_patches((prefix + parent + table).encode(), w.PATCH, self.db)
+
+    def test_december_full_apex_heading_requires_known_compatible_parent(self):
+        prefix = '<h1>Modern Warfare 4 Patch Notes</h1><h2>December 2, 2026</h2><h2>MULTIPLAYER</h2>'
+        table = '<h4>Rezi 12 Enforcer Apex Attachment Adjustments</h4><table><tr><th>Damage Profiles</th><th>Pre-patch</th><th>Post-patch</th></tr><tr><td>Synthetic Damage</td><td>28</td><td>29</td></tr></table>'
+        rows, _ = w.parse_patches((prefix + '<h3>Rezi 12</h3>' + table).encode(), w.PATCH, self.db)
+        self.assertEqual(rows[0]['variant'], 'Rezi 12 - Enforcer Apex Attachment')
+        for raw in (prefix + '<h3>M4</h3>' + table, prefix + '<h3>Rezi 12</h3>' + table.replace('Enforcer', 'Invented')):
+            with self.assertRaises(ValueError):
+                w.parse_patches(raw.encode(), w.PATCH, self.db)
+
+    def test_december_exact_publisher_apex_aliases_keep_parent_and_variant(self):
+        for parent, heading, variant in (
+            ('Rezi 12', 'Rezi 12 Enforcement Apex Attachment Adjustments', 'Rezi 12 - Enforcer Apex Attachment'),
+            ('Mar-9', 'Mar-9E1 Apex Attachment Adjustments', 'Mar-9 - Mar-9E1 Apex Attachment'),
+            ('FiNN LMG', 'FiNN Adverse Apex Attachment Adjustments', 'FiNN LMG - FiNN LMG Adverse Apex Attachment'),
+        ):
+            prefix = '<h1>Modern Warfare 4 Patch Notes</h1><h2>December 2, 2026</h2><h2>MULTIPLAYER</h2>'
+            table = f'<h4>{heading}</h4><table><tr><th>Damage Profiles</th><th>Pre-patch</th><th>Post-patch</th></tr><tr><td>Synthetic Damage</td><td>28</td><td>29</td></tr></table>'
+            rows, _ = w.parse_patches((prefix + f'<h3>{parent}</h3>' + table).encode(), w.PATCH, self.db)
+            self.assertEqual(rows[0]['variant'], variant)
+            with self.assertRaises(ValueError):
+                w.parse_patches((prefix + '<h3>M4</h3>' + table).encode(), w.PATCH, self.db)
+
     @classmethod
     def setUpClass(cls):
         cls.db = json.loads((w.ROOT / w.DB).read_text(encoding='utf-8'))
@@ -39,8 +70,8 @@ class WeaponUpdates(unittest.TestCase):
 
     def test_actual_population_coverage_and_reference_integrity(self):
         w.validate_database(self.db)
-        self.assertEqual(len(self.db['weapons']), 35)
-        self.assertEqual(len(self.db['attachments']), 643)
+        self.assertEqual(len(self.db['weapons']), 37)
+        self.assertEqual(len(self.db['attachments']), 644)
         self.assertEqual(sum(bool(v) for a in self.db['attachments'] for v in a['effects'].values()), 991)
         self.assertEqual({a['kind'] for a in self.db['attachments']}, {'standard', 'apex'})
         han = next(x for x in self.db['weapons'] if x['id'] == 'han-86')

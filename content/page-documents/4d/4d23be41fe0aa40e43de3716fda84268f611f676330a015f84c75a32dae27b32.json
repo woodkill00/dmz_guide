@@ -1,0 +1,77 @@
+{
+  "baseFingerprint": "84545b90abec9cb3941fdf7eadb5121f66c3a67234a7e22ed2a1331e8ded8137",
+  "deletedAnchors": [],
+  "revision": 1,
+  "sections": [
+    {
+      "blocks": [
+        {
+          "id": "b-2b6a9a8f147d48378f092b9f8dfc07c4",
+          "projection": "detail:overview",
+          "type": "managed"
+        }
+      ],
+      "collapsed": false,
+      "id": "s-191566a144d5480dad36ff89ac46feae",
+      "kind": "managed",
+      "layout": "stacked",
+      "slot": "detail:overview",
+      "title": "Overview"
+    },
+    {
+      "blocks": [
+        {
+          "id": "b-59d6b7974ae94f06b775cc1de52742c6",
+          "projection": "detail:where-to-find",
+          "type": "managed"
+        }
+      ],
+      "collapsed": false,
+      "id": "s-bfdbb87677364d39ba746ee097e88d81",
+      "kind": "managed",
+      "layout": "stacked",
+      "slot": "detail:where-to-find",
+      "title": "Where to find"
+    },
+    {
+      "blocks": [
+        {
+          "id": "b-b808f5f339d3472e868b0babb11c0c0f",
+          "projection": "detail:crafting",
+          "type": "managed"
+        }
+      ],
+      "collapsed": false,
+      "id": "s-5a93aad060a64a239d52ef51c6d7121a",
+      "kind": "managed",
+      "layout": "stacked",
+      "slot": "detail:crafting",
+      "title": "Crafting"
+    },
+    {
+      "blocks": [
+        {
+          "id": "b-e019d7650eba41cd808bcc8a61a4b0d7",
+          "projection": "detail:item-uses",
+          "type": "managed"
+        }
+      ],
+      "collapsed": false,
+      "id": "s-812d4960f99d44a3a4501901866c6cbb",
+      "kind": "managed",
+      "layout": "stacked",
+      "slot": "detail:item-uses",
+      "title": "Item uses"
+    }
+  ],
+  "sourceEdits": [],
+  "target": {
+    "adapter": "catalog",
+    "recordId": "mw4:ingredient-detonators",
+    "scope": {
+      "packId": "official:mw4-dmz-starter",
+      "packKey": "official-starter"
+    }
+  },
+  "version": 1
+}
