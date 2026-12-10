@@ -1,6 +1,6 @@
 # Tasks
 
-- [ ] T023 FR002/004/008 hosted convergence: Reconcile the remaining overview/CODMunity browser counts with the reviewed 37-weapon roster. Static item edit targets now use direct author handoff; assert that exact target and retain keyboard guidance navigation via Images, without removing no-automatic-request or editor-save coverage. Rerun affected browser journeys, independently review and require green hosted CI before merge.
+- [x] T023 FR002/004/008 hosted convergence: Reconcile the remaining overview/CODMunity browser counts with the reviewed 37-weapon roster. Static item edit targets now use direct author handoff; assert that exact target and retain keyboard guidance navigation via Images, without removing no-automatic-request or editor-save coverage. Affected journeys and independent review passed. PR56 merged only after all 25 hosted checks passed; see acceptance.md.
 
 - [x] T022 FR004/009 merge convergence: Replace obsolete sidebar-only map audit readiness with the existing visible tool-owner contract; reproduce false positives/negatives in an isolated browser. Start optional local services, rerun all registered companion destinations and runtime/Python/browser checks, and review public commit contents. Local results and the initial/repaired reproducibility comparison are in acceptance.md. Publishing/merge remains gated by the actual hosted checks and PR delivery receipt.
 

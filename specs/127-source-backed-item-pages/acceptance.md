@@ -1,6 +1,16 @@
 # Feature 127 delivery
 
-Local validation complete on December 10. Hosted CI and merge are the remaining release gates; their authoritative state is the feature pull request and associated commit checks. Base: main `0a3242afaf2109ef48379ed8154116885a4d6ca8`.
+Feature merged on December 10 after local and hosted validation. Base: main `0a3242afaf2109ef48379ed8154116885a4d6ca8`.
+
+## Hosted acceptance and merge
+
+[PR56](https://github.com/woodkill00/dmz_guide/pull/56) merged feature head `4c5b2089ceb81ea7d7779448834407ca9d7c7abf` into main as `55afdde854b9b307c596e9a868adec1239666abc`. All 25 PR checks were successful, and GitHub reported CLEAN before the SHA-bound merge. The older draft PR55/feature126 was not merged.
+
+- [Repository quality](https://github.com/woodkill00/dmz_guide/actions/runs/48653651726): success, including Linux/Windows runtime, full Python contracts/reproducibility, static packaging, Studio, browser engines, navigation and editor acceptance.
+- [Local map workspace](https://github.com/woodkill00/dmz_guide/actions/runs/48653651740): success on Node22/24, browser engines/accessibility and capacity checks.
+- [Modal focus diagnostics](https://github.com/woodkill00/dmz_guide/actions/runs/48653651722): success on Windows/Ubuntu.
+
+The initial hosted run on 71c8bc2 failed stale roster/static-link fixture expectations; those were corrected without weakening checks in 4c5b208. Current-hosted evidence supersedes that failed attempt. This post-merge receipt changes documentation only. Subsequent main push checks remain authoritative for its own commit; no public deployment or full game-data verification is implied.
 
 ## Completed local checks
 
