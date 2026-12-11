@@ -21,8 +21,10 @@ try {
       const page = await context.newPage(),
         errors = [],
         writes = [];
+      let statusRequests = 0;
       page.on("pageerror", (e) => errors.push(e.message));
       page.on("request", (r) => {
+        if (new URL(r.url()).pathname === "/__source-status") statusRequests++;
         if (r.method() !== "GET") writes.push(r.url());
       });
       await page.goto(server.base + "/sources/updates/");
@@ -35,6 +37,12 @@ try {
         "source-updates",
         "Public page modules have no dangling backend dependency",
       );
+      assert.equal(
+        statusRequests,
+        0,
+        "Static views never probe an unavailable owner endpoint automatically",
+      );
+      await page.locator("#source-status-refresh").click();
       await page
         .getByText(
           "Owner-local results unavailable. Use the tool links below; no update has been run.",
@@ -143,6 +151,7 @@ try {
         .getByRole("heading", { name: "SYNTHETIC review tool", exact: true })
         .waitFor();
       await page.goto(server.base + "/sources/updates/");
+      await page.locator("#source-status-refresh").click();
       const affected = page
         .locator('[aria-label="Known affected records"]')
         .getByRole("link", { name: "Rezi 12", exact: true });

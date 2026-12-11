@@ -4,6 +4,8 @@ GET /__source-status on the owner-enabled local guide server. Require loopback H
 
 The projection includes only validated enums, ISO timestamps, finite nonnegative bounded counts and fixed provider labels/tool routes. No raw errors, paths, secrets, prose, patches or player identifiers. All four domains remain present when any reader fails. Unknown diffs/times remain null. A view/refresh only reads local metadata and cannot collect, stage, apply or change player state. A release without this owner endpoint returns the static four-domain fallback.
 
+Opening the summary does not probe an owner-only endpoint automatically. The user chooses Refresh status to read saved evidence; static hosts retain all four domains/tool links without generating an automatic failed request. Manual unavailable-service feedback remains tested. Global visual error monitoring is not relaxed for this endpoint.
+
 ## Fixed readers and provenance
 
 | Domain | Inputs and per-input cap | Meaning |

@@ -115,4 +115,3 @@ async function refresh() {
   }
 }
 button?.addEventListener("click", refresh);
-if (button) void refresh();

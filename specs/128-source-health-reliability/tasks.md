@@ -39,6 +39,7 @@ Independent test: active roadmap/tracker statements cite current evidence, histo
 
 - [x] T013 Run runtime, affected map suites, build and format checks; record actual outcomes in specs/128-source-health-reliability/validation.md (FR009).
 - [x] T014 Run independent implementation review, fix findings, reanalyze/converge and update specs/128-source-health-reliability/analysis.md and tasks.md (FR009).
+- [x] T015 Repair hosted audit/visual admission for the new family in scripts/ui-audit.mjs and tests/helpers/visual-regression.mjs; use existing shared tokens in src/ui/source-updates.css, budget only this stylesheet, include the page in visual quick paths and require manual status refresh on static hosts. Verify actual UI audit, strict visual profiles, source browser checks and independent re-review; preserve original hosted failures in validation.md (FR004–009).
 
 ## Dependencies and execution
 
