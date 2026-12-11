@@ -80,6 +80,7 @@ const routes = topology.nodes
   .filter((n) => n.id.startsWith("route:"))
   .map((n) => ({ href: n.href, family: n.family || n.kind, kind: n.kind }));
 const familyOwners = {
+  "source-updates": "management",
   "reference-changes": "management",
   "craftable-now": "needed-quick-collect",
   locations: "reference-details",
@@ -240,6 +241,18 @@ else {
         ),
         "utf8",
       ),
+    ),
+  );
+  const feature128Budget = JSON.parse(
+    await fs.readFile(
+      path.join(root, "specs/128-source-health-reliability/css-budget.json"),
+      "utf8",
+    ),
+  );
+  Object.assign(
+    additions,
+    Object.fromEntries(
+      feature128Budget.files.map((row) => [row.path, row.maxBytes]),
     ),
   );
   const feature127Budget = JSON.parse(

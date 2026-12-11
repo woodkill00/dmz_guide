@@ -50,6 +50,7 @@ const topology = validateTopology(
 );
 const manifest = visualManifest({ features, topology, resolve: featureURL });
 const quickPaths = new Set([
+  "/sources/updates/",
   "/",
   "/inventory/",
   "/track/items/",

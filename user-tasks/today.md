@@ -1,4 +1,4 @@
-# Tracking list — 2026-11-30
+# Tracking list — current engineering status 2026-12-11
 
 ## December 9 engineering follow-up
 
@@ -22,16 +22,23 @@ This is a work-order snapshot, not a completion or release claim. Deferred tasks
 - [ ] [Game-image extraction / offline decoder](game-asset-extraction.md) — deferred2026-11-30. Preserve the read-only search findings; no decoder installation, development or extraction until explicitly resumed. The icon workshop can use existing images independently.
 - [ ] Personal backup/recovery verification — keep this **last**, after the other work, as previously requested. Do not restore or overwrite the owner's actual profile during unrelated checks.
 
-## Delivery status and separate engineering follow-ups
+## Historical delivery snapshot — PR48
 
-Delivery is complete: [PR48](https://github.com/woodkill00/dmz_guide/pull/48) merged at `9076eddf645a134e9b7b7b3b824a7c6bd4ea04f5`; all18 automated checks passed on both the final PR head and main. Local main was synchronized. See the PR's final validation receipt for initial failures, repairs and unchanged retries; earlier preparation documents remain dated evidence.
+As recorded at that delivery, [PR48](https://github.com/woodkill00/dmz_guide/pull/48) merged at `9076eddf645a134e9b7b7b3b824a7c6bd4ea04f5`; all18 automated checks passed on both the final PR head and main. Local main was synchronized. See the PR's final validation receipt for initial failures, repairs and unchanged retries; earlier preparation documents remain dated evidence.
 
-- [ ] Investigate intermittent CI readiness/cleanup failures and shorten feedback time without weakening assertions or deadlines. Final green checks do not establish those intermittent failures' root causes.
-- [ ] Refresh remaining roadmap/status documents to reflect delivered features and the explicit deferred backlog.
+- [x] Feature128 bounded investigation and feedback improvement (2026-12-11): controlled delayed boss focus reproduced and repaired;80 affected-engine trials plus4 Chromium smoke passed, original editor timeout did not reproduce, catalog median read improved49.56% with unchanged checks. [Evidence](../specs/128-source-health-reliability/validation.md). Other unknown intermittent CI failures are not claimed solved by a green rerun.
+- [x] Refresh current roadmap/status documents for feature127 delivery and feature128 work, preserving deferred/historical evidence (2026-12-11).
 
 The audit deferral does not automatically start either engineering follow-up. Item/data/map/mission/weapon audits, physical-device acceptance and personal recovery remain parked until explicitly resumed. Personal recovery stays last.
 
 
 ## Added engineering follow-up — 2026-12-02
 
-- [ ] [Inherited map DOM performance budget](map-dom-performance.md) — the unchanged historical109 DOM gate remains failing for map pages. Feature123 matched-source comparisons show only10additional nodes (under1%); guide Settings/Help counts were repaired to their prefeature values. Keep the failed historical receipt and budgets; investigate map chrome/data rendering separately. No owner profile action is required.
+- [x] [Inherited map DOM performance budget](map-dom-performance.md) — resolved by feature125 against the preserved baseline/growth caps; all38 historical checks passed. The December2 failure and feature123 comparison remain in that dated evidence. No owner profile action is required.
+
+
+## Feature128 — current engineering work
+
+Source updates are consolidated at `/sources/updates/` under Manage. This reads saved observations only; it does not collect/apply data or imply gameplay verification. [Plan](../specs/128-source-health-reliability/plan.md) and [validation](../specs/128-source-health-reliability/validation.md) distinguish implemented work from actual checks. Historical deferred counts above describe November29 snapshots, not a current recount.
+
+Personal recovery remains the last follow-up. Item/photo/gameplay audits, Android/TalkBack, account access and offline game-image extraction remain parked.

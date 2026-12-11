@@ -1,0 +1,4 @@
+{
+  "files": [{ "path": "src/ui/source-updates.css", "maxBytes": 1280 }],
+  "notice": "Only the new source-summary stylesheet; historical stylesheet limits and layout-exception ledger remain unchanged."
+}

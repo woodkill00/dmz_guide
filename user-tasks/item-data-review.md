@@ -8,7 +8,7 @@ Parked scope:43 source disagreements,22 unsupported picture records, remaining q
 2. Open a category or search for an item. Multiple categories can stay open. Search covers catalog items; additional unmatched pictures are in their own section below.
 3. Click a thumbnail to inspect the original local picture. Follow its provider link to check context. **Item-art** means an exact identity match; **category-glyph** is a shared symbol; **reference** is contextual art, such as another item used in a recipe or a room/location picture. All remain unreviewed.
 4. Expand **Reported source facts** to compare reported rarity, stack/value/type and source dates where provided. These are provider reports, not tested current-build game facts.
-5. Open **Edit item** to correct the item through the existing local Content Studio. Source update rules allow manual locks. Save and validate normally. Inventory quantities and player progress are separate.
+5. Open the item page and select **Edit item** to edit its fields inline, then Save. Advanced page composition and image uploads remain in Content Studio. Source update rules allow manual locks. Inventory quantities and player progress are separate.
 6. Use **Missing picture only** to find items still lacking exact artwork. A shared symbol or room screenshot does not clear that gap.
 7. Review **Unmatched / additional source pictures** for possible missing identities. Do not create another item until you have checked its existing name/aliases in the item audit.
 8. Review **Source status and conflicting facts**. Failed/oversized images retain a reason and source link; existing good files are preserved. Leave unsupported facts unresolved until you can confirm them.

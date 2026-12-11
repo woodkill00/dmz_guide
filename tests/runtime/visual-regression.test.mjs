@@ -87,6 +87,27 @@ test("122 report replacement retries only bounded sharing failures without delet
   }
 });
 
+test("128 source status is an explicit visual target, while unknown families remain rejected", () => {
+  const manifest = visualManifest({
+    features: [
+      { id: "source-updates", path: "/sources/updates/", kind: "guide" },
+    ],
+    topology: {
+      nodes: [
+        {
+          id: "route:/sources/updates/",
+          href: "/sources/updates/",
+          family: "source-updates",
+        },
+      ],
+    },
+    resolve: (f) => f.path,
+  });
+  assert.equal(manifest.familyCount, 1);
+  assert.equal(manifest.targets.length, 1);
+  assert.deepEqual(manifest.targets[0].families, ["source-updates"]);
+});
+
 test("122 coverage preserves aliases and rejects an unknown family", () => {
   const features = [
     { id: "a", kind: "guide", path: "/inventory/" },

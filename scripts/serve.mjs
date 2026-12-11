@@ -128,7 +128,7 @@ const types = {
   ".wasm": "application/wasm",
   ".gz": "application/gzip",
 };
-let mapHandler, serviceLinks, inlineItems;
+let mapHandler, serviceLinks, inlineItems, sourceStatus;
 let serviceSources = () => "";
 const server = createServer(async (req, res) => {
   if (args.includes("--maps")) {
@@ -164,6 +164,7 @@ const server = createServer(async (req, res) => {
       serviceSources(req) +
       "; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
   );
+  if (sourceStatus && (await sourceStatus(req, res))) return;
   if (inlineItems && (await inlineItems(req, res))) return;
   if (mapHandler && (await mapHandler(req, res))) return;
   if (!mapHandler && req.url === "/local-site/status.json") {
@@ -394,6 +395,11 @@ try {
   if (error.code !== "ERR_MODULE_NOT_FOUND") throw error;
 }
 if (args.includes("--item-editing")) {
+  const { createSourceStatusHandler } = await import("./source-status.mjs");
+  sourceStatus = createSourceStatusHandler({
+    root: resolve(root, ".."),
+    enabled: true,
+  });
   const { createInlineItemHandler } = await import("./inline-item-editor.mjs");
   inlineItems = createInlineItemHandler({
     root: resolve(root, ".."),

@@ -1,13 +1,20 @@
 {
   "source": "src/ui/feature-registry.mjs",
-  "head": "62ff56304ee25f3ecdd2482f3ef04d5d61b3df82",
+  "head": "2ac2db3558e4fd4f0b0ef1f9a47b64a1f1caab77",
   "hashes": {
-    "src/ui/feature-registry.mjs": "06d0c62415e3550d4db1c5f8c410c22bae52676bec68617cb37cf6653a2619f6",
+    "src/ui/feature-registry.mjs": "7882af8c4c6348eff8ae7c06cb8ea2793b02038008b20897f5ef51bdbcb77119",
     "src/ui/map-destinations.json": "7eda40618c784083b520f1ad9c356fe3d284ce83a394389f9d6527beb7da85f0",
     "specs/071-ui-ux-implementation/feature-coverage.md": "3d4511eb0781dfc70cfddac5d2423913ec442a109c6dc84306e5e8f9e9b16add"
   },
-  "count": 101,
+  "count": 102,
   "features": [
+    {
+      "id": "source-updates",
+      "label": "Source updates",
+      "kind": "guide",
+      "path": "/sources/updates/",
+      "group": "Manage"
+    },
     {
       "id": "reference-changes",
       "label": "Reference source review",
