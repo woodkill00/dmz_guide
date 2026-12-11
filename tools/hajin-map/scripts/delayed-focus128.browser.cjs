@@ -14,11 +14,15 @@ exports.runDelayedFocus128=async(parent,base,fixture)=>{
   assert.equal(await plus.evaluate(n=>document.activeElement===n),true,'Late heading focus must not steal the selected counter');
   await page.keyboard.press('Enter');
   await page.waitForFunction(()=>document.querySelector('[data-boss-id="delayed"] td:nth-child(2) strong')?.textContent==='1');
-  await t.context.route('**/__map-updates/history',route=>route.fulfill({json:{jobs:[{id:'12345678-1234-1234-1234-123456789abc',state:'ready',createdAt:'2026-12-11T10:00:00Z',outcomes:['official','codmunity','wzstats','codcentral','mapgenie','dmzhub'].map(id=>({id,status:'unchanged',added:0,changed:0,missing:0}))}],retainedJobs:1,limit:64}}));
+  const token='a'.repeat(64);let capabilityReads=0,historyReads=0;
+  await t.context.route('**/__map-updates/capabilities',route=>{assert.equal(route.request().method(),'GET');capabilityReads++;return route.fulfill({json:{enabled:true,token}});});
+  await t.context.route('**/__map-updates/history',route=>{assert.equal(route.request().method(),'GET');assert.equal(route.request().headers()['x-map-update-token'],token);historyReads++;return route.fulfill({json:{jobs:[{id:'12345678-1234-1234-1234-123456789abc',state:'ready',createdAt:'2026-12-11T10:00:00Z',outcomes:['official','codmunity','wzstats','codcentral','mapgenie','dmzhub'].map(id=>({id,status:'unchanged',added:0,changed:0,missing:0}))}],retainedJobs:1,limit:64}});});
   await ready('health');
+  capabilityReads=historyReads=0;
   await page.locator('#health-read-update-history').click();
   await page.locator('#health-update-history details').waitFor();
   assert.equal(await page.locator('#health-update-history details p').count(),6,'Map health accepts all six configured providers');
+  assert.equal(capabilityReads,1,'History reads its synthetic capability exactly once');assert.equal(historyReads,1,'History reads only the authenticated synthetic receipt');
   t.verify();
  }finally{await t.context.close();}
 };
