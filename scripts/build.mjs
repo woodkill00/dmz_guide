@@ -357,6 +357,7 @@ async function generate(dist) {
     "main-hubs",
     "run-plan-page",
     "data-review-page",
+    "source-updates-page",
     "mission-audit-page",
     "workspace-backup-page",
     "field-reference-page",

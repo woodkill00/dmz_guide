@@ -1,4 +1,5 @@
 import { sourceHealth } from "../domain/source-health.mjs";
+import { features, featureURL } from "../ui/feature-registry.mjs";
 export function renderSourceHealth(pack, log, options) {
   let root = document.querySelector("#source-health125");
   if (!root) {
@@ -39,7 +40,10 @@ export function renderSourceHealth(pack, log, options) {
       ),
     );
   for (const [text, href] of [
-    ["Reference changes", "/reference-changes/"],
+    [
+      "Reference changes",
+      featureURL(features.find((f) => f.id === "reference-changes")),
+    ],
     ["Map source checks", "/map/?tool=updates"],
     ["Item audit", "/items/audit/"],
     ["Editorial quality", "/quality/"],

@@ -115,6 +115,13 @@ export const navigationGroup = (key, config = navigationConfig) =>
 export const featureGroups = navigationConfig.groups.map((group) => group.key);
 const rows = [
   [
+    "source-updates",
+    "Source updates",
+    "Manage",
+    "/sources/updates/",
+    "Saved source checks, captures and staged changes",
+  ],
+  [
     "reference-changes",
     "Reference source review",
     "Manage",

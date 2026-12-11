@@ -175,6 +175,7 @@ export const sidebarConfig = {
       label: "Data audit & updates",
       section: "manage",
       featureIds: [
+        "source-updates",
         "mission-audit",
         "data-review",
         "reference-changes",

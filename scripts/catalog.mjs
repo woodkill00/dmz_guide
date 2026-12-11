@@ -633,14 +633,37 @@ export async function readCatalog({ root, schema, selectedAsset }) {
     })),
     "Repository changed during read; recovery or retry required",
   );
-  for (const [path, bytes] of files) {
-    if (!path.startsWith("content/catalog/") && !path.endsWith("/ORIGIN.txt"))
-      continue;
-    const current = await readCatalogFile(root, path, bytes.length);
+  // Verify independent files in bounded batches; every file still receives the
+  // same before/after path checks and digest comparison. No cross-read cache.
+  const verification = [...files].filter(
+    ([path]) =>
+      path.startsWith("content/catalog/") || path.endsWith("/ORIGIN.txt"),
+  );
+  for (let index = 0; index < verification.length; ) {
+    const batch = [];
+    let reserved = 0;
+    while (index < verification.length && batch.length < 8) {
+      const entry = verification[index];
+      if (batch.length && reserved + entry[1].length > LIMITS.packBytes) break;
+      reserved += entry[1].length;
+      batch.push(entry);
+      index++;
+    }
     assert(
-      digest(current) === digest(bytes),
-      "Catalog source changed during snapshot; retry",
+      reserved <= LIMITS.packBytes,
+      "Catalog verification byte limit exceeded",
     );
+    const results = await Promise.allSettled(
+      batch.map(async ([path, bytes]) => {
+        const current = await readCatalogFile(root, path, bytes.length);
+        assert(
+          digest(current) === digest(bytes),
+          "Catalog source changed during snapshot; retry",
+        );
+      }),
+    );
+    for (const result of results)
+      if (result.status === "rejected") throw result.reason;
   }
   const finalPaths = await treeFiles(root, "content/catalog");
   assert(

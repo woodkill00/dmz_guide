@@ -136,6 +136,10 @@ jobs:
           node tests/browser/goals125-run.mjs
           node tests/browser/dom125-run.mjs
           node tests/browser/map125-selection.mjs
+      - name: Source updates summary acceptance
+        env:
+          DMZ_TEST_ENGINE: ${{ matrix.engine }}
+        run: node tests/browser/source-updates.mjs
       - run: npm --prefix tools/hajin-map exec -- playwright install --with-deps ${{ matrix.engine }}
       - name: Feature125 standalone map display acceptance
         working-directory: tools/hajin-map

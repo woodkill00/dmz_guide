@@ -1,0 +1,38 @@
+.source-update-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, calc(20rem + 2vw)), 1fr)
+  );
+  gap: calc(var(--space, 0.75rem) * 1);
+}
+.source-update-card,
+.source-update-card > *,
+.source-update-card article {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.source-update-card dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: calc(0.35rem + 0.1vw);
+  font-size: calc(0.8rem + 0.05vw);
+}
+.source-update-card dd {
+  margin: 0;
+}
+.source-update-card article {
+  border-top: 1px solid var(--border, #637369);
+  padding-block: calc(0.5rem + 0.1vw);
+}
+.source-update-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(0.5rem + 0.1vw);
+}
+.source-update-card nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(0.4rem + 0.1vw);
+  margin-top: calc(0.6rem + 0.1vw);
+}

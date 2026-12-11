@@ -48,8 +48,12 @@ test("Current static registry admission matches its captured inventory; browser 
   assert.equal(new Set(features.map((f) => f.id)).size, features.length);
   assert.equal(
     features.length,
-    101,
+    102,
     "Rebaseline the owning registry contract deliberately",
+  );
+  assert.equal(
+    features.find((f) => f.id === "source-updates")?.path,
+    "/sources/updates/",
   );
   assert.equal(
     features.find((f) => f.id === "run-plan")?.path,
